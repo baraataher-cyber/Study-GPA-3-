@@ -1,0 +1,287 @@
+{
+ "subject": "os",
+ "subject_en": "Operating System",
+ "subject_ar": "نظم التشغيل",
+ "lectures": [
+  {
+   "n": 1,
+   "file": "files/os/lec1-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 1: Introduction to Operating Systems",
+   "sub": "المحاضرة 1: مقدمة نظم التشغيل",
+   "pdf": "files/os/lec1.pdf",
+   "one_en": "The OS is the manager sitting between application programs and the hardware, its kernel is the part that stays in memory, and the whole thing is interrupt-driven: it waits, then reacts.",
+   "one_ar": "نظام التشغيل هو الوسيط بين البرامج والهاردوير، والـ kernel هو الجزء اللي بيفضل في الرام، والنظام كله interrupt-driven: بيستنى، ولما يجيله interrupt بيرد.",
+   "points": [
+    {
+     "t": "The four components",
+     "en": "Hardware (CPU, memory, I/O) → operating system → application programs → users. The OS gives controlled access to the hardware.",
+     "ar": "هاردوير، بعدين نظام التشغيل، بعدين البرامج، بعدين المستخدم. النظام هو اللي بيسمح للبرامج توصّل للهاردوير بشكل منظم."
+    },
+    {
+     "t": "Two views of the OS",
+     "en": "User view: ease of use and good performance, hiding the hardware. System view: a resource allocator that shares CPU, memory, storage and I/O fairly, and a control program that stops programs from causing errors.",
+     "ar": "من ناحية المستخدم: سهولة وأداء. من ناحية النظام: موزّع موارد بالعدل + برنامج تحكم يمنع الأخطاء."
+    },
+    {
+     "t": "The kernel",
+     "en": "The core of the OS: it loads first at startup, stays in main memory, and manages CPU, memory and device access. System programs and application programs sit on top of it.",
+     "ar": "الـ kernel هو القلب: بيحمّل الأول، ويفضل في الرام، وهو اللي بيدير المعالج والذاكرة والأجهزة. فوقه البرامج."
+    },
+    {
+     "t": "Interrupts",
+     "en": "A hardware interrupt comes from a device (a disk finished reading); a software interrupt (trap) comes from an error like division by zero or from a program asking for a service. The interrupt vector holds the addresses of the service routines.",
+     "ar": "hardware interrupt من جهاز، و trap من خطأ أو من برنامج بيطلب خدمة. الـ interrupt vector جدول فيه عناوين الـ routines."
+    },
+    {
+     "t": "Handling an interrupt",
+     "en": "The CPU stops, saves the state of the current process, jumps to the routine through the vector, runs it, then resumes exactly where it stopped. Interrupts must be handled fast, and state must be saved.",
+     "ar": "الـ CPU بيوقف، يحفظ حالة العملية، ينفذ الـ routine من خلال الـ vector، وبعدها يكمل من نفس النقطة. الحفظ هو اللي بيخلي الرجوع سليم."
+    },
+    {
+     "t": "DMA",
+     "en": "Direct Memory Access lets a controller move a whole block between a device and memory without the CPU, then raise one interrupt at the end instead of one per byte.",
+     "ar": "بدل interrupt لكل بايت، الـ DMA controller بينقل البلوك كله لوحده، وفي الآخر interrupt واحد بس."
+    },
+    {
+     "t": "Boot process",
+     "en": "Power on → bootstrap program in ROM runs → it initialises CPU registers, device controllers and memory → loads the kernel → the kernel starts the first process (init) → init waits for an event.",
+     "ar": "الـ bootstrap في ROM (مش الرام، عشان الرام بتفضى) هو اللي بيصحّي الجهاز ويحمّل الـ kernel، والـ kernel بيبدأ أول عملية init."
+    }
+   ],
+   "example": {
+    "q": "The five steps of interrupt handling",
+    "a": "1. CPU is interrupted\n2. CPU stops the current process\n3. CPU transfers control to a fixed location\n4. CPU executes the interrupt service routine\n5. CPU resumes the interrupted process\n\n(state of the old process is saved first, so it resumes exactly where it stopped)"
+   },
+   "check": [
+    "أفرّق hardware interrupt من trap بمثال لكل واحد",
+    "أشرح خطوات معالجة الـ interrupt بالترتيب",
+    "أقول ليه الـ bootstrap في ROM مش في RAM"
+   ]
+  },
+  {
+   "n": 2,
+   "file": "files/os/lec2-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 2: System Types, Services, Modes and Structure",
+   "sub": "المحاضرة 2: أنواع الأنظمة والخدمات والـ mode bit وبنية النظام",
+   "pdf": "files/os/lec2.pdf",
+   "one_en": "A system call is the only door from user mode into kernel mode: the mode bit decides, and privileged instructions run only in kernel mode.",
+   "one_ar": "الـ system call هو الباب الوحيد من user mode لـ kernel mode. الـ mode bit هو اللي بيحدد، والـ privileged instructions مش بتشتغل غير في kernel mode.",
+   "points": [
+    {
+     "t": "Mainframe systems",
+     "en": "Batch (jobs queued, no interaction) → multiprogrammed (several jobs in memory, CPU switches when one waits for I/O) → time-sharing (CPU multiplexed and jobs swapped to disk, so the user gets a prompt back).",
+     "ar": "batch: وظايف بالطابور. multiprogrammed: أكتر من وظيفة في الذاكرة والـ CPU بينقل لما واحدة تستنى I/O. time-sharing: مشاركة زمنية والمستخدم بياخد رد فوري."
+    },
+    {
+     "t": "Parallel, distributed, clustered",
+     "en": "Multiprocessor = more than one CPU sharing memory and a clock (throughput, economy, reliability). Distributed = loosely coupled nodes over a network (resource sharing, speed-up, reliability). Clustered = systems sharing storage for high availability.",
+     "ar": "multiprocessor بيتشارك الذاكرة، distributed كل عقدة ليها ذاكرتها وبيتواصلوا شبكة، clustered بيتشاركوا التخزين للاعتمادية."
+    },
+    {
+     "t": "Real-time: hard vs. soft",
+     "en": "Hard real-time must meet every deadline (a missed deadline is catastrophic). Soft real-time only needs tight, not absolute, response times. Ask: is a missed deadline catastrophic or a quality drop?",
+     "ar": "السؤال الحاسم: لو الـ deadline اتفوّت، كارثة ولا مجرد جودة أقل؟ كارثة = hard، جودة = soft."
+    },
+    {
+     "t": "OS services, two categories",
+     "en": "For the user: UI, program execution, I/O, file system, communication, error detection. For efficiency: resource allocation, accounting, protection and security, logging.",
+     "ar": "خدمات للمستخدم (واجهة، تشغيل برامج، ملفات، اتصال، أخطاء) وخدمات لكفاءة النظام (توزيع موارد، محاسبة، حماية، logging)."
+    },
+    {
+     "t": "Dual mode and system calls",
+     "en": "The mode bit separates user mode from kernel mode. A privileged instruction (I/O, interrupt control, mode change) in user mode traps to the OS. open, read, write, fork, exec are system calls.",
+     "ar": "لو برنامج في user mode حاول ينفذ privileged instruction، بيحصل trap. والـ syscalls أنواع: process, file, device, information, communication, protection."
+    },
+    {
+     "t": "OS structures",
+     "en": "Monolithic (everything in one kernel: fast, hard to maintain), layered (easy to debug, slower), microkernel (only essentials in the kernel, drivers in user space: reliable, slower messages), loadable modules, hybrid (Windows NT, macOS).",
+     "ar": "monolithic سريع بس أي bug بيسقط النظام، microkernel أأمن بس أبطأ بسبب الرسايل، والحديث hybrid زي Windows و macOS."
+    }
+   ],
+   "example": {
+    "q": "What happens on a system call?",
+    "a": "user program (mode bit = 1, user mode)\n   -> system call / trap\nkernel runs the service (mode bit = 0, kernel mode)\n   -> returns the result\nuser program continues in user mode"
+   },
+   "check": [
+    "أفرّق batch و multiprogrammed و time-sharing في سطر لكل واحد",
+    "أصنّف نظام معين hard أو soft real-time وأقول ليه",
+    "أعدّد أنواع الـ syscalls وأدّي مثال لكل نوع"
+   ]
+  },
+  {
+   "n": "3-4",
+   "file": "files/os/lec3-4-summary.html",
+   "chip": "Summary",
+   "title": "Lectures 3 and 4: Processes",
+   "sub": "المحاضرات 3 و4: العمليات",
+   "pdf": "files/os/lec3-4.pdf",
+   "one_en": "A process is a program in execution: five states, one PCB that records everything about it, and a context switch that saves one PCB and loads the next.",
+   "one_ar": "العملية = برنامج بيشتغل فعلاً. ليها 5 حالات، و PCB واحد بيسجل كل حاجة عنها، والـ context switch بيحفظ PCB القديم ويحمّل الجديد.",
+   "points": [
+    {
+     "t": "Program vs. process",
+     "en": "A program is a passive file on disk. A process is active: it has a program counter, registers, a stack, resources, and a PID.",
+     "ar": "البرنامج ملف ساكن على الديسك. العملية نسخة شغالة ليه ليها PID وذاكرة وموارد."
+    },
+    {
+     "t": "Memory sections",
+     "en": "Text (the code, read-only), data (global and static variables), heap (allocated at run time with malloc/new), stack (local variables and return addresses). The OS must keep heap and stack from overlapping.",
+     "ar": "text للكود، data للمتغيرات العامة، heap للذاكرة الديناميكية، stack للمتغيرات المحلية والرجوع. النظام لازم يمنع تصادم الـ heap والـ stack."
+    },
+    {
+     "t": "The five states",
+     "en": "New → Ready (admitted) → Running (dispatched) → Waiting (blocked on I/O) → back to Ready when the event completes → Terminated. Running can also go back to Ready when its time slice ends.",
+     "ar": "new، ready، running، waiting، terminated. running→ready لما الوقت يخلص، و running→waiting لما يستنى I/O."
+    },
+    {
+     "t": "The PCB",
+     "en": "One PCB per process in the process table: state, PID, program counter, CPU registers, scheduling info, memory info, accounting, I/O status. Created when the process is admitted, destroyed when it terminates.",
+     "ar": "الـ PCB هو سجل العملية: حالتها، الـ PID، الـ PC، الـ registers، الذاكرة، الأولوية، والملفات المفتوحة."
+    },
+    {
+     "t": "Context switch",
+     "en": "Save the old process's context into its PCB, then load the new process's context from its PCB. Pure overhead: no useful work happens during the switch.",
+     "ar": "حفظ حال القديم وتحميل حال الجديد = overhead صافي، عشان كده النظام بيحاول يقلله."
+    },
+    {
+     "t": "Three schedulers",
+     "en": "Long-term (which jobs are admitted from disk, sets the degree of multiprogramming), short-term (which ready process gets the CPU, runs in milliseconds), medium-term (swaps processes out to disk to relieve memory).",
+     "ar": "long-term بيقرر مين يدخل الذاكرة، short-term بيختار مين يشتغل دلوقتي، medium-term بيطلع عمليات للديسك (swap)."
+    },
+    {
+     "t": "Creation and termination",
+     "en": "A process creates children (a tree), sharing all, some or no resources. A zombie has finished but its parent has not read its exit status; an orphan's parent died and init adopts it.",
+     "ar": "الزومبي خلص ومحدش قرأ نتيجته، واليتيم أبوه مات فـ init بيتبناه."
+    },
+    {
+     "t": "IPC",
+     "en": "Shared memory (fast, the programmer handles synchronization) vs. message passing send()/receive() (kernel-mediated, slower, works across machines). Producer-consumer is the classic pattern.",
+     "ar": "shared memory أسرع بس المبرمج مسؤول عن التزامن، message passing أبسط وبيشتغل بين أجهزة. المنتج-المستهلك أشهر مثال."
+    }
+   ],
+   "example": {
+    "q": "Where does a context switch spend its time?",
+    "a": "Process A running -> save A's state into A's PCB\n                  -> load B's state from B's PCB\n                  -> B runs\n\nNo user work is done during the switch: pure overhead."
+   },
+   "check": [
+    "أرسم الخمس حالات بكل الانتقالات بينهم",
+    "أعدّد حقول الـ PCB من الذاكرة",
+    "أفرّق shared memory من message passing بميزة وعيب لكل واحدة"
+   ]
+  },
+  {
+   "n": 5,
+   "file": "files/os/lec5-threads-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 5: Threads",
+   "sub": "المحاضرة 5: الـ Threads",
+   "pdf": "files/os/lec5-threads.pdf",
+   "one_en": "A thread is the smallest unit of CPU scheduling: it shares the process's code, data and heap, but owns its own stack, registers and program counter.",
+   "one_ar": "الـ thread أصغر وحدة للـ CPU scheduling. بيشارك العملية في الكود والبيانات والـ heap، وليه لوحده stack و registers و program counter.",
+   "points": [
+    {
+     "t": "Thread vs. process",
+     "en": "A process has its own address space and resources. Threads of one process share that address space; each has a thread ID, a program counter, registers and a private stack.",
+     "ar": "العملية ليها مساحة ذاكرة لوحدها، والـ threads جواها بيتشاركوا نفس المساحة. كل thread ليه الـ stack والـ PC بتاعه."
+    },
+    {
+     "t": "Why threads",
+     "en": "Lighter to create than a process, communicate directly through shared variables (no IPC needed), and four benefits: responsiveness, resource sharing, economy, scalability.",
+     "ar": "أخف من العملية في الإنشاء، والتواصل بينهم مباشر من غير IPC. الفوايد: استجابة، مشاركة موارد، اقتصاد، scalability."
+    },
+    {
+     "t": "The crash rule",
+     "en": "If one thread crashes, the whole process can go down; separate processes usually survive each other's crashes.",
+     "ar": "لو thread وقع، العملية كلها ممكن تقع. عشان كده العمليات المنفصلة أأمن في الحالة دي."
+    },
+    {
+     "t": "User vs. kernel threads",
+     "en": "User threads are created by the programmer through a library; kernel threads are managed by the OS. The models decide how the two are mapped.",
+     "ar": "user threads بيعملها المبرمج بمكتبة، و kernel threads بيديرها النظام. الموديلات بتحدد إزاي الاتنين يتربطوا."
+    },
+    {
+     "t": "The three models",
+     "en": "Many-to-one: many user threads on one kernel thread, no real parallelism and one block blocks all. One-to-one: each thread gets a kernel thread, true concurrency, more overhead (Windows, Linux). Many-to-many: many onto fewer or equal kernel threads, best of both, complex.",
+     "ar": "many-to-one: مفيش توازي ولو واحد اتحبس كله اتحبس. one-to-one: توازي حقيقي بس overhead أعلى. many-to-many: أحسن الاتنين بس معقد."
+    },
+    {
+     "t": "Concurrency vs. parallelism",
+     "en": "Concurrency is tasks making progress; parallelism is tasks running at the same instant on multiple cores. Data parallelism = same operation on different data; task parallelism = different operations.",
+     "ar": "concurrency = تقدم في أكتر من حاجة، parallelism = تنفيذ في نفس اللحظة على أكتر من core. والاتنين أنواع: data و task parallelism."
+    }
+   ],
+   "example": {
+    "q": "One-to-one vs. many-to-one, in one line each",
+    "a": "one-to-one: 1 user thread -> 1 kernel thread   (true concurrency, more overhead)\nmany-to-one: N user threads -> 1 kernel thread  (no parallelism, a block blocks all)"
+   },
+   "check": [
+    "أقول إيه اللي بيتشارك وإيه اللي خاص في الـ thread",
+    "أقارن التلات موديلات في جدول صغير",
+    "أفرّق concurrency من parallelism"
+   ]
+  },
+  {
+   "n": 6,
+   "file": "files/os/lec6-scheduling-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 5/6: CPU Scheduling",
+   "sub": "المحاضرة 5/6: جدولة المعالج",
+   "pdf": "files/os/lec5-cpu-scheduling.pdf",
+   "one_en": "Every scheduling question is two formulas on the Gantt chart: turnaround = completion − arrival, and waiting = turnaround − burst.",
+   "one_ar": "أي سؤال جدولة بيتحل بمعادلتين على الـ Gantt chart: TAT = CT − AT، و WT = TAT − BT. لو الحفظت الاتنين دول، الحساب كله بيمشي.",
+   "points": [
+    {
+     "t": "Why schedule",
+     "en": "Many processes sit in memory but one core runs one at a time, so the scheduler picks from the ready queue to keep the CPU busy and never idle while a process waits for I/O.",
+     "ar": "الهدف إن الـ CPU يفضل مشغول. الـ scheduler بيختار من الـ ready queue عند نقاط القرار الأربعة."
+    },
+    {
+     "t": "Scheduler vs. dispatcher",
+     "en": "The scheduler chooses the process; the dispatcher gives it the CPU: context switch, switch to user mode, jump to the right program counter. Dispatch latency is the time that takes.",
+     "ar": "الـ scheduler بيختار، والـ dispatcher بيسلّم المعالج فعليًا (context switch + user mode + PC). الوقت ده اسمه dispatch latency."
+    },
+    {
+     "t": "Preemptive vs. non-preemptive",
+     "en": "Non-preemptive keeps the CPU until the process ends or waits (simple, low overhead, bad for interactive). Preemptive can take the CPU away (responsive, more overhead, needs locks).",
+     "ar": "non-preemptive مفيش سحب للمعالج (أبسط وأقل overhead)، و preemptive بيسحب (أسرع استجابة بس محتاج locks)."
+    },
+    {
+     "t": "The five criteria",
+     "en": "Maximise CPU utilization and throughput; minimise turnaround, waiting and response time. You cannot optimise all of them at once.",
+     "ar": "عايزين utilization و throughput عاليين، و turnaround و waiting و response قليلين. ومستحيل تحسّن الكل مع بعض."
+    },
+    {
+     "t": "FCFS and SJF",
+     "en": "FCFS is a strict FIFO queue, non-preemptive, and suffers the convoy effect: short jobs wait behind a long one. SJF picks the shortest next burst (optimal average waiting time) but starves long jobs and needs burst prediction; SRTF is its preemptive version.",
+     "ar": "FCFS بسيط بس الـ convoy effect بيقتل متوسط الانتظار. SJF أحسن متوسط انتظار بس بيجوّع الطويلين ومحتاج تعرف الـ burst مقدماً."
+    },
+    {
+     "t": "Priority and aging",
+     "en": "Smallest number = highest priority, preemptive or not. The problem is starvation; the fix is aging: raise the priority of a process the longer it waits.",
+     "ar": "أصغر رقم = أولوية أعلى. المشكلة الجوع، والحل aging: كل ما يستنى أكتر أولويته تتحسن."
+    },
+    {
+     "t": "Round Robin",
+     "en": "Circular FIFO with a time quantum q (10-100 ms). If q is huge it becomes FCFS; if q is tiny, context switches eat the CPU. Efficiency = q / (q + s), where s is the switch time.",
+     "ar": "q كبيرة = FCFS، و q صغيرة = context switches كتير. الكفاءة = q / (q + s)."
+    },
+    {
+     "t": "MLQ and MLFQ",
+     "en": "MLQ: separate fixed queues (foreground RR, background FCFS). MLFQ: processes move between queues by behaviour: new process starts at the top, and one that uses its whole quantum is demoted.",
+     "ar": "MLQ طوابير ثابتة، و MLFQ العملية بتتنقل بين الطوابير حسب سلوكها: تبدأ فوق، واللي بياخد الـ quantum كامل بينزل تحت."
+    }
+   ],
+   "example": {
+    "q": "FCFS: P1 (AT 0, BT 5), P2 (AT 1, BT 3)",
+    "a": "Gantt:  | P1 0-5 | P2 5-8 |\n\nP1: CT=5, TAT=5-0=5, WT=5-5=0\nP2: CT=8, TAT=8-1=7, WT=7-3=4\n\nAverage WT = (0+4)/2 = 2 ms"
+   },
+   "check": [
+    "أحسب TAT و WT و RT لأي عملية من Gantt chart",
+    "أشرح convoy effect وأقول مين بيحلها",
+    "أحسب كفاءة الـ CPU مع context switch بالمعادلة q/(q+s)"
+   ]
+  }
+ ]
+}

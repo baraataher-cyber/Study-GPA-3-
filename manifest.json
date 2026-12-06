@@ -349,7 +349,12 @@
     {
      "n": 1,
      "title": "Lecture 1",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/os/lec1-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -360,7 +365,12 @@
     {
      "n": 2,
      "title": "Lecture 2",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/os/lec2-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -371,7 +381,12 @@
     {
      "n": "3-4",
      "title": "Lectures 3 and 4",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/os/lec3-4-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -382,7 +397,12 @@
     {
      "n": 5,
      "title": "Lecture 5: Threads",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/os/lec5-threads-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -393,7 +413,12 @@
     {
      "n": 6,
      "title": "Lecture 5/6: CPU Scheduling",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/os/lec6-scheduling-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",

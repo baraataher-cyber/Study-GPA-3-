@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>Lectures 3 and 4: Processes · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub">Operating System · نظم التشغيل</p>
+<h1>Lectures 3 and 4: Processes<small>المحاضرات 3 و4: العمليات</small></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en">A process is a program in execution: five states, one PCB that records everything about it, and a context switch that saves one PCB and loads the next.</p>
+<p class="ar">العملية = برنامج بيشتغل فعلاً. ليها 5 حالات، و PCB واحد بيسجل كل حاجة عنها، والـ context switch بيحفظ PCB القديم ويحمّل الجديد.</p>
+</section>
+<h2>أهم النقاط · key points</h2>
+<ol class="pts">
+<li><b>Program vs. process</b><p class="en">A program is a passive file on disk. A process is active: it has a program counter, registers, a stack, resources, and a PID.</p><p class="ar">البرنامج ملف ساكن على الديسك. العملية نسخة شغالة ليه ليها PID وذاكرة وموارد.</p></li>
+<li><b>Memory sections</b><p class="en">Text (the code, read-only), data (global and static variables), heap (allocated at run time with malloc/new), stack (local variables and return addresses). The OS must keep heap and stack from overlapping.</p><p class="ar">text للكود، data للمتغيرات العامة، heap للذاكرة الديناميكية، stack للمتغيرات المحلية والرجوع. النظام لازم يمنع تصادم الـ heap والـ stack.</p></li>
+<li><b>The five states</b><p class="en">New → Ready (admitted) → Running (dispatched) → Waiting (blocked on I/O) → back to Ready when the event completes → Terminated. Running can also go back to Ready when its time slice ends.</p><p class="ar">new، ready، running، waiting، terminated. running→ready لما الوقت يخلص، و running→waiting لما يستنى I/O.</p></li>
+<li><b>The PCB</b><p class="en">One PCB per process in the process table: state, PID, program counter, CPU registers, scheduling info, memory info, accounting, I/O status. Created when the process is admitted, destroyed when it terminates.</p><p class="ar">الـ PCB هو سجل العملية: حالتها، الـ PID، الـ PC، الـ registers، الذاكرة، الأولوية، والملفات المفتوحة.</p></li>
+<li><b>Context switch</b><p class="en">Save the old process&#x27;s context into its PCB, then load the new process&#x27;s context from its PCB. Pure overhead: no useful work happens during the switch.</p><p class="ar">حفظ حال القديم وتحميل حال الجديد = overhead صافي، عشان كده النظام بيحاول يقلله.</p></li>
+<li><b>Three schedulers</b><p class="en">Long-term (which jobs are admitted from disk, sets the degree of multiprogramming), short-term (which ready process gets the CPU, runs in milliseconds), medium-term (swaps processes out to disk to relieve memory).</p><p class="ar">long-term بيقرر مين يدخل الذاكرة، short-term بيختار مين يشتغل دلوقتي، medium-term بيطلع عمليات للديسك (swap).</p></li>
+<li><b>Creation and termination</b><p class="en">A process creates children (a tree), sharing all, some or no resources. A zombie has finished but its parent has not read its exit status; an orphan&#x27;s parent died and init adopts it.</p><p class="ar">الزومبي خلص ومحدش قرأ نتيجته، واليتيم أبوه مات فـ init بيتبناه.</p></li>
+<li><b>IPC</b><p class="en">Shared memory (fast, the programmer handles synchronization) vs. message passing send()/receive() (kernel-mediated, slower, works across machines). Producer-consumer is the classic pattern.</p><p class="ar">shared memory أسرع بس المبرمج مسؤول عن التزامن، message passing أبسط وبيشتغل بين أجهزة. المنتج-المستهلك أشهر مثال.</p></li>
+</ol>
+<h2>مثال سريع · quick example</h2>
+<div class="ex"><p class="q">Where does a context switch spend its time?</p><p class="a">Process A running -&gt; save A&#x27;s state into A&#x27;s PCB
+                  -&gt; load B&#x27;s state from B&#x27;s PCB
+                  -&gt; B runs
+
+No user work is done during the switch: pure overhead.</p></div>
+<h2>قبل الامتحان · before the exam</h2>
+<ul class="chk">
+<li>أرسم الخمس حالات بكل الانتقالات بينهم</li>
+<li>أعدّد حقول الـ PCB من الذاكرة</li>
+<li>أفرّق shared memory من message passing بميزة وعيب لكل واحدة</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/os/lec3-4.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>Lecture 2: System Types, Services, Modes and Structure · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub">Operating System · نظم التشغيل</p>
+<h1>Lecture 2: System Types, Services, Modes and Structure<small>المحاضرة 2: أنواع الأنظمة والخدمات والـ mode bit وبنية النظام</small></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en">A system call is the only door from user mode into kernel mode: the mode bit decides, and privileged instructions run only in kernel mode.</p>
+<p class="ar">الـ system call هو الباب الوحيد من user mode لـ kernel mode. الـ mode bit هو اللي بيحدد، والـ privileged instructions مش بتشتغل غير في kernel mode.</p>
+</section>
+<h2>أهم النقاط · key points</h2>
+<ol class="pts">
+<li><b>Mainframe systems</b><p class="en">Batch (jobs queued, no interaction) → multiprogrammed (several jobs in memory, CPU switches when one waits for I/O) → time-sharing (CPU multiplexed and jobs swapped to disk, so the user gets a prompt back).</p><p class="ar">batch: وظايف بالطابور. multiprogrammed: أكتر من وظيفة في الذاكرة والـ CPU بينقل لما واحدة تستنى I/O. time-sharing: مشاركة زمنية والمستخدم بياخد رد فوري.</p></li>
+<li><b>Parallel, distributed, clustered</b><p class="en">Multiprocessor = more than one CPU sharing memory and a clock (throughput, economy, reliability). Distributed = loosely coupled nodes over a network (resource sharing, speed-up, reliability). Clustered = systems sharing storage for high availability.</p><p class="ar">multiprocessor بيتشارك الذاكرة، distributed كل عقدة ليها ذاكرتها وبيتواصلوا شبكة، clustered بيتشاركوا التخزين للاعتمادية.</p></li>
+<li><b>Real-time: hard vs. soft</b><p class="en">Hard real-time must meet every deadline (a missed deadline is catastrophic). Soft real-time only needs tight, not absolute, response times. Ask: is a missed deadline catastrophic or a quality drop?</p><p class="ar">السؤال الحاسم: لو الـ deadline اتفوّت، كارثة ولا مجرد جودة أقل؟ كارثة = hard، جودة = soft.</p></li>
+<li><b>OS services, two categories</b><p class="en">For the user: UI, program execution, I/O, file system, communication, error detection. For efficiency: resource allocation, accounting, protection and security, logging.</p><p class="ar">خدمات للمستخدم (واجهة، تشغيل برامج، ملفات، اتصال، أخطاء) وخدمات لكفاءة النظام (توزيع موارد، محاسبة، حماية، logging).</p></li>
+<li><b>Dual mode and system calls</b><p class="en">The mode bit separates user mode from kernel mode. A privileged instruction (I/O, interrupt control, mode change) in user mode traps to the OS. open, read, write, fork, exec are system calls.</p><p class="ar">لو برنامج في user mode حاول ينفذ privileged instruction، بيحصل trap. والـ syscalls أنواع: process, file, device, information, communication, protection.</p></li>
+<li><b>OS structures</b><p class="en">Monolithic (everything in one kernel: fast, hard to maintain), layered (easy to debug, slower), microkernel (only essentials in the kernel, drivers in user space: reliable, slower messages), loadable modules, hybrid (Windows NT, macOS).</p><p class="ar">monolithic سريع بس أي bug بيسقط النظام، microkernel أأمن بس أبطأ بسبب الرسايل، والحديث hybrid زي Windows و macOS.</p></li>
+</ol>
+<h2>مثال سريع · quick example</h2>
+<div class="ex"><p class="q">What happens on a system call?</p><p class="a">user program (mode bit = 1, user mode)
+   -&gt; system call / trap
+kernel runs the service (mode bit = 0, kernel mode)
+   -&gt; returns the result
+user program continues in user mode</p></div>
+<h2>قبل الامتحان · before the exam</h2>
+<ul class="chk">
+<li>أفرّق batch و multiprogrammed و time-sharing في سطر لكل واحد</li>
+<li>أصنّف نظام معين hard أو soft real-time وأقول ليه</li>
+<li>أعدّد أنواع الـ syscalls وأدّي مثال لكل نوع</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/os/lec2.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+</body>
+</html>
