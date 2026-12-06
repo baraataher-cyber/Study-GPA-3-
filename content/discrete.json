@@ -1,0 +1,124 @@
+{
+ "subject": "discrete",
+ "subject_en": "Discrete Structure",
+ "subject_ar": "الرياضيات المنفصلة",
+ "lectures": [
+  {
+   "n": 1,
+   "file": "files/discrete/chapter1.html",
+   "chip": "Summary",
+   "title": "Chapter 1: Logic and Proofs",
+   "sub": "الفصل الأول: المنطق والإثبات",
+   "pdf": "files/discrete/chapter1.pdf",
+   "one_en": "Two tools carry the whole chapter: p → q ≡ ¬p ∨ q, and negating quantifiers by flipping them (¬∀x P(x) ≡ ∃x ¬P(x)). Everything else is built on those.",
+   "one_ar": "الفصل كله واقف على حاجتين: p → q ≡ ¬p ∨ q، ونفي المقادير بقلبها (¬∀x P(x) ≡ ∃x ¬P(x)). لو مسكت الاتنين دول، الباقي تفاصيل.",
+   "points": [
+    {
+     "t": "Proposition",
+     "en": "A declarative sentence that is either true or false, never both. Questions, commands and open statements like x + 3 = 7 are not propositions.",
+     "ar": "جملة ليها قيمة واحدة T أو F. السؤال و«اقرأ دي» وx+3=7 من غير قيمة لـ x مش propositions."
+    },
+    {
+     "t": "The six connectives",
+     "en": "¬, ∧, ∨, ⊕, →, ↔. The implication p → q is false in exactly one case: p true and q false.",
+     "ar": "الشرط p→q غلط في حالة واحدة بس: p صح و q غلط. غير كده صح، حتى لو p نفسها غلط."
+    },
+    {
+     "t": "Converse, inverse, contrapositive",
+     "en": "Only the contrapositive ¬q → ¬p is equivalent to p → q. The converse q → p and the inverse ¬p → ¬q are not.",
+     "ar": "عكس النقيض ¬q→¬p هو الوحيد اللي بيساوي الأصل. الـ converse والـ inverse مش لازم يساوه."
+    },
+    {
+     "t": "Logical equivalences",
+     "en": "Prove equivalences by rewriting with the laws: p → q ≡ ¬p ∨ q, De Morgan, distributive, double negation, identity. Write the law's name on every step.",
+     "ar": "الإثبات بالخطوات وقوانين الـ equivalence، وكل خطوة تكتب اسم القانون جنبها. الـ truth table للحل السريع بس."
+    },
+    {
+     "t": "Quantifiers",
+     "en": "∀x P(x) is true for every element of the domain, and one counterexample kills it. ∃x P(x) is true if one element works. ∃! means exactly one. Truth value changes with the domain.",
+     "ar": "الـ ∀ يتكسر بمثال مضاد واحد، والـ ∃ يثبت بمثال واحد. القيمة بتتغير لو الـ domain اتغير، فحدد الـ domain الأول."
+    },
+    {
+     "t": "Translating English",
+     "en": "Restricted domain: ∀x J(x). Domain of all people: ∀x (S(x) → J(x)) for 'all students', and ∃x (S(x) ∧ J(x)) for 'some student'.",
+     "ar": "مع ∀ استخدم → ، ومع ∃ استخدم ∧ . لو حطيت ∧ مع ∀ بتقول إن كل الناس طلبة، وده الغلط الأشهر."
+    },
+    {
+     "t": "Nested quantifiers",
+     "en": "Order matters: ∀x ∃y (x + y = 0) is not ∃y ∀x (x + y = 0). Negation flips each quantifier and swaps ∧ with ∨.",
+     "ar": "الترتيب بيفرق. والنفي بيمشي جوّه: كل ∀ يتحول ∃ والعكس، وكل ∧ يتحول ∨."
+    },
+    {
+     "t": "Rules of inference and proofs",
+     "en": "Modus ponens (p → q, p ⊢ q) and modus tollens (p → q, ¬q ⊢ ¬p). Proofs: direct (assume p, reach q), contraposition (assume ¬q, reach ¬p), contradiction (assume ¬p, reach F).",
+     "ar": "أشهر قاعدتين: modus ponens و modus tollens. والإثبات: مباشر، أو contraposition، أو تناقض — والاختيار حسب شكل السؤال."
+    }
+   ],
+   "example": {
+    "q": "Show that ¬(p → q) ≡ p ∧ ¬q",
+    "a": "¬(p → q) ≡ ¬(¬p ∨ q)        (p → q ≡ ¬p ∨ q)\n        ≡ ¬(¬p) ∧ ¬q         (De Morgan)\n        ≡ p ∧ ¬q             (double negation)"
+   },
+   "check": [
+    "أعرف أكتب p→q, q→p, ¬q→¬p, ¬p→¬q لأي جملة من غير تفكير",
+    "أنفي جملة فيها ∀ و ∃ بالترتيب الصح",
+    "أترجم «كل…» و«بعض…» لصيغة منطقية بالـ domain الصح"
+   ]
+  },
+  {
+   "n": 2,
+   "file": "files/discrete/chapter2.html",
+   "chip": "Summary",
+   "title": "Chapter 2: Basic Structures",
+   "sub": "الفصل الثاني: المجموعات والدوال والمتتابعات والمصفوفات",
+   "pdf": "files/discrete/chapter2.pdf",
+   "one_en": "To prove two sets are equal you prove A ⊆ B and B ⊆ A, or you chase an element x. That one idea answers most set questions in this chapter.",
+   "one_ar": "أي سؤال «اثبت إن المجموعتين متساويتين» بيتحل بطريقتين بس: A⊆B و B⊆A، أو تمسك عنصر x وتلاحقه خطوة خطوة. دي الزتونة.",
+   "points": [
+    {
+     "t": "Sets, cardinality, power set",
+     "en": "Order and repetition do not matter: {1,3,5} = {3,5,1}. |S| counts distinct elements, P(S) has 2^|S| elements, and ∅ ⊆ every set.",
+     "ar": "الترتيب والتكرار مش مؤثرين. عدد عناصر power set = 2 أس |S|، والـ ∅ مجموعة جزئية من أي مجموعة."
+    },
+    {
+     "t": "Set operations",
+     "en": "A ∪ B (in either), A ∩ B (in both), A − B (in A and not in B), complement always relative to U. Disjoint means A ∩ B = ∅.",
+     "ar": "A−B = اللي في A ومش في B، وخد بالك الفرق مش تبديلي. الـ complement دايمًا بالنسبة للـ U."
+    },
+    {
+     "t": "Set identities",
+     "en": "Same laws as logic with sets instead of propositions: De Morgan (A ∪ B)' = A' ∩ B', distributive, identity, complement. Prove by element chasing or by a membership table of 0s and 1s.",
+     "ar": "نفس قوانين المنطق بس بحروف مجموعات. الإثبات: element chasing، أو membership table زي الـ truth table."
+    },
+    {
+     "t": "Functions",
+     "en": "f: A → B gives every a exactly one image. f(S) is the set of images of the elements of S. Same input twice must give the same output.",
+     "ar": "كل عنصر في A ليه صورة واحدة بس. لو الدالة رجّعت قيمتين لنفس الـ x فهي مش دالة."
+    },
+    {
+     "t": "Injective, surjective, bijective",
+     "en": "One-to-one: f(a) = f(b) implies a = b. Onto: every b in B is hit by some a. Bijection = both, and only a bijection has an inverse.",
+     "ar": "injective: مفيش اتنين ليهم نفس الصورة. surjective: كل عنصر في B متغطي. الاتنين = bijection، وبعدها بس ينفع f⁻¹."
+    },
+    {
+     "t": "Sequences and summations",
+     "en": "Arithmetic: a, a+d, a+2d (general a + nd). Geometric: a, ar, ar² (general a·rⁿ). Fibonacci adds the two before. Σ has a lower limit, an upper limit and an index.",
+     "ar": "arithmetic بفرق ثابت d، geometric بنسبة ثابتة r. اعرف تطلع الحد العام وتفك الـ Σ وتغيّر متغيرها."
+    },
+    {
+     "t": "Matrices",
+     "en": "A + B is elementwise. AB needs columns of A = rows of B, and AB ≠ BA. Aᵗ swaps rows and columns; A is symmetric when A = Aᵗ. Zero-one matrices use join (∨) and meet (∧).",
+     "ar": "الضرب مش تبديلي، وشرطه أعمدة الأولى = صفوف التانية. الـ transpose بتبدل الصفوف بالأعمدة، والـ symmetric معناها A = Aᵗ."
+    }
+   ],
+   "example": {
+    "q": "A = {1,2,3}, B = {3,4}. Find A ∪ B, A ∩ B, A − B, and |P(A)|.",
+    "a": "A ∪ B = {1,2,3,4}\nA ∩ B = {3}\nA − B  = {1,2}      (in A, not in B)\n|P(A)| = 2^|A| = 2^3 = 8"
+   },
+   "check": [
+    "أثبت A∩(B∪C) = (A∩B)∪(A∪C) بالـ element chasing من غير ما أبص",
+    "أحدد injective / surjective / bijection من رسمة أو من دالة جبرية",
+    "أطلع الحد العام لمتتابعة arithmetic و geometric وأفك Σ"
+   ]
+  }
+ ]
+}
