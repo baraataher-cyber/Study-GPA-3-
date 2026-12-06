@@ -238,7 +238,12 @@
     {
      "n": 1,
      "title": "Chapter 1",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/discrete/chapter1.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -250,6 +255,10 @@
      "n": 2,
      "title": "Chapter 2",
      "html": [
+      {
+       "label": "Summary",
+       "url": "files/discrete/chapter2.html"
+      },
       {
        "label": "PACER offline",
        "url": "files/discrete/ch2-pacer-offline.html"
