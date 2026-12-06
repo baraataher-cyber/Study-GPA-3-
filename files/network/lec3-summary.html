@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>Lecture 3: Cables and Interfaces · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub">Computer Network · شبكات الحاسب</p>
+<h1>Lecture 3: Cables and Interfaces<small>المحاضرة 3: الكابلات والوصلات</small></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en">Twisted pair is cheap and easy, fiber is the fastest over long distances, and the real exam question is straight-through vs. crossover: different layers use straight, same layers use crossover.</p>
+<p class="ar">الـ twisted pair رخيص وسهل، والـ fiber أسرع وبيوصل مسافات طويلة. وأهم سؤال امتحان: straight-through لأجهزة مختلفة المستوى، و crossover لأجهزة من نفس المستوى.</p>
+</section>
+<h2>أهم النقاط · key points</h2>
+<ol class="pts">
+<li><b>Twisted pair</b><p class="en">Pairs of insulated copper wires twisted together; the twist protects against electromagnetic interference. UTP unshielded, STP shielded. Cheap, flexible, light, easy to install.</p><p class="ar">أزواج نحاس ملفوفة، واللف بيحمي من التشويش. UTP من غير shielding و STP بيه. رخيص ومرن وسهل.</p></li>
+<li><b>Coaxial</b><p class="en">One central conductor with protective shields and an outer jacket: carries high-frequency signals (voice, image, video) faster than twisted pair and is less prone to noise.</p><p class="ar">موصل مركزي بحواليه shields: أسرع من الـ twisted pair وأقل تأثر بالتشويش.</p></li>
+<li><b>Fiber optic</b><p class="en">Hair-like glass strands carrying light. Three parts: transmitter (electrical to light), the cable, receiver (light back to electrical). High bandwidth over long distances and very fast.</p><p class="ar">ضوء جوه شعر زجاجي: transmitter بيحوّل كهرباء لضوء، والـ receiver بيرجعها كهرباء. أعلى bandwidth وأطول مسافة.</p></li>
+<li><b>UTP in practice</b><p class="en">Four twisted pairs (eight wires), terminated with an RJ-45 connector with eight pins. Wiring order follows T568A or T568B, and the same scheme must be used at both ends.</p><p class="ar">8 سلوك و RJ-45 بـ 8 pins. الترتيب T568A أو T568B، بشرط نفس الترتيب في الطرفين.</p></li>
+<li><b>Straight-through vs. crossover</b><p class="en">Straight-through: same order at both ends, TX of one device to RX of the other, for devices at different layers (PC to switch, switch to router). Crossover: TX to TX and RX to RX, for devices of the same layer (PC to PC, switch to switch).</p><p class="ar">straight: TX قصاد RX، لأجهزة مختلفة (كمبيوتر-سويتش). crossover: TX قصاد TX، لأجهزة من نفس النوع (كمبيوتر-كمبيوتر).</p></li>
+<li><b>Auto-MDIX</b><p class="en">Modern devices detect the cable type and fix the pin configuration themselves, so either cable works. Older devices may not support it, so you still need to know the difference.</p><p class="ar">الأجهزة الحديثة بتظبط نفسها تلقائيًا، بس لازم تعرف الفرق للامتحان وللأجهزة القديمة.</p></li>
+</ol>
+<h2>مثال سريع · quick example</h2>
+<div class="ex"><p class="q">Straight or crossover?</p><p class="a">PC  -&gt; switch      straight-through  (different layers)
+switch -&gt; router    straight-through
+PC  -&gt; PC           crossover         (same layer)
+switch -&gt; switch    crossover</p></div>
+<h2>قبل الامتحان · before the exam</h2>
+<ul class="chk">
+<li>أقارن twisted pair و coaxial و fiber في ميزة لكل واحد</li>
+<li>أقول إمتى straight وإمتى crossover بمثال</li>
+<li>أعدّد أجزاء الـ fiber الثلاثة</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/network/lec3.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+</body>
+</html>

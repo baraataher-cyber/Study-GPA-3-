@@ -1,0 +1,451 @@
+{
+ "subject": "network",
+ "subject_en": "Computer Network",
+ "subject_ar": "شبكات الحاسب",
+ "lectures": [
+  {
+   "n": 1,
+   "file": "files/network/lec1-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 1: Networks, Types and Topologies",
+   "sub": "المحاضرة 1: الشبكات وأنواعها وطوبولوجياتها",
+   "pdf": "files/network/lec1.pdf",
+   "one_en": "A network is two or more devices connected so they can exchange data, and the topology is the shape of that connection: every shape trades cost against reliability, and star is the one with a single point of failure.",
+   "one_ar": "الشبكة = جهازين أو أكتر متوصلين عشان يتبادلوا بيانات. والـ topology هي شكل التوصيل، وكل شكل ليه مقايضة بين التكلفة والاعتمادية: star أسهل وأأمن بس لو الهَب وقع كله وقع.",
+   "points": [
+    {
+     "t": "What a network is for",
+     "en": "Sharing resources (data, printers, CPUs), high reliability through alternative sources, distributing processing across nodes, and central control of a distributed system.",
+     "ar": "مشاركة الموارد، واعتمادية عالية (لو حاجة وقعت فيه بديل)، وتوزيع المعالجة، وتحكم مركزي."
+    },
+    {
+     "t": "LAN, MAN, WAN",
+     "en": "LAN up to about 1 km (room, building, campus) and usually owned by one organisation. MAN 5-50 km, a city, owned by a provider or an association. WAN a state, a country, the Internet, with distributed ownership.",
+     "ar": "LAN لكيلومتر أو حواليه ومملوكة لجهة واحدة، MAN للمدينة، WAN لدولة أو القارة. الحجم هو اللي بيحدد النوع."
+    },
+    {
+     "t": "Bus and ring",
+     "en": "Bus: everything on one backbone cable, cheap and easy to install, but one device transmits at a time, collisions rise with more devices, and a broken bus kills the network. Ring: data travels one direction so no collisions, but slower and one failed node can break the ring.",
+     "ar": "bus كابل واحد مشترك: رخيص بس تصادمات وسقوط الكابل بيوقف الكل. ring بيلف في اتجاه واحد: مفيش تصادم بس أبطأ ولو عقدة وقعت الحلقة تتقطع."
+    },
+    {
+     "t": "Star and mesh",
+     "en": "Star: each device has its own cable to a central hub or switch, so one bad cable only kills that device and faults are easy to isolate, but the centre is a single point of failure. Mesh: full mesh connects every node to every other (no traffic problems, secure, but expensive and hard to install). Real networks mix them into a hybrid.",
+     "ar": "star أسهل في التشخيص والتوسيع بس المركز نقطة فشل واحدة. mesh كل عقدة متوصلة بكل العقد: أسرع وأأمن وأغلى وأصعب في التركيب."
+    },
+    {
+     "t": "Casting",
+     "en": "Unicast one-to-one, multicast one-to-many (a subscribed group), broadcast one-to-all. A limited broadcast stays inside the same network; a directed broadcast reaches all hosts in another network.",
+     "ar": "unicast لواحد، multicast لمجموعة مشتركة، broadcast للكل. والـ broadcast إما limited جوه نفس الشبكة أو directed لشبكة تانية."
+    },
+    {
+     "t": "Transmission modes",
+     "en": "Simplex is one way only (radio, TV), half-duplex is both ways but one at a time (walkie-talkie), full-duplex is both ways at the same time (a phone call).",
+     "ar": "simplex اتجاه واحد، half-duplex الاتنين بس واحد في المرة، full-duplex الاتنين في نفس الوقت."
+    }
+   ],
+   "example": {
+    "q": "Which topology, and why?",
+    "a": "Home / lab, cheap and easy:      star (one switch in the middle)\nCritical link, must survive:     mesh (alternative paths)\nOld classroom, one cable:        bus (cheap, fragile)\n\nReal networks = hybrid (e.g. tree = bus + mesh)"
+   },
+   "check": [
+    "أفرّق LAN / MAN / WAN بالمسافة والملكية",
+    "أقول ميزة وعيب لكل topology في سطر",
+    "أفرّق unicast / multicast / broadcast و simplex / half / full duplex"
+   ]
+  },
+  {
+   "n": 2,
+   "file": "files/network/lec2-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 2: Network Devices",
+   "sub": "المحاضرة 2: أجهزة الشبكة",
+   "pdf": "files/network/lec2.pdf",
+   "one_en": "A switch connects devices inside the same LAN, a router connects different networks together, and a firewall decides which traffic may enter or leave.",
+   "one_ar": "الـ switch بيوصل الأجهزة جوه نفس الـ LAN، والـ router بيوصل بين شبكات مختلفة، والـ firewall بيقرر إيه اللي يدخل وإيه اللي يخرج.",
+   "points": [
+    {
+     "t": "Node, client, server",
+     "en": "A node is any addressable device on the network: an endpoint that can send, receive, store or forward. A client requests a service, a server provides it.",
+     "ar": "الـ node أي جهاز ليه عنوان على الشبكة. الـ client بيطلب، والـ server بيقدم الخدمة."
+    },
+    {
+     "t": "The same device can be both",
+     "en": "One machine is a client in one situation and a server in another (two phones sharing a photo with AirDrop do both).",
+     "ar": "نفس الجهاز ينفع client و server حسب الموقف. مفيش جهاز «client دايماً»."
+    },
+    {
+     "t": "Switch",
+     "en": "We do not connect PCs directly to each other; we aggregate them into a switch with many ports (24 or more). Switches forward traffic inside one LAN and cannot by themselves connect that LAN to the internet.",
+     "ar": "الـ switch بيجمع الأجهزة في نفس الـ LAN. لوحده مش بيوصّل للإنترنت ولا بين شبكتين."
+    },
+    {
+     "t": "Router",
+     "en": "The device that connects different networks and sends traffic between them (your LAN and the internet, or two branches).",
+     "ar": "الـ router هو اللي بيربط شبكة بشبكة وينقل البيانات بينهم."
+    },
+    {
+     "t": "Firewall",
+     "en": "A security device with rules that decide which traffic is allowed and which is denied. It can sit outside the router or inside the network; what matters is that it protects the hosts behind it.",
+     "ar": "الـ firewall شغله القواعد: يسمح أو يمنع. ممكن يتحط بره الراوتر أو جواه، والمهم إنه بيحمي الأجهزة اللي وراه."
+    }
+   ],
+   "example": {
+    "q": "Which device does what?",
+    "a": "PC1 -> switch -> router -> internet\n\nswitch:  many ports, one LAN, forwards inside it\nrouter:  joins two different networks\nfirewall: rules on what may pass in or out"
+   },
+   "check": [
+    "أقول وظيفة switch و router و firewall في سطر لكل واحد",
+    "أشرح ليه الـ switch لوحده مش بيوصّل للإنترنت",
+    "أدي مثال إن نفس الجهاز client و server"
+   ]
+  },
+  {
+   "n": 3,
+   "file": "files/network/lec3-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 3: Cables and Interfaces",
+   "sub": "المحاضرة 3: الكابلات والوصلات",
+   "pdf": "files/network/lec3.pdf",
+   "one_en": "Twisted pair is cheap and easy, fiber is the fastest over long distances, and the real exam question is straight-through vs. crossover: different layers use straight, same layers use crossover.",
+   "one_ar": "الـ twisted pair رخيص وسهل، والـ fiber أسرع وبيوصل مسافات طويلة. وأهم سؤال امتحان: straight-through لأجهزة مختلفة المستوى، و crossover لأجهزة من نفس المستوى.",
+   "points": [
+    {
+     "t": "Twisted pair",
+     "en": "Pairs of insulated copper wires twisted together; the twist protects against electromagnetic interference. UTP unshielded, STP shielded. Cheap, flexible, light, easy to install.",
+     "ar": "أزواج نحاس ملفوفة، واللف بيحمي من التشويش. UTP من غير shielding و STP بيه. رخيص ومرن وسهل."
+    },
+    {
+     "t": "Coaxial",
+     "en": "One central conductor with protective shields and an outer jacket: carries high-frequency signals (voice, image, video) faster than twisted pair and is less prone to noise.",
+     "ar": "موصل مركزي بحواليه shields: أسرع من الـ twisted pair وأقل تأثر بالتشويش."
+    },
+    {
+     "t": "Fiber optic",
+     "en": "Hair-like glass strands carrying light. Three parts: transmitter (electrical to light), the cable, receiver (light back to electrical). High bandwidth over long distances and very fast.",
+     "ar": "ضوء جوه شعر زجاجي: transmitter بيحوّل كهرباء لضوء، والـ receiver بيرجعها كهرباء. أعلى bandwidth وأطول مسافة."
+    },
+    {
+     "t": "UTP in practice",
+     "en": "Four twisted pairs (eight wires), terminated with an RJ-45 connector with eight pins. Wiring order follows T568A or T568B, and the same scheme must be used at both ends.",
+     "ar": "8 سلوك و RJ-45 بـ 8 pins. الترتيب T568A أو T568B، بشرط نفس الترتيب في الطرفين."
+    },
+    {
+     "t": "Straight-through vs. crossover",
+     "en": "Straight-through: same order at both ends, TX of one device to RX of the other, for devices at different layers (PC to switch, switch to router). Crossover: TX to TX and RX to RX, for devices of the same layer (PC to PC, switch to switch).",
+     "ar": "straight: TX قصاد RX، لأجهزة مختلفة (كمبيوتر-سويتش). crossover: TX قصاد TX، لأجهزة من نفس النوع (كمبيوتر-كمبيوتر)."
+    },
+    {
+     "t": "Auto-MDIX",
+     "en": "Modern devices detect the cable type and fix the pin configuration themselves, so either cable works. Older devices may not support it, so you still need to know the difference.",
+     "ar": "الأجهزة الحديثة بتظبط نفسها تلقائيًا، بس لازم تعرف الفرق للامتحان وللأجهزة القديمة."
+    }
+   ],
+   "example": {
+    "q": "Straight or crossover?",
+    "a": "PC  -> switch      straight-through  (different layers)\nswitch -> router    straight-through\nPC  -> PC           crossover         (same layer)\nswitch -> switch    crossover"
+   },
+   "check": [
+    "أقارن twisted pair و coaxial و fiber في ميزة لكل واحد",
+    "أقول إمتى straight وإمتى crossover بمثال",
+    "أعدّد أجزاء الـ fiber الثلاثة"
+   ]
+  },
+  {
+   "n": 4,
+   "file": "files/network/lec4-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 4: OSI and TCP/IP Models",
+   "sub": "المحاضرة 4: موديل OSI و TCP/IP",
+   "pdf": "files/network/lec4.pdf",
+   "one_en": "OSI is seven reference layers and TCP/IP is four real ones; data goes down the sender's stack by encapsulation and up the receiver's by decapsulation, and each layer has its own PDU name.",
+   "one_ar": "OSI سبع طبقات مرجعية، و TCP/IP أربع طبقات فعلية. البيانات بتنزل بالـ encapsulation عند المرسل وتطلع بالـ decapsulation عند المستقبل، وكل طبقة ليها اسم PDU.",
+   "points": [
+    {
+     "t": "Why a model at all",
+     "en": "Without a standard, two machines from different vendors cannot talk. OSI (ISO, 1984) splits communication into seven abstraction layers so products can interoperate.",
+     "ar": "من غير معيار، جهازين من شركتين مختلفتين مش هيتكلموا. الـ model بيقسم العمل لطبقات عشان أي منتجين يشتغلوا مع بعض."
+    },
+    {
+     "t": "The seven layers",
+     "en": "From the top: Application, Presentation, Session, Transport, Network, Data Link, Physical. Remember them top-down; each layer serves the one above it.",
+     "ar": "من فوق لتحت: Application، Presentation، Session، Transport، Network، Data Link، Physical."
+    },
+    {
+     "t": "Encapsulation and PDUs",
+     "en": "Data goes down: the transport layer adds a header and it becomes a segment, the network layer makes it a packet, the data link layer a frame, and the physical layer sends bits. The receiver reverses it.",
+     "ar": "segment في transport، packet في network، frame في data link، وبعدها bits. المستقبل بيفك الطبقات بالعكس."
+    },
+    {
+     "t": "The four TCP/IP layers",
+     "en": "Application (HTTP, FTP, SMTP, SNMP), Transport (TCP and UDP), Internet/Network (IP, ICMP), and the network interface layer (Ethernet, ARP).",
+     "ar": "Application و Transport و Internet و Network Interface. كل طبقة فيها بروتوكولاتها."
+    },
+    {
+     "t": "OSI vs. TCP/IP",
+     "en": "TCP/IP is what the Internet actually runs; OSI is the teaching and reference model. The TCP/IP application layer covers OSI's top three layers, and its lowest layer covers OSI's data link and physical.",
+     "ar": "TCP/IP هو اللي شغال فعلاً على الإنترنت، و OSI موديل مرجعي للتعليم. طبقة التطبيقات في TCP/IP بتغطي تلات طبقات في OSI."
+    }
+   ],
+   "example": {
+    "q": "Sending one message down the stack",
+    "a": "Application  -> data\nTransport    -> + header = SEGMENT\nNetwork      -> + header = PACKET\nData Link    -> + header = FRAME\nPhysical     -> bits on the wire\n\nReceiver: Physical -> Data Link -> Network -> Transport -> Application"
+   },
+   "check": [
+    "أكتب السبع طبقات بالترتيب من غير ما أبص",
+    "أسمّي الـ PDU لكل طبقة",
+    "أوصل طبقات OSI الأربع العليا بطبقة التطبيقات في TCP/IP"
+   ]
+  },
+  {
+   "n": 5,
+   "file": "files/network/lec5-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 5: IP Addresses",
+   "sub": "المحاضرة 5: عناوين IP",
+   "pdf": "files/network/lec5.pdf",
+   "one_en": "An IPv4 address is a Network ID plus a Host ID, and the subnet mask is what separates them: 255 means this octet is network, 0 means it is host.",
+   "one_ar": "عنوان IPv4 = Network ID + Host ID، والـ subnet mask هي اللي بتفصل بينهم: 255 = جزء الشبكة، 0 = جزء الجهاز.",
+   "points": [
+    {
+     "t": "What an IP does",
+     "en": "It identifies a device, says where it is on the network, and lets data be routed to it. It lives at the network layer.",
+     "ar": "بيعرف الجهاز، وبيقول مكانه على الشبكة، وبيخلي البيانات توصل له. وده شغل الـ network layer."
+    },
+    {
+     "t": "Who hands them out",
+     "en": "IANA holds all the address space, gives blocks to the five RIRs (ARIN, RIPE NCC, APNIC, LACNIC, AFRINIC), which give them to NIRs and ISPs, which give them to customers.",
+     "ar": "IANA فوق، بعدها RIRs (منها AFRINIC لأفريقيا)، بعدها NIRs و ISPs، وأخيرًا المستخدم."
+    },
+    {
+     "t": "IPv4 vs. IPv6",
+     "en": "IPv4 is 32 bits in dotted decimal (192.168.0.1). IPv6 is 128 bits in hexadecimal, written with colons.",
+     "ar": "IPv4 32 بت بأربع أوكتتات عشرية، و IPv6 128 بت بالنظام الست عشري."
+    },
+    {
+     "t": "Classes",
+     "en": "A: 0-127 (N.H.H.H), B: 128-191 (N.N.H.H), C: 192-223 (N.N.N.H), D multicast, E reserved. 127.x.x.x is loopback, which never leaves the machine.",
+     "ar": "A و B و C حسب أول أوكتت، و D للـ multicast، و E محجوزة. و 127.0.0.1 هو الـ loopback."
+    },
+    {
+     "t": "Public vs. private",
+     "en": "Private ranges are 10.0.0.0-10.255.255.255, 172.16.0.0-172.31.255.255 and 192.168.0.0-192.168.255.255: used inside a network and not routable on the internet. Public addresses are unique and reachable, assigned by the ISP.",
+     "ar": "الخاص: 10.x و 172.16-31.x و 192.168.x. العام: فريد وموجود على الإنترنت، وبيجيب من الـ ISP."
+    },
+    {
+     "t": "The mask in one line",
+     "en": "255.255.255.0 means the first three octets must match for two devices to be on the same network, and the last octet is free.",
+     "ar": "أي أوكتت 255 لازم يتطابق، وأي أوكتت 0 حر. لو أول تلاتة متطابقة، الجهازين في نفس الشبكة."
+    }
+   ],
+   "example": {
+    "q": "Which class and which parts?",
+    "a": "192.168.32.152   mask 255.255.255.0\n\n192 -> class C   N.N.N.H\nnetwork = 192.168.32.0\nhosts   = 192.168.32.1 ... 192.168.32.254\nbroadcast = 192.168.32.255"
+   },
+   "check": [
+    "أحدد الـ class من أول أوكتت وأقول شكل N/H",
+    "أعدّد الرينجات الخاصة التلاتة",
+    "أقول وظيفة 127.0.0.1"
+   ]
+  },
+  {
+   "n": 6,
+   "file": "files/network/lec6-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 6: Subnetting (Part 1)",
+   "sub": "المحاضرة 6: التقسيم الفرعي (1)",
+   "pdf": "files/network/lec6.pdf",
+   "one_en": "Subnetting is arithmetic with two numbers: subnets = 2^n and usable hosts = 2^h − 2, where the hop count (the step between subnets) is 256 − the mask value in that octet.",
+   "one_ar": "الـ subnetting حساب بسيط برقمين: عدد الـ subnets = 2^n، وعدد الهوستس = 2^h − 2، والـ hop count = 256 − قيمة الأوكتت في الـ mask.",
+   "points": [
+    {
+     "t": "Subnet mask and CIDR",
+     "en": "The mask is 32 bits: ones for the network part, zeros for the host part. CIDR writes it as a suffix: /24 = 255.255.255.0, /26 = 255.255.255.192, /27 = 255.255.255.224.",
+     "ar": "الـ mask وحدات للشبكة وأصفار للهوست. والـ CIDR اختصار: /24 يعني 24 واحد. و /26 = 255.255.255.192."
+    },
+    {
+     "t": "Network, broadcast, hosts",
+     "en": "In every subnet the first address is the Network ID, the last is the Broadcast ID, and the usable hosts sit in between: 2^h − 2.",
+     "ar": "أول عنوان network، وآخر عنوان broadcast، واللي بينهم هوستس. عشان كده بنطرح 2."
+    },
+    {
+     "t": "Why subnet",
+     "en": "To use bandwidth more intelligently and to stop wasting address ranges: one big network split into smaller ones that fit the real need.",
+     "ar": "عشان تستخدم الـ bandwidth بذكاء وتقلل هدر العناوين: شبكة كبيرة تتقسم على قد الاحتياج."
+    },
+    {
+     "t": "Subnetting by requirement",
+     "en": "Find the smallest n where 2^n ≥ the number of subnets you need, borrow n bits from the host part, write the new mask, and the hop count is 256 − the new octet value.",
+     "ar": "دوّر على أصغر n بحيث 2^n ≥ عدد الـ subnets، وخد n بت من جزء الهوست، واكتب الـ mask الجديد، والـ hop = 256 − قيمة الأوكتت."
+    },
+    {
+     "t": "Worked case /26",
+     "en": "192.168.1.0/24 into 4 subnets: 2^2 = 4, mask 255.255.255.192, hop 64, so the subnets start at .0, .64, .128, .192 and each holds 62 hosts.",
+     "ar": "/26 هوپ 64: الشبكات .0 و .64 و .128 و .192، وكل واحدة 62 هوست صالح."
+    },
+    {
+     "t": "Watch the edge",
+     "en": "The last subnet's broadcast is .255 and the next block would start at .256, which does not exist: that is how you check your count is right.",
+     "ar": "آخر broadcast .255، والبلوك اللي بعده .256 وده مش موجود. لو الحساب طلع 256 يبقى فيه غلط."
+    }
+   ],
+   "example": {
+    "q": "Divide 192.168.1.0/24 into 4 subnets",
+    "a": "need 4 -> 2^2 = 4 -> borrow 2 bits -> /26 = 255.255.255.192\nhop = 256 - 192 = 64\n\nsubnet 1: 192.168.1.0   - 192.168.1.63   hosts .1 - .62\nsubnet 2: 192.168.1.64  - 192.168.1.127  hosts .65 - .126\nsubnet 3: 192.168.1.128 - 192.168.1.191  hosts .129 - .190\nsubnet 4: 192.168.1.192 - 192.168.1.255  hosts .193 - .254"
+   },
+   "check": [
+    "أحوّل mask لـ CIDR والعكس بسرعة",
+    "أقسم شبكة /24 لعدد subnets وأطلع كل الرينجات",
+    "أحسب عدد الهوستس الصالحين لأي /nn"
+   ]
+  },
+  {
+   "n": 7,
+   "file": "files/network/lec7-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 7: Subnetting (Part 2)",
+   "sub": "المحاضرة 7: التقسيم الفرعي (2)",
+   "pdf": "files/network/lec7.pdf",
+   "one_en": "To find the Network ID of a host: take 256 − the mask octet, then the multiple of it just below the host number. Broadcast is the next multiple up minus one.",
+   "one_ar": "عشان تلاقي Network ID لأي host: 256 − قيمة الأوكتت في الـ mask، وبعدين أقل مضاعف للرقم ده تحت رقم الهوست. والـ broadcast هو المضاعف اللي فوقه ناقص واحد.",
+   "points": [
+    {
+     "t": "Mask to CIDR",
+     "en": "240 = /28, 248 = /29, 252 = /30, 224 = /27, 192 = /26. In other octets: 255.255.192.0 = /18, 255.252.0.0 = /14.",
+     "ar": "احفظ الجدول: 128/25، 192/26، 224/27، 240/28، 248/29، 252/30."
+    },
+    {
+     "t": "The three question types",
+     "en": "1) Given a host and a mask, find its network, broadcast and usable range. 2) Given a network and mask, how many subnets and hosts. 3) Given a network, build N subnets that each hold H hosts.",
+     "ar": "تلات أشكال أسئلة بس: من host للشبكة، عدد الـ subnets والهوستس، وتصميم mask لعدد subnets وهوستس مطلوب."
+    },
+    {
+     "t": "Network ID from a host",
+     "en": "Copy each octet where the mask is 255, write 0 where it is 0, and for a mask octet X use Y = 256 − X then take the multiple of Y just below the host octet.",
+     "ar": "255 انسخ، 0 اكتب صفر، وأي رقم في النص: Y = 256 − X وخد المضاعف الأقل من رقم الهوست."
+    },
+    {
+     "t": "Broadcast from a host",
+     "en": "Same method with 255s where the mask is 0, then take the multiple just above the host octet and subtract 1.",
+     "ar": "نفس الطريقة: أعلى مضاعف − 1."
+    },
+    {
+     "t": "Counting",
+     "en": "Subnets = 2^(subnet bits), hosts per subnet = 2^(host bits) − 2. /27 gives 8 subnets and 30 hosts; /28 gives 16 and 14.",
+     "ar": "الـ subnets = 2 عدد بتات الشبكة، والهوستس = 2 عدد بتات الهوست − 2."
+    },
+    {
+     "t": "Designing for N subnets and H hosts",
+     "en": "Find n with 2^n ≥ N, borrow n bits, then confirm the remaining host bits give at least H (2^h − 2 ≥ H). Example: 900 subnets and 50 hosts on 172.16.0.0/16 needs 10 subnet bits (/26) and leaves 6 host bits = 62 hosts.",
+     "ar": "بعد ما تختار n، اتأكد إن البتات الفاضية تكفي الهوستس: 2^h − 2 ≥ H. لو الاتنين مش متوافقين، خد الأكبر."
+    }
+   ],
+   "example": {
+    "q": "Network and broadcast of 192.168.20.73 with mask 255.255.255.240",
+    "a": "mask octet 240 -> 256 - 240 = 16 -> multiples: 0 16 32 48 64 80 ...\njust below 73 -> 64   => Network ID  192.168.20.64\njust above 73 -> 80 - 1 = 79 => Broadcast 192.168.20.79\nusable hosts: 192.168.20.65 - 192.168.20.78"
+   },
+   "check": [
+    "أطلع Network ID و broadcast لأي host/mask بالطريقة دي",
+    "أحسب عدد الـ subnets والهوستس من الـ mask",
+    "أصمم mask لعدد subnets وهوستس محددين وأتحقق من الاتنين"
+   ]
+  },
+  {
+   "n": 8,
+   "file": "files/network/lec8-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 8: IP Address Allocation",
+   "sub": "المحاضرة 8: توزيع عناوين IP",
+   "pdf": "files/network/lec8.pdf",
+   "one_en": "DHCP hands out addresses automatically through DORA, and NAT translates private addresses into public ones: PAT lets a whole house go out through one public IP using ports.",
+   "one_ar": "DHCP بيوزّع العناوين تلقائيًا بالـ DORA، والـ NAT بيترجم العناوين الخاصة لعامة. و PAT بيخلي البيت كله يخرج بعنوان عام واحد عن طريق البورتات.",
+   "points": [
+    {
+     "t": "Static vs. dynamic",
+     "en": "Static: typed by hand, including mask, gateway and DNS; must be unique or you get an IP conflict. Dynamic: taken automatically from a DHCP server.",
+     "ar": "static بإيدك (ولازم فريد وإلا يحصل تعارض)، dynamic من DHCP تلقائي."
+    },
+    {
+     "t": "DORA",
+     "en": "Discover (the client broadcasts looking for a server), Offer (a server offers an address, unicast to the client's MAC), Request (the client accepts), Acknowledge (the server confirms the address, the lease and the settings).",
+     "ar": "Discover و Offer و Request و Acknowledge. أول رسالة broadcast، والباقي unicast."
+    },
+    {
+     "t": "Scope, lease, reservation",
+     "en": "A scope is the range the server can hand out. The address is a lease for a period, renewed before it expires, and returned to the pool if the device leaves. A reservation ties a MAC address to one fixed IP, used for printers and servers.",
+     "ar": "الـ scope هو الرينج، والعنوان إيجار بيتجدد وبيرجع للبول لو الجهاز خرج. والـ reservation بتربط MAC بعنوان ثابت."
+    },
+    {
+     "t": "MAC address",
+     "en": "A 12-digit hexadecimal number burned into the network interface controller, written as six pairs like 1a:2b:3c:4d:5e:6f. It identifies the hardware, not the location.",
+     "ar": "12 رقم هيكسا على كارت الشبكة بالشكل 1a:2b:... بيعرّف الجهاز نفسه مش مكانه."
+    },
+    {
+     "t": "NAT types",
+     "en": "Static NAT: one private to one public, always the same (for servers that must be reachable). Dynamic NAT: a pool of public addresses given first come, first served. PAT (NAT overload): many private addresses share one public address, told apart by port number.",
+     "ar": "static واحد لواحد ثابت، dynamic من pool بالأولوية، و PAT كله على عنوان واحد ببورتات مختلفة — وده اللي في راوتر البيت."
+    },
+    {
+     "t": "APIPA and VPN",
+     "en": "If a device cannot reach a DHCP server it gives itself an address in 169.254.0.1-169.254.255.254 (APIPA). A VPN builds an encrypted tunnel over an unsecured network, hides your IP from the sites you visit and bypasses your ISP's view.",
+     "ar": "لو مفيش DHCP الجهاز بيدي نفسه 169.254.x.x (APIPA). والـ VPN نفق مشفر بيخفي الـ IP بتاعك عن المواقع."
+    }
+   ],
+   "example": {
+    "q": "DORA in one line each",
+    "a": "Client -> broadcast  DISCOVER  (is there a DHCP server?)\nServer -> unicast    OFFER     (here is an address)\nClient -> unicast    REQUEST   (I accept that one)\nServer -> unicast    ACK       (confirmed: address, lease, mask, gateway, DNS)"
+   },
+   "check": [
+    "أشرح DORA بالترتيب وأقول مين broadcast ومين unicast",
+    "أفرّق static NAT و dynamic NAT و PAT",
+    "أقول إيه اللي بيحصل لو الـ DHCP وقع (APIPA)"
+   ]
+  },
+  {
+   "n": 9,
+   "file": "files/network/lec9-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 9: Routing and TCP/UDP",
+   "sub": "المحاضرة 9: التوجيه و TCP/UDP",
+   "pdf": "files/network/lec9.pdf",
+   "one_en": "Routing is choosing the best path: the router looks the destination up in its routing table and forwards the packet — static tables are set by an admin, dynamic ones update themselves from real network conditions.",
+   "one_ar": "الـ routing اختيار أفضل مسار: الراوتر بيدوّر على عنوان المقصد في جدول التوجيه وبيبعت الباكيت. الـ static بإيد الأدمن، والـ dynamic بيتحدّث لوحده حسب حالة الشبكة.",
+   "points": [
+    {
+     "t": "TCP vs. UDP",
+     "en": "TCP is connection-based and reliable: sequencing, flow control, error checking and an acknowledgement for every packet, so nothing goes missing (messaging, file transfer). UDP is connectionless and fast: no connection setup, no retransmission, no waiting for acknowledgement (gaming, streaming).",
+     "ar": "TCP موثوق وبطيء نسبيًا (كل باكيت بيتأكد)، و UDP سريع ومش مضمون (مفيش تأكيد ولا إعادة إرسال)."
+    },
+    {
+     "t": "Where they live",
+     "en": "Both sit in the transport layer. TCP reassembles out-of-order packets in the right order at the receiver.",
+     "ar": "الاتنين في الـ transport layer. و TCP بيرتب الباكيتات اللي وصلت مبعثرة."
+    },
+    {
+     "t": "What routing is",
+     "en": "Path selection in a network made of nodes and links: several paths can exist, and routing picks the best one by predetermined rules.",
+     "ar": "اختيار أفضل مسار من بين مسارات كتير، بقواعد متحددة."
+    },
+    {
+     "t": "How a router forwards",
+     "en": "Every packet carries a header with its destination. The router looks that address up in its routing table and forwards the packet to the next point on the path. It does this millions of times a second.",
+     "ar": "الراوتر بيقرأ عنوان المقصد من الهيدر، يدوّر عليه في الجدول، ويبعته للنقطة اللي بعدها."
+    },
+    {
+     "t": "Static vs. dynamic routing",
+     "en": "Static: tables configured by hand, fine when the network does not change, but it does not adapt and can congest. Dynamic: routers build and update their tables at run time using a routing protocol, so they adapt to traffic, bandwidth and failures.",
+     "ar": "static ثابت وبيتعب في التغيير، dynamic بيتعلم ويتأقلم مع الزحمة والأعطال."
+    }
+   ],
+   "example": {
+    "q": "Which protocol for which job?",
+    "a": "WhatsApp text / file download -> TCP (must arrive complete and in order)\nOnline game / live video    -> UDP (speed matters, a lost packet is fine)"
+   },
+   "check": [
+    "أقارن TCP و UDP في 3 فروق",
+    "أشرح إزاي الراوتر بياخد قرار التمرير",
+    "أفرّق static و dynamic routing بميزة وعيب"
+   ]
+  }
+ ]
+}

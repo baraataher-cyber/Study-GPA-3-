@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>Lecture 6: Subnetting (Part 1) · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub">Computer Network · شبكات الحاسب</p>
+<h1>Lecture 6: Subnetting (Part 1)<small>المحاضرة 6: التقسيم الفرعي (1)</small></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en">Subnetting is arithmetic with two numbers: subnets = 2^n and usable hosts = 2^h − 2, where the hop count (the step between subnets) is 256 − the mask value in that octet.</p>
+<p class="ar">الـ subnetting حساب بسيط برقمين: عدد الـ subnets = 2^n، وعدد الهوستس = 2^h − 2، والـ hop count = 256 − قيمة الأوكتت في الـ mask.</p>
+</section>
+<h2>أهم النقاط · key points</h2>
+<ol class="pts">
+<li><b>Subnet mask and CIDR</b><p class="en">The mask is 32 bits: ones for the network part, zeros for the host part. CIDR writes it as a suffix: /24 = 255.255.255.0, /26 = 255.255.255.192, /27 = 255.255.255.224.</p><p class="ar">الـ mask وحدات للشبكة وأصفار للهوست. والـ CIDR اختصار: /24 يعني 24 واحد. و /26 = 255.255.255.192.</p></li>
+<li><b>Network, broadcast, hosts</b><p class="en">In every subnet the first address is the Network ID, the last is the Broadcast ID, and the usable hosts sit in between: 2^h − 2.</p><p class="ar">أول عنوان network، وآخر عنوان broadcast، واللي بينهم هوستس. عشان كده بنطرح 2.</p></li>
+<li><b>Why subnet</b><p class="en">To use bandwidth more intelligently and to stop wasting address ranges: one big network split into smaller ones that fit the real need.</p><p class="ar">عشان تستخدم الـ bandwidth بذكاء وتقلل هدر العناوين: شبكة كبيرة تتقسم على قد الاحتياج.</p></li>
+<li><b>Subnetting by requirement</b><p class="en">Find the smallest n where 2^n ≥ the number of subnets you need, borrow n bits from the host part, write the new mask, and the hop count is 256 − the new octet value.</p><p class="ar">دوّر على أصغر n بحيث 2^n ≥ عدد الـ subnets، وخد n بت من جزء الهوست، واكتب الـ mask الجديد، والـ hop = 256 − قيمة الأوكتت.</p></li>
+<li><b>Worked case /26</b><p class="en">192.168.1.0/24 into 4 subnets: 2^2 = 4, mask 255.255.255.192, hop 64, so the subnets start at .0, .64, .128, .192 and each holds 62 hosts.</p><p class="ar">/26 هوپ 64: الشبكات .0 و .64 و .128 و .192، وكل واحدة 62 هوست صالح.</p></li>
+<li><b>Watch the edge</b><p class="en">The last subnet&#x27;s broadcast is .255 and the next block would start at .256, which does not exist: that is how you check your count is right.</p><p class="ar">آخر broadcast .255، والبلوك اللي بعده .256 وده مش موجود. لو الحساب طلع 256 يبقى فيه غلط.</p></li>
+</ol>
+<h2>مثال سريع · quick example</h2>
+<div class="ex"><p class="q">Divide 192.168.1.0/24 into 4 subnets</p><p class="a">need 4 -&gt; 2^2 = 4 -&gt; borrow 2 bits -&gt; /26 = 255.255.255.192
+hop = 256 - 192 = 64
+
+subnet 1: 192.168.1.0   - 192.168.1.63   hosts .1 - .62
+subnet 2: 192.168.1.64  - 192.168.1.127  hosts .65 - .126
+subnet 3: 192.168.1.128 - 192.168.1.191  hosts .129 - .190
+subnet 4: 192.168.1.192 - 192.168.1.255  hosts .193 - .254</p></div>
+<h2>قبل الامتحان · before the exam</h2>
+<ul class="chk">
+<li>أحوّل mask لـ CIDR والعكس بسرعة</li>
+<li>أقسم شبكة /24 لعدد subnets وأطلع كل الرينجات</li>
+<li>أحسب عدد الهوستس الصالحين لأي /nn</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/network/lec6.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+</body>
+</html>

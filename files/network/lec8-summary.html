@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>Lecture 8: IP Address Allocation · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub">Computer Network · شبكات الحاسب</p>
+<h1>Lecture 8: IP Address Allocation<small>المحاضرة 8: توزيع عناوين IP</small></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en">DHCP hands out addresses automatically through DORA, and NAT translates private addresses into public ones: PAT lets a whole house go out through one public IP using ports.</p>
+<p class="ar">DHCP بيوزّع العناوين تلقائيًا بالـ DORA، والـ NAT بيترجم العناوين الخاصة لعامة. و PAT بيخلي البيت كله يخرج بعنوان عام واحد عن طريق البورتات.</p>
+</section>
+<h2>أهم النقاط · key points</h2>
+<ol class="pts">
+<li><b>Static vs. dynamic</b><p class="en">Static: typed by hand, including mask, gateway and DNS; must be unique or you get an IP conflict. Dynamic: taken automatically from a DHCP server.</p><p class="ar">static بإيدك (ولازم فريد وإلا يحصل تعارض)، dynamic من DHCP تلقائي.</p></li>
+<li><b>DORA</b><p class="en">Discover (the client broadcasts looking for a server), Offer (a server offers an address, unicast to the client&#x27;s MAC), Request (the client accepts), Acknowledge (the server confirms the address, the lease and the settings).</p><p class="ar">Discover و Offer و Request و Acknowledge. أول رسالة broadcast، والباقي unicast.</p></li>
+<li><b>Scope, lease, reservation</b><p class="en">A scope is the range the server can hand out. The address is a lease for a period, renewed before it expires, and returned to the pool if the device leaves. A reservation ties a MAC address to one fixed IP, used for printers and servers.</p><p class="ar">الـ scope هو الرينج، والعنوان إيجار بيتجدد وبيرجع للبول لو الجهاز خرج. والـ reservation بتربط MAC بعنوان ثابت.</p></li>
+<li><b>MAC address</b><p class="en">A 12-digit hexadecimal number burned into the network interface controller, written as six pairs like 1a:2b:3c:4d:5e:6f. It identifies the hardware, not the location.</p><p class="ar">12 رقم هيكسا على كارت الشبكة بالشكل 1a:2b:... بيعرّف الجهاز نفسه مش مكانه.</p></li>
+<li><b>NAT types</b><p class="en">Static NAT: one private to one public, always the same (for servers that must be reachable). Dynamic NAT: a pool of public addresses given first come, first served. PAT (NAT overload): many private addresses share one public address, told apart by port number.</p><p class="ar">static واحد لواحد ثابت، dynamic من pool بالأولوية، و PAT كله على عنوان واحد ببورتات مختلفة — وده اللي في راوتر البيت.</p></li>
+<li><b>APIPA and VPN</b><p class="en">If a device cannot reach a DHCP server it gives itself an address in 169.254.0.1-169.254.255.254 (APIPA). A VPN builds an encrypted tunnel over an unsecured network, hides your IP from the sites you visit and bypasses your ISP&#x27;s view.</p><p class="ar">لو مفيش DHCP الجهاز بيدي نفسه 169.254.x.x (APIPA). والـ VPN نفق مشفر بيخفي الـ IP بتاعك عن المواقع.</p></li>
+</ol>
+<h2>مثال سريع · quick example</h2>
+<div class="ex"><p class="q">DORA in one line each</p><p class="a">Client -&gt; broadcast  DISCOVER  (is there a DHCP server?)
+Server -&gt; unicast    OFFER     (here is an address)
+Client -&gt; unicast    REQUEST   (I accept that one)
+Server -&gt; unicast    ACK       (confirmed: address, lease, mask, gateway, DNS)</p></div>
+<h2>قبل الامتحان · before the exam</h2>
+<ul class="chk">
+<li>أشرح DORA بالترتيب وأقول مين broadcast ومين unicast</li>
+<li>أفرّق static NAT و dynamic NAT و PAT</li>
+<li>أقول إيه اللي بيحصل لو الـ DHCP وقع (APIPA)</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/network/lec8.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+</body>
+</html>

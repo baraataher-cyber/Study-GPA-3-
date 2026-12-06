@@ -518,7 +518,12 @@
     {
      "n": 1,
      "title": "Lecture 1",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/network/lec1-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -529,7 +534,12 @@
     {
      "n": 2,
      "title": "Lecture 2",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/network/lec2-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -540,7 +550,12 @@
     {
      "n": 3,
      "title": "Lecture 3",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/network/lec3-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -551,7 +566,12 @@
     {
      "n": 4,
      "title": "Lecture 4",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/network/lec4-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -563,6 +583,10 @@
      "n": 5,
      "title": "Lecture 5",
      "html": [
+      {
+       "label": "Summary",
+       "url": "files/network/lec5-summary.html"
+      },
       {
        "label": "Story L5+L6",
        "url": "files/network/story-l5-l6.html"
@@ -580,6 +604,10 @@
      "title": "Lecture 6",
      "html": [
       {
+       "label": "Summary",
+       "url": "files/network/lec6-summary.html"
+      },
+      {
        "label": "Story L5+L6",
        "url": "files/network/story-l5-l6.html"
       }
@@ -594,7 +622,12 @@
     {
      "n": 7,
      "title": "Lecture 7",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/network/lec7-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -605,7 +638,12 @@
     {
      "n": 8,
      "title": "Lecture 8",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/network/lec8-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -616,7 +654,12 @@
     {
      "n": 9,
      "title": "Lecture 9",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/network/lec9-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
