@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PL2 Practical Prep — Programs Checklist</title>
+<style>
+  :root{
+    --bg:#1b1520; --card:#262033; --card2:#2e2640; --ink:#f3ead9; --muted:#b9a8c9;
+    --accent:#ffb347; --accent2:#ff7e5f; --green:#7dd87d; --line:#3d3352;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',Tahoma,Arial,sans-serif;line-height:1.6;padding:20px;max-width:900px;margin:auto}
+  header{text-align:center;padding:28px 16px;background:linear-gradient(135deg,#3a2a4d,#512e3a);border-radius:16px;margin-bottom:20px;border:1px solid var(--line)}
+  header h1{font-size:1.7rem;color:var(--accent)}
+  header p{color:var(--muted);margin-top:6px}
+  .overall{margin:16px auto;max-width:500px;text-align:center}
+  .bar{height:14px;background:var(--card2);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+  .bar>div{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+  .lec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+  .lec-h{padding:14px 18px;background:var(--card2);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .lec-h h2{font-size:1.05rem;color:var(--accent)}
+  .lec-h .prog{font-size:.85rem;color:var(--muted)}
+  .lec-b{padding:6px 18px 16px;display:none}
+  .lec.open .lec-b{display:block}
+  .task{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:#211b2c}
+  .task label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+  .task input[type=checkbox]{margin-top:6px;transform:scale(1.3);accent-color:var(--accent)}
+  .task .t-title{font-weight:600}
+  .task .file{color:var(--accent2);font-family:Consolas,monospace;font-size:.9rem}
+  .req{font-size:.9rem;color:var(--ink);margin:6px 0 0 26px}
+  .req li{margin:2px 0}
+  .hint{margin:8px 0 0 26px;font-size:.92rem;color:var(--muted);direction:rtl;text-align:right;background:#2a2136;border-right:3px solid var(--accent);padding:8px 12px;border-radius:8px}
+  .note{background:#2a2136;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:18px 0;direction:rtl;text-align:right}
+  .note b{color:var(--accent)}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin:24px 0}
+  button.reset{background:var(--card2);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:.85rem}
+  @media print{
+    body{background:#fff;color:#222;max-width:100%}
+    header{background:#f5f0ff;border:1px solid #ccc}
+    header h1{color:#7a4a00}
+    header p,.prog{color:#555}
+    .lec{background:#fff;border:1px solid #bbb;break-inside:avoid}
+    .lec-h{background:#f2ecf7}
+    .lec-h h2{color:#7a4a00}
+    .lec-b{display:block !important}
+    .task{background:#fafafa;border-color:#ccc;break-inside:avoid}
+    .hint{background:#fdf6ec;color:#444;border-right-color:#e09000}
+    .note{background:#f6f6f6;color:#333}
+    .req{color:#222}
+    .overall,button.reset{display:none}
+    footer{color:#666}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Programming Language 2 — Practical Prep</h1>
+  <p>Web Programming · Practical: Saturday 19 December · Dr. Asmaa Elsify | Dr. Fatima Azzam</p>
+  <p>Write every task yourself. Hints only, no solutions. Send me your code when done.</p>
+</header>
+
+<div class="overall">
+  <div class="bar"><div id="allbar"></div></div>
+  <p id="alltxt" style="margin-top:6px;color:var(--muted)"></p>
+  <button class="reset" onclick="resetAll()">Reset progress</button>
+</div>
+
+<div class="note">
+  <b>إزاي تشتغل:</b> كل تاسك تحتيه تلميح بس، مفيش حل. اكتب الكود بنفسك في VS Code أو Visual Studio، جرّبه في المتصفح، وبعدها ابعتلي محاولتك أراجعها. التاسكات دي هي نفسها معامل المحاضرات (Lab Specifications) اللي الدكاترة طالبوها، فاللي يخلصها يبقى جاهز للعملي يوم السبت 19/12.
+</div>
+
+<!-- L2 -->
+<div class="lec open" data-lec="l2">
+  <div class="lec-h" onclick="this.parentNode.classList.toggle('open')">
+    <h2>Warm-up — Lecture 2 drills (links, images, lists)</h2><span class="prog"></span>
+  </div>
+  <div class="lec-b">
+    <div class="note">دي تدريبات سريعة من أسئلة كويز المحاضرة التانية (Code Challenges 16–25). كل واحدة 5 دقايق.</div>
+
+    <div class="task"><label><input type="checkbox" data-k="l2t1"><span><span class="t-title">1. Relative paths.</span> Build <span class="file">site/index.html</span> and <span class="file">site/pages/contact.html</span>; from contact.html link back Home to index.html.</span></label>
+      <div class="hint">الملف جوه فولدر pages وانت عايز تطلع خطوة ورا. فكّر في علامة النقطتين اللي معناها "اطلع فولدر فوق".</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l2t2"><span><span class="t-title">2. Image paths.</span> Add <span class="file">site/images/logo.png</span> and show it inside pages/about.html with a proper alt.</span></label>
+      <div class="hint">نفس فكرة اللي فوق: اطلع فولدر فوق الأول، وبعدين ادخل فولدر images.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l2t3"><span><span class="t-title">3. Nested folders.</span> Make <span class="file">site/pages/courses/html.html</span> link Home to <span class="file">site/index.html</span>.</span></label>
+      <div class="hint">المرة دي بينك وبين index.html فولدرين مش فولدر واحد.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l2t4"><span><span class="t-title">4. Link targets.</span> One link to gallery.html that opens in the same tab, and another that opens in a new tab.</span></label>
+      <div class="hint">الفرق في attribute واحدة على اللينك التاني، قيمتها بتبدأ بـ underscore. ولما تستخدمها زوّد rel="noopener" زي المحاضرة.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l2t5"><span><span class="t-title">5. Page anchors.</span> A long page with a link at the top that jumps down to a "Contact" heading.</span></label>
+      <div class="hint">اللينك href بتاعه بيبدأ بـ # وبعدها نفس الـ id اللي حطيته على الـ heading حرف بحرف.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l2t6"><span><span class="t-title">6. Image link.</span> Make an image that works as a link to photos.html.</span></label>
+      <div class="hint">حط الـ img جوه الـ a نفسها. الـ href بيحدد رايح فين، والـ src بيحمّل الصورة.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l2t7"><span><span class="t-title">7. Image size.</span> Show a 600×400 photo at width 300 only, no CSS, and check the displayed height in dev tools.</span></label>
+      <div class="hint">المتصفح بيحافظ على النسبة لوحده. لو العرض نزل للنص، الطول هيحصله إيه؟</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l2t8"><span><span class="t-title">8. Ordered lists.</span> A list of 3 items numbered 5, 4, 3 (counting down).</span></label>
+      <div class="hint">محتاج attribute تخلي الترقيم يبدأ من 5، وattribute تانية تخليه يعد بالعكس.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l2t9"><span><span class="t-title">9. Nested lists.</span> A ul of "Drinks" with "Tea" nested under it as an inner list.</span></label>
+      <div class="hint">القايمة الداخلية مكانها جوه الـ li بتاع Drinks قبل ما تقفله، مش بعده.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l2t10"><span><span class="t-title">10. Comments.</span> Write an HTML comment that hides a paragraph, and confirm in the browser it doesn't render.</span></label>
+      <div class="hint">الكومنت في HTML بيبدأ بـ علامة تعجب وشرطتين. افتكر شكلها من المحاضرة.</div></div>
+  </div>
+</div>
+
+<!-- L3 -->
+<div class="lec" data-lec="l3">
+  <div class="lec-h" onclick="this.parentNode.classList.toggle('open')">
+    <h2>Lecture 3 — Tables &amp; Forms</h2><span class="prog"></span>
+  </div>
+  <div class="lec-b">
+    <div class="task"><label><input type="checkbox" data-k="l3t1"><span><span class="t-title">11. Class schedule</span> — hand in <span class="file">schedule.html</span>
+      <ul class="req"><li>Days down the side, time slots across the top.</li><li>&lt;thead&gt; for the time row, &lt;tbody&gt; for the days.</li><li>&lt;th&gt; for every heading cell, down and across.</li><li>At least one colspan (a two-hour lecture).</li><li>At least one rowspan (something spanning two days).</li><li>border="1" so the grid is visible.</li><li>A comment at the top naming the file.</li></ul></span></label>
+      <div class="hint">ارسم جدولك على ورقة الأول زي ما المحاضرة قالت قبل ما تكتب ولا tr. وافتكر إن الـ rowspan بياكل خلايا من الصفوف اللي تحت، فالصف التاني هيبقى فيه td أقل.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l3t2"><span><span class="t-title">12. Registration form</span> — hand in <span class="file">register.html</span>
+      <ul class="req"><li>Text input for name; email input for email; password input.</li><li>Gender as radio buttons sharing one name.</li><li>At least three hobbies as checkboxes.</li><li>Country as a &lt;select&gt; with at least four options.</li><li>A &lt;textarea&gt; for comments.</li><li>A &lt;label&gt; for every field, linked with for and id.</li><li>A submit button — it need not work.</li></ul></span></label>
+      <div class="hint">أهم قاعدة: الـ for بتاع الـ label لازم يطابق الـ id بتاع الـ input بالظبط. والـ radio buttons لازم كلهم نفس الـ name عشان تقدر تختار واحد بس. الـ placeholder مش بديل للـ label.</div></div>
+  </div>
+</div>
+
+<!-- L4 -->
+<div class="lec" data-lec="l4">
+  <div class="lec-h" onclick="this.parentNode.classList.toggle('open')">
+    <h2>Lecture 4 — Intro to CSS</h2><span class="prog"></span>
+  </div>
+  <div class="lec-b">
+    <div class="task"><label><input type="checkbox" data-k="l4t1"><span><span class="t-title">13. External stylesheet.</span> Take your Week 1 page and style it fully from a separate <span class="file">style.css</span>.</span></label>
+      <div class="hint">الربط بيتم بسطر واحد في الـ head. افتكر الفرق بين link و style: الخارجي بيتحط فين والداخلي بيتحط فين.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l4t2"><span><span class="t-title">14. Classes and IDs.</span> Change fonts, colors and backgrounds using a class applied to several elements and an id applied to one.</span></label>
+      <div class="hint">الـ class بنقطعة في CSS والـ id بشباك. الـ id يتستخدم مرة واحدة بس في الصفحة.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l4t3"><span><span class="t-title">15. The cascade.</span> Style the same element inline, internal and external, and write a comment saying which one won and why.</span></label>
+      <div class="hint">جرّب بنفسك: التلات طرق على نفس العنصر، مين اللي كسب؟ افتكر ترتيب القوة اللي في المحاضرة (specificity والترتيب).</div></div>
+  </div>
+</div>
+
+<!-- L5 -->
+<div class="lec" data-lec="l5">
+  <div class="lec-h" onclick="this.parentNode.classList.toggle('open')">
+    <h2>Lecture 5 — Page Structure, Box Model &amp; Layout</h2><span class="prog"></span>
+  </div>
+  <div class="lec-b">
+    <div class="task"><label><input type="checkbox" data-k="l5t1"><span><span class="t-title">16. Boxes</span> — hand in <span class="file">boxes.html</span>
+      <ul class="req"><li>Three &lt;div&gt; boxes, each with a visible background color.</li><li>Box 1: padding only. Box 2: margin only. Box 3: both, plus a border.</li><li>A different border style on each box.</li><li>A short comment under each saying what you observed.</li><li>One &lt;section&gt; with a background image OR a gradient.</li><li>The * { box-sizing: border-box; } rule at the top.</li></ul></span></label>
+      <div class="hint">الـ padding مسافة جوه البوكس بين المحتوى والحرف، والـ margin مسافة بره البوكس بينه وبين جيرانه. خلي dev tools مفتوح وهوفر على العنصر يظهرلك الـ box model.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l5t2"><span><span class="t-title">17. Product card</span> — hand in <span class="file">card.html</span>
+      <ul class="req"><li>An image, a product name, a short description, a price and a button.</li><li>A fixed width and a visible border with rounded corners.</li><li>Padding inside the card; margin between cards.</li><li>The image set to width: 100% so it fits the card.</li><li>At least two cards side by side using inline-block.</li><li>An external stylesheet — no style attributes.</li><li>Wrap the cards in a &lt;section&gt; with an &lt;h2&gt;; each card is an &lt;article&gt;.</li></ul></span></label>
+      <div class="hint">border-radius هي اللي بتعمل الحواف المدوّرة. وعشان كارتين جنب بعض من غير فليكس، inline-block هو الحل زي المحاضرة. الصورة width:100% عشان متطلعش بره الكارت.</div></div>
+  </div>
+</div>
+
+<!-- L6 -->
+<div class="lec" data-lec="l6">
+  <div class="lec-h" onclick="this.parentNode.classList.toggle('open')">
+    <h2>Lecture 6 — Float, Positioning &amp; CSS Tables</h2><span class="prog"></span>
+  </div>
+  <div class="lec-b">
+    <div class="task"><label><input type="checkbox" data-k="l6t1"><span><span class="t-title">18. Layout page</span> — hand in <span class="file">layout.html</span>
+      <ul class="req"><li>A &lt;ul&gt; menu shown horizontally with display: inline.</li><li>An image with float: left and text wrapping around it.</li><li>A footer with clear: both.</li><li>A nav with position: sticky; top: 0.</li><li>A fixed "back to top" button in the corner.</li><li>A card (relative) with an absolute "SALE" badge.</li></ul></span></label>
+      <div class="hint">افتكر إن sticky محتاج قيمة top عشان يشتغل. والـ badge الـ absolute بيتظبط بالنسبة لأقرب أب relative، عشان كده الكارت نفسه لازم يبقى relative. ولو الـ float خبّط اللي تحته، الـ clear هو الحل.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l6t2"><span><span class="t-title">19. Styled table</span> — hand in <span class="file">table.html</span>
+      <ul class="req"><li>A table with a caption and at least 5 rows.</li><li>Single borders (border-collapse) and padding.</li><li>A colored header row.</li><li>Zebra stripes (nth-child) and a :hover row.</li><li>Wrapped in a div with overflow-x: auto so it scrolls on small screens.</li><li>An external stylesheet — no style attributes.</li></ul></span></label>
+      <div class="hint">border-collapse: collapse بيخلي الحدود خط واحد مش خطين. والـ zebra stripes بتتعمل بـ nth-child(even) على الصفوف. الـ caption بيتحط أول حاجة جوه الـ table.</div></div>
+  </div>
+</div>
+
+<!-- L7 -->
+<div class="lec" data-lec="l7">
+  <div class="lec-h" onclick="this.parentNode.classList.toggle('open')">
+    <h2>Lecture 7 — Flexbox</h2><span class="prog"></span>
+  </div>
+  <div class="lec-b">
+    <div class="task"><label><input type="checkbox" data-k="l7t1"><span><span class="t-title">20. Flex nav</span> — hand in <span class="file">nav.html</span>
+      <ul class="req"><li>A &lt;nav&gt; with a logo and at least four links.</li><li>display: flex on the nav.</li><li>Logo on one side, links on the other (space-between).</li><li>Everything vertically centered (align-items: center).</li><li>The links spaced with gap — no margins.</li></ul></span></label>
+      <div class="hint">كل خصائص الفليكس بتتحط على الأب (الـ nav) مش على العيال. justify-content بيظبط على الـ main axis و align-items على الـ cross axis.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l7t2"><span><span class="t-title">21. Wrapping cards</span> — hand in <span class="file">cards.html</span>
+      <ul class="req"><li>At least six product cards in one flex container.</li><li>flex-wrap: wrap so they wrap on small screens.</li><li>An even gap between the cards.</li><li>One "featured" card moved to the front with order.</li><li>An external stylesheet — no style attributes.</li></ul></span></label>
+      <div class="hint">من غير wrap الكروت بتتعصر في سطر واحد. والـ order بيتحط على الكارت المميز نفسه، الافتراضي بتاع الكل صفر.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l7t3"><span><span class="t-title">22. The wedding game.</span> Play nouvil.net/flex-box-game and get as far as you can. Note the level you reached.</span></label>
+      <div class="hint">اللعبة دي من المحاضرة نفسها وهي أسرع طريقة تثبت بيها justify-content و align-items في دماغك. ابعتلي وصلت ليفل كام.</div></div>
+  </div>
+</div>
+
+<!-- L8 -->
+<div class="lec" data-lec="l8">
+  <div class="lec-h" onclick="this.parentNode.classList.toggle('open')">
+    <h2>Lecture 8 — CSS Grid</h2><span class="prog"></span>
+  </div>
+  <div class="lec-b">
+    <div class="task"><label><input type="checkbox" data-k="l8t1"><span><span class="t-title">23. Photo gallery</span> — hand in <span class="file">gallery.html</span>
+      <ul class="req"><li>At least 8 images inside one container.</li><li>display: grid with repeat(auto-fill, minmax(150px, 1fr)).</li><li>A gap between the images.</li><li>Images set to width: 100% so they fill their cell.</li><li>A comment: how many columns at three window widths?</li></ul></span></label>
+      <div class="hint">السطر السحري repeat(auto-fill, minmax(150px, 1fr)) هو اللي بيخلي الأعمدة تتغير لوحدها مع حجم الشاشة. جرّب تصغّر وتكبّر المتصفح وعد الأعمدة.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l8t2"><span><span class="t-title">24. Page skeleton, two ways</span> — hand in <span class="file">layout.html</span>
+      <ul class="req"><li>Header, nav, main, sidebar and footer in one container.</li><li>Version A placed with grid-column / grid-row (line numbers).</li><li>Version B placed with grid-template-areas.</li><li>One empty cell made with a dot ( . ).</li></ul></span></label>
+      <div class="hint">في نسخة الأرقام افتكر إن رقم الخط الأخير = عدد الأعمدة + 1. وفي template-areas بتسمي كل جزء وبترسم الشكل بالأسماء سطر سطر، والنقطة معناها خلية فاضية.</div></div>
+
+    <div class="task"><label><input type="checkbox" data-k="l8t3"><span><span class="t-title">25. Pricing section.</span> Three equal fr cards, with one "featured" card spanning two rows.</span></label>
+      <div class="hint">تلات أعمدة متساوية يعني 1fr 1fr 1fr أو repeat(3, 1fr). والكارت المميز عشان ياخد صفين محتاج grid-row فيها كلمة span.</div></div>
+  </div>
+</div>
+
+<div class="note">
+  <b>قبل العملي بيوم:</b> اختار لاب واحد من غير ما تبص على حلك القديم واعمله كامل في ساعة واحدة كأنك في الامتحان. لو وقفت في حتة، دي النقطة اللي تراجعها. ولو عايز تختبر النظري، الكويزات اللي بعتهالي (25 سؤال على المحاضرة 3 وcheckpoint quizzes على 4) ممكن نعملهم Mock هنا زي ما عملنا في الديسكريت.
+</div>
+
+<footer>PL2 · Lectures 2–8 · 25 tasks · hints only, you write the code 💪</footer>
+
+<script>
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+const saved=JSON.parse(localStorage.getItem('pl2prog')||'{}');
+boxes.forEach(b=>{b.checked=!!saved[b.dataset.k];b.addEventListener('change',()=>{saved[b.dataset.k]=b.checked;localStorage.setItem('pl2prog',JSON.stringify(saved));update();});});
+function update(){
+  let done=boxes.filter(b=>b.checked).length;
+  document.getElementById('allbar').style.width=(done/boxes.length*100)+'%';
+  document.getElementById('alltxt').textContent=done+' / '+boxes.length+' tasks done';
+  document.querySelectorAll('.lec').forEach(l=>{
+    const bs=[...l.querySelectorAll('input[type=checkbox]')];
+    const d=bs.filter(b=>b.checked).length;
+    l.querySelector('.prog').textContent=d+'/'+bs.length;
+  });
+}
+function resetAll(){boxes.forEach(b=>b.checked=false);localStorage.removeItem('pl2prog');update();}
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+{
+ "title": "Study Hub",
+ "owner": "Baraa",
+ "updated": "2026-12-06",
+ "subjects": [
+  {
+   "id": "oop",
+   "en": "OOP (C++)",
+   "ar": "البرمجة الكائنية",
+   "note": "",
+   "lectures": [
+    {
+     "n": 1,
+     "title": "Lecture 1",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/oop/lec1.pdf"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Lecture 2",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/oop/lec2.pdf"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Lecture 3",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/oop/lec3.pdf"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Lecture 4",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/oop/lec4.pdf"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Lecture 5",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/oop/lec5.pdf"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "title": "Lecture 6",
+     "html": [],
+     "pdf": []
+    }
+   ],
+   "extras": [
+    {
+     "title": "Practice: 30-program checklist",
+     "html": [
+      {
+       "label": "HTML",
+       "url": "files/oop/checklist-30-programs.html"
+      }
+     ],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/oop/checklist-30-programs.pdf"
+      }
+     ]
+    },
+    {
+     "title": "6 doctor-style questions",
+     "html": [
+      {
+       "label": "HTML",
+       "url": "files/oop/six-questions.html"
+      }
+     ],
+     "pdf": []
+    },
+    {
+     "title": "Section programs",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/oop/oop-programs.pdf"
+      },
+      {
+       "label": "Answers (TXT)",
+       "url": "files/oop/oop-programs-answers.txt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "web",
+   "en": "Programming 2 (Web)",
+   "ar": "برمجة 2 (ويب)",
+   "note": "Practical Dec 19",
+   "lectures": [
+    {
+     "n": 1,
+     "title": "Lecture 1",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/web/lec1.pdf"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Lecture 2",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/web/lec2.pdf"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Lecture 3",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/web/lec3.pdf"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Lecture 4",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/web/lec4.pdf"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Lecture 5",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/web/lec5.pdf"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "title": "Lecture 6",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/web/lec6.pdf"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "title": "Lecture 7",
+     "html": [],
+     "pdf": []
+    }
+   ],
+   "extras": [
+    {
+     "title": "Interactive summary (all lectures, with quizzes)",
+     "html": [
+      {
+       "label": "HTML",
+       "url": "files/web/interactive-summary.html"
+      }
+     ],
+     "pdf": []
+    },
+    {
+     "title": "Practical revision with solutions",
+     "html": [
+      {
+       "label": "With previews",
+       "url": "files/web/revision-solutions-with-previews.html"
+      },
+      {
+       "label": "Light",
+       "url": "files/web/revision-solutions.html"
+      }
+     ],
+     "pdf": []
+    },
+    {
+     "title": "Practical checklist",
+     "html": [
+      {
+       "label": "HTML",
+       "url": "files/web/practical-checklist.html"
+      }
+     ],
+     "pdf": []
+    }
+   ]
+  },
+  {
+   "id": "discrete",
+   "en": "Discrete Structure",
+   "ar": "الرياضيات المنفصلة",
+   "note": "Oral Wednesday Dec 9 (Ch 1-2)",
+   "lectures": [
+    {
+     "n": 1,
+     "title": "Chapter 1",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/discrete/chapter1.pdf"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Chapter 2",
+     "html": [
+      {
+       "label": "PACER offline",
+       "url": "files/discrete/ch2-pacer-offline.html"
+      },
+      {
+       "label": "Chapter explanation",
+       "url": "files/discrete/ch2-explanation.html"
+      }
+     ],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/discrete/chapter2.pdf"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Chapter 3",
+     "html": [],
+     "pdf": []
+    }
+   ],
+   "extras": [
+    {
+     "title": "Oral exam: full review, Ch 1-2 (83 MCQ + mock)",
+     "html": [
+      {
+       "label": "HTML",
+       "url": "files/discrete/oral-full-review-ch1-2.html"
+      }
+     ],
+     "pdf": [
+      {
+       "label": "PDF with lectures",
+       "url": "files/discrete/oral-review-with-lectures.pdf"
+      }
+     ]
+    },
+    {
+     "title": "Oral practice",
+     "html": [
+      {
+       "label": "HTML",
+       "url": "files/discrete/oral-practice.html"
+      }
+     ],
+     "pdf": []
+    }
+   ]
+  },
+  {
+   "id": "os",
+   "en": "Operating System",
+   "ar": "نظم التشغيل",
+   "note": "",
+   "lectures": [
+    {
+     "n": 1,
+     "title": "Lecture 1",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/os/lec1.pdf"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Lecture 2",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/os/lec2.pdf"
+      }
+     ]
+    },
+    {
+     "n": "3-4",
+     "title": "Lectures 3 and 4",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/os/lec3-4.pdf"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Lecture 5: Threads",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/os/lec5-threads.pdf"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "title": "Lecture 5/6: CPU Scheduling",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/os/lec5-cpu-scheduling.pdf"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "title": "Process Synchronization",
+     "html": [],
+     "pdf": []
+    }
+   ],
+   "extras": [
+    {
+     "title": "PACER offline site (lectures 1-6, quiz, summaries)",
+     "html": [
+      {
+       "label": "HTML",
+       "url": "files/os/pacer-offline.html"
+      }
+     ],
+     "pdf": []
+    },
+    {
+     "title": "Full review L1-L6 (120 MCQ, essay questions)",
+     "html": [
+      {
+       "label": "HTML",
+       "url": "files/os/full-review-l1-l6.html"
+      }
+     ],
+     "pdf": []
+    }
+   ]
+  },
+  {
+   "id": "db",
+   "en": "Database Management",
+   "ar": "قواعد البيانات",
+   "note": "",
+   "lectures": [
+    {
+     "n": 1,
+     "title": "Lecture 1",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/db/lec1.pdf"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Lecture 2",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/db/lec2.pdf"
+      }
+     ]
+    },
+    {
+     "n": "3-4",
+     "title": "Lectures 3 and 4 (DDL)",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/db/lec3-4-ddl.pdf"
+      }
+     ]
+    },
+    {
+     "n": "5-6",
+     "title": "Lectures 5 and 6 (DML)",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/db/lec5-6-dml.pdf"
+      }
+     ]
+    }
+   ],
+   "extras": []
+  },
+  {
+   "id": "network",
+   "en": "Computer Network",
+   "ar": "شبكات الحاسب",
+   "note": "",
+   "lectures": [
+    {
+     "n": 1,
+     "title": "Lecture 1",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/lec1.pdf"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Lecture 2",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/lec2.pdf"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Lecture 3",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/lec3.pdf"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Lecture 4",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/lec4.pdf"
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Lecture 5",
+     "html": [
+      {
+       "label": "Story L5+L6",
+       "url": "files/network/story-l5-l6.html"
+      }
+     ],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/lec5.pdf"
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "title": "Lecture 6",
+     "html": [
+      {
+       "label": "Story L5+L6",
+       "url": "files/network/story-l5-l6.html"
+      }
+     ],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/lec6.pdf"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "title": "Lecture 7",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/lec7.pdf"
+      }
+     ]
+    },
+    {
+     "n": 8,
+     "title": "Lecture 8",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/lec8.pdf"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "title": "Lecture 9",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/lec9.pdf"
+      }
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "title": "Story of lectures 5 and 6 (subnetting, quiz, calculator)",
+     "html": [
+      {
+       "label": "HTML",
+       "url": "files/network/story-l5-l6.html"
+      }
+     ],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/story-l5-l6.pdf"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

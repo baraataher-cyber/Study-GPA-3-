@@ -1,0 +1,1676 @@
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (1) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//// Define the structure
+//struct Phone {
+//    string areaCode;
+//    string exchange;
+//    string number;
+//};
+//
+//int main() {
+//    // Initialize one phone number
+//    Phone myNumber = { "086", "123", "4567" };
+//
+//    // Declare another phone number
+//    Phone yourNumber;
+//
+//    // Ask the user to enter their phone number
+//    cout << "Enter your area code, exchange, and number: \n";
+//    cin >> yourNumber.areaCode >> yourNumber.exchange 
+//        >> yourNumber.number;
+//
+//    // Display both numbers
+//    cout << "My number is (" << myNumber.areaCode << ") "
+//        << myNumber.exchange << "-" << myNumber.number << endl;
+//
+//    cout << "Your number is (" << yourNumber.areaCode << ") "
+//        << yourNumber.exchange << "-" << yourNumber.number << endl;
+//
+//    return 0;
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (2) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//// Define the structure
+//struct Employee {
+//    int empNumber;
+//    float compensation;
+//};
+//
+//int main() {
+//    // Create three employee variables
+//    Employee emp1, emp2, emp3;
+//
+//    // Ask the user to enter data for each employee
+//    cout << "Enter employee number and compensation for employee 1: ";
+//    cin >> emp1.empNumber >> emp1.compensation;
+//
+//    cout << "Enter employee number and compensation for employee 2: ";
+//    cin >> emp2.empNumber >> emp2.compensation;
+//
+//    cout << "Enter employee number and compensation for employee 3: ";
+//    cin >> emp3.empNumber >> emp3.compensation;
+//
+//    // Display the information
+//    cout << "\nEmployee Information:\n";
+//    cout << "Employee 1: Number = " << emp1.empNumber
+//        << ", Compensation = $" << emp1.compensation << endl;
+//    cout << "Employee 2: Number = " << emp2.empNumber
+//        << ", Compensation = $" << emp2.compensation << endl;
+//    cout << "Employee 3: Number = " << emp3.empNumber
+//        << ", Compensation = $" << emp3.compensation << endl;
+//
+//    return 0;
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (3) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//// Define the structure
+//struct Time {
+//    int hours;
+//    int minutes;
+//    int seconds;
+//};
+//
+//int main() {
+//    Time t1;
+//
+//    // Ask the user to enter time
+//    cout << "Enter hours: ";
+//    cin >> t1.hours;
+//    cout << "Enter minutes: ";
+//    cin >> t1.minutes;
+//    cout << "Enter seconds: ";
+//    cin >> t1.seconds;
+//
+//    // Calculate total seconds
+//    long totalsecs = t1.hours * 3600 + t1.minutes * 60 + t1.seconds;
+//
+//    // Display the result
+//    cout << "Total seconds = " << totalsecs << endl;
+//
+//    return 0;
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (4) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//class Car
+//{
+//public:
+//	string brand, model;
+//	int year;
+//	float speed;
+//
+//	void displayInfo()
+//	{
+//		cout << brand << endl;
+//		cout << model << endl;
+//		cout << year << endl;
+//	}
+//
+//	float accelerate(float amount)
+//	{
+//		//speed += amount;
+//		speed = speed + amount;
+//		return speed;
+//	}
+//
+//	float brake(float amount)
+//	{
+//		//speed -= amount;
+//		//if (speed >= 0)
+//		//	return speed;
+//		//else
+//		//	return 0;
+//
+//		// OR
+//
+//		//if (speed >= amount)
+//		//{
+//		//	speed -= amount;
+//		//	return speed;
+//		//}
+//		//else
+//		//	return 0;
+//
+//		// OR
+//
+//		if (speed >= amount)
+//			speed -= amount;
+//		else
+//			speed = 0;
+//		return speed;
+//	}
+//};
+//
+//void main()
+//{
+//	Car c1;
+//
+//	c1.brand = "Toyota";
+//	c1.model = "Corolla";
+//	c1.year = 2022;
+//	c1.speed = 0;
+//
+//	c1.displayInfo();
+//
+//	cout << c1.accelerate(30) << endl;
+//	cout << c1.brake(10) << endl;
+//
+//	system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (5) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//class Product
+//{
+//	string productName;
+//	double price;
+//	int quantity;
+//
+//public:
+//	Product(string productName, double price, int quantity)
+//	{
+//		this->productName = productName;
+//		this->price = price;
+//		this->quantity = quantity;
+//	}
+//
+//	double getTotalPrice()
+//	{
+//		return price * quantity;
+//	}
+//
+//	void displayinfo()
+//	{
+//		cout << productName << endl;
+//		cout << price << endl;
+//		cout << quantity << endl;
+//		cout << getTotalPrice() << endl;
+//	}
+//
+//	void setProductName(string pn)
+//	{
+//		productName = pn;
+//	}
+//
+//	void setPrice(double p)
+//	{
+//		price = p;
+//	}
+//
+//	void setQuantity(int q)
+//	{
+//		quantity = q;
+//	}
+//};
+//
+//void main()
+//{
+//	Product p1("productName", 0.0, 0);
+//	Product p2("productName", 0.0, 0);
+//
+//	string pn;
+//	double p;
+//	int q;
+//
+//	cin >> pn;
+//	p1.setProductName(pn);
+//	cin >> p;
+//	p1.setPrice(p);
+//	cin >> q;
+//	p1.setQuantity(q);
+//
+//	cin >> pn;
+//	p2.setProductName(pn);
+//	cin >> p;
+//	p2.setPrice(p);
+//	cin >> q;
+//	p2.setQuantity(q);
+//
+//	double p1p = p1.getTotalPrice();
+//	cout << p1p << endl;
+//	p1.displayinfo();
+//
+//	double p2p = p2.getTotalPrice();
+//	cout << p2p << endl;
+//	p2.displayinfo();
+//
+//	cout << "the sum = " << p1p + p2p << endl;
+//
+//	system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (6) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//class Room
+//{
+//private:
+//	int roomNumber;
+//	string roomType;
+//	double pricePerNight;
+//	bool isAvailable;
+//
+//public:
+//	Room(int roomNumber, double pricePerNight, bool isAvailable, string roomType = "Standard")
+//	{
+//		this->roomNumber = roomNumber;
+//		this->pricePerNight = pricePerNight;
+//		this->isAvailable = isAvailable;
+//		this->roomType = roomType;
+//	}
+//
+//	void bookRoom()
+//	{
+//		//if (isAvailable == true)
+//		if (isAvailable)
+//		{
+//			isAvailable = false;
+//			cout << "The Room Booked Successfully\n";
+//		}
+//		else
+//			cout << "The Room is Occupied and already Booked to someone else.\n";
+//	}
+//
+//	void releaseRoom()
+//	{
+//		//isAvailable = true;
+//
+//		//if (isAvailable == false)
+//		//if (isAvailable != true)
+//		if (!isAvailable)
+//		{
+//			isAvailable = true;
+//			cout << "The Room is now Empty and Available to Book it.\n";
+//		}
+//		else
+//			cout << "The Room is Empty and already Available to Book.\n";
+//	}
+//
+//	void displayInfo()
+//	{
+//		cout << "Room Number: " << roomNumber << endl;
+//		cout << "Room Type: " << roomType << endl;
+//		cout << "Room Price Per Night: " << pricePerNight << endl;
+//		cout << "Room Availability: " << isAvailable << endl;
+//	}
+//};
+//
+//void main()
+//{
+//	Room r1(101, 150, true, "Deluxe");
+//
+//	r1.displayInfo();
+//	cout << endl;
+//
+//	r1.bookRoom();
+//	cout << endl;
+//
+//	r1.displayInfo();
+//	cout << endl;
+//
+//	r1.releaseRoom();
+//	cout << endl;
+//
+//	r1.displayInfo();
+//	cout << endl;
+//
+//	system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (7) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//class Book
+//{
+//private:
+//	string title, author;
+//	int availableCopies;
+//
+//public:
+//	//Book(string, string, int);
+//	Book(string title, string author, int availableCopies);
+//
+//	void borrowBook();
+//
+//	void returnBook();
+//
+//	void displayInfo();
+//
+//};
+//
+//Book::Book(string title, string author, int availableCopies)
+//{
+//	this->title = title;
+//	this->author = author;
+//	this->availableCopies = availableCopies;
+//}
+//
+//void Book::borrowBook()
+//{
+//	if (availableCopies > 0)
+//		availableCopies--;
+//	else
+//		cout << "Not Available\n";
+//}
+//
+//void Book::returnBook()
+//{
+//	availableCopies++;
+//}
+//
+//void Book::displayInfo()
+//{
+//	cout << "The Book Title: " << title << endl;
+//	cout << "The Book Author: " << author << endl;
+//	cout << "The Book Available Copies: " << availableCopies << endl;
+//}
+//
+//void main()
+//{
+//	string title, author;
+//	int availableCopies;
+//
+//	cin >> title >> author >> availableCopies;
+//
+//	Book b(title, author, availableCopies);
+//	cout << endl;
+//
+//	b.borrowBook();
+//
+//	cout << "The Info. After Borrow the Book:- " << endl;
+//	b.displayInfo();
+//	cout << endl;
+//
+//	b.returnBook();
+//
+//	cout << "The Info. After Return the Book:- " << endl;
+//	b.displayInfo();
+//	cout << endl;
+//
+//	system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (8) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//class BankAccount
+//{
+//private:
+//	int accountNumber;
+//	string holderName;
+//	double balance;
+//
+//public:
+//	BankAccount(int accountNumber, string holderName, double balance);
+//
+//	void deposit(double amount);
+//
+//	void withdraw(double amount);
+//
+//	void displayInfo();
+//};
+//
+//BankAccount::BankAccount(int accountNumber, string holderName, double balance)
+//{
+//	this->accountNumber = accountNumber;
+//	this->holderName = holderName;
+//	this->balance = balance;
+//}
+//
+//void BankAccount::deposit(double amount)
+//{
+//	balance += amount;
+//	cout << "The New Balance After Deposit: " << balance << endl;
+//}
+//
+//void BankAccount::withdraw(double amount)
+//{
+//	if (balance >= amount)
+//	{
+//		balance -= amount;
+//		cout << "The New Balance After Withdraw: " << balance << endl;
+//	}
+//	else
+//	{
+//		cout << "Error! Insufficient Balance through Withdraw Process." << endl;
+//	}
+//}
+//
+//void BankAccount::displayInfo()
+//{
+//	cout << "The Account Number: " << accountNumber << endl;
+//	cout << "The Account Holder: " << holderName << endl;
+//	cout << "The Account Balance: " << balance << endl;
+//}
+//
+//void main()
+//{
+//	BankAccount ba(1010, "Ahmed", 5000);
+//
+//	ba.deposit(100.50);
+//
+//	ba.withdraw(1000);
+//
+//	ba.displayInfo();
+//
+//	system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (9) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//const int TASK_SIZE = 5;
+//
+//class TodoList
+//{
+//private:
+//    string owner;
+//    string tasks[TASK_SIZE];
+//
+//public:
+//    TodoList(string name)
+//    {
+//        owner = name;
+//        for (int i = 0; i < TASK_SIZE; i++)
+//        {
+//            tasks[i] = "Empty";
+//        }
+//    }
+//
+//    ~TodoList()
+//    {
+//        cout << "TodoList deleted!" << endl;
+//    }
+//
+//    void addTask(string task)
+//    {
+//        bool added = false;
+//        for (int i = 0; i < TASK_SIZE; i++)
+//        {
+//            if (tasks[i] == "Empty")
+//            {
+//                tasks[i] = task;
+//                added = true;
+//                break;
+//            }
+//        }
+//        if (!added)
+//            cout << "Task list is full!" << endl;
+//    }
+//
+//    void showTasks()
+//    {
+//        cout << "Todo list for " << owner << ":" << endl;
+//        for (int i = 0; i < TASK_SIZE; i++)
+//        {
+//            cout << i + 1 << ". " << tasks[i] << endl;
+//        }
+//        cout << endl;
+//    }
+//};
+//
+//void main()
+//{
+//    TodoList todo("Ali");
+//
+//    todo.showTasks();
+//
+//    todo.addTask("Wake UP");
+//    todo.showTasks();
+//
+//    todo.addTask("Study");
+//    todo.showTasks();
+//
+//    todo.addTask("Work");
+//    todo.showTasks();
+//
+//    todo.addTask("Sleep");
+//    todo.showTasks();
+//
+//    todo.addTask("Dream");
+//    todo.showTasks();
+//
+//    todo.addTask("Extra Task");
+//    todo.showTasks();
+//
+//    system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (10) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//const int GRADES_COUNT = 5;
+//
+//class Student {
+//private:
+//    int studentID;
+//    string name;
+//    int gradeLevel;    
+//    int grades[GRADES_COUNT];
+//    int numGrades;
+//
+//public:
+//    Student(int studentID, string name, int gradeLevel)
+//    {
+//        this->studentID = studentID;
+//        this->name = name;
+//        this->gradeLevel = gradeLevel;
+//        for (int i = 0; i < GRADES_COUNT; i++)
+//            grades[i] = 0;
+//        numGrades = 0;
+//    }
+//
+//    ~Student()
+//    {
+//        cout << "GoodBye!" << endl;
+//    }
+//
+//    void addGrade(int score)
+//    {
+//        if (numGrades < 5)
+//        {
+//            grades[numGrades] = score;
+//            numGrades++;
+//        }
+//        else
+//        {
+//            cout << "Grades array is full. Cannot add more." << endl;
+//        }
+//    }
+//
+//    double calculateAverage()
+//    {
+//        if (numGrades == 0)
+//            return 0;
+//        double sum = 0.0;
+//        for (int i = 0; i < numGrades; i++)
+//            sum += grades[i];
+//        return sum / numGrades;
+//    }
+//
+//    void showInfo()
+//    {
+//        cout << "Student ID: " << studentID << endl;
+//        cout << "Name: " << name << endl;
+//        cout << "Grade Level: " << gradeLevel << endl;
+//        cout << "Grades: ";
+//        for (int i = 0; i < numGrades; i++)
+//            cout << grades[i] << " , ";
+//        cout << endl;
+//        cout << "Average: " << calculateAverage() << endl;
+//        cout << "-------------------------------" << endl;
+//    }
+//};
+//
+//void main() {
+//    Student s1(1001, "Ahmed", 2);
+//
+//    s1.showInfo();
+//
+//    s1.addGrade(85);
+//    s1.showInfo();
+//
+//    s1.addGrade(90);
+//    s1.showInfo();
+//
+//    s1.addGrade(78);
+//    s1.showInfo();
+//
+//    //s1.addGrade(92);
+//    //s1.showInfo();
+//
+//    //s1.addGrade(88);
+//    //s1.showInfo();
+//
+//    //s1.addGrade(100);
+//    //s1.showInfo();
+//
+//    system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (11) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//const int STUDENT_SIZE = 3;
+//
+//class Student {
+//private:
+//    string name;
+//    int grades[STUDENT_SIZE];
+//
+//public:
+//    Student(string name) {
+//        this->name = name;
+//        for (int i = 0; i < 3; i++)
+//            grades[i] = 0;
+//    }
+//
+//    ~Student() {
+//        cout << "Student object destroyed!" << endl;
+//    }
+//
+//    void setGrade(int index, int grade) {
+//        if (index >= 0 && index < STUDENT_SIZE)
+//            grades[index] = grade;
+//        else
+//            cout << "Invalid index!" << endl;
+//    }
+//
+//    void showGrades() {
+//        cout << "Student: " << name << "\nGrades: ";
+//        for (int i = 0; i < STUDENT_SIZE; i++)
+//            cout << grades[i] << " ";
+//        cout << "\n------------------------\n";
+//    }
+//};
+//
+//void main() {
+//    Student stds[STUDENT_SIZE] = {
+//        Student("Ali"), 
+//        Student("Sara"), 
+//        Student("Omar") 
+//    };
+//
+//    int index, grade;
+//
+//    for (int i = 0; i < STUDENT_SIZE; i++)
+//    {
+//        cin >> index >> grade;
+//        stds[i].setGrade(index, grade);
+//    }
+//
+//    for (int i = 0; i < 3; i++)
+//        stds[i].showGrades();
+//
+//    system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (12) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//class Item {
+//private:
+//    string name;
+//    int quantity;
+//
+//public:
+//    Item() {
+//        name = "Unknown";
+//        quantity = 0;
+//    }
+//
+//    ~Item() {
+//        cout << "Item deleted!" << endl;
+//    }
+//
+//    void setItem(string n, int q) {
+//        name = n;
+//        quantity = q;
+//    }
+//
+//    void showItem() {
+//        cout << "Item Name: " << name 
+//            << ", Quantity: " << quantity << endl;
+//    }
+//};
+//
+//void main() {
+//    int size;
+//    cout << "Enter number of items to manage: ";
+//    cin >> size;
+//
+//    Item* inventory = new Item[size];
+//
+//    for (int i = 0; i < size; i++) {
+//        string n;
+//        int q;
+//        cout << "\nEnter name for item " << i + 1 << ": ";
+//        cin >> n;
+//        cout << "Enter quantity for item " << i + 1 << ": ";
+//        cin >> q;
+//
+//        inventory[i].setItem(n, q);
+//    }
+//
+//    cout << "\n--- Inventory List ---\n";
+//    for (int i = 0; i < size; i++) {
+//        inventory[i].showItem();
+//    }
+//
+//    delete[] inventory;
+//
+//    system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (13) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//class Task {
+//private:
+//    string description;
+//    string status;
+//
+//public:
+//    Task() {
+//        description = "Empty";
+//        status = "Pending";
+//    }
+//
+//    ~Task() {
+//        cout << "Task removed!" << endl;
+//    }
+//
+//    void setTask(string desc) {
+//        description = desc;
+//    }
+//
+//    void completeTask() {
+//        status = "Done";
+//    }
+//
+//    void showTask() {
+//        cout << "Description: " << description
+//            << ", Status: " << status << endl;
+//    }
+//};
+//
+//void main() {
+//    Task teamTasks[5];
+//
+//    string desc;
+//
+//    for (int i = 0; i < 5; i++)
+//    {
+//        cout << "Enter the Task Description (" << i + 1 << "): ";
+//        cin >> desc;
+//        teamTasks[i].setTask(desc);
+//    }
+//
+//    teamTasks[0].completeTask();
+//    teamTasks[2].completeTask();
+//
+//    cout << "--- Team Tasks ---" << endl;
+//    for (int i = 0; i < 5; i++) {
+//        teamTasks[i].showTask();
+//    }
+//
+//    system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (14) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//class Player {
+//private:
+//    string name;
+//    int score;
+//
+//public:
+//    Player() {
+//        name = "Unknown";
+//        score = 0;
+//    }
+//
+//    ~Player() {
+//        cout << "Player removed!" << endl;
+//    }
+//
+//    void setPlayer(string n, int s) {
+//        name = n;
+//        score = s;
+//    }
+//
+//    void showPlayer() {
+//        cout << "Player: " << name << ", Score: " << score << endl;
+//    }
+//};
+//
+//void main() {
+//    int numPlayers;
+//    cout << "Enter number of players: ";
+//    cin >> numPlayers;
+//
+//    Player* leaderboard = new Player[numPlayers];
+//
+//    for (int i = 0; i < numPlayers; i++) {
+//        string playerName;
+//        cout << "Enter name for player " << i + 1 << ": ";
+//        cin >> playerName;
+//
+//        cout << "Enter score for player " << i + 1 << ": ";
+//        int randomScore;
+//        cin >> randomScore;
+//        leaderboard[i].setPlayer(playerName, randomScore);
+//    }
+//
+//    cout << "\n--- Game Leaderboard ---\n";
+//    for (int i = 0; i < numPlayers; i++) {
+//        leaderboard[i].showPlayer();
+//    }
+//
+//    delete[] leaderboard;
+//
+//    system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (15) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//class Person
+//{
+//protected:
+//	string name;
+//	int age;
+//
+//public:
+//	Person(string name, int age)
+//	{
+//		this->name = name;
+//		this->age = age;
+//	}
+//
+//	void displayPersonInfo()
+//	{
+//		cout << name << endl << age << endl;
+//	}
+//};
+//
+//class Student : public Person
+//{
+//private:
+//	int studentID;
+//	double gpa;
+//
+//public:
+//	Student(string nm, int ag, int studentID, double gpa): Person(nm, ag)
+//	{
+//		this->studentID = studentID;
+//		this->gpa = gpa;
+//	}
+//
+//	void displayStudentInfo()
+//	{
+//		displayPersonInfo();
+//		//cout << name << endl << age << endl;
+//		cout << studentID << endl << gpa << endl;
+//	}
+//
+//	void study()
+//	{
+//		cout << "Student is studying ... \n";
+//	}
+//};
+//
+//void main()
+//{
+//	Student st("ahmed", 20, 123, 2.9);
+//	st.displayStudentInfo();
+//	st.study();
+//	//st.displayPersonInfo();
+//
+//	system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (16) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//class Employee
+//{
+//protected:
+//	int empID;
+//	double salary;
+//
+//public:
+//	Employee(int empID, double salary)
+//	{
+//		this->empID = empID;
+//		this->salary = salary;
+//	}
+//
+//	void showEmployeeDetails()
+//	{
+//		cout << empID << endl << salary << endl;
+//	}
+//};
+//
+//class Manager : public Employee
+//{
+//private:
+//	string department;
+//
+//public:
+//	Manager(int empID, double salary, string department) : Employee(empID, salary)
+//	{
+//		this->department = department;
+//	}
+//
+//	void showManagerDetails()
+//	{
+//		showEmployeeDetails();
+//		cout << department << endl;
+//	}
+//
+//	void assignTask()
+//	{
+//		cout << "Manager is assigning tasks ...\n";
+//	}
+//};
+//
+//class Director : public Manager
+//{
+//private:
+//	string companyName;
+//
+//public:
+//	Director(int empID, double salary, string department, string companyName) : Manager(empID, salary, department)
+//	{
+//		this->companyName = companyName;
+//	}
+//
+//	void showDirectorDetails()
+//	{
+//		showManagerDetails();
+//		cout << companyName << endl;
+//	}
+//
+//	void makeStrategicDecision()
+//	{
+//		cout << "Director is making strategic decisions ...\n";
+//	}
+//};
+//
+//void main()
+//{
+//	Director d(1, 15551.55, "AI", "CS");
+//	d.showDirectorDetails();
+//	d.assignTask();
+//	d.makeStrategicDecision();
+//
+//	system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (17) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//class Engine
+//{
+//protected:
+//	int horsePower;
+//
+//public:
+//	Engine(int horsePower)
+//	{
+//		this->horsePower = horsePower;
+//	}
+//
+//	void startEngine()
+//	{
+//		cout << "Engine started with " << horsePower << " HP." << endl;
+//	}
+//};
+//
+//class Wheels
+//{
+//private:
+//	int numWheels;
+//
+//public:
+//	Wheels(int numWheels)
+//	{
+//		this->numWheels = numWheels;
+//	}
+//
+//	void rotateWheels()
+//	{
+//		cout << "Wheels rotating: " << numWheels << " wheels." << endl;
+//	}
+//
+//	int getNumWheels()
+//	{
+//		return numWheels;
+//	}
+//};
+//
+//class Car : public Engine, public Wheels
+//{
+//private:
+//	string brand;
+//
+//public:
+//	Car(int horsePower, int numWheels, string brand) : 
+//		Engine(horsePower), Wheels(numWheels)
+//	{
+//		this->brand = brand;
+//	}
+//
+//	void displayCarDetails()
+//	{
+//		cout << horsePower << endl << getNumWheels() << endl << brand << endl;
+//	}
+//
+//	void drive()
+//	{
+//		startEngine();
+//		rotateWheels();
+//		cout << "Car is driving ...\n";
+//	}
+//};
+//
+//void main()
+//{
+//	Car c(1650, 4, "BMW");
+//	c.displayCarDetails();
+//	c.drive();
+//
+//	system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (18) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//class Circle
+//{
+//private:
+//	int x, y;
+//	double r;
+//
+//public:
+//	Circle(int x, int y, double r)
+//	{
+//		this->x = x;
+//		this->y = y;
+//		this->r = r;
+//	}
+//
+//	void showData()
+//	{
+//		cout << "\nX = " << x << endl 
+//			<< "Y = " << y << endl 
+//			<< "R = " << r << endl;
+//	}
+//
+//	void getAreaCircle()
+//	{
+//		double area = 3.14 * r * r;
+//		cout << "\nThe Area of Circle = " << area << endl;
+//	}
+//
+//	double getR()
+//	{
+//		return r;
+//	}
+//};
+//
+//class Cylinder : private Circle
+//{
+//private:
+//	double h;
+//
+//public:
+//	Cylinder(int x, int y, double r, double h) : Circle(x, y, r)
+//	{
+//		this->h = h;
+//	}
+//
+//	void showData()
+//	{
+//		Circle::showData();
+//		cout << "H = " << h << endl;
+//	}
+//
+//	void getAreaCylinder()
+//	{
+//		double area = (2 * 3.14 * getR() * getR()) + (2 * 3.14 * getR() * h);
+//		cout << "\nThe Area of Cylinder = " << area << endl;
+//	}
+//};
+//
+//void main()
+//{
+//	cout << "Enter N = ";
+//	int N;
+//	cin >> N;
+//
+//	for (int i = 1; i <= N; i++)
+//	{
+//		cout << "\nEnter Choice: circle OR cylinder = ";
+//		string choice;
+//		cin >> choice;
+//
+//		int x, y;
+//		double r, h;
+//		cout << "Enter X = ";
+//		cin >> x;
+//		cout << "Enter Y = ";
+//		cin >> y;
+//		cout << "Enter R = ";
+//		cin >> r;
+//
+//		if (choice == "circle")
+//		{
+//			Circle cr(x, y, r);
+//			cr.showData();
+//			cr.getAreaCircle();
+//		}
+//		else if (choice == "cylinder")
+//		{
+//			cout << "Enter H = ";
+//			cin >> h;
+//			Cylinder cy(x, y, r, h);
+//			cy.showData();
+//			cy.getAreaCylinder();
+//		}
+//		else
+//		{
+//			cout << "Error!\n";
+//		}
+//
+//	}
+//
+//	system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (19) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//#include <fstream>
+//using namespace std;
+//
+//class OverflowException
+//{
+//public:
+//	void showError()
+//	{
+//		cout << "An Overflow Occurred!\n";
+//	}
+//};
+//
+//class Counter
+//{
+//private:
+//	int count;
+//	int maxcnt;
+//
+//public:
+//	Counter(int max_count)
+//	{
+//		maxcnt = max_count;
+//		count = 0;
+//	}
+//
+//	void increment()
+//	{
+//		if (count == maxcnt)
+//		{
+//			OverflowException ofe;
+//			ofe.showError();
+//		}
+//		else
+//		{
+//			count++;
+//		}
+//	}
+//
+//	int get_count()
+//	{
+//		return count;
+//	}
+//};
+//
+//void main()
+//{
+//	cout << "Enter any Sentence: ";
+//	string sentence;
+//	getline(cin, sentence);
+//
+//	int maxCount = 100;
+//
+//	Counter a(maxCount);
+//	Counter e(maxCount);
+//	Counter i(maxCount);
+//	Counter o(maxCount);
+//	Counter u(maxCount);
+//
+//	for (int j = 0; j < sentence.length(); j++)
+//	{
+//		if (sentence[j] == 'a' || sentence[j] == 'A')
+//		{
+//			a.increment();
+//		}
+//		else if (sentence[j] == 'e' || sentence[j] == 'E')
+//		{
+//			e.increment();
+//		}
+//		else if (sentence[j] == 'i' || sentence[j] == 'I')
+//		{
+//			i.increment();
+//		}
+//		else if (sentence[j] == 'o' || sentence[j] == 'O')
+//		{
+//			o.increment();
+//		}
+//		else if (sentence[j] == 'u' || sentence[j] == 'U')
+//		{
+//			u.increment();
+//		}
+//	}
+//
+//	fstream file;
+//	file.open("Vowel_Frequencies.txt", ios::out);
+//	file << "The Count of 'a' OR 'A' Characters is: " << a.get_count() << endl;
+//	file << "The Count of 'e' OR 'E' Characters is: " << e.get_count() << endl;
+//	file << "The Count of 'i' OR 'I' Characters is: " << i.get_count() << endl;
+//	file << "The Count of 'o' OR 'O' Characters is: " << o.get_count() << endl;
+//	file << "The Count of 'u' OR 'U' Characters is: " << u.get_count() << endl;
+//	file.close();
+//
+//	//cout << "The Count of 'a' OR 'A' Characters is: " << a.get_count() << endl;
+//	//cout << "The Count of 'e' OR 'E' Characters is: " << e.get_count() << endl;
+//	//cout << "The Count of 'i' OR 'I' Characters is: " << i.get_count() << endl;
+//	//cout << "The Count of 'o' OR 'O' Characters is: " << o.get_count() << endl;
+//	//cout << "The Count of 'u' OR 'U' Characters is: " << u.get_count() << endl;
+//
+//	system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (20) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//class Fraction
+//{
+//	int num, denom;
+//
+//public:
+//
+//	void getFract()
+//	{
+//		cout << "Enter the Num = ";
+//		cin >> num;
+//		cout << "Enter the Denom = ";
+//		cin >> denom;
+//	}
+//
+//	void showFract()
+//	{
+//		cout << num << "/" << denom << endl;
+//	}
+//
+//	Fraction addFract(Fraction f2)
+//	{
+//		Fraction result;
+//		result.num = num * f2.denom + denom * f2.num;
+//		result.denom = denom * f2.denom;
+//		return result;
+//	}
+//
+//	Fraction subFract(Fraction f2)
+//	{
+//		Fraction result;
+//		result.num = num * f2.denom - denom * f2.num;
+//		result.denom = denom * f2.denom;
+//		return result;
+//	}
+//
+//	Fraction mulFract(Fraction f2)
+//	{
+//		Fraction result;
+//		result.num = num * f2.num;
+//		result.denom = denom * f2.denom;
+//		return result;
+//	}
+//
+//	Fraction divFract(Fraction f2)
+//	{
+//		Fraction result;
+//		result.num = num * f2.denom;
+//		result.denom = denom * f2.num;
+//		return result;
+//	}
+//};
+//
+//void main()
+//{
+//	Fraction f1, f2, result;
+//	f1.getFract();
+//	
+//	f2.getFract();
+//
+//	cout << "\nThe Addition = ";
+//	result = f1.addFract(f2);
+//	result.showFract();
+//
+//	cout << "\nThe Subtraction = ";
+//	result = f1.subFract(f2);
+//	result.showFract();
+//
+//	cout << "\nThe Multiplication = ";
+//	result = f1.mulFract(f2);
+//	result.showFract();
+//
+//	cout << "\nThe Division = ";
+//	result = f1.divFract(f2);
+//	result.showFract();
+//
+//	system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (21) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//class BankAccount
+//{
+//private:
+//	int accountNumber;
+//	string accountHolder;
+//	double balance;
+//
+//public:
+//	void openAccount()
+//	{
+//		cout << "Enter the Account Number = ";
+//		cin >> accountNumber;
+//		cout << "Enter the Account Holder Name = ";
+//		cin >> accountHolder;
+//		cout << "Enter the Account Balance = ";
+//		cin >> balance;
+//	}
+//
+//	void displayAccount()
+//	{
+//		cout << "Enter the Account Number = " << accountNumber << endl;
+//		cout << "Enter the Account Holder Name = " << accountHolder << endl;
+//		cout << "Enter the Account Balance = " << balance << endl;
+//	}
+//
+//	void deposit(double amount)
+//	{
+//		balance += amount;
+//	}
+//
+//	void withdraw(double amount)
+//	{
+//		if ((balance - amount) < 0)
+//			cout << "Error, Not Sufficient" << endl;
+//		else
+//			balance -= amount;
+//	}
+//
+//	void transferTo(BankAccount &anotherAccount, double amount)
+//	{
+//		double temp_balance = balance;
+//		withdraw(amount);
+//		if (balance != temp_balance)
+//			anotherAccount.deposit(amount);
+//		else
+//			cout << "The Transaction can not be Happen" << endl;
+//	}
+//};
+//
+//void main()
+//{
+//	BankAccount a1, a2;
+//
+//	a1.openAccount();
+//
+//	a2.openAccount();
+//
+//	a1.deposit(1000);
+//	a1.withdraw(2000);
+//
+//	a2.deposit(3000);
+//	a2.withdraw(4000);
+//
+//	a1.transferTo(a2, 5000);
+//
+//	a1.displayAccount();
+//	a2.displayAccount();
+//
+//	system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Answer Program (22) :-
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//#include <iostream>
+//#include <string>
+//using namespace std;
+//
+//class Clock
+//{
+//	int hr;
+//	int min;
+//	bool is_pm;
+//
+//public:
+//	Clock(int hr = 0, int min = 0, bool is_pm = 0)
+//	{
+//		this->hr = hr;
+//		this->min = min;
+//		this->is_pm = is_pm;
+//	}
+//
+//	void getData()
+//	{
+//		cout << "Enter the Hours (1 - 12): ";
+//		cin >> hr;
+//		cout << "Enter the Minuts (0 - 59): ";
+//		cin >> min;
+//		cout << "Enter 0 for AM OR 1 for PM: ";
+//		cin >> is_pm;
+//	}
+//
+//	void showData()
+//	{
+//		if (hr < 10)
+//			cout << "0";
+//		cout << hr << ":";
+//
+//		if (min < 10)
+//			cout << "0";
+//		cout << min;
+//
+//		if (is_pm)
+//			cout << " PM";
+//		else
+//			cout << " AM";
+//	}
+//};
+//
+//class Calendar
+//{
+//	int day;
+//	int month;
+//	int year;
+//
+//public:
+//	Calendar(int day = 1, int month = 1, int year = 2000)
+//	{
+//		this->day = day;
+//		this->month = month;
+//		this->year = year;
+//	}
+//
+//	void getData()
+//	{
+//		cout << "Enter the Day: ";
+//		cin >> day;
+//		cout << "Enter the Month: ";
+//		cin >> month;
+//		cout << "Enter the Year: ";
+//		cin >> year;
+//	}
+//
+//	void showData()
+//	{
+//		if (day < 10)
+//			cout << "0";
+//		cout << day << "/";
+//
+//		if (month < 10)
+//			cout << "0";
+//		cout << month << "/";
+//
+//		cout << year;
+//	}
+//};
+//
+//class Clock_Calendar: public Clock, public Calendar
+//{
+//public:
+//	Clock_Calendar(int hr = 0, int min = 0, bool is_pm = 0, 
+//		int day = 1, int month = 1, int year = 2000) :
+//		Clock(hr, min, is_pm), Calendar(day, month, year) { }
+//
+//	void getData()
+//	{
+//		Calendar::getData();
+//		Clock::getData();
+//	}
+//
+//	void showData()
+//	{
+//		Calendar::showData();
+//		cout << " at ";
+//		Clock::showData();
+//		cout << endl;
+//	}
+//};
+//
+//void main()
+//{
+//	const int SIZE = 5;  // Max 5 appointments
+//	Clock_Calendar appointments[SIZE];
+//	int n;
+//
+//	cout << "How many Appointments? (Max " << SIZE << "): ";
+//	cin >> n;
+//	if (n > SIZE) n = SIZE;
+//
+//	for (int i = 0; i < n; i++) {
+//		cout << "\nAppointment #" << (i + 1) << ":\n";
+//		appointments[i].getData();
+//	}
+//
+//	cout << "\nAll Scheduled Appointments:\n";
+//	for (int i = 0; i < n; i++) {
+//		cout << "Appointment #" << (i + 1) << ": ";
+//		appointments[i].showData();
+//	}
+//
+//	system("pause");
+//}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// The End Of Term 😊.
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////

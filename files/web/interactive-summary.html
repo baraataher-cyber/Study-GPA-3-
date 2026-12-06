@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Programming - ملخص تفاعلي (Lectures 1-7)</title>
+<style>
+:root{--bg:#fbf6ec;--card:#fffdf8;--ink:#2d3b3a;--mute:#6b7a78;--line:#e9e0cf;--accent:#2a9d8f;--soft:#e3f3ef;--code:#26302f;--codeink:#e8f1ef;--good:#2f9e63;--bad:#d9534f}
+body.dark{--bg:#17201f;--card:#1f2b2a;--ink:#e6efed;--mute:#98aaa7;--line:#2f3f3d;--soft:#243836;--code:#0f1615;--codeink:#dcebe8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.75;font-size:17px;transition:background .3s}
+header.top{background:linear-gradient(135deg,var(--accent),#264653);color:#fff;padding:26px 20px 18px}
+header.top h1{margin:0 0 4px;font-size:26px}
+header.top p{margin:0;opacity:.92}
+.bar{max-width:980px;margin:12px auto 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pbar{flex:1;min-width:180px;height:10px;background:rgba(255,255,255,.28);border-radius:8px;overflow:hidden}
+.pbar i{display:block;height:100%;background:#ffe28a;width:0;transition:width .4s}
+.btn{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;font-size:14px}
+.btn:hover{background:rgba(255,255,255,.32)}
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;scrollbar-width:thin}
+nav.tabs button{white-space:nowrap;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:15px;transition:.2s}
+nav.tabs button:hover{transform:translateY(-1px)}
+nav.tabs button.on{color:#fff;border-color:transparent}
+nav.tabs button .ck{margin-inline-start:5px}
+main{max-width:980px;margin:0 auto;padding:18px 14px 80px}
+.hero{border-radius:18px;padding:20px 22px;color:#fff;margin-bottom:18px}
+.hero small{opacity:.85;letter-spacing:.5px}
+.hero h2{margin:2px 0 6px;font-size:25px}
+.hero .ar{opacity:.95;margin-bottom:8px}
+.hero .one{background:rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;margin-top:8px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.toolbar button,.mini{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:5px 12px;cursor:pointer;font-size:14px}
+.toolbar button:hover,.mini:hover{border-color:var(--c)}
+section.sec{margin-top:22px}
+section.sec>h3{font-size:19px;margin:0 0 10px;padding-inline-start:10px;border-inline-start:5px solid var(--c)}
+details.topic{background:var(--card);border:1.5px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden;transition:.2s}
+details.topic[open]{border-color:var(--c);box-shadow:0 4px 18px rgba(0,0,0,.06)}
+details.topic summary{cursor:pointer;padding:12px 16px;font-weight:600;display:flex;align-items:center;gap:10px;list-style:none}
+details.topic summary::-webkit-details-marker{display:none}
+details.topic summary:before{content:"\25B8";color:var(--c);transition:.2s;font-size:18px}
+details.topic[open] summary:before{transform:rotate(90deg)}
+.num{background:var(--c);color:#fff;border-radius:50%;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.done-mark{margin-inline-start:auto;font-size:13px;color:var(--good);display:none}
+details.topic.done .done-mark{display:inline}
+details.topic.done{background:linear-gradient(0deg,var(--card),var(--soft))}
+.body{padding:2px 18px 16px}
+.body ul{padding-inline-start:20px;margin:6px 0 10px}
+.body li{margin:6px 0}
+.body li::marker{color:var(--c)}
+code,.tc{font-family:Consolas,Menlo,monospace}
+li code,p code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:.88em;direction:ltr;unicode-bidi:embed}
+pre{direction:ltr;text-align:left;background:var(--code);color:var(--codeink);padding:14px;border-radius:12px;overflow-x:auto;font-size:14px;line-height:1.55;margin:8px 0;white-space:pre}
+.runrow{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.runrow button{background:var(--c);color:#fff;border:0;border-radius:9px;padding:5px 13px;cursor:pointer;font-size:14px}
+.runrow button.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+iframe.demo{width:100%;border:2px dashed var(--c);border-radius:12px;background:#fff;height:210px;display:block;margin:8px 0;direction:ltr}
+.note{background:var(--soft);border-inline-start:4px solid var(--c);padding:8px 12px;border-radius:8px;margin:8px 0;font-size:15px}
+.mk{margin-top:8px;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute);cursor:pointer;user-select:none}
+.mk input{width:18px;height:18px;accent-color:var(--c)}
+table.mt{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+table.mt th{background:var(--c);color:#fff;padding:8px;text-align:start}
+table.mt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.mt td:nth-child(2){color:var(--bad);direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:13.5px}
+table.mt td:nth-child(3){color:var(--good);direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:13.5px}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.q .qt{font-weight:600;margin-bottom:8px;white-space:pre-wrap;direction:ltr;text-align:left;font-family:inherit}
+.opts{display:grid;gap:7px}
+.opt{border:2px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;background:var(--card);color:var(--ink);text-align:left;direction:ltr;font-size:15.5px;font-family:inherit;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--c);background:var(--soft)}
+.opt.ok{border-color:var(--good);background:rgba(47,158,99,.15)}
+.opt.no{border-color:var(--bad);background:rgba(217,83,79,.13)}
+.why{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--soft);font-size:15px}
+.q.answered .why{display:block}
+.score{font-weight:700;padding:10px 14px;background:var(--soft);border-radius:12px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.lab label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);padding:9px 12px;border-radius:10px;margin:7px 0;cursor:pointer}
+.lab input{margin-top:6px;width:18px;height:18px;accent-color:var(--c)}
+.lab input:checked+span{text-decoration:line-through;opacity:.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.mc{border-radius:14px;padding:14px;color:#fff;cursor:pointer;min-height:110px;transition:.2s}
+.mc:hover{transform:translateY(-3px)}
+.mc b{display:block;margin-bottom:4px}
+.mc span{font-size:14px;opacity:.95}
+.foot{text-align:center;color:var(--mute);font-size:14px;margin-top:40px}
+.body li,.one,.ar,.note,.why,.hero h2,table.mt td:first-child,.lab span,details.topic summary span:nth-child(2),.score span{unicode-bidi:plaintext;text-align:start}
+.hero h2,.hero small{text-align:start}
+@media(max-width:600px){body{font-size:16px}.hero h2{font-size:21px}}
+@media print{nav.tabs,.bar,.runrow,.toolbar{display:none}details.topic{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+<div style="max-width:980px;margin:0 auto">
+<h1>Web Programming: ملخص تفاعلي</h1>
+<p>المحاضرات 1 → 7 بالترتيب · Dr. Asmaa Elsify | Dr. Fatima Azzam</p>
+<div class="bar">
+<div class="pbar"><i id="pfill"></i></div><span id="ptxt">0%</span>
+<button class="btn" id="dk">🌙 Dark</button>
+<button class="btn" id="rs">↺ Reset</button>
+</div></div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+<div class="foot">الملخص ده مبني على ملفات المحاضرات 1 لـ7 بس. تقدمك محفوظ في المتصفح.</div>
+<script>
+const LECTURES = [
+{id:1,title:"How the Web Works & Your First HTML Page",ar:"الويب بيشتغل إزاي + أول صفحة HTML",color:"#2a9d8f",
+one:"Internet = الطرق. Web = المول. الـclient بيطلب والـserver بيرد. وHTML هو هيكل الصفحة: tags و attributes.",
+topics:[
+{t:"Internet vs Web",pts:["Internet = البنية الفعلية: كابلات، routers، satellites، Wi-Fi. زي شبكة الطرق.","Web (WWW) = خدمة شغالة فوق الإنترنت: صفحات مربوطة بـhyperlinks. زي المول اللي على الطريق.","Email وWhatsApp calls بيستخدموا الإنترنت، لكن بس المواقع بتستخدم الـWeb."]},
+{t:"Client, Server, Request-Response",pts:["Client = جهازك (laptop, phone) وهو اللي بيطلب.","Server = كمبيوتر قوي بيخزن المواقع والداتا وبيرد.","الدورة: المتصفح يبعت Request → بيعدي على routers → السيرفر يرد Response → المتصفح يرسم الصفحة."]},
+{t:"URL, DNS, HTTP",pts:["URL = Protocol + Domain + Path. مثال: https:// + www.example.com + /products/shoes.html","DNS = دفتر تليفونات الإنترنت: بيحول الاسم (google.com) لرقم IP (زي 157.240.1.35).","HTTP verbs: GET = أجيب داتا (فتح صفحة). POST = أبعت داتا (submit فورم).","Status codes: 200 OK (تمام) · 404 Not Found (الملف مش موجود) · 500 Internal Server Error (السيرفر هو اللي باظ)."]},
+{t:"What is HTML? (Tags)",pts:["HyperText Markup Language. مش لغة برمجة: بتوصف الهيكل بس.","HTML = العضم (Skeleton) · CSS = الهدوم والشكل · JavaScript = العضلات والمخ.","أغلب الـtags بتيجي زوج: opening <p> و closing </p> (فيه slash). لو نسيت الـclosing الـlayout بيبوظ."],code:"<p>Hello World</p>",run:true},
+{t:"Document structure",pts:["<!DOCTYPE html>: بيقول للمتصفح استخدم HTML5. case-sensitive وأول سطر دايمًا. بيمنع Quirks Mode.","<html lang=\"en\" dir=\"ltr\">: الـroot. واحد بس بعد الـdoctype. lang للغة (مهم لـscreen readers) و dir لاتجاه النص (ltr / rtl / auto).","<head>: مش بيظهر. فيه meta charset=\"UTF-8\" (عشان الحروف الخاصة) و<title> (اسم التاب).","<body>: كل اللي بيظهر للمستخدم. واحد بس، بعد الـhead."],code:"<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>My First Page</title>\n</head>\n<body>\n  <h1>Welcome to my website!</h1>\n  <p>This text appears on the screen.</p>\n</body>\n</html>",run:true,note:"الملف لازم يتحفظ باسم index.html (الصفحة الرئيسية الافتراضية)، مش home.txt."},
+{t:"Headings, paragraphs, br, hr",pts:["<h1> لـ<h6>: h1 الأهم. استخدم h1 واحد بس في الصفحة (لـSEO).","<p>: الفقرة. الـEnter في الكود مش بيعمل سطر جديد. المتصفح بيدمج المسافات، فلازم <p>.","<br>: سطر جديد من غير فقرة جديدة (عناوين، شعر). self-closing: مفيش </br>.","<hr>: خط أفقي يفصل المواضيع. self-closing برضه."],code:"<h1>Chapter 1: HTML</h1>\n<p>Text about HTML...</p>\n<hr>\n<h2>Address</h2>\n<p>123 Main Street<br>\nNew York, NY 10001<br>\nUSA</p>",run:true},
+{t:"Attributes: id و class",pts:["Attribute = معلومة إضافية جوه الـopening tag. الشكل: name=\"value\". الـtag زي الاسم والـattribute زي الصفة.","id = فريد. مفيش عنصرين بنفس الـid في الصفحة (زي رقم البطاقة). بيُستخدم للـCSS والـJavaScript.","class = جروب. عناصر كتير تشارك نفس الـclass (زي مهنة: مهندس). وممكن عنصر ياخد أكتر من class: class=\"highlight big-text\"."],code:"<p id=\"main-intro\" class=\"large\">Hello</p>\n<p class=\"highlight big-text\">Two classes</p>",run:true},
+{t:"Nesting",pts:["القاعدة: آخر tag اتفتح لازم يتقفل الأول (LIFO).","صح: <strong><em>Text</em></strong>","غلط: <strong><em>Text</strong></em>"],code:"<h1>About <strong>HTML</strong></h1>\n<p>HTML is <em>awesome</em>!</p>",run:true}
+],
+mistakes:[["نسيان الـclosing tag","<p>Text","<p>Text</p>"],["خلط الـquotes","<p class='text\">","استخدم نوع واحد: class=\"text\""],["Nesting غلط","<strong><em>Text</strong></em>","<strong><em>Text</em></strong>"],["attribute من غير quotes","class=highlight","class=\"highlight\""]],
+quiz:[
+{q:"The physical cables and routers make up the:",o:["Web","Internet","Browser"],a:1,w:"الإنترنت هو البنية الفعلية، والـWeb خدمة فوقه."},
+{q:"Your laptop is considered the:",o:["Server","Client","Router"],a:1,w:"الجهاز اللي بيطلب = client."},
+{q:"When you ask for a webpage, you send a:",o:["Response","Request","File"],a:1,w:"إنت بتبعت Request والسيرفر بيرد Response."},
+{q:"What does DNS do?",o:["Connects cables","Turns domain names into IP addresses","Renders HTML"],a:1,w:"DNS = دفتر التليفونات: اسم → رقم IP."},
+{q:"Which HTTP verb do you use to just get a page?",o:["GET","POST","SEND"],a:0,w:"GET للجلب، POST للإرسال."},
+{q:"A \"404\" means…",o:["The server is broken","The page is not found","Everything is okay"],a:1,w:"404 = الملف مش موجود. الـ500 هو اللي السيرفر باظ."},
+{q:"<p>This is a paragraph.\n<h1>Title</h1>\n<p class=highlight>…\nWhat is wrong with these?",o:["Missing </p> and no quotes around highlight","Nothing","h1 can't be after p"],a:0,w:"الأولى ناقصها </p> والتانية محتاجة class=\"highlight\"."},
+{q:"Which tag holds the visible content?",o:["<head>","<body>"],a:1,w:"كل اللي بيظهر في <body>."},
+{q:"Which tag creates a line break?",o:["<p>","<br>"],a:1,w:"<br> سطر جديد، <p> فقرة جديدة."},
+{q:"Which attribute uniquely identifies an element?",o:["class","id"],a:1,w:"id فريد. class مشترك."}
+],
+lab:["Set up VS Code وسيف index.html","صفحة \"My Favorite Book\": عنوان التاب + h1 باسم الكتاب","h2 \"About the Author\" + فقرة نبذة","<hr> ثم h2 \"Plot Summary\" + فقرتين","عنوان الناشر باستخدام <br>"]},
+
+{id:2,title:"Links, Images & Lists",ar:"اللينكات والصور والليستات",color:"#e9a23b",
+one:"href بيشاور، src بيجيب، alt بيوصف، ul بيجمع، ol بيرتب.",
+topics:[
+{t:"The anchor tag <a>",pts:["<a href=\"page2.html\">Click me</a>: الـa = anchor. الـhref = Hypertext REFerence: المتصفح يروح فين. والنص بين التاجين هو اللي المستخدم بيضغط عليه.","المتصفح بيخلي اللينك أزرق ومسطّر، وبنفسجي بعد ما يتزار.","من غير links عندك documents بس. بلينكات عندك Web."],code:"<a href=\"https://www.google.com\">Go to Google</a>",run:true},
+{t:"Absolute vs Relative URLs",pts:["Absolute: https://site.com/a.html. بيسمي السيرفر كامل، بيشتغل من أي مكان. استخدمه للمواقع اللي مش بتاعتك (Google, YouTube). بيبوظ لو الموقع التاني اتحرك.","Relative: pages/a.html. من مكانك الحالي. استخدمه جوه موقعك. بيبوظ لو نقلت الملف.","3 مسارات لازم تعرفها: نفس الفولدر about.html · جوه فولدر pages/contact.html · لفوق مستوى ../index.html (كل .. تطلع فولدر)، ومستويين ../../"],code:"<a href=\"about.html\">Same folder</a>\n<a href=\"pages/contact.html\">Into a folder</a>\n<a href=\"../index.html\">Up one level</a>"},
+{t:"target, mailto, tel, #, download",pts:["target=\"_blank\": يفتح في تاب جديد (الافتراضي _self). حط معاه rel=\"noopener\" كممارسة أمان. متستخدموش لكل لينك.","mailto:me@mu.edu.eg يفتح الـmail app · tel:+201234567890 يتصل (على الموبايل)","#section2 يروح لعنصر id=\"section2\" في نفس الصفحة · download ينزل الملف بدل ما يفتحه"],code:"<a href=\"https://google.com\" target=\"_blank\" rel=\"noopener\">Google</a>\n<a href=\"mailto:me@mu.edu.eg\">Email me</a>\n<a href=\"tel:+201234567890\">Call</a>\n<a href=\"#bottom\">Jump down</a>\n<p style=\"margin-top:80px\" id=\"bottom\">Section 2</p>",run:true},
+{t:"The <img> tag",pts:["<img src=\"cat.jpg\" alt=\"A sleeping cat\">: self-closing (مفيش </img>). الصورة مش جوه ملف الـHTML، التاج بس بيشاور عليها (Request تاني للسيرفر).","src = مكان الملف (نفس قواعد المسارات). alt = بيوصف الصورة.","الصورة المكسورة غالبًا يعني المسار غلط، مش الصورة تالفة. اتأكد من الاسم والفولدر (Cat.jpg غير cat.jpg على سيرفر حقيقي).","الـslash دايمًا / مش \\ (مشكلة Windows الشهيرة)."],code:"<img src=\"cat.jpg\" alt=\"A sleeping cat\" width=\"300\" height=\"200\">"},
+{t:"Why alt matters + size + formats",pts:["Screen readers بتقرأ الـalt للمكفوفين. من غيره بيسمعوا \"image\" أو اسم الملف.","لو الصورة مش اتحملت، المتصفح بيعرض الـalt. ومحركات البحث بتقرأ الـalt.","وصف كويس: alt=\"A grey cat asleep on a keyboard\". وحش: alt=\"image\" أو \"photo123.jpg\".","width/height بالـpixels من غير وحدة. لو حطيت واحد بس النسبة بتفضل. الاتنين مع بعض بيحجزوا المكان فالصفحة متقفزش.","JPG للصور · PNG للوجوهات والشفافية · SVG للأيقونات (مش بتتغبش) · GIF للأنيميشن البسيط."]},
+{t:"Image as a link",pts:["أي حاجة بين <a> و</a> بتبقى clickable، حتى الصورة. كده بيتعمل أي thumbnail gallery.","الـalt وقتها بيوصف اللينك بيودّي فين."],code:"<a href=\"gallery.html\">\n  <img src=\"thumb.jpg\" alt=\"Gallery\">\n</a>"},
+{t:"Lists: ul, ol, li",pts:["<ul> = unordered: الترتيب مش مهم (bullets). <ol> = ordered: الترتيب هو المهم (أرقام تلقائية). كل عنصر في <li>.","اسأل نفسك: لو لخبطت العناصر المعنى يتغير؟ آه → <ol>.","attributes لـol: type=\"A\" (A,B,C) · start=\"5\" · reversed","أغلب الـnavigation bars هي <ul> متشال منها الـbullets بـCSS."],code:"<ul>\n  <li>Coffee</li>\n  <li>Tea</li>\n</ul>\n<ol type=\"A\" start=\"2\">\n  <li>Boil the water</li>\n  <li>Add the coffee</li>\n</ol>",run:true},
+{t:"Nested lists",pts:["الـlist الداخلي يتحط جوه <li>، مش بين <li> واتنين.","الغلط: <li>Hot drinks</li> وبعده <ul>…</ul> (بقى sibling مش child).","اعمل indent للكود عشان تشوف الهيكل."],code:"<ul>\n  <li>Hot drinks\n    <ul>\n      <li>Coffee</li>\n      <li>Tea</li>\n    </ul>\n  </li>\n  <li>Cold drinks</li>\n</ul>",run:true},
+{t:"Comments",pts:["<!-- ده comment -->. المتصفح بيتجاهله. ممكن يبقى سطور كتير.","بيفيد للتوضيح ولتعطيل جزء من الكود مؤقتًا.","مش سري: أي حد بيعمل Ctrl+U بيشوف الـsource بالـcomments. متكتبش باسورد أو حاجة خاصة."],code:"<!-- Navigation bar starts here -->\n<ul>\n  <li>Home</li>\n</ul>\n<!-- <p>this line is switched off</p> -->",run:true}
+],
+mistakes:[["من غير quotes","<a href=page.html>","<a href=\"page.html\">"],["src على لينك","<a src=\"page.html\">","<a href=\"page.html\">"],["href على صورة","<img href=\"cat.jpg\">","<img src=\"cat.jpg\" alt=\"A cat\">"],["list في المكان الغلط","<li>A</li> <ul>…</ul>","<li>A <ul>…</ul></li>"],["slash معكوس","src=\"images\\cat.jpg\"","src=\"images/cat.jpg\""]],
+quiz:[
+{q:"Which attribute tells the browser where a link goes?",o:["src","href","link"],a:1,w:"href = Hypertext REFerence."},
+{q:"Which of these is a relative URL?",o:["https://google.com","about.html","www.mu.edu.eg"],a:1,w:"من غير protocol ولا domain = relative."},
+{q:"What does ../ mean in a path?",o:["Go up one folder","Go to the home page","Open a new tab"],a:0,w:"كل .. بتطلع فولدر واحد."},
+{q:"Which attribute holds the location of the image file?",o:["href","src","link"],a:1,w:"src بيجيب، href بيشاور."},
+{q:"Why does alt text matter most?",o:["It makes the image load faster","Screen readers and accessibility","It is required by law"],a:1,w:"للمكفوفين ولو الصورة مش اتحملت ولمحركات البحث."},
+{q:"Does <img> need a closing tag?",o:["Yes, </img>","No, it is self-closing","Only inside a link"],a:1,w:"<img> self-closing."},
+{q:"Which list numbers its items automatically?",o:["<ul>","<ol>","<li>"],a:1,w:"ol = ordered."},
+{q:"Where does a nested list go?",o:["Between two <li> tags","Inside an <li> tag","After </ul>"],a:1,w:"جوه الـ<li>."},
+{q:"How do you write a comment in HTML?",o:["// comment","/* comment */","<!-- comment -->"],a:2,w:"HTML comments شكلها مختلف عن C وJava."},
+{q:"You are in index.html and want images/logo.png. What is the src?",o:["../logo.png","images/logo.png","/logo.png"],a:1,w:"فولدر images تحت نفس مكانك."},
+{q:"Which opens a link in a new tab?",o:["target=\"_blank\"","target=\"_new\"","newtab=\"yes\""],a:0,w:"target=\"_blank\"."}
+],
+lab:["index.html \"My Favourite Things\": h1 + comment في الأول","ul فيها 4 hobbies على الأقل وصورة جنب كل واحدة بـalt حقيقي","كل الصور في فولدر images/","لينك تحت لـlinks.html","links.html: h1 + ol من 3 لـ5 مواقع (absolute) كلها تفتح في تاب جديد","nested list تحت واحد منهم بسببين، ولينك رجوع لـindex.html"]},
+
+{id:3,title:"Tables and Forms",ar:"الجداول والفورمات",color:"#6a8fd8",
+one:"Tables بتعرض الداتا، Forms بتجمعها، والـname هو اللي بيوصّل الداتا للسيرفر.",
+topics:[
+{t:"When to use a table",pts:["للداتا اللي ليها صفوف وأعمدة: جداول، نتايج، أسعار، مواعيد، أي حاجة تحطها في Excel.","متستخدمهاش للـlayout (أعمدة، sidebar، ترتيب صورة جنب نص). ده شغل CSS. screen readers بتقرأ كل خلية."]},
+{t:"table, tr, td, th",pts:["<table> الحاوية · <tr> صف · <td> خلية داتا. مفيش tag للعمود: بتبني صف صف، والأعمدة بتظهر لوحدها لو كل الصفوف نفس عدد الخلايا.","border=\"1\" على <table> بيرسم الخطوط. من غيره مفيش خطوط. (قديم، هنستبدله بـCSS.)","<th> = خلية heading: bold وفي النص تلقائي، وبيقول للـscreen readers إن الخلية دي بتسمي اللي تحتها. (\"Name: Ahmed\" بدل \"Ahmed\")"],code:"<table border=\"1\">\n  <tr>\n    <th>Name</th>\n    <th>Age</th>\n  </tr>\n  <tr>\n    <td>Ahmed</td>\n    <td>19</td>\n  </tr>\n  <tr>\n    <td>Mona</td>\n    <td>20</td>\n  </tr>\n</table>",run:true},
+{t:"thead, tbody, tfoot",pts:["<thead> صفوف العناوين · <tbody> صفوف الداتا · <tfoot> (اختياري) المجاميع.","مبيغيروش الشكل، بيغيروا البنية: الطباعة تكرر الـthead في كل صفحة، وCSS وJavaScript يستهدفوا جزء لوحده.","<th> بيعلّم خلية واحدة. <thead> بيعلّم جزء كامل من الجدول. الجدول الطويل محتاج الاتنين."],code:"<table border=\"1\">\n  <thead>\n    <tr><th>Student</th><th>HTML</th><th>CSS</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Ahmed</td><td>18</td><td>17</td></tr>\n    <tr><td>Mona</td><td>20</td><td>19</td></tr>\n  </tbody>\n</table>",run:true},
+{t:"colspan and rowspan",pts:["colspan=\"2\": الخلية تبقى بعرض عمودين، فالصف ده يحتاج خلية أقل.","rowspan=\"2\": الخلية تبقى بطول صفين، والصف اللي تحتها يسيب المكان ده.","الغلطة الكلاسيكية: تعمل rowspan وبرضه تكتب خلية للمكان ده في الصف اللي بعده، فيطلع عمود زيادة على اليمين.","القاعدة: كل صف لازم مجموعه نفس عدد الأعمدة. ارسم الجدول على ورقة الأول."],code:"<table border=\"1\">\n  <tr>\n    <th>Day</th><th>9:00</th><th>11:00</th><th>1:00</th>\n  </tr>\n  <tr>\n    <th>Sunday</th>\n    <td colspan=\"2\">Web Programming</td>\n    <td>Math</td>\n  </tr>\n  <tr>\n    <th>Monday</th>\n    <td>Physics</td>\n    <td rowspan=\"2\">Lab</td>\n    <td>English</td>\n  </tr>\n  <tr>\n    <th>Tuesday</th>\n    <td>Math</td>\n    <td>Free</td>\n  </tr>\n</table>",run:true,note:"العد: Header 4 · Sunday 1+2+1=4 · Monday 4 (الـLab بيبدأ ينزل) · Tuesday 3 + 1 مغطى من فوق = 4."},
+{t:"Forms: form, input, name",pts:["الفورم بتجمع الداتا، ولما تتعمل submit المتصفح يبعتها للسيرفر (POST اللي شفناه في الأسبوع الأول).","<form> الحاوية · <input> عنصر واحد، self-closing · type نوع العنصر · name الاسم اللي السيرفر هيستلمه.","input من غير name بيتسيب من غير ما حد يقولك: السيرفر بيستلم أزواج زي username=ahmed99.","name للسيرفر. id للصفحة (label وCSS وJavaScript). غالبًا بنكتبهم نفس القيمة."],code:"<form>\n  <input type=\"text\" name=\"username\" placeholder=\"Your username\">\n  <input type=\"password\" name=\"pass\">\n  <input type=\"email\" name=\"mail\" placeholder=\"you@mu.edu.eg\">\n</form>",run:true,note:"password بيخبي الحروف بس، مش encryption. التشفير محتاج HTTPS."},
+{t:"Labels",pts:["<label for=\"email\"> لازم يطابق id=\"email\" في الـinput. ده اللي بيربطهم (مش type ولا name).","فايدته: تضغط على النص فالـcursor يروح للـbox، target أكبر على الموبايل، وscreen reader يقول \"Email, edit text\".","placeholder = تلميح بس، بيختفي لما تكتب. label = الاسم الحقيقي."],code:"<label for=\"email\">Email</label>\n<input type=\"email\" id=\"email\" name=\"email\">",run:true,note:"جرب تضغط على كلمة Email في النتيجة: الـcursor هيروح للـbox."},
+{t:"Radio and checkbox",pts:["Radio: اختيار واحد بالظبط. نفس الـname = جروب واحد، واختيار واحد يلغي التاني. لو الأسماء مختلفة بيبقوا سؤالين منفصلين.","Checkbox: صفر أو أكتر. غالبًا بنفس الـname فالسيرفر بيستلم list: hobbies=reading&hobbies=sports. اللي مش متعلّم مش بيتبعت خالص.","value = اللي بيتبعت (المستخدم مش بيشوفه). checked = يبقى متعلّم من الأول.","Checkbox لوحده = yes/no زي \"Remember me\"."],code:"Gender:\n<input type=\"radio\" id=\"m\" name=\"gender\" value=\"male\">\n<label for=\"m\">Male</label>\n<input type=\"radio\" id=\"f\" name=\"gender\" value=\"female\">\n<label for=\"f\">Female</label>\n<br>\nHobbies:\n<input type=\"checkbox\" id=\"h1\" name=\"hobbies\" value=\"reading\">\n<label for=\"h1\">Reading</label>\n<input type=\"checkbox\" id=\"h2\" name=\"hobbies\" value=\"sports\">\n<label for=\"h2\">Sports</label>",run:true},
+{t:"select, textarea, submit",pts:["<select> + <option>: القايمة المنسدلة. value بيتبعت والنص بيظهر. selected يختار واحد من الأول. لحد 4-5 اختيارات استخدم radio، أكتر من كده select.","<textarea rows cols>: نص طويل. مش self-closing: محتاج </textarea>. أي مسافات بين التاجين بتظهر جوه الـbox.","Submit: <input type=\"submit\" value=\"Register\"> أو <button type=\"submit\">. type=\"reset\" بيمسح كله (استخدمه نادرًا)."],code:"<label for=\"c\">Country</label>\n<select id=\"c\" name=\"country\">\n  <option value=\"eg\">Egypt</option>\n  <option value=\"sa\">Saudi Arabia</option>\n  <option value=\"jo\">Jordan</option>\n</select>\n<br>\n<label for=\"msg\">Comments</label><br>\n<textarea id=\"msg\" name=\"msg\" rows=\"4\" cols=\"30\"></textarea>\n<br>\n<button type=\"submit\">Register</button>",run:true},
+{t:"action and method",pts:["<form action=\"/register\" method=\"post\">","action = فين تتبعت الداتا (عنوان برنامج السيرفر). لو اتشال بتتبعت لنفس الصفحة.","method = ازاي: GET (الداتا في الـURL زي ?name=ahmed، للبحث) أو POST (في جسم الـrequest، للـlogin والحاجات الخاصة).","POST بيخبي الداتا من شريط العنوان لكن مش بيشفرها: محتاج HTTPS.","النهارده لما تضغط submit الصفحة بتتحمل تاني والإجابات بتروح. ده طبيعي: مفيش سيرفر يستقبل لسه."]}
+],
+mistakes:[["صفوف مش متساوية","<tr><td>A</td><td>B</td></tr><tr><td>C</td></tr>","كل صف نفس عدد الأعمدة"],["خلية زيادة بعد rowspan","كتبت خلية في مكان متغطي","اتخطى المكان المتغطي من فوق"],["radios بأسماء مختلفة","name=\"g1\" / name=\"g2\"","نفس name=\"gender\""],["input من غير name","<input type=\"text\">","<input type=\"text\" name=\"city\">"],["for مش مطابق للـid","<label for=\"mail\"> + id=\"email\"","نفس الكتابة بالظبط"],["قفل input","<input type=\"text\"></input>","<input> self-closing"]],
+quiz:[
+{q:"Which tag creates a new row?",o:["<td>","<tr>","<th>"],a:1,w:"tr = Table Row."},
+{q:"A cell should stretch across three columns. Which attribute?",o:["rowspan=\"3\"","colspan=\"3\"","width=\"3\""],a:1,w:"colspan = عرض."},
+{q:"Why use <th> instead of <td> for headings?",o:["It is required","Bold text only","Screen readers use it to label the data"],a:2,w:"th بيقول إن الخلية بتسمي الباقي."},
+{q:"Three radio buttons should act as one group. What must they share?",o:["The same id","The same name","The same value"],a:1,w:"نفس الـname."},
+{q:"How is a <label> linked to its input?",o:["label's for = input's id","label's name = input's name","Put them next to each other"],a:0,w:"for مع id."},
+{q:"Which method should a login form use?",o:["get","post","send"],a:1,w:"POST عشان الداتا مش تظهر في الـURL."},
+{q:"Which pair creates a dropdown menu?",o:["<list> and <item>","<select> and <option>","<menu> and <li>"],a:1,w:"select + option."},
+{q:"Which tag needs a closing tag?",o:["<input>","<textarea>","<img>"],a:1,w:"textarea مش self-closing."},
+{q:"A row sits below a cell with rowspan=\"2\". What should it do?",o:["Leave out that position","Add an empty <td>","Use colspan instead"],a:0,w:"المكان متغطي، اتخطاه."}
+],
+lab:["schedule.html: أيام على الجنب ومواعيد فوق، thead للمواعيد وtbody للأيام","th لكل خلية heading، وborder=\"1\"، وcomment فوق باسم الملف","colspan واحد على الأقل (محاضرة ساعتين) وrowspan واحد على الأقل","register.html: name (text) + email + password + gender (radio بنفس name)","3 hobbies على الأقل (checkbox) + select بـ4 دول على الأقل + textarea","label لكل حقل مربوط بـfor/id + زرار submit"]},
+
+{id:4,title:"Introduction to CSS",ar:"مقدمة في الـCSS",color:"#c9748f",
+one:"CSS بتتحكم في الشكل. rule = selector + declarations. External stylesheet هو الأفضل. والتعادل بيتحسم بالـcascade وبعدها الـspecificity.",
+topics:[
+{t:"What is CSS?",pts:["HTML = المحتوى والمعنى. CSS (Cascading Style Sheets) = الشكل. متخلطش المحتوى بالتصميم.","شكل الـrule: selector { property: value; }. الـselector بيحدد العنصر، الـdeclaration block هو اللي بين { }، الـproperty الحاجة اللي هتغيرها، والـvalue القيمة الجديدة."],code:"h1 {\n  color: #333;\n  font-size: 32px;\n}"},
+{t:"3 ways to add CSS",pts:["Inline: style=\"...\" على عنصر واحد. سريع لتغيير واحد، بس بيخلط المحتوى بالشكل وصعب الصيانة.","Internal: جوه <style> في الـ<head>. صفحة واحدة، مش reusable.","External (الأفضل): ملف .css منفصل ومربوط بـ<link rel=\"stylesheet\" href=\"styles.css\"> في الـhead. فصل كامل، تعيد استخدامه، وتغيير واحد يحدّث الموقع كله."],code:"<!-- Inline -->\n<p style=\"color: red; font-size: 20px;\">Inline styles</p>\n\n<!-- Internal -->\n<style>\n  h1 { color: navy; }\n</style>\n<h1>Internal</h1>\n\n<!-- External: in <head> -->\n<!-- <link rel=\"stylesheet\" href=\"styles.css\"> -->",run:true},
+{t:"Selectors: element, class, ID",pts:["Element selector (p): بيستهدف كل العناصر من النوع ده. ممتاز للـbaseline لكن واسع.","Class selector (.highlight): بيبدأ بنقطة. reusable. هو الأساسي في CSS.","ID selector (#main-header): بيبدأ بـ#. فريد ومش reusable. specificity عالية، استخدمه بحذر.","Grouping: h1, h2, h3 { color: blue; } بالفاصلة. ده مبدأ DRY. وكل selector بيحتفظ بالـspecificity بتاعته.","Combining: section.shop-section article.card p يعني p جوه article.card جوه section.shop-section. بيتحكم في النطاق."],code:"<style>\n  p { color: #333; }\n  .highlight { background-color: yellow; }\n  #special-offer { color: crimson; font-weight: bold; }\n</style>\n<p>Just a regular paragraph.</p>\n<p class=\"highlight\">Class highlight</p>\n<p id=\"special-offer\">50% off!</p>",run:true},
+{t:"Common properties",pts:["Text وfont: color (لون النص) · font-family · font-size · text-align (محاذاة أفقية).","Box: background-color · margin (خارج العنصر) · padding (داخله) · width · height · border · border-radius · max-width.","وكمان من الأمثلة: line-height · object-fit · box-shadow · display · transition · transform · border-color · font-style · font-weight · text-decoration · border-bottom · padding-bottom · margin-top · margin-bottom."]},
+{t:"Pseudo-classes",pts:[":hover = ماوس فوق العنصر · :focus = اتعمل focus بالكيبورد أو input · :active = لحظة الضغط.",":link = لينك لسه متزارش · :visited = اتزار.","الترتيب مهم: LVHA = :link ثم :visited ثم :hover ثم :active. و:hover قبل :active."],code:"<style>\n  a:link { color: #2563eb; }\n  a:visited { color: #7c3aed; }\n  a:hover { color: #db2777; }\n  button.btn { padding: 10px 20px; background: #4b5563; color: white; border: 0; }\n  button.btn:hover { background-color: #374151; }\n  button.btn:active { transform: scale(0.98); }\n</style>\n<a href=\"#\">Hover me</a>\n<br><br>\n<button class=\"btn\">Click me</button>",run:true},
+{t:"The Cascade",pts:["الـcascade = الخوارزمية اللي المتصفح بيحسم بيها أنهي rule يتطبق.","الترتيب من الأضعف للأقوى: 1) Browser default 2) External & Internal 3) Inline 4) !important (بحذر شديد).","جوه نفس المستوى: اللي مكتوب أخيرًا بيكسب."]},
+{t:"Specificity",pts:["لو rules من نفس المصدر اتعارضت: الأكثر تحديدًا بيكسب. ID > Class (وattribute) > Element.","بيتحسب (A, B, C): A = عدد الـIDs · B = عدد الـclasses والـattributes · C = عدد الـelements.","p = (0,0,1) · .special = (0,1,0) · #unique = (1,0,0). فالنص أحمر.","section.shop-section article.card div.details p = (0,3,4). section.shop-section .card.featured p = (0,3,2).","الخلاصة: Inline > ID > Class > Element."],code:"<style>\n  p { color: blue; }          /* 0,0,1 */\n  .special { color: green; }  /* 0,1,0 */\n  #unique { color: red; }     /* 1,0,0 */\n</style>\n<p id=\"unique\" class=\"special\">What color am I?</p>",run:true,note:"الإجابة: أحمر."}
+],
+mistakes:[["inline على كل حاجة","style في كل tag","external stylesheet"],["ID للتنسيق العام","#box في كل مكان","class (reusable)"],["ترتيب pseudo-classes غلط","a:hover قبل a:link","LVHA"]],
+quiz:[
+{q:"What is the primary role of HTML?",o:["Style the page with colors and fonts","Provide structure and meaning to content","Handle user interactions and logic"],a:1,w:"HTML = هيكل ومعنى."},
+{q:"What is the primary role of CSS?",o:["Define the content structure","Manage data on a server","Control presentation and visual style"],a:2,w:"CSS = الشكل."},
+{q:"In the rule p { color: blue; }, what is color?",o:["A selector","A property","A value"],a:1,w:"color = property، blue = value، p = selector."},
+{q:"You need to style one paragraph red on one page, fastest way?",o:["External CSS","Internal CSS","Inline CSS"],a:2,w:"للتغيير الواحد السريع: inline."},
+{q:"Which selector styles only the \"50% off!\" text? (<p class=\"intro\">, <p id=\"special-offer\">, <p>)",o:["p","#special-offer",".intro"],a:1,w:"ID بيستهدف عنصر واحد فريد."},
+{q:"<p style=\"color: orange;\"> with p { color: blue; }. Which wins?",o:["Blue","Orange"],a:1,w:"Inline أقوى من الـstylesheet."},
+{q:"<p class=\"message\" id=\"alert\"> with .message {green} and #alert {red}. Which wins?",o:["Red","Green"],a:0,w:"ID > Class."},
+{q:"<p class=\"message\"> with p {blue} and .message {green}. Which wins?",o:["Blue","Green"],a:1,w:"Class > Element."},
+{q:"Which link pseudo-class order is correct?",o:[":hover, :link, :active, :visited",":link, :visited, :hover, :active"],a:1,w:"LVHA."}
+],
+lab:["Style صفحة الأسبوع الأول بـexternal stylesheet","استخدم classes وIDs لتغيير fonts وcolors وbackgrounds","جرب inline وinternal عشان تشوف الـcascade"]},
+
+{id:5,title:"Page Structure, Box Model & Basic Layout",ar:"هيكل الصفحة والـBox Model",color:"#4f9d69",
+one:"كل عنصر صندوق: content ثم padding ثم border ثم margin. و border-box بتخلي الـwidth هو العرض الحقيقي. و display بيحدد مين يشارك السطر.",
+topics:[
+{t:"Normal flow & page structure",pts:["Normal flow: العناصر بترتيب كتابتها في الـHTML. Block بتتكدس تحت بعض، Inline جنب بعض زي الكلمات.","الصفحة المعتادة: <header> (لوجو/اسم الموقع) · <nav> (روابط) · <main> (المحتوى: 1-3 أعمدة) · <footer> (copyright وتواصل).","كلهم display: block زي الـdiv لكن أسماءهم بتقول المحتوى إيه (للمتصفح والـscreen readers ومحركات البحث). قبل HTML5 كان \"div soup\"."],code:"<header><h1>My Shop</h1></header>\n<nav>\n  <a href=\"/\">Home</a>\n  <a href=\"/about\">About</a>\n</nav>\n<main>\n  <section>…</section>\n</main>\n<footer><p>&copy; 2026 My Shop</p></footer>",run:true},
+{t:"div vs section vs article",pts:["<div>: صندوق عام من غير معنى، للتجميع والـCSS بس. آخر اختيار، مش الأول.","<section>: مجموعة محتوى لها موضوع (فصل من الصفحة) وليها heading عادة. مش بتفهم لوحدها.","<article>: محتوى مكتمل بذاته (مقال، خبر، تعليق، كارت منتج). لو نقلته لموقع تاني يفضل مفهوم.","اسأل بالترتيب: يفهم لوحده؟ → article. موضوع له heading؟ → section. تجميع للـCSS بس؟ → div."],code:"<section>\n  <h2>Featured Products</h2>\n  <article>\n    <h3>Wireless Headphones</h3>\n    <p>Noise cancelling.</p>\n    <p>1,250 EGP</p>\n  </article>\n</section>",run:true},
+{t:"The box model",pts:["كل عنصر مستطيل (حتى الكلمة الواحدة). نصيحة: * { border: 1px solid red; } عشان تشوف الصناديق.","الطبقات من جوه لبره: content ثم padding ثم border ثم margin.","padding: جوه الـborder، بياخد لون الـbackground، ممنوع سالب، بيكبّر الصندوق. margin: بره الـborder، شفاف، ممكن سالب، والـvertical margins بتتدمج.","اختبار سريع: لوّن الـbackground. الـpadding هياخد اللون والـmargin لأ."],code:"<style>\n  .box { background: #bfe3d0; padding: 20px; border: 4px solid #2a6f4f; margin: 20px; }\n</style>\n<div class=\"box\">padding 20, border 4, margin 20</div>",run:true},
+{t:"padding, border, margin syntax",pts:["padding: 20px (الأربع) · padding: 10px 30px (فوق/تحت | يمين/شمال) · 4 قيم = اتجاه عقارب الساعة من فوق: top, right, bottom, left (\"clock trick\").","border: 2px solid navy = width + style + color. لو نسيت الـstyle مش هيترسم أي حاجة (مفيش default). border-radius بيدوّر الزوايا، 50% دايرة.","margin: 0 auto بتسنتر block أفقيًا (لازم يبقى له width). margin سالب مسموح.","Margin collapse: 20px تحت فقرة و30px فوق اللي بعدها = 30px مش 50px. الأكبر بيكسب."],code:"<style>\n  .a { padding: 10px 30px; border: 2px dashed navy; border-radius: 12px; background:#e8f4ff; width: 220px; margin: 0 auto; }\n  p.m1 { margin-bottom: 20px; background:#fde; }\n  p.m2 { margin-top: 30px; background:#def; }\n</style>\n<div class=\"a\">margin: 0 auto</div>\n<p class=\"m1\">bottom 20</p>\n<p class=\"m2\">top 30 → gap is 30</p>",run:true},
+{t:"width, height & units",pts:["width: 300px ثابت · 50% نصف الـparent (دايمًا من الـparent) · height: auto (الافتراضي، بيكبر مع المحتوى). height ثابت خطر: لو النص زاد بيطلع بره.","Units: px ثابت · % من الـparent · em من حجم خط العنصر نفسه · rem من خط الـhtml · vw/vh من الشاشة.","em بيتراكم (1.5em جوه 1.5em = 2.25). rem لا. استخدم rem للخط والـlayout، em للمسافات اللي تكبر مع نصها (زي padding زرار)."]},
+{t:"box-sizing: border-box",pts:["المشكلة: width: 300px + padding: 20px×2 + border 5px×2 = 350px على الشاشة. طلبت 300 وطلع 350.","content-box (الافتراضي): width = المحتوى بس، والباقي بيتضاف. border-box: width = الصندوق كله، والـpadding والـborder جواه.","الحل: * { box-sizing: border-box; } في أول كل stylesheet. ودي بتحل 4 من 6 أخطاء المبتدئين."],code:"<style>\n  div { width: 300px; padding: 20px; border: 5px solid navy; margin-bottom: 10px; background:#eef; }\n  .cb { box-sizing: content-box; }\n  .bb { box-sizing: border-box; }\n</style>\n<div class=\"cb\">content-box: 350px total</div>\n<div class=\"bb\">border-box: 300px total</div>",run:true},
+{t:"max-width",pts:["max-width: حد أقصى مش حجم. width: 100%; max-width: 960px; margin: 0 auto; = على الشاشة الكبيرة يقف عند 960 وفي النص، وعلى الموبايل يصغر من غير scrollbar أفقي.","min-width نفس الفكرة في الاتجاه التاني."],code:".container {\n  width: 100%;\n  max-width: 960px;\n  margin: 0 auto;\n}"},
+{t:"The display property",pts:["block: سطر جديد، العرض كامل، width/height شغالين، margins كلها شغالة (div, p, h1, ul, li, section).","inline: على نفس السطر، بعرض المحتوى، width/height ومارجن العمودي بيتتجاهلوا (span, a, strong, em, img).","inline-block: على نفس السطر وwidth/height والـmargins شغالين. مثالي للأزرار وعناصر الـnav والكروت في صف. فيه فجوة صغيرة بسبب المسافة في الـHTML.","display: none: العنصر يتشال تمامًا والمكان يتقفل. visibility: hidden: يختفي لكن مكانه فاضي."],code:"<style>\n  .b { display: inline-block; width: 100px; padding: 10px; background: #cde8d6; text-align:center; }\n  span.s { width: 200px; background:#fde; }\n  .hid { display: none; }\n  .inv { visibility: hidden; }\n</style>\n<span class=\"s\">span ignores width</span><br><br>\n<span class=\"b\">Home</span><span class=\"b\">About</span><span class=\"b\">Contact</span><br><br>\nA <span class=\"hid\">B</span> C (none)<br>\nA <span class=\"inv\">B</span> C (hidden)",run:true},
+{t:"Backgrounds & gradients",pts:["background-image: url(\"images/bg.jpg\"). المسار بنفس قواعد src. الصورة بتتكرر (tile) افتراضيًا.","background-size: cover (يملى الصندوق ويقص الزيادة، الأكتر استخدامًا) أو contain (الصورة كلها جوه). background-position: center. background-repeat: no-repeat | repeat-x | repeat-y. background-color كـfallback.","الخلفية ديكور فمفيهاش alt. للمحتوى استخدم <img>.","Gradients صور مصنوعة بالكود (من غير ملف): linear-gradient(to right, #0EA5E9, #1E3A8A) أو بزاوية 135deg، و radial-gradient(circle, …). الجرادينت بيتحسب background image مش color."],code:"<style>\n  .a { height:60px; background: linear-gradient(to right, #0EA5E9, #1E3A8A); }\n  .b { height:60px; background: linear-gradient(135deg, #F97316, #DC2626); }\n  .c { height:60px; background: radial-gradient(circle, #16A34A, #064E3B); }\n</style>\n<div class=\"a\"></div><div class=\"b\"></div><div class=\"c\"></div>",run:true},
+{t:"Product card (everything together)",pts:["* { box-sizing: border-box; } + display: inline-block + width ثابت + padding + margin + border + border-radius + background-color.","الصورة width: 100% عشان تتظبط في الكارت. الزرار display: block; width: 100%."],code:"<style>\n  * { box-sizing: border-box; }\n  .card { display: inline-block; width: 200px; padding: 16px; margin: 12px; border: 1px solid #CBD5E1; border-radius: 10px; background: #fff; vertical-align: top; }\n  .card .price { color: #16A34A; font-size: 22px; }\n  .card button { display: block; width: 100%; padding: 10px; }\n</style>\n<div class=\"card\"><h3>Headphones</h3><p class=\"price\">1,250 EGP</p><button>Add</button></div>\n<div class=\"card\"><h3>Keyboard</h3><p class=\"price\">800 EGP</p><button>Add</button></div>",run:true}
+],
+mistakes:[["الصناديق مش في صف واحد","width: 33% مع padding","box-sizing: border-box"],["width مش شغال على span","span { width: 200px; }","display: inline-block الأول"],["سنترة بـtext-align","text-align: center على الصندوق","margin: 0 auto (محتاج width)"],["الفجوة أصغر من المتوقع","20px + 30px margins = 30px","استخدم padding"],["الـborder مش ظاهر","border: 2px navy;","border: 2px solid navy;"],["الصورة بتتكرر","background-image بس","background-repeat: no-repeat"]],
+quiz:[
+{q:"A blog post that could be shared on its own belongs in which tag?",o:["<div>","<section>","<article>"],a:2,w:"محتوى مكتمل بذاته = article."},
+{q:"Which element has no meaning and exists only for grouping and styling?",o:["<div>","<section>","<nav>"],a:0,w:"div صندوق عام."},
+{q:"In normal flow, how are block elements arranged?",o:["Side by side","One below the other, in source order","By their z-index"],a:1,w:"تحت بعض بترتيب الـHTML."},
+{q:"Which layer takes the element's background color?",o:["margin","padding","neither"],a:1,w:"padding جزء من الصندوق."},
+{q:"padding: 10px 30px; what does the 30px apply to?",o:["Top and bottom","Left and right","All four sides"],a:1,w:"أول قيمة فوق/تحت، التانية يمين/شمال."},
+{q:"width: 200px; padding: 10px; border: 2px solid. How wide on screen by default?",o:["200px","224px","212px"],a:1,w:"200 + 20 + 4 = 224."},
+{q:"Which declaration makes width mean the whole visible box?",o:["box-sizing: border-box","box-sizing: content-box","width: auto"],a:0,w:"border-box."},
+{q:"width: 50% is half of what?",o:["The screen","The parent element","The content"],a:1,w:"النسبة من الـparent."},
+{q:"Which display value ignores width and height?",o:["block","inline","inline-block"],a:1,w:"inline بيتجاهلهم."},
+{q:"Three cards side by side, each 200px wide. Which value?",o:["block","inline","inline-block"],a:2,w:"inline-block: جنب بعض ومع width."},
+{q:"Which one leaves an empty gap where the element was?",o:["display: none","visibility: hidden","Both"],a:1,w:"hidden بيسيب مكانه."},
+{q:"Which property adds space between two separate boxes?",o:["padding","margin","border"],a:1,w:"margin بره الصندوق."},
+{q:"background-size: cover — what does it do?",o:["Fits the whole image inside","Fills the box, cropping the overflow","Tiles the image"],a:1,w:"cover يملى ويقص."},
+{q:"Which centers a 400px-wide block in its parent?",o:["text-align: center","margin: 0 auto","padding: auto"],a:1,w:"margin: 0 auto."}
+],
+lab:["boxes.html: 3 divs بخلفيات ظاهرة. Box1 padding بس، Box2 margin بس، Box3 الاتنين + border، وborder style مختلف لكل واحد + comment لكل ملاحظة","section واحد بـbackground image أو gradient","* { box-sizing: border-box; } في الأول","card.html: صورة + اسم + وصف + سعر + زرار، width ثابت وborder بزوايا دايرة","padding جوه الكارت وmargin بينهم وصورة width: 100% و2 كروت على الأقل بـinline-block","external stylesheet (من غير style attributes)، الكروت في <section> فيه <h2> وكل كارت <article>"]},
+
+{id:6,title:"Float, Positioning and CSS Tables",ar:"الـFloat والـPosition وجداول الـCSS",color:"#9b72cf",
+one:"float وposition بيطلّعوا العنصر من الـnormal flow. وكام سطر CSS بيحولوا الجدول الخام لجدول مقروء.",
+topics:[
+{t:"Overriding display: horizontal menu",pts:["لكل عنصر display افتراضي وتقدر تغيره. li { display: inline; } بيحول list رأسية لـmenu أفقي.","a { display: block; } كل لينك ياخد سطر. display بيغير طريقة العرض مش نوع العنصر: inline element بـdisplay: block برضه مينفعش يحتوي block elements."],code:"<style>\n  li { display: inline; margin-right: 12px; }\n</style>\n<ul>\n  <li><a href=\"#\">HTML</a></li>\n  <li><a href=\"#\">CSS</a></li>\n  <li><a href=\"#\">JavaScript</a></li>\n</ul>",run:true},
+{t:"float and clear",pts:["float: left | right | none (الافتراضي) | inherit. بيدفع العنصر لجنب والنص يلف حواليه (زي صور المجلات).","العنصر الـfloated بيتشال من الـnormal flow والمحتوى بعده بيطلع لفوق ويلف حواليه.","clear بيحدد مين ممكن يبقى جنب العنصر: left | right | both. clear: both = ابدأ تحت أي حاجة عايمة من أي ناحية. footer { clear: both; } بيحل مشكلة الـfooter اللي بيلف حوالين الصورة."],code:"<style>\n  img.pic { float: left; margin: 0 12px 8px 0; width:90px; height:90px; background:#c9b8f0; border-radius:8px; }\n  footer { clear: both; background:#eee; padding:6px; }\n</style>\n<div class=\"pic\" style=\"float:left;margin:0 12px 8px 0;width:90px;height:90px;background:#c9b8f0;border-radius:8px\"></div>\n<p>Text wraps around the floated box. Text wraps around the floated box. Text wraps around the floated box. Text wraps around the floated box. Text wraps around the floated box.</p>\n<footer>footer with clear: both</footer>",run:true},
+{t:"position: static and relative",pts:["position بيحدد نوع الـpositioning. top / bottom / left / right بتحرك العنصر، ومش بتشتغل غير بعد ما تحدد position. و z-index بيحدد الـstack order.","static: الافتراضي. بيتحط بالـnormal flow، وtop/left مالهمش تأثير.","relative: بيتحرك نسبةً لمكانه الأصلي. المكان الأصلي بيفضل محجوز ومحدش بيملاه."],code:"<style>\n  div { width:120px; padding:8px; margin-bottom:4px; background:#e6dcf7; }\n  .b { position: relative; left: 30px; top: 10px; background:#c9b8f0; }\n</style>\n<div>a</div>\n<div class=\"b\">b (moved 30px right, 10px down)</div>\n<div>c</div>",run:true},
+{t:"position: fixed and absolute",pts:["fixed: نسبةً للـviewport (الجزء المرئي من النافذة). بيفضل في مكانه حتى لو عملت scroll. (زرار back to top).","absolute: نسبةً لأقرب ancestor positioned (أي position غير static). لو مفيش، بيستخدم الـbody وبيتحرك مع الصفحة.","النمط المشهور: .card { position: relative; } .badge { position: absolute; top: 0; right: 0; } فالـbadge يلزق في ركن الكارت."],code:"<style>\n  .card { position: relative; width: 200px; padding: 30px 12px 12px; background: #f1ecfa; border-radius:10px; }\n  .badge { position: absolute; top: 0; right: 0; background: #dc2626; color: #fff; padding: 4px 10px; border-radius: 0 10px 0 10px; font-size: 13px; }\n</style>\n<div class=\"card\"><span class=\"badge\">SALE</span>Headphones</div>",run:true},
+{t:"position: sticky",pts:["بيتحرك حسب الـscroll: يتصرف relative لحد ما توصل للـoffset، وبعدها يلزق زي fixed.","لازم offset (top مثلًا) وإلا مش هيلزق أبدًا.","وبيبطل يلزق ويتحرك لما توصل لآخر الـparent بتاعه."],code:"nav {\n  position: sticky;\n  top: 0;   /* the offset where it sticks */\n}"},
+{t:"z-index",pts:["العناصر الـpositioned ممكن تتراكب. z-index بيحدد مين قدام ومين ورا. الرقم الأكبر دايمًا قدام، وممكن يبقى سالب (صورة بـz-index: -1 ورا النص).","لو عنصرين positioned اتراكبوا من غير z-index: اللي آخر في الـHTML فوق."],code:"<style>\n  .s { position:absolute; width:90px; height:70px; color:#fff; padding:6px; }\n  .s1 { background:#7c3aed; left:10px; top:10px; z-index:1; }\n  .s2 { background:#db2777; left:50px; top:30px; z-index:3; }\n  .s3 { background:#0d9488; left:90px; top:50px; z-index:2; }\n  .wrap { position:relative; height:140px; }\n</style>\n<div class=\"wrap\"><div class=\"s s1\">z 1</div><div class=\"s s2\">z 3 (front)</div><div class=\"s s3\">z 2</div></div>",run:true},
+{t:"CSS tables: borders, width, caption",pts:["من غير CSS: مفيش borders خالص.","table, th, td { border: 1px solid black; } بيدّي خطوط مزدوجة (الجدول وكل خلية ليهم border). border-collapse: collapse بتدمجهم في خط واحد. لو الـborder على الـtable بس: إطار برّه بس.","table { width: 100%; } الجدول يملى الحاوية · th { height: 50px; } header أطول.","<caption> عنوان الجدول، بيظهر فوق افتراضيًا. caption-side: bottom ينزله تحت."],code:"<style>\n  table { border-collapse: collapse; width: 100%; }\n  table, th, td { border: 1px solid black; }\n  th { height: 50px; }\n  caption { caption-side: bottom; }\n</style>\n<table>\n  <caption>Customers Savings</caption>\n  <tr><th>Firstname</th><th>Lastname</th><th>Savings</th></tr>\n  <tr><td>Tamer</td><td>Samy</td><td>$100</td></tr>\n  <tr><td>Nader</td><td>Shawky</td><td>$150</td></tr>\n</table>",run:true},
+{t:"Alignment in tables",pts:["text-align (أفقي): left | right | center. الافتراضي: th في النص، td شمال.","vertical-align (رأسي): top | middle | bottom. الافتراضي middle للاتنين."],code:"th { text-align: left; }\ntd { height: 50px; vertical-align: bottom; }"},
+{t:"Styling tables",pts:["padding: 15px جوه الخلايا · border-bottom: 1px solid #ddd على th, td = خط تحت كل صف بس.","tr:hover { background-color: #f5f5f5; } يضيء الصف تحت الماوس.","Zebra: tr:nth-child(even) { background-color: #f2f2f2; } (أو odd). صف الـheader بيتحسب صف رقم 1.","لون الـheader: th { background-color: #4CAF50; color: white; }","Responsive: لف الجدول في <div style=\"overflow-x: auto;\"> فيطلع scroll أفقي لما الشاشة تضيق (auto = بس لو احتاج)."],code:"<style>\n  table { border-collapse: collapse; width: 100%; }\n  th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }\n  th { background: #4CAF50; color: #fff; }\n  tr:nth-child(even) { background: #f2f2f2; }\n  tr:hover { background: #e6dcf7; }\n</style>\n<div style=\"overflow-x:auto\">\n<table>\n  <tr><th>Firstname</th><th>Lastname</th><th>Savings</th></tr>\n  <tr><td>Tamer</td><td>Samy</td><td>$100</td></tr>\n  <tr><td>Nader</td><td>Shawky</td><td>$150</td></tr>\n  <tr><td>Adel</td><td>Hamdy</td><td>$300</td></tr>\n  <tr><td>Mona</td><td>Adly</td><td>$220</td></tr>\n</table></div>",run:true,note:"حرّك الماوس على الصفوف."}
+],
+mistakes:[["top/left مش بيعملوا حاجة","position لسه static","حدد position الأول"],["عناصر الـmenu واقفة فوق بعض","li بـdisplay: block افتراضيًا","li { display: inline; }"],["absolute بيطير لركن الصفحة","مفيش positioned ancestor","parent { position: relative; }"],["الـfooter بيلف حوالين float","مفيش clear","footer { clear: both; }"],["borders مزدوجة","border على table وعلى الخلايا","border-collapse: collapse"],["جدول عريض بيبوّظ الصفحة","مفيش scroll container","div بـoverflow-x: auto"]],
+quiz:[
+{q:"Which rule turns a vertical list of links into a horizontal menu?",o:["ul { float: none; }","li { display: inline; }","a { display: block; }"],a:1,w:"li inline = جنب بعض."},
+{q:"An <a> gets display: block. What is still NOT allowed?",o:["Giving it a width","Putting block elements inside it","Putting it on its own line"],a:1,w:"display مبيغيرش نوع العنصر."},
+{q:"The footer wraps around a floated image. Which line fixes it?",o:["footer { clear: both; }","footer { float: left; }","img { display: none; }"],a:0,w:"clear: both."},
+{q:"Which element stays in the same place even when the page is scrolled?",o:["position: relative","position: fixed","position: static"],a:1,w:"fixed نسبةً للـviewport."},
+{q:"An element with position: absolute is positioned relative to…",o:["its normal position","the nearest positioned ancestor","always the viewport"],a:1,w:"أقرب ancestor مش static."},
+{q:"Two positioned elements overlap with no z-index. Which is on top?",o:["The first in the HTML","The last in the HTML","The bigger one"],a:1,w:"الأخير في الـHTML."},
+{q:"Table borders show as double lines. Which property merges them?",o:["border-collapse: collapse","border: none","caption-side"],a:0,w:"collapse."},
+{q:"What is the default horizontal alignment of <th> content?",o:["left","center","right"],a:1,w:"th في النص."},
+{q:"Where does a <caption> appear by default?",o:["Above the table","Below the table","In the first cell"],a:0,w:"فوق، وcaption-side: bottom ينزله."},
+{q:"Which property adds space between a cell's border and its content?",o:["padding","margins","border-spacing"],a:0,w:"padding."},
+{q:"Which selector colors every second row of a table?",o:["tr:hover","tr:nth-child(even)","th:first"],a:1,w:"zebra."},
+{q:"How do you make a wide table scroll sideways on a phone?",o:["table { width: 100%; }","a <div> with overflow-x: auto","td { padding: 0; }"],a:1,w:"div حوالين الجدول."}
+],
+lab:["layout.html: <ul> menu أفقي بـdisplay: inline","صورة float: left والنص يلف حواليها + footer بـclear: both","nav بـposition: sticky; top: 0","زرار \"back to top\" fixed في الركن","كارت relative فيه badge \"SALE\" absolute","table.html: caption + 5 صفوف على الأقل، border-collapse وpadding، header ملون، zebra وhover، ومغلف بـdiv overflow-x: auto، وexternal stylesheet"]},
+
+{id:7,title:"Flexbox Layout",ar:"الـFlexbox",color:"#e0745f",
+one:"flex على الـparent، justify على الـmain axis، align على الـcross axis، والأطفال ممكن يعملوا override.",
+topics:[
+{t:"What flexbox does",pts:["شغال على parent (flex container) وأطفاله المباشرين (flex items). بس الـdirect children، مش الـgrandchildren.","display: flex على الـparent: الأطفال في صف. من غيرها، كل خصائص flex التانية بتتتجاهل.","block: الأطفال تحت بعض، الـparent بعرض كامل · flex: صف والـparent لسه لآخر السطر · inline-flex: صف والـparent بعرض أطفاله بس."],code:"<style>\n  .parent { display: flex; gap: 8px; }\n  .parent div { background:#f6b8ac; padding:14px 20px; border-radius:8px; }\n</style>\n<div class=\"parent\"><div>1</div><div>2</div><div>3</div><div>4</div></div>",run:true},
+{t:"Main axis and cross axis",pts:["row (افتراضي): main = x (أفقي)، cross = y. column: main = y، cross = x. الاتجاه بيبدّل المحاور.","justify-content → main axis. align-items و align-content → cross axis.","عشان كده justify-content \"بيغيّر رأيه\" لما تقلب لـcolumn: هو لسه على الـmain axis، بس الـmain axis اتحرك."]},
+{t:"flex-direction and flex-wrap",pts:["flex-direction: row (يتبع اتجاه الصفحة: شمال ليمين في الإنجليزي، يمين لشمال في العربي) · row-reverse · column · column-reverse. الـreverse بيقلب الترتيب من غير ما تلمس الـHTML.","dir=\"rtl\" على الـhtml: الـrows بتبدأ من اليمين.","flex-wrap: nowrap (افتراضي: العناصر على سطر واحد وممكن تطلع بره) · wrap (الزيادة تنزل سطر جديد) · wrap-reverse (تطلع فوق).","flex-flow: row wrap; = flex-direction + flex-wrap في سطر واحد."],code:"<style>\n  .parent { display: flex; flex-flow: row wrap; gap: 8px; width: 260px; }\n  .parent div { background:#f6b8ac; padding:12px 18px; border-radius:8px; }\n</style>\n<div class=\"parent\"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div></div>",run:true},
+{t:"justify-content",pts:["على الـmain axis. القيم: flex-start · flex-end · center · space-between · space-around · space-evenly.","flex-start/flex-end بيتبعوا اتجاه الصفحة (في rtl البداية على اليمين). left/right بيتجاهلوا الاتجاه.","space-around: الفجوات اللي في النص ضعف اللي على الأطراف. عايزهم كلهم متساوي؟ space-evenly.","في column محتاج height على الـparent، وإلا مفيش مساحة فاضية."],code:"<style>\n  .parent { display: flex; justify-content: space-between; background:#fdeae6; padding:8px; }\n  .parent div { background:#f6b8ac; padding:12px 18px; border-radius:8px; }\n</style>\n<div class=\"parent\"><div>1</div><div>2</div><div>3</div><div>4</div></div>",run:true,note:"غيّر القيمة في الكود لو فتحت الملف في محرر: center / space-around / space-evenly."},
+{t:"align-items and align-content",pts:["align-items: على الـcross axis. القيم: stretch (افتراضي، العناصر بتتمدد لارتفاع الـparent) · flex-start · center · flex-end. في row بيحرك رأسيًا، في column أفقيًا.","align-content: بيحرك السطور كلها مع بعض، فمحتاج flex-wrap: wrap وسطرين أو أكتر. من غير كده مبيعملش حاجة.","align-items = جوه كل سطر. align-content = السطور كلها (قيم زي space-between وaround شغالة هنا)."]},
+{t:"Center anything + gap",pts:["السنترة المثالية: display: flex; justify-content: center; align-items: center; (والـparent لازم له height).","gap: 30px: مسافة بين العناصر بس، مش على الأطراف. بيستبدل الـmargins على الأطفال."],code:"<style>\n  .parent { display: flex; justify-content: center; align-items: center; height: 160px; gap: 20px; background:#fdeae6; }\n  .parent div { background:#f6b8ac; padding:14px 20px; border-radius:8px; }\n</style>\n<div class=\"parent\"><div>1</div><div>2</div><div>3</div></div>",run:true},
+{t:"align-self and order",pts:["align-self: على الطفل نفسه (مش الـparent). نفس قيم align-items. align-items = قاعدة للكل، align-self = الاستثناء.","order: الافتراضي 0 لكل عنصر. الأصغر الأول، الأكبر بعدين، السالب يتقدم لأول. نفس الرقم = ترتيب الـHTML.","order للشكل بس، مش للمعنى: screen readers وزرار Tab بيتبعوا ترتيب الـHTML."],code:"<style>\n  .parent { display: flex; align-items: flex-start; gap: 8px; height: 130px; background:#fdeae6; padding:8px; }\n  .parent div { background:#f6b8ac; padding:12px 18px; border-radius:8px; }\n  .i2 { align-self: center; }\n  .i4 { align-self: flex-end; order: -1; }\n</style>\n<div class=\"parent\"><div>1</div><div class=\"i2\">2</div><div>3</div><div class=\"i4\">4 (order -1)</div></div>",run:true},
+{t:"flex-grow, flex-shrink, flex-basis",pts:["flex-grow: توزيع المساحة الفاضية. الافتراضي 0 (مفيش). الزيادة بتتضاف لعرض كل عنصر. لو مفيش مساحة فاضية مفيش تأثير. مثال 100px فاضية: item3:1 و item4:1 = 50/50. 1:2 = 33/66. 1:3 = 25/75.","flex-shrink: مين يتنازل الأول لما المساحة تخلص. الافتراضي 1 (الكل يصغر). 0 = متصغرش. أكبر = يصغر أكتر. بيشتغل بس لما العناصر أعرض من الـparent.","flex-basis: الحجم الابتدائي على الـmain axis قبل grow/shrink. في row زي width، في column زي height.","flex: grow shrink basis. flex: 1 = كل العناصر نصيب متساوي. flex: 1 0 200px = grow 1, shrink 0, basis 200px."],code:"<style>\n  .parent { display: flex; gap: 8px; background:#fdeae6; padding:8px; }\n  .parent div { background:#f6b8ac; padding:12px; border-radius:8px; }\n  .a { flex: 1; } .b { flex: 2; } .c { flex: 0 0 80px; }\n</style>\n<div class=\"parent\"><div class=\"a\">flex: 1</div><div class=\"b\">flex: 2</div><div class=\"c\">80px</div></div>",run:true},
+{t:"Real example: online store",pts:["Navbar: justify-content: space-between + align-items: center (لوجو شمال، cart يمين).","Sidebar + products: .page { display: flex; gap: 24px; } .sidebar { flex: 0 0 200px; } .products-area { flex: 1; } = الـsidebar ثابت والباقي ياخد المتبقي.","Product list: display: flex; flex-wrap: wrap; gap: 16px; و .card { flex: 1 1 220px; }.","كل كارت column وجزء النص flex-grow: 1 عشان زراير \"Add to cart\" تتساوى في الارتفاع.","الكارت المميز order: -1 يظهر الأول. والـfooter justify-content: space-around."],code:"<style>\n  *{box-sizing:border-box}\n  .navbar{display:flex;justify-content:space-between;align-items:center;background:#fdeae6;padding:8px 12px}\n  .page{display:flex;gap:16px;margin-top:10px}\n  .sidebar{flex:0 0 100px;background:#fde3de;padding:8px}\n  .products{flex:1;display:flex;flex-wrap:wrap;gap:10px}\n  .card{flex:1 1 110px;display:flex;flex-direction:column;border:1px solid #e8b4aa;padding:8px;border-radius:8px}\n  .card .text{flex-grow:1}\n  .featured{order:-1;background:#fff3d6}\n  button{margin-top:6px}\n</style>\n<div class=\"navbar\"><b>ShopNow</b><span>Home Deals Contact</span><span>Cart (2)</span></div>\n<div class=\"page\"><div class=\"sidebar\">Filters</div>\n<div class=\"products\">\n<div class=\"card\"><div class=\"text\">Mouse<br>short text</div><button>Add to cart</button></div>\n<div class=\"card\"><div class=\"text\">Keyboard with a much longer description that wraps lines</div><button>Add to cart</button></div>\n<div class=\"card featured\"><div class=\"text\">NEW featured (order -1)</div><button>Add to cart</button></div>\n</div></div>",run:true,note:"شيل flex-grow من .text في الكود وشوف الزراير بتطلع بارتفاعات مختلفة."}
+],
+mistakes:[["مفيش property شغالة","display: flex ناقص أو على الطفل","display: flex على الـPARENT"],["justify-content بيحرك الاتجاه الغلط","flex-direction: column قلبت المحاور","استخدم align-items"],["السنترة الرأسية مش شغالة","الـparent من غير height","حط height على الـparent"],["align-content متتجاهل","مفيش flex-wrap أو سطر واحد","flex-wrap: wrap"],["العناصر بتطلع بره الـparent","flex-wrap: nowrap (الافتراضي)","flex-wrap: wrap"],["flex-grow مبيعملش حاجة","مفيش مساحة فاضية","وسّع المساحة أو استخدم flex-basis"]],
+quiz:[
+{q:"Which value makes the parent only as wide as its items?",o:["display: flex","display: inline-flex","display: block"],a:1,w:"inline-flex."},
+{q:"What is the default flex-direction?",o:["column","row","row-reverse"],a:1,w:"row."},
+{q:"Items spill out of the parent on a small screen. Which line fixes it?",o:["flex-wrap: wrap","flex-direction: row-reverse","display: block"],a:0,w:"wrap."},
+{q:"In a column, which property moves items up and down?",o:["justify-content","align-items","align-self"],a:0,w:"في column الـmain axis هو y، فjustify-content."},
+{q:"align-content does nothing. What is the most likely reason?",o:["The items are not wrapping onto 2+ lines","The parent has display: flex","The direction is row"],a:0,w:"محتاج flex-wrap وسطرين."},
+{q:"Which pair centers a child both ways in a row?",o:["align-items + align-content","justify-content + align-items","gap + order"],a:1,w:"justify-content (x) + align-items (y)."},
+{q:"Which property lets one child ignore the parent's align-items?",o:["order","align-self","flex-basis"],a:1,w:"align-self."},
+{q:"All items have order: 0. You give item 3 order: -1. Where does it go?",o:["First","Last","It stays third"],a:0,w:"السالب يتقدم لأول."},
+{q:"There is no empty space in the parent. What does flex-grow: 1 do?",o:["Doubles the item","Nothing","Shrinks the others"],a:1,w:"مفيش مساحة فاضية = مفيش تأثير."}
+],
+lab:["nav.html: nav فيه لوجو و4 لينكات على الأقل، display: flex","لوجو من ناحية واللينكات من الناحية التانية (space-between) وكله في النص رأسيًا (align-items: center)","اللينكات بـgap مش margins","cards.html: 6 كروت على الأقل في flex container واحد بـflex-wrap: wrap وgap متساوي","كارت \"featured\" واحد بـorder في الأول","screenshot لآخر level وصلته في لعبة nouvil.net/flex-box-game + external stylesheet"]}
+];
+
+</script>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const K="webstudy_v1";
+let S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+S.topics=S.topics||{};S.quiz=S.quiz||{};S.lab=S.lab||{};S.mix=S.mix||{};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+// inline `code` : wrap tag-like and css-like fragments
+function fmt(s){
+  let h=esc(s);
+  h=h.replace(/(&lt;\/?[a-zA-Z!][^&]*?&gt;)/g,'<code>$1</code>');
+  return h;
+}
+const total=LECTURES.reduce((n,l)=>n+l.topics.length,0);
+function progress(){
+  let d=Object.values(S.topics).filter(Boolean).length;
+  let qs=LECTURES.filter(l=>S.quiz[l.id]&&S.quiz[l.id].done===l.quiz.length).length;
+  const p=Math.round(100*(d+qs)/(total+LECTURES.length));
+  $("#pfill").style.width=p+"%";$("#ptxt").textContent=p+"%";
+  LECTURES.forEach(l=>{const t=l.topics.filter((_,i)=>S.topics[l.id+"-"+i]).length;const b=$("#tab"+l.id);if(b){$(".ck",b).textContent=t===l.topics.length?"✅":""}});
+}
+let cur="home";
+function tabs(){
+  const n=$("#tabs");n.innerHTML="";
+  const mk=(id,label,color)=>{const b=document.createElement("button");b.id="tab"+id;b.innerHTML=label+'<span class="ck"></span>';b.onclick=()=>show(id);b.dataset.c=color||"#2a9d8f";n.appendChild(b)};
+  mk("home","🏠 Home");
+  LECTURES.forEach(l=>mk(l.id,"L"+l.id+" · "+l.title.split(/[,&:]/)[0].slice(0,22),l.color));
+  mk("mix","🎯 Mixed quiz","#264653");
+}
+function show(id){
+  cur=id;
+  [...document.querySelectorAll("nav.tabs button")].forEach(b=>{const on=b.id==="tab"+id;b.classList.toggle("on",on);b.style.background=on?b.dataset.c:"";b.style.borderColor=on?b.dataset.c:""});
+  const m=$("#main");m.innerHTML="";
+  if(id==="home")home(m);else if(id==="mix")mix(m);else lecture(m,LECTURES.find(l=>l.id===id));
+  progress();window.scrollTo({top:0});
+  const hb=$("#tab"+id);if(hb)hb.scrollIntoView({inline:"center",block:"nearest"});
+}
+function home(m){
+  m.innerHTML='<div class="hero" style="background:linear-gradient(135deg,#2a9d8f,#264653)"><small>START HERE</small><h2>7 محاضرات، رحلة واحدة</h2><div class="ar">من \"الويب بيشتغل إزاي\" لحد Flexbox. كل محاضرة: شرح مختصر، كود تشغله بنفسك، أخطاء شائعة، كويز، وقايمة اللاب.</div><div class="one">الطريقة المقترحة: افتح محاضرة، اقرا كل موضوع، اضغط ▶ Run عشان تشوف النتيجة، علّم "فهمتها"، وبعدين حل الكويز.</div></div><div class="cards" id="cs"></div>';
+  const c=$("#cs",m);
+  LECTURES.forEach(l=>{const d=document.createElement("div");d.className="mc";d.style.background=l.color;d.innerHTML='<b>L'+l.id+' · '+esc(l.title)+'</b><span>'+esc(l.one)+'</span>';d.onclick=()=>show(l.id);c.appendChild(d)});
+  const r=document.createElement("section");r.className="sec";r.style.setProperty("--c","#264653");
+  r.innerHTML='<h3>الصورة الكاملة في سطر</h3><div class="body" style="background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 18px"><ul><li><b>L1</b>: الويب = request/response، وHTML = هيكل (tags + attributes).</li><li><b>L2</b>: links وimages وlists (href / src / alt / ul / ol).</li><li><b>L3</b>: tables وforms (name هو اللي بيوصل الداتا).</li><li><b>L4</b>: CSS: selectors وcascade وspecificity.</li><li><b>L5</b>: box model وbox-sizing وdisplay.</li><li><b>L6</b>: float وposition وجداول CSS.</li><li><b>L7</b>: Flexbox.</li></ul></div>';
+  m.appendChild(r);
+}
+function runBtns(code,demoHTML,wrap){
+  const row=document.createElement("div");row.className="runrow";
+  const run=document.createElement("button");run.textContent="▶ Run";
+  const cp=document.createElement("button");cp.textContent="📋 Copy";cp.className="alt";
+  let fr=null;
+  run.onclick=()=>{
+    if(fr){fr.remove();fr=null;run.textContent="▶ Run";return}
+    fr=document.createElement("iframe");fr.className="demo";fr.setAttribute("sandbox","");
+    fr.srcdoc='<!DOCTYPE html><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;font-size:15px;margin:10px;color:#222}</style>'+demoHTML;
+    row.after(fr);run.textContent="✖ Hide";
+  };
+  cp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(code).then(()=>{cp.textContent="✔ Copied";setTimeout(()=>cp.textContent="📋 Copy",1200)})};
+  row.append(run,cp);wrap.appendChild(row);
+}
+function lecture(m,l){
+  m.style.setProperty("--c",l.color);
+  const hero=document.createElement("div");hero.className="hero";hero.style.background="linear-gradient(135deg,"+l.color+",#264653)";
+  hero.innerHTML='<small>LECTURE '+l.id+' OF 7</small><h2>'+esc(l.title)+'</h2><div class="ar">'+esc(l.ar)+'</div><div class="one">💡 '+esc(l.one)+'</div>';
+  m.appendChild(hero);
+  const tb=document.createElement("div");tb.className="toolbar";
+  tb.innerHTML='<button id="oa">فتح الكل</button><button id="ca">قفل الكل</button><button id="ma">علّم الكل "فهمته"</button>';
+  m.appendChild(tb);
+  const sec=document.createElement("section");sec.className="sec";sec.innerHTML='<h3>1 · الشرح</h3>';m.appendChild(sec);
+  l.topics.forEach((t,i)=>{
+    const key=l.id+"-"+i;
+    const d=document.createElement("details");d.className="topic"+(S.topics[key]?" done":"");
+    d.innerHTML='<summary><span class="num">'+(i+1)+'</span><span>'+esc(t.t)+'</span><span class="done-mark">✓ فهمتها</span></summary>';
+    const b=document.createElement("div");b.className="body";
+    b.innerHTML='<ul>'+t.pts.map(p=>'<li>'+fmt(p)+'</li>').join('')+'</ul>';
+    if(t.code){const pre=document.createElement("pre");pre.textContent=t.code;b.appendChild(pre);if(t.run)runBtns(t.code,t.code,b)}
+    if(t.note){const n=document.createElement("div");n.className="note";n.innerHTML='💡 '+fmt(t.note);b.appendChild(n)}
+    const mk=document.createElement("label");mk.className="mk";
+    mk.innerHTML='<input type="checkbox"'+(S.topics[key]?" checked":"")+'> فهمت الموضوع ده';
+    mk.querySelector("input").onchange=e=>{S.topics[key]=e.target.checked;d.classList.toggle("done",e.target.checked);save();progress()};
+    b.appendChild(mk);d.appendChild(b);sec.appendChild(d);
+  });
+  $("#oa").onclick=()=>m.querySelectorAll("details").forEach(x=>x.open=true);
+  $("#ca").onclick=()=>m.querySelectorAll("details").forEach(x=>x.open=false);
+  $("#ma").onclick=()=>{l.topics.forEach((_,i)=>S.topics[l.id+"-"+i]=true);save();show(l.id)};
+  // mistakes
+  const ms=document.createElement("section");ms.className="sec";
+  ms.innerHTML='<h3>2 · أخطاء شائعة (Red Flags)</h3><table class="mt"><tr><th>المشكلة</th><th>الغلط</th><th>الصح</th></tr>'+l.mistakes.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</table>';
+  m.appendChild(ms);
+  // quiz
+  const qs=document.createElement("section");qs.className="sec";qs.innerHTML='<h3>3 · كويز ('+l.quiz.length+' أسئلة)</h3>';
+  const sc=document.createElement("div");sc.className="score";qs.appendChild(sc);
+  const st=S.quiz[l.id]=S.quiz[l.id]||{done:0,right:0,ans:{}};
+  const upd=()=>{sc.innerHTML='<span>النتيجة: '+st.right+' / '+l.quiz.length+' (جاوبت '+st.done+')</span><button class="mini" id="rq">إعادة الكويز</button>';$("#rq",sc).onclick=()=>{S.quiz[l.id]={done:0,right:0,ans:{}};save();show(l.id)};progress()};
+  l.quiz.forEach((q,qi)=>qs.appendChild(qBlock(q,"L"+l.id+"q"+qi,st,upd)));
+  upd();m.appendChild(qs);
+  // lab
+  const lb=document.createElement("section");lb.className="sec lab";lb.innerHTML='<h3>4 · اللاب: عايزين يتسلّم إيه</h3>';
+  l.lab.forEach((x,i)=>{const k=l.id+"-"+i;const lab=document.createElement("label");lab.innerHTML='<input type="checkbox"'+(S.lab[k]?" checked":"")+'><span>'+fmt(x)+'</span>';lab.querySelector("input").onchange=e=>{S.lab[k]=e.target.checked;save()};lb.appendChild(lab)});
+  m.appendChild(lb);
+  const nx=document.createElement("div");nx.style.cssText="display:flex;justify-content:space-between;margin-top:26px";
+  const prev=LECTURES.find(x=>x.id===l.id-1),next=LECTURES.find(x=>x.id===l.id+1);
+  nx.innerHTML='<button class="mini" style="--c:'+l.color+'" id="pv">'+(prev?'← L'+prev.id:'')+'</button><button class="mini" style="--c:'+l.color+'" id="nx">'+(next?'L'+next.id+' →':'🎯 Mixed quiz')+'</button>';
+  m.appendChild(nx);
+  $("#pv").onclick=()=>show(prev?prev.id:"home");$("#nx").onclick=()=>show(next?next.id:"mix");
+}
+function qBlock(q,id,st,upd,mixMode){
+  const d=document.createElement("div");d.className="q";
+  const t=document.createElement("div");t.className="qt";t.textContent=q.q;d.appendChild(t);
+  const o=document.createElement("div");o.className="opts";
+  const w=document.createElement("div");w.className="why";w.innerHTML=(mixMode?'<b>L'+q.l+'</b> · ':'')+fmt(q.w);
+  const prior=st.ans[id];
+  q.o.forEach((x,i)=>{
+    const b=document.createElement("button");b.className="opt";b.textContent=String.fromCharCode(65+i)+") "+x;
+    b.onclick=()=>{
+      if(d.classList.contains("answered"))return;
+      d.classList.add("answered");
+      o.querySelectorAll("button").forEach((bb,j)=>{bb.disabled=true;if(j===q.a)bb.classList.add("ok")});
+      if(i!==q.a)b.classList.add("no");
+      st.ans[id]=i+1;st.done++;if(i===q.a)st.right++;save();upd();
+    };
+    o.appendChild(b);
+  });
+  d.appendChild(o);d.appendChild(w);
+  if(prior){d.classList.add("answered");[...o.children].forEach((bb,j)=>{bb.disabled=true;if(j===q.a)bb.classList.add("ok");if(j===prior-1&&j!==q.a)bb.classList.add("no")})}
+  return d;
+}
+function mix(m){
+  m.style.setProperty("--c","#264653");
+  const all=[];LECTURES.forEach(l=>l.quiz.forEach(q=>all.push(Object.assign({l:l.id},q))));
+  const pick=[...all].sort(()=>Math.random()-.5).slice(0,12);
+  m.innerHTML='<div class="hero" style="background:linear-gradient(135deg,#264653,#2a9d8f)"><small>REVIEW</small><h2>كويز مختلط: 12 سؤال عشوائي من كل المحاضرات</h2><div class="ar">اختبر نفسك على الكل. كل ما تفتح التاب ده بيتغير الأسئلة.</div></div>';
+  const st={done:0,right:0,ans:{}};
+  const sc=document.createElement("div");sc.className="score";m.appendChild(sc);
+  const upd=()=>{sc.innerHTML='<span>النتيجة: '+st.right+' / '+pick.length+'</span><button class="mini" id="rm">أسئلة جديدة</button>';$("#rm",sc).onclick=()=>show("mix")};
+  pick.forEach((q,i)=>m.appendChild(qBlock(q,"m"+i,st,upd,true)));
+  upd();
+}
+$("#dk").onclick=()=>{document.body.classList.toggle("dark");S.dark=document.body.classList.contains("dark");save();$("#dk").textContent=S.dark?"☀️ Light":"🌙 Dark"};
+$("#rs").onclick=()=>{if(confirm("تمسح كل التقدم؟")){localStorage.removeItem(K);S={topics:{},quiz:{},lab:{},mix:{}};show(cur)}};
+if(S.dark){document.body.classList.add("dark");$("#dk").textContent="☀️ Light"}
+tabs();show("home");
+</script>
+</body>
+</html>

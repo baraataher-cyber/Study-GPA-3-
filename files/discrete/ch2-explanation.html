@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Discrete Chapter 2 | Study &amp; Practice</title><style>
+:root{--bg:#0f1522;--card:#161e2e;--ink:#f2f5fa;--ink2:#a4b0c3;--line:#2a3548;--teal:#6fd3bc;--red:#ff7a85;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI',Tahoma,Arial,sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:24px 18px 64px}
+h1{font-size:26px;margin:8px 0}h2{font-size:22px;margin:36px 0 4px;border-bottom:1px solid var(--line);padding-bottom:8px}
+h3{font-size:17px;margin:22px 0 6px;color:var(--teal)}.gh{margin-top:30px;color:var(--ink)}
+p{margin:8px 0;color:var(--ink)}.intro{color:var(--ink2)}
+.fx{direction:ltr;text-align:left;background:rgba(111,211,188,.08);border:1px solid rgba(111,211,188,.35);border-radius:12px;padding:10px 14px;margin:8px 0;font-family:'Cambria Math',Georgia,serif;overflow-x:auto}
+.ovl{text-decoration:overline;text-decoration-skip-ink:none}
+bdi[dir="ltr"]{unicode-bidi:isolate;margin-inline:.18em}
+.laws{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0}
+.lawrow{display:flex;justify-content:space-between;gap:14px;padding:8px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.lawrow:first-child{border-top:none}.lawname{color:var(--ink2);font-size:13px}
+.hownot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.how,.not{border-radius:12px;padding:10px 14px;font-size:14px}
+.how{background:rgba(111,211,188,.1);border:1px solid rgba(111,211,188,.4)}
+.not{background:rgba(255,122,133,.08);border:1px solid rgba(255,122,133,.4)}
+.how b{color:var(--teal)}.not b{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.q{display:flex;gap:10px;align-items:flex-start}.qn{background:rgba(111,211,188,.15);color:var(--teal);border-radius:8px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+details{margin-top:10px}summary{cursor:pointer;color:var(--teal);font-weight:600;padding:6px 0}
+ol{margin:8px 0;padding-inline-start:22px}li{margin:4px 0}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{text-align:start;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;cursor:pointer;min-height:44px;line-height:1.5}
+.opt:hover{border-color:var(--teal)}
+.opt.ok{border-color:var(--teal);background:rgba(111,211,188,.12)}
+.opt.no{border-color:var(--red);background:rgba(255,122,133,.1)}
+.why{margin-top:10px;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.7;border:1px solid var(--line);background:rgba(111,211,188,.06)}
+.why .verdict{margin-inline-end:4px}
+.score{border:1px solid rgba(111,211,188,.4);color:var(--teal);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;white-space:nowrap;margin-inline-start:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 16px;font-size:14px;cursor:pointer}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+nav a{color:var(--teal);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:13px}
+body[dir="rtl"] .l-en,body[dir="ltr"] .l-ar{display:none}
+.meta{color:var(--ink2);font-size:13px;margin-top:6px}
+html{scroll-behavior:smooth}body{direction:ltr;font-size:16px;line-height:1.7}.wrap{max-width:820px;padding:22px 18px 72px}h1{font:400 32px Georgia,serif;line-height:1.15}h2{font-size:26px;padding-top:22px;margin-top:40px}h3{font-size:19px;line-height:1.4}.top{align-items:flex-start}.top>div{display:flex;gap:6px;flex-wrap:wrap}.concept{padding:6px 0 22px;margin:18px 0 24px;border-bottom:1px solid var(--line)}p{margin:12px 0}.ar-note{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;background:#1b2839;border-right:3px solid var(--teal);padding:12px 14px;margin:14px 0;color:#d6e0ed;font:16px/1.95 Tahoma,Arial,sans-serif}.ar-note:before{content:'شرح مبسّط';display:block;color:var(--teal);font-size:12px;font-weight:600;margin-bottom:4px}body[data-mode=en] .ar-note{display:none}.hownot{grid-template-columns:1fr;gap:12px}.how,.not{font-size:15px;padding:14px 16px}.card{padding:20px 16px;margin:18px 0}.q{gap:12px;line-height:1.65}.q>div{min-width:0;flex:1}.qn{flex-shrink:0;font-size:13px;min-width:28px;height:28px}.fx{font:17px/2 Georgia,serif;white-space:normal;overflow-wrap:anywhere;padding:16px;margin:16px 0}.opts{gap:10px}.opt{text-align:left;direction:ltr;min-height:50px;font-size:16px}.why{font-size:16px;padding:14px}.why[hidden]{display:none}.verdict{display:block;font-weight:600}.lawrow{display:block;padding:16px}.lawname{display:block;font-weight:600;margin-bottom:10px}.lawrow>span:last-child{display:block;font-family:Georgia,serif;line-height:2;overflow-wrap:anywhere}.ovl{display:inline-block;text-decoration:overline;text-decoration-thickness:1.4px;text-decoration-skip-ink:none;white-space:nowrap}details>ol{padding-left:23px}details li{padding:10px 0;border-bottom:1px solid #2a3548}summary{min-height:44px;padding:12px 0}.sigma{display:inline-grid;grid-template-rows:auto auto auto;vertical-align:middle;text-align:center;line-height:1.1;margin:7px 6px 8px 2px;min-width:34px;direction:ltr;font-family:Georgia,serif}.sigma .upper,.sigma .lower{font-size:12px;white-space:nowrap}.sigma .symbol{font-size:33px;line-height:1.15}.prompt-label{display:block;font-weight:600;margin-bottom:8px}.given{font-size:14px;padding:10px;background:#101827;margin-top:12px;border-radius:6px}sup{font-size:.72em;line-height:0;vertical-align:super}sub{font-size:.75em}.back{display:inline-block;color:var(--teal);padding:14px 0;margin-top:16px;font-size:14px}nav{padding:10px 0;gap:8px}nav a{font-size:14px;min-height:44px;display:flex;align-items:center}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}button.active{background:var(--teal);color:#0f1522;font-weight:600}button{min-height:44px}.score{display:inline-block;margin-top:8px}.gh{margin-top:38px;font-size:21px}.meta{font-size:13px;line-height:1.8}@media(min-width:640px){.wrap{padding:36px 32px 80px}.hownot{grid-template-columns:1fr 1fr}.card{padding:24px}}
+.matrix{display:inline-grid;gap:3px 12px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:5px 9px;vertical-align:middle;font-family:Georgia,serif;line-height:1.5;margin:5px}.matrix span{text-align:center}.table-wrap{max-width:100%;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:12px;text-align:center}td,th{border:1px solid var(--line);padding:7px 3px}th{color:var(--teal)}.sum-card .q>div{font:20px/1.8 Georgia,serif}.sum-card .prompt-label{font:600 15px/1.5 Arial,sans-serif}.sum-card .sigma{margin:12px 10px 12px 0}.sum-card .sigma .symbol{font-size:40px}.sum-card .sigma .upper,.sum-card .sigma .lower{font-size:14px}html{scroll-behavior:auto}.q{overflow-wrap:anywhere}.fx{overflow-wrap:normal;word-break:normal}.sigma+span{display:inline-block}.sum-card .q{overflow-wrap:normal}.fx{line-height:2}.fx .ovl{line-height:1.5}.lawrow .ovl{line-height:1.4}</style></head>
+<body data-mode="bilingual" dir="ltr"><div class="wrap" id="top">
+<div class="top"><h1>Discrete structures</h1><div><button id="mode-ar" onclick="setLang('ar')">English + عربي</button> <button id="mode-en" onclick="setLang('en')">English only</button></div></div>
+<p class="meta">Chapter 2 · Sets, functions, sequences, summations &amp; matrices · Offline study edition</p>
+<nav><a href="#sets">Sets</a><a href="#functions">Functions</a><a href="#sequences">Sequences &amp; Sums</a><a href="#matrices">Matrices</a><a href="#quiz">Chapter quiz</a></nav>
+<section id="sets"><h2>Sets</h2><p class="intro">Understand the notation, then use the laws and worked proofs.</p>
+<div class="concept" id="sets-concept-1"><h3>01 · What is a set, and how do we write one?</h3>
+<p>A set is a collection of distinct objects, with no order. Repetition does not count: {a, a, b} is the same as {a, b}.</p>
+<p>Two ways to write one: roster lists the elements, like {1, 2, 3}, or set builder writes the rule, like {x | x is a positive integer less than 12}.</p>
+<p>x ∈ A means x is an element of A, and x ∉ A means it is not.</p><div class="ar-note" dir="rtl" lang="ar">المجموعة عناصر مختلفة، والترتيب والتكرار مش بيغيروها. في طريقة بنعدّ العناصر، وطريقة بنكتب فيها شرط العضوية. حل الشرط الأول وبعدين اكتب العناصر.</div>
+<div class="fx" dir="ltr">{x | x is a real number such that x<sup>2</sup> = 1} = {−1, 1}</div>
+<div class="hownot"><div class="how">How<br/>To turn set builder into a roster, solve the condition first, then list every solution inside { }.</div>
+<div class="not">How not<br/>Do not skip the conditions: in {x | x is an integer and x<sup>2</sup> = 2} no integer works, so the result is ∅, not {∅}.</div>
+</div>
+</div>
+<div class="concept" id="sets-concept-2"><h3>02 · Important sets to memorize</h3>
+<p>N is the natural numbers {0, 1, 2, ...}, Z the integers, Z+ the positive integers, Q the rationals, R the reals. One bold letter in a problem defines your whole workspace.</p>
+<p>∅ is the empty set, it has no elements and |∅| = 0. But {∅} is a set holding one element, which is ∅ itself. The two are completely different.</p><div class="ar-note" dir="rtl" lang="ar">حدد نوع الأعداد قبل الحل. المجموعة الفاضية مفيهاش عناصر، لكن المجموعة اللي جواها المجموعة الفاضية فيها عنصر واحد. الأقواس هنا بتغيّر المعنى.</div>
+<div class="hownot"><div class="how">How<br/>Always separate the element from the set around it: ∅ is one thing, {∅} is another, and |{∅}| = 1.</div>
+</div>
+</div>
+<div class="concept" id="sets-concept-3"><h3>03 · Subsets and equality</h3>
+<p>A ⊆ B means every element of A is in B. Note that every set is a subset of itself, and ∅ is a subset of every set.</p>
+<p>A ⊂ B (proper subset) means A ⊆ B and also A ≠ B, so some element of B is not in A.</p>
+<p>A = B exactly when A ⊆ B and B ⊆ A together. This is the official way to prove two sets are equal.</p><div class="ar-note" dir="rtl" lang="ar">الاحتواء معناه إن كل عناصر المجموعة الأولى موجودة في التانية. الاحتواء الحقيقي كمان بيشترط إن المجموعتين مش متساويتين. التساوي نثبته باحتواء في الاتجاهين.</div>
+<div class="hownot"><div class="how">How<br/>To prove A ⊆ B: take a general element x ∈ A and show it must satisfy x ∈ B.</div>
+<div class="not">How not<br/>∈ goes between an element and a set, ⊆ between two sets. Writing {x} ∈ {x} is wrong because {x} is not an element of itself.</div>
+</div>
+</div>
+<div class="concept" id="sets-concept-4"><h3>04 · Cardinality and the power set</h3>
+<p>|S| is the number of distinct elements in S. In {a, {a}, {a, {a}}} there are 3 distinct elements, so the cardinality is 3.</p>
+<p>𝒫(A) is the set of all subsets of A. If |A| = n then |𝒫(A)| = 2<sup>n</sup>.</p><div class="ar-note" dir="rtl" lang="ar">العدد الكلي بيحسب العناصر المختلفة بس. مجموعة القوى عناصرها هي كل المجموعات الجزئية، بما فيها المجموعة الفاضية والمجموعة الأصلية. فرّق بين العنصر والمجموعة الجزئية.</div>
+<div class="fx" dir="ltr">A = {1, 2, 3}  →  𝒫(A) = {∅, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}},  |𝒫(A)| = 2<sup>3</sup> = 8</div>
+<div class="hownot"><div class="how">How<br/>The elements of 𝒫(A) are subsets, so B ⊆ A is the same as B ∈ 𝒫(A). This is the most repeated idea in the doctor's quiz.</div>
+<div class="not">How not<br/>Do not write B ⊆ 𝒫(A) when B holds numbers: the elements of 𝒫(A) are sets, not numbers, so {1,2} is not a subset of it.</div>
+</div>
+</div>
+<div class="concept" id="sets-intervals"><h3>05 · Intervals, finite and infinite sets</h3><p>A finite set has exactly n distinct elements for some nonnegative integer n. A set that is not finite is infinite. Intervals below are subsets of R.</p><div class="fx">[a, b] = {x ∈ R | a ≤ x ≤ b}</div><div class="fx">[a, b) = {x ∈ R | a ≤ x &lt; b}</div><div class="fx">(a, b] = {x ∈ R | a &lt; x ≤ b}</div><div class="fx">(a, b) = {x ∈ R | a &lt; x &lt; b}</div><p>Example: [1, 3) contains 1 and 2.5, but not 3. The set of positive integers is infinite.</p><div class="ar-note" dir="rtl" lang="ar">القوس المربع بيضم الطرف، والقوس العادي بيستبعده. الفترات هنا في الأعداد الحقيقية. المجموعة المنتهية عدد عناصرها عدد صحيح غير سالب، وغير المنتهية مش ليها عدد عناصر منتهٍ.</div></div><div class="concept" id="sets-cartesian"><h3>06 · Ordered tuples and Cartesian products</h3><p>An ordered n-tuple (a₁, …, aₙ) has n entries in a fixed order. Two ordered pairs are equal exactly when their corresponding entries are equal.</p><div class="fx">(a, b) = (c, d) ⇔ a = c and b = d</div><div class="fx">A × B = {(a, b) | a ∈ A and b ∈ B}</div><p>For A = {1, 2} and B = {x, y}:</p><div class="fx">A × B = {(1, x), (1, y), (2, x), (2, y)}</div><p>In general A × B and B × A need not be equal. For finite sets, |A × B| = |A| |B|.</p><div class="ar-note" dir="rtl" lang="ar">الزوج المرتب الترتيب فيه مهم، عكس المجموعة. في الضرب الديكارتي اختار العنصر الأول من المجموعة الأولى والتاني من التانية. مع أكتر من مجموعة بتكوّن قائمة مرتبة بنفس الترتيب.</div><div class="fx">A₁ × ⋯ × Aₙ = {(a₁, …, aₙ) | aᵢ ∈ Aᵢ for every i}</div></div><div class="concept" id="sets-concept-5"><h3>07 · Set operations</h3>
+<p>A ∪ B is everything in A or B or both. A ∩ B is only the common part. A − B is what is in A but not in B. The complement of A (or <span class="ovl">A</span>) is everything in the universal set U that is not in A.</p>
+<p>A and B are disjoint when A ∩ B = ∅, meaning no shared element at all.</p>
+<p>For |A ∪ B|: |A ∪ B| = |A| + |B| − |A ∩ B|. The common part must be removed so it is not counted twice.</p><div class="ar-note" dir="rtl" lang="ar">الاتحاد يجمع الموجود في أي مجموعة. التقاطع ياخد المشترك بس. الفرق ياخد الموجود في الأولى ومش في التانية. المتممة لازم تتحدد بالنسبة للمجموعة الشاملة.</div>
+<div class="fx" dir="ltr">A = {a,b,c,d,e},  B = {a,b,c,d,e,f,g,h}  →  A ∪ B = B,  A ∩ B = A,  A − B = ∅,  B − A = {f,g,h}</div>
+<div class="hownot"><div class="how">How<br/>Sketch a Venn diagram, even mentally: union is the whole shape, intersection is only the overlap, difference is one part without the other.</div>
+</div>
+</div>
+<div class="concept" id="sets-concept-6"><h3>08 · Generalized union and intersection</h3>
+<p>With many sets A₁, A₂, ..., Aₙ we write their union as ⋃ from i=1 to n, and their intersection as ⋂ in the same shape. Same idea: union needs the element in any one of them, intersection needs it in all of them.</p><div class="ar-note" dir="rtl" lang="ar">مع مجموعات كتير، الاتحاد يكفي فيه إن العنصر موجود في واحدة منها، لكن التقاطع لازم العنصر يكون موجود فيهم كلهم.</div>
+<div class="fx" dir="ltr"><span class="sigma"><span class="upper">n</span><span class="symbol">⋃</span><span class="lower">i = 1</span></span> <span>A<sub>i</sub></span> = A₁ ∪ A₂ ∪ ⋯ ∪ Aₙ</div>
+<div class="fx" dir="ltr"><span class="sigma"><span class="upper">n</span><span class="symbol">⋂</span><span class="lower">i = 1</span></span> <span>A<sub>i</sub></span> = A₁ ∩ A₂ ∩ ⋯ ∩ Aₙ</div>
+</div>
+<div class="concept" id="sets-concept-7"><h3>09 · The set identities</h3>
+<p>This is the table that solves any proof problem. Memorize the most used ones: De Morgan, distributive, and absorption.</p><div class="ar-note" dir="rtl" lang="ar">في قوانين دي مورجان، وزّع المتممة على الأجزاء واقلب الاتحاد لتقاطع أو العكس. خلي بالك من امتداد الخط: لو فوق قوس كامل فهو متممة التعبير كله.</div>
+<div class="laws">
+<div class="lawrow" dir="ltr"><span class="lawname">Identity</span><span dir="ltr">A ∩ U = A<br/>A ∪ ∅ = A</span></div>
+<div class="lawrow" dir="ltr"><span class="lawname">Domination</span><span dir="ltr">A ∪ U = U<br/>A ∩ ∅ = ∅</span></div>
+<div class="lawrow" dir="ltr"><span class="lawname">Idempotent</span><span dir="ltr">A ∪ A = A<br/>A ∩ A = A</span></div>
+<div class="lawrow" dir="ltr"><span class="lawname">Complementation</span><span dir="ltr"><span class="ovl">(<span class="ovl">A</span>)</span> = A</span></div>
+<div class="lawrow" dir="ltr"><span class="lawname">Commutative</span><span dir="ltr">A ∪ B = B ∪ A<br/>A ∩ B = B ∩ A</span></div>
+<div class="lawrow" dir="ltr"><span class="lawname">Associative</span><span dir="ltr">A ∪ (B ∪ C) = (A ∪ B) ∪ C<br/>A ∩ (B ∩ C) = (A ∩ B) ∩ C</span></div>
+<div class="lawrow" dir="ltr"><span class="lawname">Distributive</span><span dir="ltr">A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)<br/>A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</span></div>
+<div class="lawrow" dir="ltr"><span class="lawname">De Morgan</span><span dir="ltr"><span class="ovl">(A ∩ B)</span> = <span class="ovl">A</span> ∪ <span class="ovl">B</span><br/><span class="ovl">(A ∪ B)</span> = <span class="ovl">A</span> ∩ <span class="ovl">B</span></span></div>
+<div class="lawrow" dir="ltr"><span class="lawname">Absorption</span><span dir="ltr">A ∪ (A ∩ B) = A<br/>A ∩ (A ∪ B) = A</span></div>
+<div class="lawrow" dir="ltr"><span class="lawname">Complement</span><span dir="ltr">A ∪ <span class="ovl">A</span> = U<br/>A ∩ <span class="ovl">A</span> = ∅</span></div>
+</div>
+<div class="hownot"><div class="how">How<br/>In De Morgan the bar flips the operation: complement of intersection = union of complements, and complement of union = intersection of complements. The bar distributes and flips the operation.</div>
+</div>
+</div>
+<div class="concept" id="sets-concept-8"><h3>10 · How to prove an identity (3 ways)</h3>
+<p>1) General element: show every x on the left side is on the right side and back. 2) Membership table: like a truth table, 1 means the element is in the set and 0 means not; if the two sides' columns match, the identity holds. 3) Using the laws: walk from one side to the other with named steps.</p><div class="ar-note" dir="rtl" lang="ar">تقدر تثبت الهوية بالعناصر في الاتجاهين، أو بجدول عضوية كامل، أو بسلسلة قوانين مسمّاة. في الجدول لازم توضح ترتيب الصفوف قبل مقارنة النتائج.</div>
+<div class="hownot"><div class="how">How<br/>In a membership table make one row per case (2 sets: 4 rows, 3 sets: 8 rows) and compare the last two columns.</div>
+</div>
+</div>
+<h3 class="gh">Worked examples &amp; extra practice</h3>
+<div class="card"><div class="q" dir="ltr"><span class="qn">1</span><div><div>Prove the distributive law: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>First direction: take x ∈ A ∩ (B ∪ C). Then x ∈ A and x ∈ B ∪ C.</li>
+<li>By the definition of union: x ∈ A and (x ∈ B or x ∈ C).</li>
+<li>So (x ∈ A and x ∈ B) or (x ∈ A and x ∈ C), meaning x ∈ (A ∩ B) ∪ (A ∩ C). That proves left ⊆ right.</li>
+<li>Second direction: take x ∈ (A ∩ B) ∪ (A ∩ C). Then x ∈ A ∩ B or x ∈ A ∩ C.</li>
+<li>In both cases x ∈ A, and x ∈ B or x ∈ C, so x ∈ A ∩ (B ∪ C). That proves right ⊆ left, so the two sides are equal.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">ابدأ بعنصر عام، وفك معنى التقاطع والاتحاد، وبعدين اثبت الاتجاه العكسي.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">2</span><div><div>Prove using the laws: the complement of A ∪ (B ∩ C) equals (<span class="ovl">C</span> ∪ <span class="ovl">B</span>) ∩ <span class="ovl">A</span></div><div class="fx" dir="ltr"><span class="ovl">(A ∪ (B ∩ C))</span> = (<span class="ovl">C</span> ∪ <span class="ovl">B</span>) ∩ <span class="ovl">A</span></div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li><div class="fx"><span class="ovl">(A ∪ (B ∩ C))</span> = <span class="ovl">A</span> ∩ <span class="ovl">(B ∩ C)</span></div><p>First De Morgan law: complement of a union.</p></li>
+<li><div class="fx">= <span class="ovl">A</span> ∩ (<span class="ovl">B</span> ∪ <span class="ovl">C</span>)</div><p>Second De Morgan law: complement of an intersection.</p></li>
+<li><div class="fx">= (<span class="ovl">B</span> ∪ <span class="ovl">C</span>) ∩ <span class="ovl">A</span></div><p>Commutative law for intersections.</p></li>
+<li><div class="fx">= (<span class="ovl">C</span> ∪ <span class="ovl">B</span>) ∩ <span class="ovl">A</span></div><p>Commutative law for unions.</p></li>
+</ol><div class="ar-note" dir="rtl" lang="ar">ده مثال الملف الرابع. ابدأ بمتممة التعبير كله، وطبّق دي مورجان مرتين، وبعدها بدّل ترتيب الأطراف.</div><p class="meta">Lecture example 4, slide 43.</p></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">3</span><div><div>The file's own exercise: prove every set is a subset of itself</div><div class="fx" dir="ltr">S ⊆ S</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>The file proves the first part of the theorem (∅ ⊆ S) and leaves the second part (S ⊆ S) as an exercise. Here is its solution.</li>
+<li>To prove S ⊆ S we must show every element of S is in S.</li>
+<li>Take an arbitrary element x ∈ S. By the definition of x itself, x ∈ S. No further step is needed.</li>
+<li>So ∀x (x ∈ S → x ∈ S) is always true, hence S ⊆ S. Done.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">خد أي عنصر من المجموعة. هو بالفعل فيها، وبالتالي شرط الاحتواء متحقق.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">4</span><div><div>Extra practice: prove the second De Morgan law with elements</div><div class="fx" dir="ltr"><span class="ovl">(A ∪ B)</span> = <span class="ovl">A</span> ∩ <span class="ovl">B</span></div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>Same method as the worked example: inclusion both ways.</li>
+<li>First direction: take x ∈ complement of (A ∪ B). Then x ∉ A ∪ B.</li>
+<li>Not in the union means not in A and not in B, so x ∈ <span class="ovl">A</span> and x ∈ <span class="ovl">B</span>, hence x ∈ <span class="ovl">A</span> ∩ <span class="ovl">B</span>. So <span class="ovl">(A ∪ B)</span> ⊆ <span class="ovl">A</span> ∩ <span class="ovl">B</span>.</li>
+<li>Second direction: take x ∈ <span class="ovl">A</span> ∩ <span class="ovl">B</span>. Then x ∉ A and x ∉ B.</li>
+<li>So x ∉ A ∪ B, which means x ∈ <span class="ovl">(A ∪ B)</span>. So <span class="ovl">A</span> ∩ <span class="ovl">B</span> ⊆ <span class="ovl">(A ∪ B)</span>.</li>
+<li>Inclusion both ways, so the two sets are equal. Done.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">انفِ العضوية في الاتحاد، فتلاقي العنصر مش في أي واحدة من المجموعتين. اعمل الاتجاهين.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">5</span><div><div>Prove the distributive law with a membership table</div><div class="fx" dir="ltr">A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>Make 8 rows for every membership case of an element in A, B, C (1 present, 0 absent).</li>
+<li>Compute the column for B ∪ C, then the column for A ∩ (B ∪ C).</li>
+<li>Compute the columns for A ∩ B and A ∩ C, then the column for (A ∩ B) ∪ (A ∩ C).</li>
+<li>The A ∩ (B ∪ C) column comes out 1,1,1,0,0,0,0,0 and the (A ∩ B) ∪ (A ∩ C) column is exactly the same. Identical columns, so the identity is valid.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">قارن عمودي الهوية لنفس ترتيب حالات العضوية. تطابقهم في كل الحالات يثبت الهوية.</div><div class="table-wrap"><table><thead><tr><th>A</th><th>B</th><th>C</th><th>B ∪ C</th><th>LHS</th><th>RHS</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">6</span><div><div>If A = {1,2,3} and B = {1,2}, is B ∈ 𝒫(A)? And is B ∈ A?</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>B = {1,2} ⊆ A because all its elements are in A.</li>
+<li>Every subset of A is an element of 𝒫(A), so B ∈ 𝒫(A) is true.</li>
+<li>But the elements of A are numbers (1, 2, 3) and B is a set, not a number, so B ∈ A is false.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">عناصر مجموعة القوى مجموعات جزئية، لكن عناصر المجموعة الأصلية هنا أرقام.</div></details></div>
+<h3 class="gh">Quick practice <span class="score" id="score-sets">Score: <b class="sok">0</b>/<b class="sdn">0</b></span></h3>
+<div class="card ex" data-correct="1" data-sec="sets"><div class="q" dir="ltr"><span class="qn">1</span><div><div>What is the cardinality of {a, {a}, {a, {a}}}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">2</button>
+<button class="opt" data-i="1" type="button">3</button>
+<button class="opt" data-i="2" type="button">4</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>There are 3 distinct elements: a, {a}, and {a,{a}}. The nesting inside the braces does not unpack anything.<div class="ar-note" dir="rtl" lang="ar">ارجع لتعريف العضوية والاحتواء، وعدّ العناصر الخارجية فقط. اقرأ السبب الإنجليزي فوق وطبّقه على الرموز المعطاة.</div></div></div>
+<div class="card ex" data-correct="1" data-sec="sets"><div class="q" dir="ltr"><span class="qn">2</span><div><div>If |A| = 4, what is |𝒫(A)|?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">8</button>
+<button class="opt" data-i="1" type="button">16</button>
+<button class="opt" data-i="2" type="button">32</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The rule is 2<sup>n</sup>, so 2<sup>4</sup> = 16. Each element has two choices: in the subset or not.<div class="ar-note" dir="rtl" lang="ar">ارجع لتعريف العضوية والاحتواء، وعدّ العناصر الخارجية فقط. اقرأ السبب الإنجليزي فوق وطبّقه على الرموز المعطاة.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="sets"><div class="q" dir="ltr"><span class="qn">3</span><div><div>Write {0, 3, 6, 9, 12} in set builder notation</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">{x | x = 3k, k an integer and 0 ≤ k ≤ 4}</button>
+<button class="opt" data-i="1" type="button">{x | x = 3k, k an integer}</button>
+<button class="opt" data-i="2" type="button">{x | x = k/3, k an integer and 0 ≤ k ≤ 12}</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>You must bound k so the set stops at 12. Without the bound you get all infinite multiples of 3.<div class="ar-note" dir="rtl" lang="ar">ارجع لتعريف العضوية والاحتواء، وعدّ العناصر الخارجية فقط. اقرأ السبب الإنجليزي فوق وطبّقه على الرموز المعطاة.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="sets"><div class="q" dir="ltr"><span class="qn">4</span><div><div>If A ∪ B = A, what can you say?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">B ⊆ A</button>
+<button class="opt" data-i="1" type="button">A ⊆ B</button>
+<button class="opt" data-i="2" type="button">A = B</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The union is A, so B added nothing new, meaning all its elements were already in A.<div class="ar-note" dir="rtl" lang="ar">ارجع لتعريف العضوية والاحتواء، وعدّ العناصر الخارجية فقط. اقرأ السبب الإنجليزي فوق وطبّقه على الرموز المعطاة.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="sets"><div class="q" dir="ltr"><span class="qn">5</span><div><div>The complement of (A ∪ B) equals what?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button"><span class="ovl">A</span> ∩ <span class="ovl">B</span></button>
+<button class="opt" data-i="1" type="button"><span class="ovl">A</span> ∪ <span class="ovl">B</span></button>
+<button class="opt" data-i="2" type="button">A ∩ B</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>De Morgan: the bar distributes and flips union to intersection. What is outside the union is outside A and also outside B.<div class="ar-note" dir="rtl" lang="ar">ارجع لتعريف العضوية والاحتواء، وعدّ العناصر الخارجية فقط. اقرأ السبب الإنجليزي فوق وطبّقه على الرموز المعطاة.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="sets"><div class="q" dir="ltr"><span class="qn">6</span><div><div>Is ∅ ∈ {∅}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>{∅} holds exactly one element, ∅ itself, so ∅ is an element of it. Had the question been ∅ ∈ ∅ it would be false.<div class="ar-note" dir="rtl" lang="ar">ارجع لتعريف العضوية والاحتواء، وعدّ العناصر الخارجية فقط. اقرأ السبب الإنجليزي فوق وطبّقه على الرموز المعطاة.</div></div></div>
+<a class="back" href="#top">Back to contents ↑</a></section>
+<section id="functions"><h2>Functions</h2><p class="intro">Start with domain and co-domain. Then test one-to-one, onto, inverse and composition.</p>
+<div class="concept" id="functions-concept-1"><h3>01 · What is a function?</h3>
+<p>A function f from A to B, written f: A → B, is a rule that gives every element of A exactly one element of B. A is called the domain and B the co-domain.</p>
+<p>If f maps a to b we write f(a) = b. We call b the image of a, and a is a preimage of b.</p>
+<p>The range is the set of actual images: every b that really comes out of elements of A. The range is always a subset of the co-domain, not necessarily equal to it.</p><div class="ar-note" dir="rtl" lang="ar">الدالة لازم تدي كل مدخل ناتج واحد بالظبط. المجال هو المدخلات المسموح بيها، والمجال المقابل هو النواتج المسموح بيها، والمدى هو النواتج اللي حصلت فعلًا. تكرار نفس الناتج لمدخلين مش بيمنع العلاقة تكون دالة.</div>
+<div class="fx" dir="ltr">f: A → B,   f(a) = b  →  b is the image of a,  a is a preimage of b</div>
+<div class="fx" dir="ltr">range(f) = {f(a) | a ∈ A}  ⊆  B</div>
+<div class="hownot"><div class="how">How<br/>Ask two questions to confirm a relation is a function: does every element of A have an arrow out? Does every element have only one arrow? If yes to both, it is a function.</div>
+<div class="not">How not<br/>It is not a function if: some element of A has no image, or one element has two images. Two arrows landing on the same point is perfectly fine and does not break the function.</div>
+</div>
+</div>
+<div class="concept" id="functions-concept-2"><h3>02 · Common function setups</h3>
+<p>Two functions f1 and f2 from A to R are added and multiplied point by point: (f1+f2)(x) = f1(x)+f2(x) and (f1f2)(x) = f1(x)·f2(x).</p>
+<p>Image of a subset: if S ⊆ A then f(S) = {f(s) | s ∈ S}, the set of images of the elements of S only.</p><div class="ar-note" dir="rtl" lang="ar">في جمع أو ضرب الدوال، احسب قيمة كل دالة عند نفس المدخل وبعدين اجمع أو اضرب. ولصورة مجموعة جزئية، احسب صور عناصرها واحذف التكرار.</div>
+<div class="fx" dir="ltr">f1(x) = 2x + 1,  f2(x) = x<sup>2</sup>  →  (f1+f2)(2) = 5 + 4 = 9,   (f1f2)(2) = 5 · 4 = 20</div>
+</div>
+<div class="concept" id="functions-concept-3"><h3>03 · One-to-one (injective)</h3>
+<p>f is one-to-one when no two different inputs land on the same image: if f(a) = f(b) then necessarily a = b. Every value in the range comes from exactly one input.</p><div class="ar-note" dir="rtl" lang="ar">الدالة واحد لواحد لو مفيش مدخلين مختلفين ليهم نفس الناتج. للإثبات، ابدأ بتساوي الناتجين واستنتج تساوي المدخلين. وللنفي، مثال عكسي واحد يكفي.</div>
+<div class="fx" dir="ltr">f(a) = f(b)  →  a = b   (for all a, b ∈ A)</div>
+<div class="hownot"><div class="how">How<br/>The proof: assume f(a) = f(b) and solve until you reach a = b. Example: f(x) = 2x + 1, if 2a+1 = 2b+1 then a = b, so it is one-to-one.</div>
+<div class="not">How not<br/>Refuting is faster: find one counterexample. f(x) = x<sup>2</sup> on Z is not one-to-one because f(1) = f(−1) = 1 although 1 ≠ −1.</div>
+</div>
+</div>
+<div class="concept" id="functions-concept-4"><h3>04 · Onto (surjective)</h3>
+<p>f is onto when every element of the co-domain B is covered: for each b ∈ B there is at least one a ∈ A with f(a) = b. That is, range = co-domain exactly.</p><div class="ar-note" dir="rtl" lang="ar">الدالة شاملة لو كل عنصر في المجال المقابل ليه مدخل يوصله. اختار ناتج عام وحل المعادلة، وبعدين اتأكد إن المدخل اللي طلع جوه المجال المطلوب.</div>
+<div class="hownot"><div class="how">How<br/>The proof: take a general b and solve f(x) = b. If a valid x exists in the domain for every b, it is onto. Example: f(x) = 2x + 1 on R, solving y = 2x + 1 gives x = (y − 1)/2 which always exists in R.</div>
+<div class="not">How not<br/>Refuting: find one element of B with no preimage. f(x) = x<sup>2</sup> from Z to Z is not onto because no integer x satisfies x<sup>2</sup> = 2.</div>
+</div>
+</div>
+<div class="concept" id="functions-concept-5"><h3>05 · Bijection</h3>
+<p>A bijection is one-to-one and onto together: every element of B has exactly one preimage. These are exactly the functions with an inverse from B to A.</p>
+<p>From the doctor's quiz: f(x) = 2x + 1 on R is a bijection, and f(x) = x<sup>3</sup> on R is a bijection, but f(x) = x<sup>2</sup> + 1 is not (not one-to-one since f(1)=f(−1), and not onto since no x gives a value below 1).</p><div class="ar-note" dir="rtl" lang="ar">التقابل معناه الشرطين مع بعض: واحد لواحد وشاملة. لازم تختبر كل شرط لوحده، ومجرد شكل المعادلة مش كفاية من غير تحديد المجال والمجال المقابل.</div>
+<div class="hownot"><div class="how">How<br/>Work the two axes in order: first one-to-one by assuming f(a)=f(b), then onto by solving f(x)=b. If one fails, it is not a bijection and you can stop.</div>
+</div>
+</div>
+<div class="concept" id="functions-concept-6"><h3>06 · The inverse function f<sup>-1</sup></h3>
+<p>If f: A → B is a bijection, there is an inverse f<sup>-1</sup>: B → A sending each b back to the a that produced it: f<sup>-1</sup>(b) = a exactly when f(a) = b.</p>
+<p>If f: A → B is not a bijection, it has no inverse function B → A. A restriction to a smaller domain or co-domain is a different setup. So the question "does it have an inverse?" is the same as "is it a bijection?".</p><div class="ar-note" dir="rtl" lang="ar">العكس بيرجّع الناتج للمدخل اللي جابه. الدالة لازم تكون تقابل بين المجالين المحددين عشان يكون ليها عكس عليهما. العكس مش هو المقلوب الحسابي. تقييد المجال ممكن يغيّر النتيجة.</div>
+<div class="fx" dir="ltr">f(x) = 2x + 1  →  y = 2x + 1  →  x = (y − 1)/2  →  f<sup>-1</sup>(y) = (y − 1)/2</div>
+<div class="hownot"><div class="how">How<br/>To find the inverse: write y = f(x), solve for x, then swap names. The result is f<sup>-1</sup>.</div>
+<div class="not">How not<br/>f<sup>-1</sup>(x) does not mean 1/f(x). The inverse here reverses the mapping, it is not the reciprocal.</div>
+</div>
+</div>
+<div class="concept" id="functions-concept-7"><h3>07 · Composition</h3>
+<p>If g: A → B and f: B → C, the composition f∘g: A → C means apply g first, then f: (f∘g)(x) = f(g(x)).</p>
+<p>Order matters: f∘g is generally not g∘f. Read f∘g right to left: g runs first.</p><div class="ar-note" dir="rtl" lang="ar">في التركيب، ابدأ بالدالة اللي جوه، وبعدها عوّض بالناتج في الدالة اللي برّه. ترتيب الدالتين مهم، والتركيب مش ضرب.</div>
+<div class="fx" dir="ltr">g(x) = 2x + 1,  f(x) = x<sup>2</sup>  →  (f∘g)(x) = (2x+1)<sup>2</sup>,   (g∘f)(x) = 2x<sup>2</sup> + 1</div>
+<div class="hownot"><div class="how">How<br/>Substitute inside out: (f∘g)(2) means compute g(2) = 5, then f(5) = 25.</div>
+<div class="not">How not<br/>Do not multiply the two functions: (f∘g)(x) is not f(x)·g(x). Multiplication is a different operation called f·g.</div>
+</div>
+</div>
+<h3 class="gh">Worked examples &amp; extra practice</h3>
+<div class="card"><div class="q" dir="ltr"><span class="qn">1</span><div><div>Is f(x) = x + 1 from Z to Z a bijection?</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>one-to-one: if a + 1 = b + 1 then a = b. Holds.</li>
+<li>onto: for any y ∈ Z, solving x + 1 = y gives x = y − 1, an existing integer. Holds.</li>
+<li>Both hold, so f is a bijection, with inverse f<sup>-1</sup>(y) = y − 1.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">اثبت الواحد لواحد ثم الشمول. المدخل العكسي لازم يفضل عددًا صحيحًا.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">2</span><div><div>Is f(x) = x<sup>2</sup> from Z to Z one-to-one? Onto?</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>Not one-to-one: f(1) = f(−1) = 1 although 1 ≠ −1. One counterexample is enough.</li>
+<li>Not onto: the number 2 in the co-domain Z has no preimage, since x<sup>2</sup> = 2 has no integer solution.</li>
+<li>So it is not a bijection and has no inverse. But change the domain to Z+ and it becomes one-to-one (still not onto).</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">الموجب والسالب ممكن يطلعوا نفس المربع، وفي أعداد صحيحة مش مربعات.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">3</span><div><div>f1(x) = 2x + 1 and f2(x) = x<sup>2</sup>. Compute (f1+f2)(3) and (f1f2)(3)</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>f1(3) = 2·3 + 1 = 7, and f2(3) = 3<sup>2</sup> = 9.</li>
+<li>(f1+f2)(3) = 7 + 9 = 16.</li>
+<li>(f1f2)(3) = 7 · 9 = 63.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">احسب قيمتي الدالتين الأول، وبعدها اجمعهم أو اضربهم.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">4</span><div><div>f(x) = x<sup>2</sup> and S = {−1, 0, 1}. What is f(S)?</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>f(S) is the set of images of the elements of S: f(−1) = 1, f(0) = 0, f(1) = 1.</li>
+<li>So f(S) = {0, 1}. Repetition does not count in sets.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">احسب صورة كل عنصر، وبعدها شيل الصور المكررة.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">5</span><div><div>Find the inverse of f(x) = 2x + 1 on R</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>f is a bijection on R (one-to-one and onto as we saw), so the inverse exists.</li>
+<li>Write y = 2x + 1 and solve for x: x = (y − 1)/2.</li>
+<li>So f<sup>-1</sup>(y) = (y − 1)/2. Check: f(f<sup>-1</sup>(y)) = 2·(y − 1)/2 + 1 = y. Correct.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">حل المعادلة لصالح المدخل، وبعدين راجع بالتعويض في الدالة الأصلية.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">6</span><div><div>g(x) = 2x + 1 and f(x) = x<sup>2</sup>. Compute f∘g and g∘f</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>(f∘g)(x) = f(g(x)) = f(2x + 1) = (2x + 1)<sup>2</sup>.</li>
+<li>(g∘f)(x) = g(f(x)) = g(x<sup>2</sup>) = 2x<sup>2</sup> + 1.</li>
+<li>The two results differ: (2x+1)<sup>2</sup> = 4x<sup>2</sup> + 4x + 1 ≠ 2x<sup>2</sup> + 1. Composition is not commutative.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">عوّض من جوه لبرّه في كل ترتيب لوحده. النتيجتين مختلفتين كدالتين.</div></details></div>
+<h3 class="gh">Quick practice <span class="score" id="score-functions">Score: <b class="sok">0</b>/<b class="sdn">0</b></span></h3>
+<div class="card ex" data-correct="0" data-sec="functions"><div class="q" dir="ltr"><span class="qn">1</span><div><div>f(x) = 3x − 4 from R to R. Is it one-to-one?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">Yes</button>
+<button class="opt" data-i="1" type="button">No</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>If 3a − 4 = 3b − 4 then 3a = 3b so a = b. Any linear function with nonzero slope is one-to-one.<div class="ar-note" dir="rtl" lang="ar">راجع المجال والمجال المقابل، واختبر الشرط المطلوب. مثال عكسي واحد يكفي للنفي، لكن الإثبات لازم يغطي كل المدخلات.</div></div></div>
+<div class="card ex" data-correct="1" data-sec="functions"><div class="q" dir="ltr"><span class="qn">2</span><div><div>f(x) = x<sup>2</sup> + 1 from R to R. Is it a bijection?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">Yes</button>
+<button class="opt" data-i="1" type="button">No</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>Not one-to-one since f(1) = f(−1) = 2, and not onto since no real x gives a value below 1. Either failure kills the bijection.<div class="ar-note" dir="rtl" lang="ar">راجع المجال والمجال المقابل، واختبر الشرط المطلوب. مثال عكسي واحد يكفي للنفي، لكن الإثبات لازم يغطي كل المدخلات.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="functions"><div class="q" dir="ltr"><span class="qn">3</span><div><div>f(x) = x<sup>3</sup> from R to R. Is it a bijection?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">Yes</button>
+<button class="opt" data-i="1" type="button">No</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>one-to-one: a<sup>3</sup> = b<sup>3</sup> implies a = b. Onto: the cube root of any y exists in R. Its inverse is f<sup>-1</sup>(y) = ∛y.<div class="ar-note" dir="rtl" lang="ar">راجع المجال والمجال المقابل، واختبر الشرط المطلوب. مثال عكسي واحد يكفي للنفي، لكن الإثبات لازم يغطي كل المدخلات.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="functions"><div class="q" dir="ltr"><span class="qn">4</span><div><div>What does (f∘g)(x) mean?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">f(g(x))</button>
+<button class="opt" data-i="1" type="button">g(f(x))</button>
+<button class="opt" data-i="2" type="button">f(x) · g(x)</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The one on the right runs first: g is applied to x, then f to the result.<div class="ar-note" dir="rtl" lang="ar">راجع المجال والمجال المقابل، واختبر الشرط المطلوب. مثال عكسي واحد يكفي للنفي، لكن الإثبات لازم يغطي كل المدخلات.</div></div></div>
+<div class="card ex" data-correct="1" data-sec="functions"><div class="q" dir="ltr"><span class="qn">5</span><div><div>If f is not one-to-one, can it have an inverse?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">Possible</button>
+<button class="opt" data-i="1" type="button">Impossible</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The inverse exists only for a bijection, and one-to-one is a required half of that. Two inputs sharing an image means the inverse cannot decide which to return.<div class="ar-note" dir="rtl" lang="ar">راجع المجال والمجال المقابل، واختبر الشرط المطلوب. مثال عكسي واحد يكفي للنفي، لكن الإثبات لازم يغطي كل المدخلات.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="functions"><div class="q" dir="ltr"><span class="qn">6</span><div><div>f(x) = 2x + 1 on R. What is f<sup>-1</sup>(7)?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">3</button>
+<button class="opt" data-i="1" type="button">15</button>
+<button class="opt" data-i="2" type="button">1/15</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>f<sup>-1</sup>(y) = (y − 1)/2, so f<sup>-1</sup>(7) = 6/2 = 3. Check: f(3) = 7.<div class="ar-note" dir="rtl" lang="ar">راجع المجال والمجال المقابل، واختبر الشرط المطلوب. مثال عكسي واحد يكفي للنفي، لكن الإثبات لازم يغطي كل المدخلات.</div></div></div>
+<a class="back" href="#top">Back to contents ↑</a></section>
+<section id="sequences"><h2>Sequences and Summations</h2><p class="intro">Read the index and limits first. Expand terms before simplifying.</p>
+<div class="concept" id="sequences-concept-1"><h3>01 · What is a sequence?</h3>
+<p>A sequence is an ordered list of things, usually numbers. We write {aₙ}, and aₙ is the nth term. It is really a function from the integers to the term values.</p><div class="ar-note" dir="rtl" lang="ar">المتتابعة قائمة مرتبة. رقم الحد مختلف عن قيمة الحد. راجع هل الترقيم بيبدأ من الصفر ولا من الواحد قبل ما تعوّض.</div>
+<div class="fx" dir="ltr">1, 2, 3, 5, 8  (finite),   1, 3, 9, 27, 81, ...  (infinite)</div>
+</div>
+<div class="concept" id="sequences-concept-2"><h3>02 · Geometric and arithmetic progressions</h3>
+<p>Geometric: each term multiplies by a fixed r. The shape is a, ar, ar<sup>2</sup>, ar<sup>3</sup>, ... and the rule is aₙ = a·r<sup>n</sup> when n starts at 0.</p>
+<p>Arithmetic: each term adds a fixed d. The shape is a, a+d, a+2d, ... and the rule is aₙ = a + dn.</p><div class="ar-note" dir="rtl" lang="ar">الحسابية فرقها ثابت بين كل حد واللي بعده. الهندسية نسبتها ثابتة. حدد أول حد وطريقة الترقيم قبل استخدام القانون.</div>
+<div class="fx" dir="ltr">1, 1/2, 1/4, 1/8, ...  →  geometric,  a = 1,  r = 1/2,  aₙ = (1/2)<sup>n</sup></div>
+<div class="fx" dir="ltr">1, 3, 5, 7, ...  →  arithmetic,  a = 1,  d = 2,  aₙ = 2n + 1</div>
+<div class="fx" dir="ltr">7, 4, 1, −2, ...  →  arithmetic,  a = 7,  d = −3</div>
+<div class="hownot"><div class="how">How<br/>Ask: is the difference between consecutive terms constant? Then arithmetic with d equal to that difference. Is the ratio constant? Then geometric with r equal to that ratio.</div>
+<div class="not">How not<br/>Do not guess from two terms only: confirm the same rule holds across all given terms, and also think of cycles and rules combining previous terms.</div>
+</div>
+</div>
+<div class="concept" id="sequences-concept-3"><h3>03 · Terms built from earlier terms (Fibonacci)</h3>
+<p>Some sequences build each term from earlier terms, like Fibonacci: f₀ = 0, f₁ = 1, and fₙ = fₙ₋₁ + fₙ₋₂.</p><div class="ar-note" dir="rtl" lang="ar">في التعريف التكراري، بنحسب الحد من حدود سابقة. لازم نعرف قيم البداية. هنا فيبوناتشي بيبدأ بصفر ثم واحد، وبعدها كل حد مجموع اللي قبله.</div>
+<div class="fx" dir="ltr">f₂ = 0 + 1 = 1,   f₃ = 1 + 1 = 2,   f₄ = 1 + 2 = 3,   f₅ = 2 + 3 = 5</div>
+<div class="hownot"><div class="how">How<br/>Walk term by term in order. Do not jump to a far term without computing the ones before it.</div>
+</div>
+</div>
+<div class="concept" id="sequences-concept-4"><h3>04 · Summation notation</h3>
+<p>The Greek letter Σ means "add up". Below it sits the index with its lower limit m, above it the upper limit n, and beside it the term being added.</p>
+<p>The index is a dummy variable: call it j, k or i, the result is the same.</p><div class="ar-note" dir="rtl" lang="ar">رمز المجموع معناه عوّض بقيم الفهرس من الحد السفلي للعلوي شامل الطرفين، واجمع النواتج. الرقم الثابت بيتكرر بعدد قيم الفهرس، مش مرة واحدة.</div>
+<div class="fx" dir="ltr"><span class="sigma"><span class="upper">5</span><span class="symbol">∑</span><span class="lower">k = 1</span></span> <span>(k + 1)</span>  =  2 + 3 + 4 + 5 + 6  =  20</div>
+<div class="fx" dir="ltr"><span class="sigma"><span class="upper">∞</span><span class="symbol">∑</span><span class="lower">j = 1</span></span> <span>1/j</span>  =  1 + 1/2 + 1/3 + 1/4 + ⋯</div>
+<div class="hownot"><div class="how">How<br/>Expand the sum: substitute every value from m to n, write the terms, then add. The safest method in an exam.</div>
+<div class="not">How not<br/>Watch the start: Σ from k=0 has one extra term compared to Σ from k=1. The lower limit is part of the problem.</div>
+</div>
+</div>
+<div class="concept" id="sequences-concept-5"><h3>05 · Shifting the index</h3>
+<p>Sometimes we rename or shift the index to match two forms. If j runs from 1 to n and you want k starting at 0, set k = j − 1 so j = k + 1, and substitute in both the term and the limits.</p><div class="ar-note" dir="rtl" lang="ar">لما تغيّر الفهرس، غيّر الحدود والتعبير مع بعض. أول حد وآخر حد بعد التغيير لازم يفضلوا نفسهم. تغيير اسم الحرف لوحده مش بيغيّر المجموع.</div>
+<div class="fx" dir="ltr"><span class="sigma"><span class="upper">n</span><span class="symbol">∑</span><span class="lower">j = 1</span></span> <span>a<sub>j</sub></span>  =  <span class="sigma"><span class="upper">n−1</span><span class="symbol">∑</span><span class="lower">k = 0</span></span> <span>a<sub>k+1</sub></span></div>
+</div>
+<div class="concept" id="sequences-concept-6"><h3>06 · Double and telescoping sums</h3>
+<p>A double sum: evaluate the inner sum first (with the outer index fixed), then add the results over the outer sum.</p>
+<p>A telescoping sum: when the term is a difference of consecutive values like (2<sup>j+1</sup> − 2<sup>j</sup>), the middle terms cancel and only the last minus the first survives.</p><div class="ar-note" dir="rtl" lang="ar">في المجموع المزدوج، ثبّت الفهرس الخارجي واحسب الداخلي الأول. وفي المجموع التلسكوبي، اكتب أول كام حد وآخر حد عشان تشوف الإلغاء وما تفقدش أحد الطرفين.</div>
+<div class="fx" dir="ltr"><span class="sigma"><span class="upper">8</span><span class="symbol">∑</span><span class="lower">j = 0</span></span> <span>(2<sup>j+1</sup> − 2<sup>j</sup>)</span> = (2<sup>1</sup>−2<sup>0</sup>) + (2<sup>2</sup>−2<sup>1</sup>) + ⋯ + (2<sup>9</sup>−2<sup>8</sup>) = 2<sup>9</sup> − 2<sup>0</sup> = 511</div>
+<div class="hownot"><div class="how">How<br/>In a double sum: fix the outer index, fully compute the inner one, repeat for each outer value, then add.</div>
+</div>
+</div>
+<h3 class="gh">Worked examples &amp; extra practice</h3>
+<div class="card"><div class="q" dir="ltr"><span class="qn">1</span><div><div><span class="prompt-label">Compute</span><span class="sigma"><span class="upper">5</span><span class="symbol">∑</span><span class="lower">k = 1</span></span> <span>(k + 1)</span></div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>Expand: (1+1) + (2+1) + (3+1) + (4+1) + (5+1).</li>
+<li>= 2 + 3 + 4 + 5 + 6 = 20.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">اكتب قيم الفهرس الخمسة وعوّض في الحد ثم اجمع.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">2</span><div><div><span class="prompt-label">Compute</span><span class="sigma"><span class="upper">4</span><span class="symbol">∑</span><span class="lower">j = 0</span></span> <span>(−2)<sup>j</sup></span></div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>Expand: (−2)<sup>0</sup> + (−2)<sup>1</sup> + (−2)<sup>2</sup> + (−2)<sup>3</sup> + (−2)<sup>4</sup>.</li>
+<li>= 1 − 2 + 4 − 8 + 16 = 11. Notice the alternating signs.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">خلي الأقواس حوالين السالب. الأس الصفري يدي واحد، وبعدها الإشارة بتتبادل.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">3</span><div><div><span class="prompt-label">Compute</span><span class="sigma"><span class="upper">10</span><span class="symbol">∑</span><span class="lower">i = 1</span></span> <span>3</span></div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>The term has no i in it, so we are adding the number 3 ten times.</li>
+<li>= 3 × 10 = 30.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">العدد الثابت بيتكرر مرة لكل قيمة من قيم الفهرس.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">4</span><div><div><span class="prompt-label">Compute</span><span class="sigma"><span class="upper">8</span><span class="symbol">∑</span><span class="lower">j = 0</span></span> <span>(2<sup>j+1</sup> − 2<sup>j</sup>)</span></div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>Expand the first terms: (2<sup>1</sup> − 2<sup>0</sup>) + (2<sup>2</sup> − 2<sup>1</sup>) + (2<sup>3</sup> − 2<sup>2</sup>) + ⋯ + (2<sup>9</sup> − 2<sup>8</sup>).</li>
+<li>Each positive value cancels the next negative one, leaving 2<sup>9</sup> − 2<sup>0</sup>.</li>
+<li>= 512 − 1 = 511.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">الحدود الوسطانية بتتلغى. احسب آخر قوة مطروح منها أول قوة.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">5</span><div><div><span class="prompt-label">Compute</span>the double sum <span class="sigma"><span class="upper">2</span><span class="symbol">∑</span><span class="lower">i = 1</span></span> <span></span><span class="sigma"><span class="upper">3</span><span class="symbol">∑</span><span class="lower">j = 1</span></span> <span>(i + j)</span></div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>Fix i = 1 and compute the inner sum: (1+1) + (1+2) + (1+3) = 2 + 3 + 4 = 9.</li>
+<li>Fix i = 2: (2+1) + (2+2) + (2+3) = 3 + 4 + 5 = 12.</li>
+<li>Add the outer sum: 9 + 12 = 21.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">ثبّت قيمة الفهرس الخارجي واحسب المجموع الداخلي، وبعدها كرر للقيمة التانية.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">6</span><div><div>What type is 1, 1/2, 1/4, 1/8, ...? And its rule?</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>The ratio between consecutive terms is constant at 1/2, so it is geometric.</li>
+<li>First term a = 1 and r = 1/2, so aₙ = (1/2)<sup>n</sup> for n = 0, 1, 2, ...</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">اقسم كل حد على اللي قبله عشان تحدد النسبة، وراجع بداية الترقيم.</div></details></div>
+<h3 class="gh">Quick practice <span class="score" id="score-sequences">Score: <b class="sok">0</b>/<b class="sdn">0</b></span></h3>
+<div class="card ex" data-correct="0" data-sec="sequences"><div class="q" dir="ltr"><span class="qn">1</span><div><div><span class="sigma"><span class="upper">4</span><span class="symbol">∑</span><span class="lower">i = 1</span></span> <span>i<sup>2</sup></span> equals what?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">30</button>
+<button class="opt" data-i="1" type="button">24</button>
+<button class="opt" data-i="2" type="button">14</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>1 + 4 + 9 + 16 = 30.<div class="ar-note" dir="rtl" lang="ar">ابدأ من الحد السفلي المكتوب، وعوّض لحد العلوي شامل الطرفين. راجع طريقة الترقيم والإشارات.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="sequences"><div class="q" dir="ltr"><span class="qn">2</span><div><div><span class="sigma"><span class="upper">3</span><span class="symbol">∑</span><span class="lower">k = 0</span></span> <span>2<sup>k</sup></span> equals what?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">15</button>
+<button class="opt" data-i="1" type="button">14</button>
+<button class="opt" data-i="2" type="button">16</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>1 + 2 + 4 + 8 = 15. Do not forget the k = 0 term, which gives 2<sup>0</sup> = 1.<div class="ar-note" dir="rtl" lang="ar">ابدأ من الحد السفلي المكتوب، وعوّض لحد العلوي شامل الطرفين. راجع طريقة الترقيم والإشارات.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="sequences"><div class="q" dir="ltr"><span class="qn">3</span><div><div>The sequence 7, 4, 1, −2, ... is of what type?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">Arithmetic with difference −3</button>
+<button class="opt" data-i="1" type="button">Geometric with ratio 1/2</button>
+<button class="opt" data-i="2" type="button">Fibonacci</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>Each term drops by 3 from the previous one: a constant difference, so arithmetic with d = −3.<div class="ar-note" dir="rtl" lang="ar">ابدأ من الحد السفلي المكتوب، وعوّض لحد العلوي شامل الطرفين. راجع طريقة الترقيم والإشارات.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="sequences"><div class="q" dir="ltr"><span class="qn">4</span><div><div>In Fibonacci, what is f₄?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">3</button>
+<button class="opt" data-i="1" type="button">4</button>
+<button class="opt" data-i="2" type="button">5</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>f₂ = 1, f₃ = 2, f₄ = f₃ + f₂ = 3.<div class="ar-note" dir="rtl" lang="ar">ابدأ من الحد السفلي المكتوب، وعوّض لحد العلوي شامل الطرفين. راجع طريقة الترقيم والإشارات.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="sequences"><div class="q" dir="ltr"><span class="qn">5</span><div><div><span class="prompt-label">Are</span><span class="sigma"><span class="upper">3</span><span class="symbol">∑</span><span class="lower">j = 1</span></span> <span>j</span> and <span class="sigma"><span class="upper">2</span><span class="symbol">∑</span><span class="lower">k = 0</span></span> <span>(k+1)</span> equal?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">Yes, equal</button>
+<button class="opt" data-i="1" type="button">No, different</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>This is an index shift: k = j − 1. Both give 1 + 2 + 3 = 6. The index name and range can change while the value stays the same.<div class="ar-note" dir="rtl" lang="ar">ابدأ من الحد السفلي المكتوب، وعوّض لحد العلوي شامل الطرفين. راجع طريقة الترقيم والإشارات.</div></div></div>
+<a class="back" href="#top">Back to contents ↑</a></section>
+<section id="matrices"><h2>Matrices</h2><p class="intro">Check the dimensions before every operation.</p>
+<div class="concept" id="matrices-concept-1"><h3>01 · Definition and notation</h3>
+<p>A matrix is a rectangular array of numbers. One with m rows and n columns is an m×n matrix. If m = n it is called square.</p>
+<p>The entry aᵢⱼ is the element in row i and column j. So a₂₁ is the element in the 2nd row and 1st column.</p><div class="ar-note" dir="rtl" lang="ar">مقاس المصفوفة: عدد الصفوف أولًا ثم عدد الأعمدة. مكان العنصر بيتحدد برقم الصف ثم رقم العمود.</div>
+<div class="hownot"><div class="how">How<br/>Read the index in order: the first number is always the row, the second always the column. The (2,1)th element = a₂₁.</div>
+</div>
+</div>
+<div class="concept" id="matrices-concept-2"><h3>02 · Addition</h3>
+<p>A + B adds entry by entry: (A + B)ᵢⱼ = aᵢⱼ + bᵢⱼ.</p><div class="ar-note" dir="rtl" lang="ar">جمع المصفوفات محتاج نفس المقاس، وبنجمع كل عنصر مع العنصر اللي في نفس مكانه.</div>
+<div class="fx" dir="ltr"><span class="matrix" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>0</span><span>−1</span><span>2</span><span>2</span><span>−3</span><span>3</span><span>4</span><span>0</span></span> + <span class="matrix" style="grid-template-columns:repeat(3,auto)"><span>3</span><span>4</span><span>−1</span><span>1</span><span>−3</span><span>0</span><span>−1</span><span>1</span><span>2</span></span> = <span class="matrix" style="grid-template-columns:repeat(3,auto)"><span>4</span><span>4</span><span>−2</span><span>3</span><span>−1</span><span>−3</span><span>2</span><span>5</span><span>2</span></span></div>
+<div class="hownot"><div class="how">How<br/>Add each entry to the one in exactly the same position.</div>
+<div class="not">How not<br/>Matrices of different sizes can not be added at all. Same number of rows and same number of columns are required.</div>
+</div>
+</div>
+<div class="concept" id="matrices-concept-3"><h3>03 · Multiplication (the key part)</h3>
+<p>The condition: columns of the first matrix = rows of the second. If A is m×k and B is k×n, then AB exists and is m×n.</p>
+<p>Each entry cᵢⱼ of the result is "row i of A" times "column j of B": multiply entry by entry and add.</p><div class="ar-note" dir="rtl" lang="ar">الضرب ممكن لما عدد أعمدة الأولى يساوي عدد صفوف التانية. كل عنصر في الناتج هو ضرب صف من الأولى في عمود من التانية ثم جمع النواتج.</div>
+<div class="fx" dir="ltr">cᵢⱼ = aᵢ₁b₁ⱼ + aᵢ₂b₂ⱼ + ⋯ + aᵢₖbₖⱼ</div>
+<div class="fx" dir="ltr">A(m×k) × B(k×n) = AB(m×n)</div>
+<div class="hownot"><div class="how">How<br/>Walk row by column: take a row from the first, a column from the second, multiply the matching entries and add. Repeat for every row with every column.</div>
+<div class="not">How not<br/>AB need not equal BA. Multiplication is not commutative, and even when both exist with fitting sizes, the results usually differ.</div>
+</div>
+</div>
+<div class="concept" id="matrices-concept-4"><h3>04 · Identity matrix and powers</h3>
+<p>The identity matrix Iₙ is a square n×n matrix with 1 on the main diagonal and 0 elsewhere. Any m×n matrix A satisfies A·Iₙ = Iₘ·A = A.</p>
+<p>For a square matrix A, powers Aʳ mean A multiplied by itself r times, and A<sup>0</sup> = Iₙ.</p><div class="ar-note" dir="rtl" lang="ar">مصفوفة الوحدة مربعة، قطرها واحد والباقي صفر. القوى معناها ضرب المصفوفة في نفسها، ومش رفع كل عنصر للقوة لوحده.</div>
+<div class="fx" dir="ltr">I₃ = <span class="matrix" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span></span>,   AIₙ = IₘA = A</div>
+</div>
+<div class="concept" id="matrices-concept-5"><h3>05 · Transpose and symmetric matrices</h3>
+<p>Aᵗ (the transpose) swaps rows and columns: the entry aᵢⱼ moves to position aⱼᵢ.</p>
+<p>A square matrix A is called symmetric when A = Aᵗ, meaning every entry above the diagonal has a matching copy below it.</p><div class="ar-note" dir="rtl" lang="ar">المنقول بيحوّل الصفوف لأعمدة. المصفوفة المتماثلة لازم تكون مربعة ومساوية لمنقولها.</div>
+</div>
+<div class="concept" id="matrices-concept-6"><h3>06 · Zero-one matrices, join and meet</h3>
+<p>A zero-one matrix has only 0 and 1 as entries. Two logic-like operations apply: the meet ∧ works like AND (1 only when both are 1), and the join ∨ works like OR (1 when either is 1).</p><div class="ar-note" dir="rtl" lang="ar">في مصفوفات الصفر والواحد، الاتحاد المنطقي يدي واحد لو أي مدخل واحد، والتقاطع المنطقي يدي واحد بس لو الاتنين واحد. دي عمليات عنصر بعنصر، مش ضرب مصفوفات.</div>
+<div class="fx" dir="ltr">b₁ ∧ b₂ = 1 if b₁ = b₂ = 1, else 0</div>
+<div class="fx" dir="ltr">b₁ ∨ b₂ = 1 if b₁ = 1 or b₂ = 1, else 0</div>
+<div class="hownot"><div class="how">How<br/>Apply the operation position by position, exactly like addition but with 0/1 logic.</div>
+</div>
+</div>
+<h3 class="gh">Worked examples &amp; extra practice</h3>
+<div class="card"><div class="q" dir="ltr"><span class="qn">1</span><div><div>Compute the product A(3×3) × M(3×2)</div><div class="fx" dir="ltr">A = <span class="matrix" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>1</span><span>2</span><span>1</span><span>2</span><span>3</span><span>1</span><span>3</span><span>−1</span></span>,   M = <span class="matrix" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>2</span><span>3</span><span>−1</span><span>1</span><span>1</span></span></div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>The condition holds: A has 3 columns = M has 3 rows. The result B will be 3×2.</li>
+<li>b₁₁ = row 1 × column 1 = 1·1 + 1·3 + 2·1 = 6.</li>
+<li>b₁₂ = 1·2 + 1·(−1) + 2·1 = 3.</li>
+<li>b₂₁ = 1·1 + 2·3 + 3·1 = 10, and b₂₂ = 1·2 + 2·(−1) + 3·1 = 3.</li>
+<li>b₃₁ = 1·1 + 3·3 + (−1)·1 = 9, and b₃₂ = 1·2 + 3·(−1) + (−1)·1 = −2.</li>
+<li>So B = AM = <span class="matrix" style="grid-template-columns:repeat(2,auto)"><span>6</span><span>3</span><span>10</span><span>3</span><span>9</span><span>−2</span></span>.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">كل خانة ناتجة من صف في الأولى وعمود في التانية. تابع الخانات بالترتيب.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">2</span><div><div>Does AB = BA for A = <span class="matrix" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>2</span><span>1</span></span> and B = <span class="matrix" style="grid-template-columns:repeat(2,auto)"><span>2</span><span>1</span><span>1</span><span>1</span></span>?</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>AB: c₁₁ = 1·2 + 1·1 = 3, c₁₂ = 1·1 + 1·1 = 2, c₂₁ = 2·2 + 1·1 = 5, c₂₂ = 2·1 + 1·1 = 3.</li>
+<li>So AB = <span class="matrix" style="grid-template-columns:repeat(2,auto)"><span>3</span><span>2</span><span>5</span><span>3</span></span>.</li>
+<li>BA: c₁₁ = 2·1 + 1·2 = 4, c₁₂ = 2·1 + 1·1 = 3, c₂₁ = 1·1 + 1·2 = 3, c₂₂ = 1·1 + 1·1 = 2.</li>
+<li>So BA = <span class="matrix" style="grid-template-columns:repeat(2,auto)"><span>4</span><span>3</span><span>3</span><span>2</span></span>. The results differ, hence AB ≠ BA.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">احسب حاصل الضرب في الاتجاهين. مثال واحد مختلف يكفي لنفي التبادل عمومًا.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">3</span><div><div>Find the join and meet of A = <span class="matrix" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span></span> and B = <span class="matrix" style="grid-template-columns:repeat(3,auto)"><span>0</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span></span></div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>The join ∨ takes 1 wherever at least one entry is 1: A ∨ B = <span class="matrix" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>1</span><span>1</span><span>1</span><span>1</span><span>0</span></span>.</li>
+<li>The meet ∧ takes 1 only where both are 1: A ∧ B = <span class="matrix" style="grid-template-columns:repeat(3,auto)"><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span></span>.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">طبّق العملية المنطقية على كل خانة مقابلتها.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">4</span><div><div>Find the transpose of A = <span class="matrix" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>4</span><span>2</span><span>5</span><span>3</span><span>6</span></span></div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>Rows become columns: the first row 1 4 becomes the first column.</li>
+<li>So Aᵗ = <span class="matrix" style="grid-template-columns:repeat(3,auto)"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></span>. Notice the size flipped from 3×2 to 2×3.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">الصف الأول في المنقول هو العمود الأول في الأصل، وهكذا.</div></details></div>
+<h3 class="gh">Quick practice <span class="score" id="score-matrices">Score: <b class="sok">0</b>/<b class="sdn">0</b></span></h3>
+<div class="card ex" data-correct="0" data-sec="matrices"><div class="q" dir="ltr"><span class="qn">1</span><div><div>A is 2×3 and B is 3×4. What is the size of AB?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">2×4</button>
+<button class="opt" data-i="1" type="button">3×3</button>
+<button class="opt" data-i="2" type="button">4×2</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The inner numbers (3 and 3) must match, and the outer ones (2 and 4) give the result size.<div class="ar-note" dir="rtl" lang="ar">راجع المقاسات أولًا. بعد كده طبّق قاعدة العملية المطلوبة على الصفوف والأعمدة أو الخانات المقابلة.</div></div></div>
+<div class="card ex" data-correct="1" data-sec="matrices"><div class="q" dir="ltr"><span class="qn">2</span><div><div>Can we add a 2×3 matrix to a 3×2 matrix?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">Yes</button>
+<button class="opt" data-i="1" type="button">No</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>Addition is entry by entry, so the sizes must match exactly. 2×3 and 3×2 do not.<div class="ar-note" dir="rtl" lang="ar">راجع المقاسات أولًا. بعد كده طبّق قاعدة العملية المطلوبة على الصفوف والأعمدة أو الخانات المقابلة.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="matrices"><div class="q" dir="ltr"><span class="qn">3</span><div><div>A = [1 1 2] (one row) and B = <span class="matrix" style="grid-template-columns:repeat(1,auto)"><span>1</span><span>3</span><span>1</span></span> (one column). Compute AB</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">[6]</button>
+<button class="opt" data-i="1" type="button">[5]</button>
+<button class="opt" data-i="2" type="button">[1 3 2]</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>Row × column = 1·1 + 1·3 + 2·1 = 6, and the result is 1×1.<div class="ar-note" dir="rtl" lang="ar">راجع المقاسات أولًا. بعد كده طبّق قاعدة العملية المطلوبة على الصفوف والأعمدة أو الخانات المقابلة.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="matrices"><div class="q" dir="ltr"><span class="qn">4</span><div><div>A square matrix A is called symmetric when:</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">A = Aᵗ</button>
+<button class="opt" data-i="1" type="button">A = Iₙ</button>
+<button class="opt" data-i="2" type="button">A = A<sup>2</sup></button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>A symmetric matrix equals its own transpose: every entry above the diagonal has a mirror below it.<div class="ar-note" dir="rtl" lang="ar">راجع المقاسات أولًا. بعد كده طبّق قاعدة العملية المطلوبة على الصفوف والأعمدة أو الخانات المقابلة.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="matrices"><div class="q" dir="ltr"><span class="qn">5</span><div><div>A = <span class="matrix" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>0</span><span>0</span><span>1</span></span> and B = <span class="matrix" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>1</span><span>0</span><span>1</span></span>. What is A ∨ B?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button"><span class="matrix" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>0</span><span>1</span></span></button>
+<button class="opt" data-i="1" type="button"><span class="matrix" style="grid-template-columns:repeat(2,auto)"><span>0</span><span>0</span><span>0</span><span>1</span></span></button>
+<button class="opt" data-i="2" type="button"><span class="matrix" style="grid-template-columns:repeat(2,auto)"><span>1</span><span>1</span><span>1</span><span>1</span></span></button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The join takes 1 wherever at least one entry is 1: position (2,1) is the only one with two zeros.<div class="ar-note" dir="rtl" lang="ar">راجع المقاسات أولًا. بعد كده طبّق قاعدة العملية المطلوبة على الصفوف والأعمدة أو الخانات المقابلة.</div></div></div>
+<a class="back" href="#top">Back to contents ↑</a></section>
+<section id="quiz"><h2>The full chapter quiz</h2><p class="intro">All source quiz questions are covered below. Wording is adapted for practice; each item has a solution or instant feedback.</p>
+<h3 class="gh">Solved examples</h3>
+<div class="card"><div class="q" dir="ltr"><span class="qn">1</span><div><div>Q1: List the members of each set</div><div class="fx" dir="ltr">a) {x | x is a real number such that x<sup>2</sup> = 1}</div><div class="fx" dir="ltr">b) {x | x is a positive integer less than 12}</div><div class="fx" dir="ltr">c) {x | x is the square of an integer and x &lt; 100}</div><div class="fx" dir="ltr">d) {x | x is an integer such that x<sup>2</sup> = 2}</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>a) The real solutions of x<sup>2</sup> = 1 are 1 and −1: {−1, 1}.</li>
+<li>b) Positive integers less than 12: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}.</li>
+<li>c) Squares of integers below 100, including 0: {0, 1, 4, 9, 16, 25, 36, 49, 64, 81}.</li>
+<li>d) No integer squares to 2 (√2 is not an integer), so the set is ∅.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">حل شرط المجموعة، وعدّ العناصر من غير تكرار، وراجع هل الصفر داخل المجال.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">2</span><div><div>Q2: Describe each set with set builder notation</div><div class="fx" dir="ltr">a) {0, 3, 6, 9, 12}</div><div class="fx" dir="ltr">b) {−3, −2, −1, 0, 1, 2, 3}</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>a) All are multiples of 3 from 0 to 12: {x | x = 3k, k an integer and 0 ≤ k ≤ 4}.</li>
+<li>b) All integers from −3 to 3: {x ∈ Z | −3 ≤ x ≤ 3}, or {x ∈ Z | |x| ≤ 3}.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">اكتب شرطًا يضم كل العناصر المطلوبة ويستبعد أي عنصر زيادة.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">3</span><div><div>Q6: With A = {a,b,c,d,e} and B = {a,b,c,d,e,f,g,h}, find the operations</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>a) A ∪ B = {a,b,c,d,e,f,g,h} = B since all of A is inside B.</li>
+<li>b) A ∩ B = {a,b,c,d,e} = A.</li>
+<li>c) A − B = ∅ because every element of A is already in B.</li>
+<li>d) B − A = {f,g,h}.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">لاحظ إن المجموعة الأولى محتواة في التانية قبل إجراء العمليات.</div></details></div>
+<div class="card"><div class="q" dir="ltr"><span class="qn">4</span><div><div>Q7: What can you say about A and B in each case?</div></div></div>
+<details dir="ltr"><summary>Solution</summary><ol>
+<li>a) A ∪ B = A means B ⊆ A: B added nothing new to the union.</li>
+<li>b) A ∩ B = A means A ⊆ B: all of A is shared with B.</li>
+<li>c) A − B = A means A ∩ B = ∅: there is no shared element to remove.</li>
+<li>d) A ∩ B = B ∩ A is always true for any two sets (commutative), so it says nothing special about them.</li>
+<li>e) A − B = B − A means A = B: the two differences are equal only when both are empty, which happens only when A = B.</li>
+</ol><div class="ar-note" dir="rtl" lang="ar">راجع معنى كل عملية، وافصل الحالة اللي صحيحة دائمًا عن الحالات اللي بتفرض شرطًا على المجموعتين.</div></details></div>
+<h3 class="gh">Quick practice <span class="score" id="score-quiz">Score: <b class="sok">0</b>/<b class="sdn">0</b></span></h3>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">1</span><div><div>Q3 (a): Is ∅ ∈ {∅}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The only element of {∅} is ∅ itself, so ∅ really is an element.<div class="ar-note" dir="rtl" lang="ar">المجموعة الفاضية هي العنصر الوحيد هنا.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">2</span><div><div>Q3 (b): Is ∅ ∈ {∅, {∅}}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The set holds two elements: ∅ and {∅}. So ∅ is one of them.<div class="ar-note" dir="rtl" lang="ar">المجموعة الفاضية موجودة ضمن العناصر.</div></div></div>
+<div class="card ex" data-correct="1" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">3</span><div><div>Q3 (c): Is {∅} ∈ {∅}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The only element of {∅} is ∅, and {∅} ≠ ∅. The element is not the same as the set around it.<div class="ar-note" dir="rtl" lang="ar">العنصر الوحيد هو المجموعة الفاضية، مش مجموعة تحتويها.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">4</span><div><div>Q3 (d): Is {∅} ∈ {{∅}}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The only element of {{∅}} is {∅}, which is exactly what we asked about.<div class="ar-note" dir="rtl" lang="ar">مجموعة تحتوي المجموعة الفاضية موجودة كعنصر واحد.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">5</span><div><div>Q3 (e): Is {∅} ⊂ {∅, {∅}}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The element of {∅} is ∅, and ∅ is in {∅, {∅}}, so it is a subset. Since they are not equal, it is a proper subset.<div class="ar-note" dir="rtl" lang="ar">كل عناصر اليسار موجودة في اليمين، وفيه عنصر زيادة في اليمين.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">6</span><div><div>Q3 (f): Is {{∅}} ⊂ {∅, {∅}}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The element of {{∅}} is {∅}, and {∅} is in {∅, {∅}}, so it is a subset and they are not equal.<div class="ar-note" dir="rtl" lang="ar">اليسار عنصره موجود في اليمين، واليمين فيه عنصر زيادة.</div></div></div>
+<div class="card ex" data-correct="1" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">7</span><div><div>Q3 (g): Is {{∅}} ⊂ {{∅}, {∅}}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>Repetition does not count: {{∅}, {∅}} is the same as {{∅}}. The sets are equal, and equality kills the proper subset.<div class="ar-note" dir="rtl" lang="ar">التكرار مش بيضيف عنصر؛ المجموعتين متساويتين، فمش احتواء حقيقي.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">8</span><div><div>Q3 x-block (a): Is x ∈ {x}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>{x} means the set whose element is x. So x is an element of it.<div class="ar-note" dir="rtl" lang="ar">العنصر مكتوب فعلًا جوه المجموعة.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">9</span><div><div>Q3 x-block (b): Is {x} ⊆ {x}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>Every set is a subset of itself.<div class="ar-note" dir="rtl" lang="ar">كل مجموعة محتواة في نفسها.</div></div></div>
+<div class="card ex" data-correct="1" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">10</span><div><div>Q3 x-block (c): Is {x} ∈ {x}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The element of {x} is x, not {x}. The set is not an element of itself here.<div class="ar-note" dir="rtl" lang="ar">العنصر مش هو المجموعة اللي بتحتويه.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">11</span><div><div>Q3 x-block (d): Is {x} ∈ {{x}}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The only element of {{x}} is {x}.<div class="ar-note" dir="rtl" lang="ar">المجموعة الداخلية موجودة كعنصر.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">12</span><div><div>Q3 x-block (e): Is ∅ ⊆ {x}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The empty set is a subset of every set. A general rule.<div class="ar-note" dir="rtl" lang="ar">المجموعة الفاضية محتواة في أي مجموعة.</div></div></div>
+<div class="card ex" data-correct="1" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">13</span><div><div>Q3 x-block (f): Is ∅ ∈ {x}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The only element of {x} is x, and ∅ is not x.<div class="ar-note" dir="rtl" lang="ar">هنا المقصود بالرمز عنصر عادي؛ المجموعة الفاضية مش مكتوبة كعنصر في المجموعة.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">14</span><div><div>Q4 (a): What is the cardinality of {a}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">1</button>
+<button class="opt" data-i="1" type="button">0</button>
+<button class="opt" data-i="2" type="button">2</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>One element: a.<div class="ar-note" dir="rtl" lang="ar">فيه عنصر واحد.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">15</span><div><div>Q4 (b): What is the cardinality of {{a}}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">1</button>
+<button class="opt" data-i="1" type="button">2</button>
+<button class="opt" data-i="2" type="button">0</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>One element, which is {a}. Wrapping adds nothing.<div class="ar-note" dir="rtl" lang="ar">فيه عنصر واحد حتى لو العنصر نفسه مجموعة.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">16</span><div><div>Q4 (c): What is the cardinality of {a, {a}}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">2</button>
+<button class="opt" data-i="1" type="button">1</button>
+<button class="opt" data-i="2" type="button">3</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>Two distinct elements: a and {a}.<div class="ar-note" dir="rtl" lang="ar">العنصر ومجموعة تحتويه حاجتين مختلفتين.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">17</span><div><div>Q4 (d): What is the cardinality of {a, {a}, {a, {a}}}?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">3</button>
+<button class="opt" data-i="1" type="button">4</button>
+<button class="opt" data-i="2" type="button">2</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>Three distinct elements: a, {a}, and {a,{a}}.<div class="ar-note" dir="rtl" lang="ar">عدّ العناصر الخارجية بس، مش كل الرموز اللي جوه الأقواس.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">18</span><div><div>Q5 (i): A = {1,2,3} and B = {1,2}. Is B ∈ 𝒫(A)?</div></div></div><div class="given">Given: A = {1, 2, 3}, B = {1, 2}.</div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>B is a subset of A, and every subset is an element of the power set.<div class="ar-note" dir="rtl" lang="ar">كل عناصر المجموعة الأصغر موجودة في الأصل، فهي عنصر في مجموعة القوى.</div></div></div>
+<div class="card ex" data-correct="1" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">19</span><div><div>Q5 (ii): Is B ∈ A?</div></div></div><div class="given">Given: A = {1, 2, 3}, B = {1, 2}.</div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The elements of A are numbers, and B is a set, not a number.<div class="ar-note" dir="rtl" lang="ar">المجموعة الأصلية عناصرها أرقام، مش المجموعة الأصغر نفسها.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">20</span><div><div>Q5 (iii): Is A ∈ 𝒫(A)?</div></div></div><div class="given">Given: A = {1, 2, 3}, B = {1, 2}.</div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>A ⊆ A always, and any subset of A is an element of 𝒫(A). True for every set.<div class="ar-note" dir="rtl" lang="ar">المجموعة الأصلية محتواة في نفسها، فموجودة في مجموعة القوى.</div></div></div>
+<div class="card ex" data-correct="1" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">21</span><div><div>Q5 (iv): Is A ⊆ 𝒫(A)?</div></div></div><div class="given">Given: A = {1, 2, 3}, B = {1, 2}.</div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The elements of A are numbers, the elements of 𝒫(A) are sets. The elements of A do not live inside 𝒫(A).<div class="ar-note" dir="rtl" lang="ar">عناصر الأصل أرقام، وعناصر مجموعة القوى مجموعات.</div></div></div>
+<div class="card ex" data-correct="1" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">22</span><div><div>Q5 (v): Is B ⊆ 𝒫(A)?</div></div></div><div class="given">Given: A = {1, 2, 3}, B = {1, 2}.</div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>Same reason: the elements of B are numbers (1 and 2), not elements of 𝒫(A).<div class="ar-note" dir="rtl" lang="ar">عناصر المجموعة الأصغر أرقام، مش مجموعات جزئية.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">23</span><div><div>Q5 (vi): Is {{1}, B} ⊆ 𝒫(A)?</div></div></div><div class="given">Given: A = {1, 2, 3}, B = {1, 2}.</div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>Two elements: {1} ⊆ A so {1} ∈ 𝒫(A), and B ∈ 𝒫(A) from part (i). All elements of {{1}, B} are inside 𝒫(A).<div class="ar-note" dir="rtl" lang="ar">كل عنصر في اليسار مجموعة جزئية من الأصل.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">24</span><div><div>Q5 (vii): Is ∅ ∈ 𝒫(A)?</div></div></div><div class="given">Given: A = {1, 2, 3}, B = {1, 2}.</div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>∅ ⊆ A for any A, so ∅ is an element of 𝒫(A).<div class="ar-note" dir="rtl" lang="ar">المجموعة الفاضية مجموعة جزئية من الأصل، فهي عنصر في مجموعة القوى.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">25</span><div><div>Q5 (viii): Is ∅ ⊆ 𝒫(A)?</div></div></div><div class="given">Given: A = {1, 2, 3}, B = {1, 2}.</div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">True</button>
+<button class="opt" data-i="1" type="button">False</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The empty set is a subset of every set, and 𝒫(A) is a set.<div class="ar-note" dir="rtl" lang="ar">المجموعة الفاضية محتواة في أي مجموعة، بما فيها مجموعة القوى.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">26</span><div><div>Q8 (a): f(x) = 2x + 1 from R to R. A bijection?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">Yes</button>
+<button class="opt" data-i="1" type="button">No</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>one-to-one since it is linear with slope 2, and onto since x = (y−1)/2 exists for every y.<div class="ar-note" dir="rtl" lang="ar">الدالة واحد لواحد وشاملة على الأعداد الحقيقية.</div></div></div>
+<div class="card ex" data-correct="1" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">27</span><div><div>Q8 (b): f(x) = x<sup>2</sup> + 1 from R to R. A bijection?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">Yes</button>
+<button class="opt" data-i="1" type="button">No</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>Not one-to-one: f(1) = f(−1) = 2. Not onto: values below 1 are impossible.<div class="ar-note" dir="rtl" lang="ar">مدخلان مختلفان ممكن يطلعوا نفس الناتج، وكمان النواتج الأقل من الواحد مستحيلة.</div></div></div>
+<div class="card ex" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">28</span><div><div>Q8 (c): f(x) = x<sup>3</sup> from R to R. A bijection?</div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">Yes</button>
+<button class="opt" data-i="1" type="button">No</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>a<sup>3</sup> = b<sup>3</sup> implies a = b, and the cube root of any real exists. Its inverse is ∛y.<div class="ar-note" dir="rtl" lang="ar">الدالة واحد لواحد، وكل عدد حقيقي ليه جذر تكعيبي.</div></div></div>
+<div class="card ex sum-card" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">29</span><div><div><span class="prompt-label">Q9 (a):</span><span class="sigma"><span class="upper">5</span><span class="symbol">∑</span><span class="lower">k = 1</span></span> <span>(k+1)</span></div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">20</button>
+<button class="opt" data-i="1" type="button">15</button>
+<button class="opt" data-i="2" type="button">21</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>2 + 3 + 4 + 5 + 6 = 20.<div class="ar-note" dir="rtl" lang="ar">عوّض من البداية للنهاية شامل الطرفين، واجمع الحدود الخمسة.</div></div></div>
+<div class="card ex sum-card" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">30</span><div><div><span class="prompt-label">Q9 (b):</span><span class="sigma"><span class="upper">4</span><span class="symbol">∑</span><span class="lower">j = 0</span></span> <span>(−2)<sup>j</sup></span></div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">11</button>
+<button class="opt" data-i="1" type="button">−11</button>
+<button class="opt" data-i="2" type="button">21</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>1 − 2 + 4 − 8 + 16 = 11.<div class="ar-note" dir="rtl" lang="ar">الأس الصفري يدي واحد، وبعدها إشارات الحدود بتتبادل.</div></div></div>
+<div class="card ex sum-card" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">31</span><div><div><span class="prompt-label">Q9 (c):</span><span class="sigma"><span class="upper">10</span><span class="symbol">∑</span><span class="lower">i = 1</span></span> <span>3</span></div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">30</button>
+<button class="opt" data-i="1" type="button">13</button>
+<button class="opt" data-i="2" type="button">3</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>The term is constant: 3 added 10 times = 30.<div class="ar-note" dir="rtl" lang="ar">العدد ثلاثة بيتكرر عشر مرات.</div></div></div>
+<div class="card ex sum-card" data-correct="0" data-sec="quiz"><div class="q" dir="ltr"><span class="qn">32</span><div><div><span class="prompt-label">Q9 (d):</span><span class="sigma"><span class="upper">8</span><span class="symbol">∑</span><span class="lower">j = 0</span></span> <span>(2<sup>j+1</sup> − 2<sup>j</sup>)</span></div></div></div>
+<div class="opts" dir="ltr">
+<button class="opt" data-i="0" type="button">511</button>
+<button class="opt" data-i="1" type="button">512</button>
+<button class="opt" data-i="2" type="button">255</button>
+</div>
+<div class="why" dir="ltr" hidden=""><b class="verdict"></b>Telescoping: terms cancel leaving 2<sup>9</sup> − 2<sup>0</sup> = 512 − 1 = 511.<div class="ar-note" dir="rtl" lang="ar">الإلغاء التلسكوبي بيسيب آخر قوة مطروح منها أول قوة.</div></div></div>
+<a class="back" href="#top">Back to contents ↑</a></section>
+<p class="meta" style="margin-top:32px">CS201 · Chapter 2 · Study adaptation of Dr. Rehab Emad’s lecture. Added practice is labelled separately from the source quiz.</p>
+</div><script>
+var curLang='ar';
+function setLang(l){curLang=l;document.body.dataset.mode=l==='en'?'en':'bilingual';document.body.dir='ltr';document.documentElement.lang='en';document.getElementById('mode-ar').classList.toggle('active',l!=='en');document.getElementById('mode-en').classList.toggle('active',l==='en');try{localStorage.setItem('discrete-v7-mode',l)}catch(e){}}
+function score(){document.querySelectorAll('section').forEach(function(sec){var sc=document.getElementById('score-'+sec.id);if(!sc)return;var cards=[...sec.querySelectorAll('.ex[data-first]')];sc.querySelector('.sdn').textContent=cards.length;sc.querySelector('.sok').textContent=cards.filter(c=>c.dataset.first===c.dataset.correct).length;})}
+function answer(card,picked,restore){var correct=+card.dataset.correct;card.querySelectorAll('.opt').forEach(function(b){var i=+b.dataset.i;b.classList.toggle('ok',i===correct);b.classList.toggle('no',i===picked&&i!==correct);b.setAttribute('aria-pressed',i===picked?'true':'false')});var why=card.querySelector('.why');why.hidden=false;var v=why.querySelector('.verdict');v.textContent=picked===correct?'Correct.':'Not quite. The correct choice is highlighted.';v.style.color=picked===correct?'var(--teal)':'var(--red)';if(!card.hasAttribute('data-first'))card.dataset.first=picked;card.dataset.picked=picked;score();if(!restore)save()}
+function save(){try{localStorage.setItem('discrete-v7-answers',JSON.stringify([...document.querySelectorAll('.ex')].map(c=>({first:c.dataset.first,picked:c.dataset.picked}))))}catch(e){}}
+document.addEventListener('click',function(ev){var b=ev.target.closest('button.opt');if(b)answer(b.closest('.ex'),+b.dataset.i,false)});
+try{setLang(localStorage.getItem('discrete-v7-mode')||'ar');var data=JSON.parse(localStorage.getItem('discrete-v7-answers')||'[]');document.querySelectorAll('.ex').forEach(function(c,i){var d=data[i];if(d&&d.first!==undefined){c.dataset.first=d.first;answer(c,+d.picked,true)}})}catch(e){setLang('ar')}
+</script></body></html>

@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PL2 Revision — Solutions & Explanation (Lectures 1-8)</title>
+<style>
+  :root{--bg:#1b1520;--card:#262033;--card2:#2e2640;--ink:#f3ead9;--muted:#b9a8c9;--accent:#ffb347;--accent2:#ff7e5f;--green:#7dd87d;--line:#3d3352;--code:#171020}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',Tahoma,Arial,sans-serif;line-height:1.6;padding:20px;max-width:950px;margin:auto}
+  header{text-align:center;padding:26px 16px;background:linear-gradient(135deg,#3a2a4d,#512e3a);border-radius:16px;margin-bottom:16px;border:1px solid var(--line)}
+  header h1{font-size:1.6rem;color:var(--accent)}
+  header p{color:var(--muted);margin-top:6px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+  .tabs button{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.9rem}
+  .tabs button.active{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#241722;font-weight:700;border-color:transparent}
+  .lec{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+  .lec.show{display:block}
+  h2{color:var(--accent);font-size:1.25rem;margin-bottom:4px}
+  h3{color:var(--accent2);font-size:1.05rem;margin:18px 0 6px}
+  .pts{margin:6px 0 6px 20px}
+  .pts li{margin:3px 0}
+  .ar{direction:rtl;text-align:right;background:#2a2136;border-right:3px solid var(--accent);padding:10px 14px;border-radius:8px;color:var(--muted);margin:10px 0;font-size:.95rem}
+  .ar b{color:var(--accent)}
+  pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0;direction:ltr;text-align:left}
+  code{font-family:Consolas,'Courier New',monospace;font-size:.85rem;color:#ffd9a0}
+  .file-tag{color:var(--green);font-family:Consolas,monospace;font-size:.9rem;font-weight:700}
+  .steps{margin:6px 0 6px 20px;font-size:.92rem}
+  .steps li{margin:2px 0}
+  .note{background:#2a2136;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;direction:rtl;text-align:right}
+  .note b{color:var(--accent)}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin:24px 0}
+  @media print{
+    body{background:#fff;color:#222;max-width:100%}
+    header{background:#f5f0ff;border:1px solid #ccc}
+    header h1,h2{color:#7a4a00}
+    header p,h3{color:#555}
+    h3{color:#a04a00}
+    .tabs{display:none}
+    .lec{display:block;background:#fff;border:1px solid #bbb;break-inside:avoid-page}
+    pre{background:#f4f0fa;border-color:#ccc;white-space:pre-wrap;word-break:break-word;overflow-x:visible}
+    code{color:#333}
+    .ar,.note{background:#f6f6f6;color:#333}
+    .pts li,.steps li{color:#222}
+    footer{color:#666}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Programming Language 2 — Full Revision</h1>
+  <p>Web Programming · Lectures 1-8 · Solutions + Explanation · Dr. Asmaa Elsify | Dr. Fatima Azzam</p>
+  <p>Every lab task solved in full, with the lecture's key points before it.</p>
+</header>
+
+<div class="note">
+  <b>إزاي تراجع بالملف ده:</b> كل محاضرة فيها 3 حاجات بالترتيب: <b>ملخص النقط المهمة</b> (بالإنجليزي زي المحاضرة)، تحته <b>شرح بالعربي</b> يربطهم ببعض، وبعدها <b>حلول المعامل كاملة</b> مع شرح لأسطر الكود المهمة. اقرأ الملخص والشرح الأول، وبعدين بص على الحل وقارنه بمحاولتك. المحاضرات مقسّمة على أزرار فوق عشان تركّز على واحدة واحدة.
+</div>
+
+<div class="tabs" id="tabs"></div>
+<!-- ==================== LECTURE 1 ==================== -->
+<div class="lec" data-name="L1 · First Page">
+<h2>Lecture 1 — How the Web Works &amp; Your First HTML Page</h2>
+
+<h3>Key points</h3>
+<ul class="pts">
+  <li>The <b>Internet</b> is the physical infrastructure (cables, routers, satellites); the <b>Web (WWW)</b> is a service that runs on top of it — a collection of documents (pages) linked together.</li>
+  <li><b>Client–Server:</b> the browser (client) sends a <b>request</b>, the server sends back a <b>response</b> (the page's files).</li>
+  <li>A <b>URL</b> is the address of a page; <b>DNS</b> translates the domain name into the server's IP; <b>HTTP</b> is the protocol of the request/response.</li>
+  <li>Page skeleton: <code>&lt;!DOCTYPE html&gt;</code> then <code>&lt;html&gt;</code> → <code>&lt;head&gt;</code> (invisible info: title, meta) + <code>&lt;body&gt;</code> (what the user sees).</li>
+  <li>Essential tags: <code>&lt;h1&gt;</code>…<code>&lt;h6&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;br&gt;</code> (line break, no closing tag), <code>&lt;hr&gt;</code> (horizontal line).</li>
+  <li><b>Attributes</b> live inside the opening tag as name="value": <code>id</code> (unique), <code>class</code> (shared group), <code>lang</code> (page language).</li>
+  <li>Tags come in pairs; the last opened is the first closed.</li>
+</ul>
+
+<div class="ar"><b>الشرح:</b> الإنترنت هو الطريق، والويب هو الخدمة اللي شغالة عليه. لما تكتب لينك في المتصفح: المتصفح (client) يبعت request للسيرفر، والسيرفر يرد بالملفات. DNS بيحوّل اسم الموقع لرقم السيرفر (IP)، وHTTP هو نظام الطلب والرد نفسه. أي صفحة بتتكتب بنفس الهيكل: DOCTYPE وبعدين html جواها head (معلومات مش بتظهر) و body (اللي المستخدم يشوفه). الوسوم بتتقفل بالعكس: آخر واحد اتفتح أول واحد يتقفل.</div>
+
+<h3>Lab solution — "My Favorite Book" page <span class="file-tag">book.html</span></h3>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My Favorite Book&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;The Alchemist&lt;/h1&gt;
+
+    &lt;h2&gt;About the Author&lt;/h2&gt;
+    &lt;p&gt;Paulo Coelho is a Brazilian writer, born in 1947.&lt;/p&gt;
+
+    &lt;hr&gt;
+
+    &lt;h2&gt;Plot Summary&lt;/h2&gt;
+    &lt;p&gt;A shepherd boy travels from Spain to Egypt looking for treasure.&lt;/p&gt;
+    &lt;p&gt;On the way he learns to listen to his heart.&lt;/p&gt;
+
+    &lt;address&gt;
+      HarperCollins Publishers&lt;br&gt;
+      195 Broadway&lt;br&gt;
+      New York, NY
+    &lt;/address&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul class="steps">
+  <li>The tab title comes from <code>&lt;title&gt;</code> inside <code>&lt;head&gt;</code>, not from the h1.</li>
+  <li><code>&lt;hr&gt;</code> and <code>&lt;br&gt;</code> have no closing tag.</li>
+  <li><code>&lt;br&gt;</code> makes the line breaks inside the address.</li>
+</ul>
+<div class="ar">بالعربي: عنوان التاب بيجي من title اللي في الـ head. hr بيرسم الخط الأفقي بين الأقسام، وbr بينزّل سطر جوه نفس العنصر، والاتنين ملهمش قفلة. جرّب تغيّر المحتوى لكتابك المفضل — دي Task 3 بتاعة اللاب.</div>
+</div>
+
+<!-- ==================== LECTURE 2 ==================== -->
+<div class="lec" data-name="L2 · Links &amp; Images">
+<h2>Lecture 2 — Links, Images &amp; Lists</h2>
+
+<h3>Key points</h3>
+<ul class="pts">
+  <li>Links: <code>&lt;a href="..."&gt;</code> — href holds the destination.</li>
+  <li><b>Absolute URL</b> = full address (protocol + domain). <b>Relative URL</b> = path from the current file; <code>../</code> goes up one folder.</li>
+  <li><code>target="_blank"</code> opens a new tab (add <code>rel="noopener"</code>); <code>href="#id"</code> jumps to an element on the same page; <code>mailto:</code> opens the mail app.</li>
+  <li>Images: <code>&lt;img src="..." alt="..." width="..."&gt;</code> — alt text for screen readers and when the image fails; the browser keeps proportions when only one size is given.</li>
+  <li>Lists: <code>&lt;ol&gt;</code> (ordered — <code>start</code>, <code>reversed</code>), <code>&lt;ul&gt;</code> (unordered). A nested list goes <b>inside</b> the parent <code>&lt;li&gt;</code>, before its closing tag.</li>
+  <li>Comments: <code>&lt;!-- ... --&gt;</code> — never rendered.</li>
+</ul>
+
+<div class="ar"><b>الشرح:</b> اللينك وجهته في href. لو الملف جنبك اكتب اسمه بس، لو في فولدر تحت اكتب اسم الفولدر/الملف، ولو فوق استخدم ../ لكل فولدر تطلعه. الصورة alt بتاعها بيوصفها لقارئ الشاشة ولو الصورة مشتغلتش. القايمة المتداخلة مكانها جوه الـ li الأب قبل ما يتقفل. الكومنت بيوضحلك الكود ومبيظهرش في الصفحة.</div>
+
+<h3>Lab solution 1 — My Favourite Things <span class="file-tag">index.html</span></h3>
+<pre><code>&lt;!-- My Favourite Things page --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My Favourite Things&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Baraa's Favourite Things&lt;/h1&gt;
+
+    &lt;ul&gt;
+      &lt;li&gt;
+        Gym
+        &lt;img src="images/gym.jpg" alt="Weights in a gym" width="200"&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        Coding
+        &lt;img src="images/coding.jpg" alt="Code on a screen" width="200"&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        Reading
+        &lt;img src="images/book.jpg" alt="An open book" width="200"&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        Football
+        &lt;img src="images/football.jpg" alt="A football on grass" width="200"&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;a href="links.html"&gt;Go to my Links Hub&lt;/a&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h3>Lab solution 2 — Links Hub <span class="file-tag">links.html</span></h3>
+<pre><code>&lt;!-- Links Hub page --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My Links Hub&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;My Links Hub&lt;/h1&gt;
+
+    &lt;ol&gt;
+      &lt;li&gt;
+        &lt;a href="https://www.youtube.com" target="_blank" rel="noopener"&gt;YouTube&lt;/a&gt;
+        &lt;ul&gt;
+          &lt;li&gt;Free courses&lt;/li&gt;
+          &lt;li&gt;Coding tutorials&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li&gt;&lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener"&gt;MDN&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="https://www.w3schools.com" target="_blank" rel="noopener"&gt;W3Schools&lt;/a&gt;&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;a href="index.html"&gt;Back to My Favourite Things&lt;/a&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul class="steps">
+  <li>All images live in an <code>images/</code> folder next to the file, so <code>src="images/gym.jpg"</code>.</li>
+  <li>External links are absolute URLs with <code>target="_blank"</code>; the two pages link to each other with relative URLs (just the file name — they are in the same folder).</li>
+  <li>The nested <code>&lt;ul&gt;</code> sits inside YouTube's <code>&lt;li&gt;</code>, giving the two reasons.</li>
+</ul>
+<div class="ar">بالعربي: الصفحتين لينكاتهم بعض باسم الملف بس عشان هما في نفس الفولدر، واللينكات الخارجية بعنوان كامل وتفتح في تاب جديدة. القايمة اللي فيها سببين بتحب يوتيوب متعششة جوه الـ li بتاع يوتيوب نفسه.</div>
+</div>
+<!-- ==================== LECTURE 3 ==================== -->
+<div class="lec" data-name="L3 · Tables &amp; Forms">
+<h2>Lecture 3 — Tables &amp; Forms</h2>
+
+<h3>Key points</h3>
+<ul class="pts">
+  <li>Table: <code>&lt;table&gt;</code> → one <code>&lt;tr&gt;</code> per row → <code>&lt;td&gt;</code> data cell, <code>&lt;th&gt;</code> heading cell (bold, and screen readers use it to label data).</li>
+  <li>Structure: <code>&lt;thead&gt;</code> groups the heading rows, <code>&lt;tbody&gt;</code> groups the data rows. HTML has no "column" tag — you build a table one row at a time.</li>
+  <li>Merging: <code>colspan="n"</code> stretches a cell across columns, <code>rowspan="n"</code> down across rows. A spanned cell "eats" cells, so later rows get fewer <code>&lt;td&gt;</code>.</li>
+  <li>Form: <code>&lt;form action="..." method="post"&gt;</code> — action = where the data goes, method = how (login forms use post).</li>
+  <li>Inputs: <code>text</code>, <code>email</code>, <code>password</code>, <code>radio</code> (one choice — share one <code>name</code>), <code>checkbox</code> (many choices), <code>submit</code>; plus <code>&lt;select&gt;</code> + <code>&lt;option&gt;</code> for dropdowns and <code>&lt;textarea&gt;</code> for multi-line text.</li>
+  <li><code>id</code> is for the page (label, CSS, JS); <code>name</code> is the label the server receives. The label's <code>for</code> must match the input's <code>id</code>. Placeholder is not a label.</li>
+</ul>
+
+<div class="ar"><b>الشرح:</b> الجدول بيتبني صف صف، ومفيش وسم للعمود. الـ th للخلايا اللي بتوضح البيانات سواء فوق أو على الجنب. لما خلية تاخد rowspan بتاكل مكان خلايا في الصفوف اللي تحتها فعدد الـ td فيهم بيقل. في الفورم: الـ id بيربط الـ label بالـ input (لازم for = id بالظبط)، والـ name هو اللي بيوصل للسيرفر. الـ radio buttons لازم كلهم نفس الـ name عشان تختار واحد بس منهم.</div>
+
+<h3>Lab solution 1 — Class Schedule <span class="file-tag">schedule.html</span></h3>
+<pre><code>&lt;!-- schedule.html — my class schedule --&gt;
+&lt;table border="1"&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Day&lt;/th&gt;
+      &lt;th&gt;9-11&lt;/th&gt;
+      &lt;th&gt;11-1&lt;/th&gt;
+      &lt;th&gt;1-3&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Saturday&lt;/th&gt;
+      &lt;td colspan="2"&gt;Web Programming&lt;/td&gt;
+      &lt;td&gt;Database&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Sunday&lt;/th&gt;
+      &lt;td&gt;Networks&lt;/td&gt;
+      &lt;td rowspan="2"&gt;Lab&lt;/td&gt;
+      &lt;td&gt;OS&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Monday&lt;/th&gt;
+      &lt;td&gt;Discrete&lt;/td&gt;
+      &lt;td&gt;OOP&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+<ul class="steps">
+  <li><code>colspan="2"</code>: Web Programming is a two-hour lecture, so that row has 3 cells covering 4 slots.</li>
+  <li><code>rowspan="2"</code>: the Lab covers Sunday and Monday, so Monday's row has one <code>&lt;td&gt;</code> less.</li>
+  <li><code>&lt;th&gt;</code> for every heading cell — the time row across the top and the days down the side.</li>
+</ul>
+<div class="ar">بالعربي: ارسم الجدول على ورقة الأول زي ما الدكتورة قالت. كل صف لازم يحسب الأعمدة صح: اللي فيه colspan خلية واحدة بتحسب كعمودين، واللي فوقه rowspan الخلية جاية من الصف اللي فوق فمتحسبهاش تاني.</div>
+
+<h3>Lab solution 2 — Registration Form <span class="file-tag">register.html</span></h3>
+<pre><code>&lt;!-- register.html — registration form --&gt;
+&lt;form action="register.php" method="post"&gt;
+
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input type="text" id="name" name="name"&gt;
+
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input type="email" id="email" name="email"&gt;
+
+  &lt;label for="pass"&gt;Password&lt;/label&gt;
+  &lt;input type="password" id="pass" name="password"&gt;
+
+  &lt;p&gt;Gender:&lt;/p&gt;
+  &lt;input type="radio" id="m" name="gender" value="male"&gt;
+  &lt;label for="m"&gt;Male&lt;/label&gt;
+  &lt;input type="radio" id="f" name="gender" value="female"&gt;
+  &lt;label for="f"&gt;Female&lt;/label&gt;
+
+  &lt;p&gt;Hobbies:&lt;/p&gt;
+  &lt;input type="checkbox" id="h1" name="hobby" value="reading"&gt;
+  &lt;label for="h1"&gt;Reading&lt;/label&gt;
+  &lt;input type="checkbox" id="h2" name="hobby" value="sports"&gt;
+  &lt;label for="h2"&gt;Sports&lt;/label&gt;
+  &lt;input type="checkbox" id="h3" name="hobby" value="music"&gt;
+  &lt;label for="h3"&gt;Music&lt;/label&gt;
+
+  &lt;label for="country"&gt;Country&lt;/label&gt;
+  &lt;select id="country" name="country"&gt;
+    &lt;option&gt;Egypt&lt;/option&gt;
+    &lt;option&gt;Saudi Arabia&lt;/option&gt;
+    &lt;option&gt;UAE&lt;/option&gt;
+    &lt;option&gt;Jordan&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label for="comments"&gt;Comments&lt;/label&gt;
+  &lt;textarea id="comments" name="comments" rows="4"&gt;&lt;/textarea&gt;
+
+  &lt;input type="submit" value="Register"&gt;
+&lt;/form&gt;</code></pre>
+<ul class="steps">
+  <li>Every field has a <code>&lt;label&gt;</code> whose <code>for</code> equals the input's <code>id</code> — clicking the label focuses the input.</li>
+  <li>Both gender radios share <code>name="gender"</code>, so only one can be picked; checkboxes allow many.</li>
+  <li>The submit button need not work — there is no server in the lab.</li>
+</ul>
+<div class="ar">بالعربي: القاعدة الذهبية: for بتاع الـ label يساوي id بتاع الـ input حرف بحرف. الـ type="email" كلمة ثابتة في HTML مش حاجة من عندك. الفورم method="post" لأن فيها باسورد، والـ action ممكن أي اسم صفحة لأن مش مطلوب يشتغل فعلاً.</div>
+</div>
+
+<!-- ==================== LECTURE 4 ==================== -->
+<div class="lec" data-name="L4 · Intro to CSS">
+<h2>Lecture 4 — Introduction to CSS</h2>
+
+<h3>Key points</h3>
+<ul class="pts">
+  <li>CSS = <b>Cascading Style Sheets</b>; it controls how content looks. HTML is the structure, CSS is the presentation — keep them separate.</li>
+  <li>Three ways to add CSS: <b>inline</b> (<code>style="..."</code> on one element), <b>internal</b> (<code>&lt;style&gt;</code> in the <code>&lt;head&gt;</code>), <b>external</b> (a separate <code>.css</code> file linked with <code>&lt;link&gt;</code>) — external is the best practice.</li>
+  <li>Syntax: <code>selector { property: value; }</code> — every declaration ends with a semicolon.</li>
+  <li>Selectors: element name (<code>h1</code>), <code>.class</code> (shared, reusable), <code>#id</code> (unique, one per page).</li>
+  <li>Toolkit: <code>color</code>, <code>background-color</code>, <code>font-family</code>, <code>font-size</code>, <code>text-align</code>.</li>
+  <li><b>Cascade &amp; specificity:</b> when rules fight, the more specific selector wins (id &gt; class &gt; element); at the same specificity the later rule wins; inline beats both.</li>
+</ul>
+
+<div class="ar"><b>الشرح:</b> HTML بيبني الصفحة وCSS بيلوّنها ويظبط شكلها، وعشان كده الأفضل يبقى في ملف لوحده. القاعدة بتتكتب: المحدد وبعدين أقواس فيها خاصية: قيمة; وكل سطر بيخلص بفاصلة منقوطة. لو قاعدتين على نفس العنصر بيتعارضوا: الـ id أقوى من الـ class والـ class أقوى من اسم العنصر، ولو نفس القوة يكسب اللي مكتوب تحت، والـ inline بيكسب الكل.</div>
+
+<h3>Lab solution — external stylesheet + classes/IDs + cascade <span class="file-tag">style.css + index.html</span></h3>
+<pre><code>&lt;!-- index.html --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Week 1 — Styled&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+    &lt;style&gt;
+      p { color: green; }   /* internal CSS */
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1 id="main-title"&gt;Web Programming&lt;/h1&gt;
+    &lt;p class="note"&gt;Hello, World!&lt;/p&gt;
+    &lt;p class="note highlight"&gt;A second note.&lt;/p&gt;
+    &lt;p style="color: red;"&gt;Inline wins here.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre><code>/* style.css — external stylesheet */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f7f3ea;
+}
+
+#main-title {          /* one unique element */
+  color: navy;
+  text-align: center;
+}
+
+.note {                /* shared by several elements */
+  font-size: 18px;
+  color: #333;
+}
+
+.highlight {
+  background-color: yellow;
+}
+
+p { color: blue; }     /* element selector */</code></pre>
+<ul class="steps">
+  <li><b>Task 1:</b> all the styling lives in <code>style.css</code>, linked with one <code>&lt;link&gt;</code> line in the head.</li>
+  <li><b>Task 2:</b> <code>#main-title</code> targets one element, <code>.note</code> targets a group, and an element can carry two classes (<code>class="note highlight"</code>).</li>
+  <li><b>Task 3 — the cascade:</b> the external <code>p{color:blue}</code> and internal <code>p{color:green}</code> have the same specificity, so the later one (internal) wins; the inline <code>style="color:red"</code> beats both on its paragraph.</li>
+</ul>
+<div class="ar">بالعربي: الربط بسطر link واحد في الـ head. الـ class بنقطة والـ id بشباك. جرّب التجربة بنفسك: نفس العنصر عليه external وinternal وinline — هتلاقي الـ inline كسب، وبين الاتنين التانيين يكسب اللي تحت لأن نفس القوة. دي تجربة Task 3 بالظبط.</div>
+</div>
+<!-- ==================== LECTURE 5 ==================== -->
+<div class="lec" data-name="L5 · Box Model">
+<h2>Lecture 5 — Page Structure, the Box Model &amp; Basic Layout</h2>
+
+<h3>Key points</h3>
+<ul class="pts">
+  <li>Normal flow: blocks stack vertically, inlines sit side by side. Containers: <code>&lt;div&gt;</code> (no meaning), <code>&lt;section&gt;</code> and <code>&lt;article&gt;</code> (meaningful).</li>
+  <li><b>Box model:</b> every element is a box = content + <code>padding</code> (inside) + <code>border</code> + <code>margin</code> (outside).</li>
+  <li>Sizing: <code>width</code>, <code>height</code>, <code>max-width</code>. <code>* { box-sizing: border-box; }</code> makes width include padding and border — predictable sizes.</li>
+  <li><code>display</code>: <code>block</code> (full width, new line), <code>inline</code> (only as wide as content, no width/height), <code>inline-block</code> (sits in a line but takes width/height), <code>none</code> (removed).</li>
+  <li>Backgrounds: <code>background-image</code>, and gradients with <code>linear-gradient(...)</code>.</li>
+</ul>
+
+<div class="ar"><b>الشرح:</b> أي عنصر هو بوكس: المحتوى، حواليه padding جوه الحدود، وبعدين الحدود نفسها، وبعدين margin بره البوكس بينه وبين غيره. أهم سطر box-sizing: border-box بيخلي العرض اللي تكتبه شامل الـ padding والحدود فالمقاسات متهربش منك. الـ block بياخد السطر كله، والـ inline-block بيوقف جنب غيره وفي نفس الوقت تقدر تديله عرض وطول — وهو الحل لما عايز كروت جنب بعض من غير flex.</div>
+
+<h3>Lab solution 1 — Boxes <span class="file-tag">boxes.html</span></h3>
+<pre><code>&lt;!-- boxes.html — box model experiments --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Box Model&lt;/title&gt;
+    &lt;style&gt;
+      * { box-sizing: border-box; }
+
+      .box1 {                 /* padding only: space INSIDE, around the text */
+        background: #ffd166;
+        padding: 30px;
+      }
+      .box2 {                 /* margin only: space OUTSIDE, away from others */
+        background: #8ecae6;
+        margin: 40px;
+      }
+      .box3 {                 /* both, plus a border */
+        background: #ffb4a2;
+        padding: 30px;
+        margin: 40px;
+        border: 4px dashed #6d3b47;
+      }
+      .hero {                 /* one section with a gradient */
+        background: linear-gradient(to right, #ff7e5f, #feb47b);
+        padding: 40px;
+        color: white;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class="box1"&gt;Box 1 — padding only.&lt;/div&gt;
+    &lt;!-- padding pushes the background wider around the text --&gt;
+
+    &lt;div class="box2"&gt;Box 2 — margin only.&lt;/div&gt;
+    &lt;!-- margin leaves transparent space around the box --&gt;
+
+    &lt;div class="box3"&gt;Box 3 — padding + margin + border.&lt;/div&gt;
+    &lt;!-- the border sits between the padding and the margin --&gt;
+
+    &lt;section class="hero"&gt;
+      &lt;h2&gt;A section with a gradient background&lt;/h2&gt;
+    &lt;/section&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<div class="ar">بالعربي: هتلاحظ إن Box 1 لونه اتمدد حوالين الكلام (ده الـ padding)، وBox 2 اتباعد عن اللي حواليه من غير ما لونه يتغير (ده الـ margin)، وBox 3 الاتنين مع بعض والحدود بينهم. افتح dev tools وهوفر على أي بوكس يطلعلك الـ box model مرسوم.</div>
+
+<h3>Lab solution 2 — Product Card <span class="file-tag">card.html</span></h3>
+<pre><code>&lt;!-- card.html — product cards --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Product Cards&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Our Products&lt;/h2&gt;
+
+      &lt;article class="card"&gt;
+        &lt;img src="images/mouse.jpg" alt="Wireless mouse"&gt;
+        &lt;h3&gt;Wireless Mouse&lt;/h3&gt;
+        &lt;p&gt;Light, silent and precise.&lt;/p&gt;
+        &lt;p class="price"&gt;250 EGP&lt;/p&gt;
+        &lt;button&gt;Add to cart&lt;/button&gt;
+      &lt;/article&gt;
+
+      &lt;article class="card"&gt;
+        &lt;img src="images/keyboard.jpg" alt="Mechanical keyboard"&gt;
+        &lt;h3&gt;Keyboard&lt;/h3&gt;
+        &lt;p&gt;Mechanical, backlit keys.&lt;/p&gt;
+        &lt;p class="price"&gt;900 EGP&lt;/p&gt;
+        &lt;button&gt;Add to cart&lt;/button&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre><code>/* style.css */
+* { box-sizing: border-box; }
+
+.card {
+  display: inline-block;      /* cards side by side */
+  width: 220px;               /* fixed width */
+  border: 2px solid #ddd;
+  border-radius: 12px;        /* rounded corners */
+  padding: 16px;              /* space inside the card */
+  margin: 10px;               /* space between cards */
+  vertical-align: top;
+}
+
+.card img {
+  width: 100%;                /* image fits the card */
+}
+
+.price {
+  font-weight: bold;
+  color: #c1121f;
+}</code></pre>
+<ul class="steps">
+  <li>Each card is an <code>&lt;article&gt;</code>; the group is a <code>&lt;section&gt;</code> with an <code>&lt;h2&gt;</code>.</li>
+  <li><code>display: inline-block</code> puts the cards side by side; <code>width: 100%</code> on the image makes it fit the card.</li>
+  <li>No <code>style</code> attributes anywhere — everything is in the external stylesheet.</li>
+</ul>
+<div class="ar">بالعربي: الكارت بوكس له عرض ثابت وحدود مدوّرة، جواه padding والمسافة بين الكروت margin. الصورة width:100% عشان تملى الكارت من غير ما تخرج بره. وinline-block هو اللي خلى الكارتين جنب بعض.</div>
+</div>
+
+<!-- ==================== LECTURE 6 ==================== -->
+<div class="lec" data-name="L6 · Position &amp; Tables">
+<h2>Lecture 6 — Float, Positioning &amp; CSS Tables</h2>
+
+<h3>Key points</h3>
+<ul class="pts">
+  <li><code>float: left</code> takes an element out of normal flow and text wraps around it; <code>clear: both</code> makes what follows drop below the float.</li>
+  <li><code>position</code>: <code>static</code> (default), <code>relative</code> (nudged from its place, keeps its space), <code>absolute</code> (placed against the nearest positioned ancestor), <code>fixed</code> (against the viewport — stays while scrolling), <code>sticky</code> (normal until a scroll point, then sticks — needs e.g. <code>top: 0</code>).</li>
+  <li><code>z-index</code> controls which overlapping element is on top.</li>
+  <li>CSS tables: <code>border-collapse: collapse</code> for single borders, padding on cells, colored header row, zebra stripes with <code>tr:nth-child(even)</code>, row highlight with <code>tr:hover</code>, and <code>overflow-x: auto</code> on a wrapper for small screens.</li>
+</ul>
+
+<div class="ar"><b>الشرح:</b> الـ float بيطلع العنصر من التدفق العادي والكلام بيلف حواليه، ولو اللي تحته اتخبط تحطله clear. أهم فكرة في position: الـ absolute بيتظبط بالنسبة لأقرب أب متظبط (relative مثلاً)، عشان كده الكارت بيبقى relative والبادج absolute. الـ fixed بيفضل ثابت مكانه مهما نزلت، والـ sticky بيلزق لما توصل لنقطة ولازم تديله قيمة زي top: 0.</div>
+
+<h3>Lab solution 1 — Layout page <span class="file-tag">layout.html</span></h3>
+<pre><code>&lt;!-- layout.html — float + positioning --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Layout&lt;/title&gt;
+    &lt;style&gt;
+      nav {
+        position: sticky;     /* sticks to the top while scrolling */
+        top: 0;
+        background: #333;
+        padding: 10px;
+      }
+      nav ul { list-style: none; padding: 0; margin: 0; }
+      nav li { display: inline; margin-right: 20px; }  /* horizontal menu */
+      nav a { color: white; }
+
+      .photo {
+        float: left;          /* text wraps around it */
+        margin: 0 15px 15px 0;
+      }
+
+      .card {
+        position: relative;   /* the badge positions against this */
+        width: 220px;
+        border: 2px solid #ddd;
+        padding: 16px;
+      }
+      .badge {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: #c1121f;
+        color: white;
+        padding: 4px 10px;
+      }
+
+      .top-btn {
+        position: fixed;      /* stays in the corner while scrolling */
+        bottom: 20px;
+        right: 20px;
+      }
+
+      footer { clear: both; } /* drops below the floated image */
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;nav&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Products&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+
+    &lt;img class="photo" src="images/campus.jpg" alt="Campus" width="200"&gt;
+    &lt;p&gt;Long text that wraps around the floated image...&lt;/p&gt;
+
+    &lt;div class="card"&gt;
+      &lt;span class="badge"&gt;SALE&lt;/span&gt;
+      &lt;h3&gt;Wireless Mouse&lt;/h3&gt;
+      &lt;p&gt;250 EGP&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;button class="top-btn"&gt;Back to top&lt;/button&gt;
+
+    &lt;footer&gt;Footer — cleared below the float.&lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul class="steps">
+  <li>The menu is a <code>&lt;ul&gt;</code> shown horizontally with <code>display: inline</code> on the <code>li</code>s.</li>
+  <li>The SALE badge is <code>absolute</code> inside a <code>relative</code> card; the button is <code>fixed</code> in the corner; the nav is <code>sticky</code> with <code>top: 0</code>.</li>
+</ul>
+<div class="ar">بالعربي: المينيو عبارة عن ul وعناصرها display:inline فبقت سطر واحد. البادج absolute وجده المباشر (الكارت) relative فاتظبط على ركنه. زرار back to top ثابت fixed في الركن مهما تعمل سكرول. والفوتر clear:both عشان ينزل تحت الصورة الـ floated.</div>
+
+<h3>Lab solution 2 — Styled table <span class="file-tag">table.html</span></h3>
+<pre><code>&lt;!-- table.html — styled table --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Styled Table&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class="table-wrap"&gt;
+      &lt;table&gt;
+        &lt;caption&gt;Students and Grades&lt;/caption&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Course&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Ahmed&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Mona&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;B+&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Omar&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;A-&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Sara&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Ali&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;C+&lt;/td&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre><code>/* style.css */
+.table-wrap { overflow-x: auto; }   /* scrolls on small screens */
+
+table {
+  border-collapse: collapse;        /* single borders */
+  width: 100%;
+}
+
+caption { font-weight: bold; padding: 8px; }
+
+th, td {
+  border: 1px solid #999;
+  padding: 10px;
+  text-align: left;
+}
+
+th { background: #2b2d42; color: white; }   /* colored header row */
+
+tr:nth-child(even) { background: #f2f2f2; } /* zebra stripes */
+
+tr:hover { background: #ffe8a3; }           /* hover row */</code></pre>
+<div class="ar">بالعربي: border-collapse بيخلي حدود الخلايا خط واحد مش خطين متلاصقين. الـ zebra stripes بتتعمل بـ nth-child(even) على الصفوف الزوجية، والـ hover بيلوّن الصف اللي واقف عليه الماوس. الـ div اللي حوالين الجدول بـ overflow-x:auto بيخليه يعمل سكرول على الموبايل بدل ما يبوظ الصفحة.</div>
+</div>
+<!-- ==================== LECTURE 7 ==================== -->
+<div class="lec" data-name="L7 · Flexbox">
+<h2>Lecture 7 — Flexbox Layout</h2>
+
+<h3>Key points</h3>
+<ul class="pts">
+  <li><code>display: flex</code> goes on the <b>parent</b>; its direct children become flex items.</li>
+  <li>Two axes: <b>main axis</b> (along <code>flex-direction</code>) and <b>cross axis</b> (across it). <code>flex-direction: row | column</code>, <code>flex-wrap: wrap</code> lets items drop to a new line.</li>
+  <li>Aligning: <code>justify-content</code> on the main axis (space-between, center, ...), <code>align-items</code> on the cross axis, <code>align-content</code> for wrapped lines, <code>gap</code> between items — no margins needed.</li>
+  <li>One child can override: <code>align-self</code>, and <code>order</code> changes visual order (default 0).</li>
+  <li>Sizing: <code>flex-grow</code> (take free space), <code>flex-shrink</code>, <code>flex-basis</code>; shorthand <code>flex: 1</code>.</li>
+</ul>
+
+<div class="ar"><b>الشرح:</b> الفليكس كله بيتكتب على الأب مش على العيال. احفظها كده: justify-content بيظبط على المحور الرئيسي (عرضي في الحالة العادية) وalign-items على المحور التاني (رأسي). عشان كده ناف بار فيه اللوجو شمال واللينكات يمين = justify-content: space-between، وتوسيط رأسي = align-items: center. الـ gap بيعمل مسافات متساوية من غير ولا margin.</div>
+
+<h3>Lab solution 1 — Flex nav <span class="file-tag">nav.html</span></h3>
+<pre><code>&lt;!-- nav.html — flexbox navigation bar --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Flex Nav&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;nav&gt;
+      &lt;span class="logo"&gt;MySite&lt;/span&gt;
+      &lt;div class="links"&gt;
+        &lt;a href="#"&gt;Home&lt;/a&gt;
+        &lt;a href="#"&gt;Products&lt;/a&gt;
+        &lt;a href="#"&gt;About&lt;/a&gt;
+        &lt;a href="#"&gt;Contact&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre><code>/* style.css */
+nav {
+  display: flex;
+  justify-content: space-between;  /* logo one side, links the other */
+  align-items: center;             /* vertically centered */
+  background: #2b2d42;
+  padding: 12px 20px;
+}
+
+.logo { color: #ffb347; font-weight: bold; }
+
+.links {
+  display: flex;
+  gap: 24px;                       /* even spacing, no margins */
+}
+
+.links a { color: white; text-decoration: none; }</code></pre>
+<div class="ar">بالعربي: الـ nav هو الأب وعليه flex. اللوجو واللينكات ولاده، فـ space-between حطهم في الطرفين. واللينكات نفسها flex تاني عليه gap عشان المسافات تطلع مظبوطة من غير margins.</div>
+
+<h3>Lab solution 2 — Wrapping cards <span class="file-tag">cards.html</span></h3>
+<pre><code>&lt;!-- cards.html — wrapping product cards --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Cards&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class="cards"&gt;
+      &lt;article class="card featured"&gt;Featured&lt;/article&gt;
+      &lt;article class="card"&gt;2&lt;/article&gt;
+      &lt;article class="card"&gt;3&lt;/article&gt;
+      &lt;article class="card"&gt;4&lt;/article&gt;
+      &lt;article class="card"&gt;5&lt;/article&gt;
+      &lt;article class="card"&gt;6&lt;/article&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre><code>/* style.css */
+.cards {
+  display: flex;
+  flex-wrap: wrap;   /* wrap on small screens */
+  gap: 16px;         /* even gap between cards */
+}
+
+.card {
+  width: 180px;
+  padding: 24px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.featured {
+  order: -1;         /* default order is 0, so -1 jumps to the front */
+  border-color: #ffb347;
+}</code></pre>
+<ul class="steps">
+  <li>Without <code>flex-wrap: wrap</code> the cards squeeze into one line.</li>
+  <li><code>order: -1</code> moves the featured card to the front — every item's default order is 0.</li>
+</ul>
+<div class="ar">بالعربي: من غير wrap الكروت بتتعصر في سطر واحد مهما ضاقت الشاشة. الـ order الافتراضي بتاع كل كارت صفر، فأي رقم أقل من صفر بيطلع الأول. جرّب لعبة الفليكس من المحاضرة (nouvil.net/flex-box-game) عشان تثبت الخواص دي في دماغك.</div>
+</div>
+
+<!-- ==================== LECTURE 8 ==================== -->
+<div class="lec" data-name="L8 · CSS Grid">
+<h2>Lecture 8 — CSS Grid Layout</h2>
+
+<h3>Key points</h3>
+<ul class="pts">
+  <li>Flexbox is one dimension (a row or a column); <b>Grid is two</b> — rows and columns together. <code>display: grid</code> on the container.</li>
+  <li>Tracks: <code>px</code>, <code>%</code>, <code>auto</code>, and the <code>fr</code> unit (share of the free space). <code>repeat(3, 1fr)</code> = three equal columns.</li>
+  <li>Smarter tracks: <code>minmax(150px, 1fr)</code> sets a range; <code>auto-fill</code> makes as many columns as fit — <code>repeat(auto-fill, minmax(150px, 1fr))</code> is the responsive magic line. <code>gap</code> between cells.</li>
+  <li>Placing by lines: <code>grid-column: 1 / 3</code> (from line 1 to line 3). The last line number = number of columns + 1.</li>
+  <li>Naming the layout: <code>grid-template-areas</code> draws the page with names; a dot <code>.</code> is an empty cell; each part gets <code>grid-area: name</code>.</li>
+</ul>
+
+<div class="ar"><b>الشرح:</b> الفليكس بيظبط اتجاه واحد، أما الجريد بيظبط صفوف وأعمدة مع بعض — عشان كده بيبني هيكل صفحة كامل. وحدة الـ fr معناها "نصيب من المساحة الفاضية" فتلات أعمدة متساوية = repeat(3, 1fr). السطر repeat(auto-fill, minmax(150px, 1fr)) بيخلي عدد الأعمدة يتغير لوحده مع عرض الشاشة. التظبيط بطريقتين: بأرقام الخطوط (grid-column: 1 / 3) أو بالأسماء (grid-template-areas) والنقطة معناها خلية فاضية.</div>
+
+<h3>Lab solution 1 — Photo gallery <span class="file-tag">gallery.html</span></h3>
+<pre><code>&lt;!-- gallery.html — responsive photo grid --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Gallery&lt;/title&gt;
+    &lt;style&gt;
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+      .gallery img { width: 100%; display: block; }
+      /* At 500px wide: 3 columns. At 900px: 5. At 1300px: 8. */
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class="gallery"&gt;
+      &lt;img src="images/1.jpg" alt="Photo 1"&gt;
+      &lt;img src="images/2.jpg" alt="Photo 2"&gt;
+      &lt;img src="images/3.jpg" alt="Photo 3"&gt;
+      &lt;img src="images/4.jpg" alt="Photo 4"&gt;
+      &lt;img src="images/5.jpg" alt="Photo 5"&gt;
+      &lt;img src="images/6.jpg" alt="Photo 6"&gt;
+      &lt;img src="images/7.jpg" alt="Photo 7"&gt;
+      &lt;img src="images/8.jpg" alt="Photo 8"&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<div class="ar">بالعربي: السطر السحري repeat(auto-fill, minmax(150px, 1fr)) معناه: اعمل أكبر عدد أعمدة يستحمله العرض، كل عمود عرضه بين 150px ونصيب متساوي. صغّر وكبّر المتصفح وهتشوف الأعمدة بتتعدل لوحدها — واكتب في كومنت عدد الأعمدة عند 3 مقاسات زي ما اللاب طالب.</div>
+
+<h3>Lab solution 2 — Page skeleton, both ways <span class="file-tag">layout.html</span></h3>
+<pre><code>&lt;!-- Version A: grid lines --&gt;
+&lt;style&gt;
+  .page {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 10px;
+  }
+  header  { grid-column: 1 / 3; grid-row: 1 / 2; }
+  nav     { grid-column: 1 / 3; grid-row: 2 / 3; }
+  aside   { grid-column: 1 / 2; grid-row: 3 / 4; }   /* sidebar */
+  main    { grid-column: 2 / 3; grid-row: 3 / 4; }
+  footer  { grid-column: 1 / 3; grid-row: 4 / 5; }
+&lt;/style&gt;</code></pre>
+<pre><code>&lt;!-- Version B: grid-template-areas --&gt;
+&lt;style&gt;
+  .page {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-areas:
+      "header header"
+      "nav    nav"
+      "side   main"
+      "footer footer";
+    gap: 10px;
+  }
+  header { grid-area: header; }
+  nav    { grid-area: nav; }
+  aside  { grid-area: side; }
+  main   { grid-area: main; }
+  footer { grid-area: footer; }
+  /* an empty cell would be a dot, e.g. "side ." */
+&lt;/style&gt;
+&lt;div class="page"&gt;
+  &lt;header&gt;Header&lt;/header&gt;
+  &lt;nav&gt;Nav&lt;/nav&gt;
+  &lt;aside&gt;Sidebar&lt;/aside&gt;
+  &lt;main&gt;Main&lt;/main&gt;
+  &lt;footer&gt;Footer&lt;/footer&gt;
+&lt;/div&gt;</code></pre>
+<ul class="steps">
+  <li>Version A: two columns, so lines are numbered 1, 2, 3 — <code>grid-column: 1 / 3</code> spans the whole width.</li>
+  <li>Version B draws the same skeleton with names; a dot in the string would leave that cell empty.</li>
+</ul>
+<div class="ar">بالعربي: في نسخة الأرقام، عمودين يعني 3 خطوط، فأي جزء عايزه ياخد العرض كله بيكتب grid-column: 1 / 3. وفي نسخة الأسماء بترسم شكل الصفحة بالكلمات سطر سطر، وكل جزء بياخد grid-area بنفس اسمه. لو عايز خلية فاضية حط نقطة مكانها.</div>
+
+<h3>Lab solution 3 — Pricing section</h3>
+<pre><code>&lt;style&gt;
+  .pricing {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  /* three equal cards */
+    gap: 16px;
+  }
+  .plan { border: 2px solid #ddd; padding: 20px; }
+  .featured {
+    grid-row: span 2;      /* spans two rows */
+    border-color: #ffb347;
+  }
+&lt;/style&gt;
+&lt;div class="pricing"&gt;
+  &lt;div class="plan featured"&gt;Pro — featured&lt;/div&gt;
+  &lt;div class="plan"&gt;Basic&lt;/div&gt;
+  &lt;div class="plan"&gt;Team&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<div class="ar">بالعربي: تلات أعمدة متساوية بـ repeat(3, 1fr)، والكارت المميز بياخد صفين بـ grid-row: span 2. كلمة span معناها "يمتد" عدد صفوف أو أعمدة.</div>
+</div>
+
+<footer>PL2 Revision · Lectures 1-8 · summaries + full lab solutions · راجع ملخص المحاضرة الأول وبعدين قارن الحل بمحاولتك 💪</footer>
+
+<script>
+const lecs=[...document.querySelectorAll('.lec')];
+const tabs=document.getElementById('tabs');
+lecs.forEach((l,i)=>{
+  const b=document.createElement('button');
+  b.innerHTML=l.dataset.name;
+  b.onclick=()=>{lecs.forEach(x=>x.classList.remove('show'));l.classList.add('show');
+    tabs.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');};
+  tabs.appendChild(b);
+});
+tabs.children[0].click();
+</script>
+</body>
+</html>
