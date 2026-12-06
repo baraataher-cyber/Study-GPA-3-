@@ -12,7 +12,12 @@
     {
      "n": 1,
      "title": "Lecture 1",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/oop/lec1-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -23,7 +28,12 @@
     {
      "n": 2,
      "title": "Lecture 2",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/oop/lec2-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -34,7 +44,12 @@
     {
      "n": 3,
      "title": "Lecture 3",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/oop/lec3-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -45,7 +60,12 @@
     {
      "n": 4,
      "title": "Lecture 4",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/oop/lec4-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -56,7 +76,12 @@
     {
      "n": 5,
      "title": "Lecture 5",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/oop/lec5-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -465,7 +490,12 @@
     {
      "n": 1,
      "title": "Lecture 1",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/db/lec1-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -476,7 +506,12 @@
     {
      "n": 2,
      "title": "Lecture 2",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/db/lec2-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -487,7 +522,12 @@
     {
      "n": "3-4",
      "title": "Lectures 3 and 4 (DDL)",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/db/lec3-4-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",
@@ -498,7 +538,12 @@
     {
      "n": "5-6",
      "title": "Lectures 5 and 6 (DML)",
-     "html": [],
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/db/lec5-6-summary.html"
+      }
+     ],
      "pdf": [
       {
        "label": "PDF",

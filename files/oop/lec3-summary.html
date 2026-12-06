@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>Lecture 3: Class and Object Examples · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub">OOP (C++) · البرمجة الكائنية</p>
+<h1>Lecture 3: Class and Object Examples<small>المحاضرة 3: أمثلة على الكلاس والكائن</small></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en">Every program in this lecture has the same skeleton: private data, a public set_data, a public show_data, and an object calling them — write that skeleton from memory and the rest is the maths.</p>
+<p class="ar">كل برنامج في المحاضرة بنفس الهيكل: بيانات private، ودالة set_data، ودالة show_data، وكائن بيناديهم. احفظ الهيكل ده، والباقي حساب.</p>
+</section>
+<h2>أهم النقاط · key points</h2>
+<ol class="pts">
+<li><b>The skeleton</b><p class="en">class X { private: data; public: void set_data(...) { assign; } void show_data() { cout &lt;&lt; ...; } }; then in main: X ob; ob.set_data(...); ob.show_data();</p><p class="ar">class فيه private data ودوال public، وبعدها object في main بينادي الدوال. نفس الشكل في كل الأمثلة.</p></li>
+<li><b>The part example</b><p class="en">part class with modelnumber, partnumber and cost, setpart(int, int, float) and showpart(). One object, three values, two calls.</p><p class="ar">كلاس part فيه تلات بيانات ودالة بتستقبل تلات قيم ودالة بتطبع. حاجة واحدة بتتبني من غير أي تعقيد.</p></li>
+<li><b>Two objects, one class</b><p class="en">smallobj ob1, ob2 with set_data(a,b) and show_data() shows each object keeps its own copy of the data: 5 10 and 3 4.</p><p class="ar">كل object ليه نسخته من البيانات. ob1 و ob2 مش بيتشاركوا نفس القيم.</p></li>
+<li><b>Doing the work inside</b><p class="en">The class can compute, not just store: sum and product (num), area and circumference of a circle, triangle area with Heron&#x27;s formula, factorial.</p><p class="ar">الدالة جوه الكلاس مش بس بتخزن، بتعمل الحساب كمان: جمع وضرب، مساحة دايرة، مساحة مثلث، مضروب.</p></li>
+<li><b>Maths needs the library</b><p class="en">sqrt() needs &lt;cmath&gt;, and 3.14 is used as the value of pi in the lecture&#x27;s examples.</p><p class="ar">الـ sqrt محتاجة &lt;cmath&gt;، والـ pi في الأمثلة 3.14.</p></li>
+</ol>
+<h2>مثال سريع · quick example</h2>
+<div class="ex"><p class="q">Circle: area and circumference</p><p class="a">class circle {
+private:
+  float r; double area1, circum1;
+public:
+  void area(float r1) { r = r1; area1 = 3.14*r*r; cout &lt;&lt; &quot;the area = &quot; &lt;&lt; area1 &lt;&lt; endl; }
+  void circum()      { circum1 = 2*3.14*r;  cout &lt;&lt; &quot;circle circum = &quot; &lt;&lt; circum1 &lt;&lt; endl; }
+};
+
+circle ob1; ob1.area(10); ob1.circum();   // 314 then 62.8</p></div>
+<h2>قبل الامتحان · before the exam</h2>
+<ul class="chk">
+<li>أكتب الهيكل كامل من الذاكرة في دقيقتين</li>
+<li>أعمل كلاس لمثلث بمعادلة Heron</li>
+<li>أعمل كلاس factorial ب loop جوه الدالة</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/oop/lec3.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+</body>
+</html>

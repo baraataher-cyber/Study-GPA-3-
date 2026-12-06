@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>Lecture 4: Constructors · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub">OOP (C++) · البرمجة الكائنية</p>
+<h1>Lecture 4: Constructors<small>المحاضرة 4: الـ Constructors</small></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en">A constructor has the same name as the class, no return type, and runs automatically the moment an object is created — so the object starts valid without a separate set_data call.</p>
+<p class="ar">الـ constructor اسمه زي اسم الكلاس بالظبط، ملوش return type، وبيتنفذ تلقائيًا لحظة إنشاء الـ object. فالكائن بيبدأ صح من غير ما تنادي set_data.</p>
+</section>
+<h2>أهم النقاط · key points</h2>
+<ol class="pts">
+<li><b>Instantiation</b><p class="en">Declaring a variable of a class type creates an object and reserves memory for its data members: Circle c; You can create as many as you want.</p><p class="ar">لما تكتب Circle c; إنت عملت object وحجزت ذاكرة لأعضائه. وينفع تعمل منهم كتير.</p></li>
+<li><b>The dot operator</b><p class="en">Members are reached exactly like struct members: object.member, the same dot as in lecture 1.</p><p class="ar">الوصول بنفس نقطة الـ struct: الكائن.العضو.</p></li>
+<li><b>Constructor rules</b><p class="en">Same name as the class, no return type, public, called automatically when the object is created, initialises the data members, and a class can have several of them.</p><p class="ar">نفس اسم الكلاس، مفيش return type، public، بيتنفذ تلقائيًا، وبيهيّئ البيانات. وينفع يكون فيه أكتر من واحد.</p></li>
+<li><b>Why it matters</b><p class="en">Without initialisation an object can hold unexpected values. The constructor guarantees the object is valid and consistent from the moment it exists.</p><p class="ar">من غير تهيئة الكائن ممكن يبقى فيه قيم عشوائية. الـ constructor بيضمن إنه سليم من أول لحظة.</p></li>
+<li><b>Constructor vs. set_data</b><p class="en">The same programs as before, rewritten: myclass ob1(5,7); instead of creating the object then calling set_data(5,7).</p><p class="ar">نفس البرامج بس بدل ما تنشئ object وتنادي set_data، بتبعت القيم مع الإنشاء: myclass ob1(5,7);</p></li>
+<li><b>Examples to be able to write</b><p class="en">triangle area with a constructor, maximum of three values, factorial, seconds to h:m:s, circle area and circumference — all with the values passed at creation.</p><p class="ar">مثلث، وأكبر قيمة من تلاتة، ومضروب، وتحويل ثواني، ودايرة — كلهم بقيم بتتبعت وقت الإنشاء.</p></li>
+</ol>
+<h2>مثال سريع · quick example</h2>
+<div class="ex"><p class="q">Before and after</p><p class="a">// lecture 3 style
+smallobj ob;
+ob.set_data(5, 10);
+
+// lecture 4 style: the constructor does it
+class myclass {
+  int a, b;
+public:
+  myclass(int i, int j) { a = i; b = j; }
+  void show_data() { cout &lt;&lt; &quot;a= &quot; &lt;&lt; a &lt;&lt; &quot;\tb= &quot; &lt;&lt; b &lt;&lt; endl; }
+};
+myclass ob1(5, 7);   // constructor runs here
+ob1.show_data();</p></div>
+<h2>قبل الامتحان · before the exam</h2>
+<ul class="chk">
+<li>أكتب constructor صح: نفس الاسم، بدون return type</li>
+<li>أحوّل أي برنامج من set_data لـ constructor</li>
+<li>أشرح إمتى بيتنفذ الـ constructor بالظبط</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/oop/lec4.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+</body>
+</html>

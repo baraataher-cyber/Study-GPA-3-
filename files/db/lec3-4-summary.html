@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>Lectures 3 and 4: DDL · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub">Database Management · قواعد البيانات</p>
+<h1>Lectures 3 and 4: DDL<small>المحاضرات 3 و4: لغة تعريف البيانات DDL</small></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en">DDL defines the shape, not the data: CREATE, ALTER, DROP, TRUNCATE, plus the constraints (PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK) that keep the data correct.</p>
+<p class="ar">الـ DDL بيوصف شكل الجدول مش البيانات: CREATE و ALTER و DROP و TRUNCATE، ومعاهم الـ constraints اللي بتحمي صحة البيانات.</p>
+</section>
+<h2>أهم النقاط · key points</h2>
+<ol class="pts">
+<li><b>The SQL sublanguages</b><p class="en">DDL defines objects (tables, views), DML works on the data, DQL queries it, DCL controls permissions, TCL controls transactions.</p><p class="ar">DDL للتعريف، DML للتعديل، DQL للاستعلام، DCL للصلاحيات، TCL للمعاملات.</p></li>
+<li><b>Data types</b><p class="en">Numbers: int (4 bytes), bigint (8), smallint (2), tinyint (0-255), decimal(p,s). Strings: char(n) fixed width, varchar(n) variable, nvarchar for Unicode. Dates: date, datetime, time, year.</p><p class="ar">char ثابت الطول و varchar متغير، والأرقام ليها أحجام مختلفة. اختيار النوع الصح بيوفر مساحة ويمنع أخطاء.</p></li>
+<li><b>CREATE and DROP</b><p class="en">CREATE DATABASE name; CREATE TABLE name (column datatype, ...); DROP TABLE name deletes the table and its data; DROP DATABASE deletes the whole database.</p><p class="ar">CREATE بينشئ، و DROP بيمسح الجدول أو الداتابيز بالكامل بكل بياناتها.</p></li>
+<li><b>TRUNCATE vs. DROP</b><p class="en">TRUNCATE TABLE deletes all the rows but keeps the table structure. DROP removes the table itself.</p><p class="ar">TRUNCATE بيفضي الجدول وبيسيبه موجود، و DROP بيشيل الجدول نفسه.</p></li>
+<li><b>ALTER TABLE</b><p class="en">Add a column, drop a column, or change a column&#x27;s datatype: ALTER TABLE t ADD col datatype; ALTER TABLE t DROP COLUMN col; ALTER TABLE t ALTER COLUMN col datatype.</p><p class="ar">ALTER بيضيف عمود أو يشيله أو يغير نوعه. وفي SQLite تغيير النوع محتاج إعادة إنشاء الجدول.</p></li>
+<li><b>Constraints</b><p class="en">NOT NULL (a value is required), UNIQUE (no duplicates), PRIMARY KEY (unique and not null, one per table), FOREIGN KEY (must exist in the other table), CHECK (limits the allowed values).</p><p class="ar">NOT NULL إجباري، UNIQUE مفيش تكرار، PK فريد وغير فارغ وواحد بس، FK لازم موجود في الجدول التاني، CHECK بيحدد القيم المسموحة.</p></li>
+</ol>
+<h2>مثال سريع · quick example</h2>
+<div class="ex"><p class="q">A correct small table</p><p class="a">CREATE TABLE Persons (
+  PersonID  int NOT NULL PRIMARY KEY,
+  LastName  nvarchar(255) NOT NULL,
+  Email     nvarchar(255) UNIQUE,
+  Age       int CHECK (Age &gt;= 18)
+);
+
+ALTER TABLE Persons ADD City nvarchar(255);</p></div>
+<h2>قبل الامتحان · before the exam</h2>
+<ul class="chk">
+<li>أكتب CREATE TABLE بالأنواع والـ constraints صح</li>
+<li>أفرّق TRUNCATE من DROP من DELETE</li>
+<li>أضيف وأشيل عمود بالـ ALTER</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/db/lec3-4-ddl.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+</body>
+</html>

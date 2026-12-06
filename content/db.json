@@ -1,0 +1,216 @@
+{
+ "subject": "db",
+ "subject_en": "Database Management",
+ "subject_ar": "قواعد البيانات",
+ "lectures": [
+  {
+   "n": 1,
+   "file": "files/db/lec1-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 1: Entity Relationship Modeling",
+   "sub": "المحاضرة 1: تصميم قواعد البيانات بالـ ERD",
+   "pdf": "files/db/lec1.pdf",
+   "one_en": "An ERD is entities, their attributes, and the relationships between them with their cardinality: that drawing is the design, and the tables come later.",
+   "one_ar": "الـ ERD هو: كيانات (entities)، وخصائصها (attributes)، والعلاقات بينها بعددها (cardinality). الرسمة دي هي التصميم، والجداول بتتبني بعدها.",
+   "points": [
+    {
+     "t": "Database and DBMS",
+     "en": "A database is an organised collection of related data describing an organisation. The DBMS is the software between the data and the users: it retrieves, updates, controls and backs up.",
+     "ar": "الداتابيز هي البيانات المنظمة، والـ DBMS هو البرنامج اللي بينك وبين البيانات (استرجاع، تعديل، تحكم، نسخ احتياطي)."
+    },
+    {
+     "t": "Advantages of a DBMS",
+     "en": "Data independence, efficient data access, integrity and security, centralised administration, and concurrent access with crash recovery.",
+     "ar": "استقلال البيانات، وصول أسرع، تكامل وأمان، إدارة مركزية، ودخول متزامن مع استرجاع بعد الأعطال."
+    },
+    {
+     "t": "Three levels of abstraction",
+     "en": "Conceptual schema: the tables and attributes of the model. Physical schema: how they are stored on disk, with indexes. External schema: views for particular user groups. One conceptual and one physical, but many external.",
+     "ar": "conceptual هو الشكل المنطقي، physical هو التخزين الفعلي والفهارس، external هو الـ views لكل مجموعة مستخدمين. واحد conceptual وواحد physical، بس external كتير."
+    },
+    {
+     "t": "Entities and instances",
+     "en": "An entity is a thing that exists and is distinguishable (student, course). An instance is one occurrence of it (one particular student).",
+     "ar": "الـ entity نوع الحاجة (طالب)، والـ instance نسخة واحدة منها (طالب بعينه)."
+    },
+    {
+     "t": "Weak entities",
+     "en": "A weak entity has no key of its own, so it must take part in an identifying relationship with an owner entity. Its key is the owner's key plus its own partial key.",
+     "ar": "الكيان الضعيف ملوش مفتاح لوحده، فبياخد مفتاح الكيان المالك + مفتاحه الجزئي."
+    },
+    {
+     "t": "Attribute types",
+     "en": "Key (unique per entity, may be composite), multi-valued (several values for one entity, like phone numbers), composite (made of parts, like an address), derived (computed, like age from birth date).",
+     "ar": "key فريد، multi-valued أكتر من قيمة، composite متكون من أجزاء، derived محسوب من غيره."
+    },
+    {
+     "t": "Cardinality and participation",
+     "en": "1:1 (citizen-passport), 1:N (student-advisor), M:N (student-organization), and recursive when the same entity participates twice. Total participation (double line) means every entity must take part; partial (single line) means it may.",
+     "ar": "واحد لواحد، وواحد لكثير، وكثير لكثير، وrecursive لو نفس الكيان بيرتبط بنفسه. الخط المزدوج = مشاركة إجبارية، والخط الواحد = اختيارية."
+    }
+   ],
+   "example": {
+    "q": "Reading a small ERD",
+    "a": "STUDENT(sid, name, gpa)  --- enrolled ---  COURSE(cid, cname, credits)\n\nentity: STUDENT, COURSE\nrelationship: enrolled\ncardinality: M:N  (a student takes many courses, a course has many students)\nparticipation: total on the student side if every student MUST enrol"
+   },
+   "check": [
+    "أفرّق entity من instance وأدّي مثال",
+    "أصنّف attribute: key / multi-valued / composite / derived",
+    "أحدد الـ cardinality والـ participation من وصف جملة"
+   ]
+  },
+  {
+   "n": 2,
+   "file": "files/db/lec2-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 2: ER to Relational Mapping",
+   "sub": "المحاضرة 2: تحويل الـ ERD لجداول",
+   "pdf": "files/db/lec2.pdf",
+   "one_en": "The whole lecture is one rule: 1:N puts the foreign key on the N side, and M:N always creates a new table with both keys in it.",
+   "one_ar": "المحاضرة كلها قاعدة واحدة: في 1:N المفتاح الأجنبي بيروح على ناحية الـ N، وفي M:N لازم جدول جديد فيه مفتاحين الاتنين.",
+   "points": [
+    {
+     "t": "Regular entities",
+     "en": "One table per strong entity, and choose one of its key attributes as the primary key. The PK must be stable and must identify each row uniquely.",
+     "ar": "جدول لكل كيان قوي، وواحد من مفاتيحه يبقى primary key. المفتاح لازم يكون ثابت وفريد."
+    },
+    {
+     "t": "Primary vs. foreign key",
+     "en": "A primary key identifies a row inside its own table and cannot repeat or be null. A foreign key references a key in another table, and repetition is expected.",
+     "ar": "الـ PK بيعرّف الصف جوه جدوله ومش بيتكرر، والـ FK بيشاور على مفتاح في جدول تاني وطبيعي يتكرر."
+    },
+    {
+     "t": "Weak entities",
+     "en": "New table, add the owner's key as a foreign key, and the primary key is that foreign key plus the weak entity's partial key.",
+     "ar": "جدول جديد + مفتاح المالك كـ FK، والـ PK = الـ FK + المفتاح الجزئي."
+    },
+    {
+     "t": "1:1 mapping, three cases",
+     "en": "Both sides mandatory: merge into one table. One mandatory and one optional: put the FK in the mandatory table as NOT NULL. Both optional: a third table with both keys.",
+     "ar": "الاتنين إجباري: دمج. واحد إجباري: الـ FK في جدول الإجباري. الاتنين اختياري: جدول تالت."
+    },
+    {
+     "t": "1:N and M:N",
+     "en": "1:N: take the PK of the 1 side and add it as an FK to the N side, plus any relationship attributes there. M:N: always a new bridge table with both FKs, and its PK is usually their combination.",
+     "ar": "1:N الـ FK على ناحية N. M:N جدول وسيط فيه المفتاحين، والـ PK عادةً الاتنين مع بعض."
+    },
+    {
+     "t": "Multi-valued and N-ary",
+     "en": "Never put several values in one column: a multi-valued attribute gets its own table (FK + the value). An N-ary relationship (three or more entities) also gets its own table with every participating key as an FK.",
+     "ar": "ممنوع أكتر من قيمة في عمود واحد: جدول خاص للـ multi-valued. والعلاقة التلاتية (N-ary) برضه جدول خاص بكل المفاتيح."
+    }
+   ],
+   "example": {
+    "q": "Map STUDENT M:N COURSE with a grade",
+    "a": "STUDENT(StudentID PK, Name)\nCOURSE(CourseID PK, CName)\nENROLLMENT(StudentID FK, CourseID FK, Grade)\n           PK = (StudentID, CourseID)\n\nThe relationship attribute Grade goes into the bridge table."
+   },
+   "check": [
+    "أحوّل 1:N و M:N لجداول بالـ FK في المكان الصح",
+    "أحدد الـ PK في كيان ضعيف",
+    "أقرر إمتى أدمج وإمتى أعمل جدول تالت في 1:1"
+   ]
+  },
+  {
+   "n": "3-4",
+   "file": "files/db/lec3-4-summary.html",
+   "chip": "Summary",
+   "title": "Lectures 3 and 4: DDL",
+   "sub": "المحاضرات 3 و4: لغة تعريف البيانات DDL",
+   "pdf": "files/db/lec3-4-ddl.pdf",
+   "one_en": "DDL defines the shape, not the data: CREATE, ALTER, DROP, TRUNCATE, plus the constraints (PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK) that keep the data correct.",
+   "one_ar": "الـ DDL بيوصف شكل الجدول مش البيانات: CREATE و ALTER و DROP و TRUNCATE، ومعاهم الـ constraints اللي بتحمي صحة البيانات.",
+   "points": [
+    {
+     "t": "The SQL sublanguages",
+     "en": "DDL defines objects (tables, views), DML works on the data, DQL queries it, DCL controls permissions, TCL controls transactions.",
+     "ar": "DDL للتعريف، DML للتعديل، DQL للاستعلام، DCL للصلاحيات، TCL للمعاملات."
+    },
+    {
+     "t": "Data types",
+     "en": "Numbers: int (4 bytes), bigint (8), smallint (2), tinyint (0-255), decimal(p,s). Strings: char(n) fixed width, varchar(n) variable, nvarchar for Unicode. Dates: date, datetime, time, year.",
+     "ar": "char ثابت الطول و varchar متغير، والأرقام ليها أحجام مختلفة. اختيار النوع الصح بيوفر مساحة ويمنع أخطاء."
+    },
+    {
+     "t": "CREATE and DROP",
+     "en": "CREATE DATABASE name; CREATE TABLE name (column datatype, ...); DROP TABLE name deletes the table and its data; DROP DATABASE deletes the whole database.",
+     "ar": "CREATE بينشئ، و DROP بيمسح الجدول أو الداتابيز بالكامل بكل بياناتها."
+    },
+    {
+     "t": "TRUNCATE vs. DROP",
+     "en": "TRUNCATE TABLE deletes all the rows but keeps the table structure. DROP removes the table itself.",
+     "ar": "TRUNCATE بيفضي الجدول وبيسيبه موجود، و DROP بيشيل الجدول نفسه."
+    },
+    {
+     "t": "ALTER TABLE",
+     "en": "Add a column, drop a column, or change a column's datatype: ALTER TABLE t ADD col datatype; ALTER TABLE t DROP COLUMN col; ALTER TABLE t ALTER COLUMN col datatype.",
+     "ar": "ALTER بيضيف عمود أو يشيله أو يغير نوعه. وفي SQLite تغيير النوع محتاج إعادة إنشاء الجدول."
+    },
+    {
+     "t": "Constraints",
+     "en": "NOT NULL (a value is required), UNIQUE (no duplicates), PRIMARY KEY (unique and not null, one per table), FOREIGN KEY (must exist in the other table), CHECK (limits the allowed values).",
+     "ar": "NOT NULL إجباري، UNIQUE مفيش تكرار، PK فريد وغير فارغ وواحد بس، FK لازم موجود في الجدول التاني، CHECK بيحدد القيم المسموحة."
+    }
+   ],
+   "example": {
+    "q": "A correct small table",
+    "a": "CREATE TABLE Persons (\n  PersonID  int NOT NULL PRIMARY KEY,\n  LastName  nvarchar(255) NOT NULL,\n  Email     nvarchar(255) UNIQUE,\n  Age       int CHECK (Age >= 18)\n);\n\nALTER TABLE Persons ADD City nvarchar(255);"
+   },
+   "check": [
+    "أكتب CREATE TABLE بالأنواع والـ constraints صح",
+    "أفرّق TRUNCATE من DROP من DELETE",
+    "أضيف وأشيل عمود بالـ ALTER"
+   ]
+  },
+  {
+   "n": "5-6",
+   "file": "files/db/lec5-6-summary.html",
+   "chip": "Summary",
+   "title": "Lectures 5 and 6: DML",
+   "sub": "المحاضرات 5 و6: لغة معالجة البيانات DML",
+   "pdf": "files/db/lec5-6-dml.pdf",
+   "one_en": "UPDATE and DELETE without a WHERE clause hit every row in the table: the WHERE clause is the difference between fixing one record and destroying the table.",
+   "one_ar": "أي UPDATE أو DELETE من غير WHERE بيمشي على كل صفوف الجدول. الـ WHERE هو الفرق بين تصليح صف واحد وتخريب الجدول كله.",
+   "points": [
+    {
+     "t": "The four commands",
+     "en": "UDIS: UPDATE, DELETE, INSERT, SELECT. SELECT reads, the other three change.",
+     "ar": "احفظهم UDIS: Update و Delete و Insert و Select. واحد بيقرأ وتلاتة بيغيروا."
+    },
+    {
+     "t": "SELECT with filters",
+     "en": "SELECT col1, col2 FROM t WHERE condition; SELECT * for all columns; DISTINCT removes duplicates; AND needs all conditions true, OR needs one, NOT inverts.",
+     "ar": "SELECT بيختار أعمدة، و WHERE بيفلتر، و DISTINCT بيشيل التكرار، و AND/OR/NOT بيجمعوا الشروط."
+    },
+    {
+     "t": "ORDER BY",
+     "en": "ORDER BY col sorts ascending by default, DESC for descending, and you can sort by several columns: ORDER BY Country ASC, CustomerName DESC.",
+     "ar": "الترتيب تصاعدي افتراضيًا، و DESC للتنازلي، وينفع ترتب بأكتر من عمود."
+    },
+    {
+     "t": "INSERT and NULL",
+     "en": "INSERT INTO t (cols) VALUES (values). A NULL is not zero and not a space: it means no value. You cannot test it with = or <>; you must use IS NULL / IS NOT NULL.",
+     "ar": "الـ NULL مش صفر ومش مسافة: معناه مفيش قيمة. ومينفعش تختبره بـ = ، لازم IS NULL."
+    },
+    {
+     "t": "UPDATE and DELETE",
+     "en": "UPDATE t SET col = value WHERE condition; DELETE FROM t WHERE condition. Without WHERE, every row is changed or deleted. DELETE FROM t (no WHERE) empties the table but keeps its structure.",
+     "ar": "من غير WHERE كل الصفوف بتتغير أو بتتمسح. و DELETE من غير شرط بيفضي الجدول وبيسيبه."
+    },
+    {
+     "t": "Aggregates and patterns",
+     "en": "COUNT, SUM, AVG, MIN, MAX summarise a column. LIKE uses % for any number of characters and _ for exactly one: WHERE Name LIKE 'a%'. TOP n / LIMIT n / ROWNUM <= n cap the number of rows.",
+     "ar": "الدوال: COUNT و SUM و AVG و MIN و MAX. والـ LIKE فيها % لأي عدد حروف و _ لحرف واحد. و TOP/LIMIT بيحددوا عدد الصفوف."
+    }
+   ],
+   "example": {
+    "q": "Change one row, safely",
+    "a": "-- correct: one row\nUPDATE Customers\nSET ContactName = 'Alfred Schmidt', City = 'Frankfurt'\nWHERE CustomerID = 1;\n\n-- no WHERE: EVERY row gets the same name\nUPDATE Customers SET ContactName = 'Juan';"
+   },
+   "check": [
+    "أكتب SELECT بفلترة وترتيب وتجميع",
+    "أفرّق NULL من صفر وأختبره صح",
+    "أعمل UPDATE و DELETE بشرط من غير ما أنسى WHERE"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "subject": "oop",
+ "subject_en": "OOP (C++)",
+ "subject_ar": "البرمجة الكائنية",
+ "lectures": [
+  {
+   "n": 1,
+   "file": "files/oop/lec1-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 1: Structures",
+   "sub": "المحاضرة 1: الـ Structures",
+   "pdf": "files/oop/lec1.pdf",
+   "one_en": "A struct groups variables of different types under one name, and you reach each member with a dot: mybirthday.day. In C++ a struct can also carry its own member functions.",
+   "one_ar": "الـ struct بيجمع متغيرات من أنواع مختلفة تحت اسم واحد، وبتوصل لكل عضو بالنقطة: mybirthday.day. وفي C++ ينفع تحط جواها دوال كمان.",
+   "points": [
+    {
+     "t": "What a struct is",
+     "en": "A user-defined data type that groups related variables into one place. Each variable inside is a member, and unlike an array the members can have different types (int, string, bool).",
+     "ar": "نوع بيانات تعمله إنت: بيجمع متغيرات مرتبطة في مكان واحد. عكس المصفوفة، الأعضاء ينفع يكونوا أنواع مختلفة."
+    },
+    {
+     "t": "The syntax",
+     "en": "struct name { type member1; type member2; }; — the semicolon after the closing brace is required. You can also declare variables straight after it: } mybirthday;",
+     "ar": "struct الاسم { الأعضاء }; والفاصلة المنقوطة بعد القوس إجبارية. وينفع تعرّف متغير على طول بعد القوس."
+    },
+    {
+     "t": "Accessing members",
+     "en": "With the dot operator: mybirthday.day = 7; and cout << mybirthday.day. Every member is reached the same way.",
+     "ar": "بالنقطة: الكائن.العضو. نفس الطريقة للقراءة والكتابة."
+    },
+    {
+     "t": "A named struct is a type",
+     "en": "Give the struct a name and it becomes a data type you can use anywhere: struct car {...}; then car myCar1; car myCar2;",
+     "ar": "لما تسمي الـ struct بتبقى نوع بيانات، فتقدر تعمل منه كام متغير زي car myCar1, myCar2;"
+    },
+    {
+     "t": "Member functions",
+     "en": "A struct can contain functions that read and change its own members directly, without passing them as parameters.",
+     "ar": "ينفع تحط دالة جوه الـ struct وتوصل للأعضاء مباشرة من غير ما تبعتهم باراميتر."
+    },
+    {
+     "t": "The classic programs",
+     "en": "Seconds to hours:minutes:seconds, and centimetres to feet and inches, are both a struct plus two while loops that subtract and count.",
+     "ar": "برنامج الثواني وبرنامج السنتيمترات الاتنين بنفس الفكرة: struct + while بيطرح ويعد."
+    }
+   ],
+   "example": {
+    "q": "Seconds to h:m:s",
+    "a": "struct time { int h, m, s; } time1;\n\ncin >> time1.s;  time1.m = time1.h = 0;\nwhile (time1.s >= 60) { time1.m++; time1.s -= 60; }\nwhile (time1.m >= 60) { time1.h++; time1.m -= 60; }\n\ninput 3735 -> 1:2:15"
+   },
+   "check": [
+    "أكتب struct كامل من الذاكرة بالفاصلة المنقوطة",
+    "أوصل للأعضاء وأطبعهم بالنقطة",
+    "أحل برنامج الثواني وبرنامج السنتيمترات"
+   ]
+  },
+  {
+   "n": 2,
+   "file": "files/oop/lec2-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 2: Objects, Classes and Encapsulation",
+   "sub": "المحاضرة 2: الكائنات والكلاسات والـ encapsulation",
+   "pdf": "files/oop/lec2.pdf",
+   "one_en": "A class is the blueprint and an object is one instance of it; the data is private and the functions are public, and that pairing is encapsulation.",
+   "one_ar": "الكلاس هو القالب والـ object هو نسخة منه. البيانات private والدوال public، والربط ده هو الـ encapsulation.",
+   "points": [
+    {
+     "t": "The problem with the procedural way",
+     "en": "Data and functions are separate entities, all data is shared with no protection, it is hard to modify and hard to model real objects that have both attributes and behaviour.",
+     "ar": "في الطريقة القديمة البيانات والدوال منفصلين، والبيانات مكشوفة، والتعديل صعب، ومش بتعرف تمثّل حاجة ليها صفات وسلوك."
+    },
+    {
+     "t": "Encapsulation and data hiding",
+     "en": "Encapsulation puts data and the functions that work on it into one object. Data hiding means the data can only be reached through those functions.",
+     "ar": "encapsulation = البيانات ودوالها في كائن واحد. data hiding = البيانات مش بتتوصل غير من خلال الدوال."
+    },
+    {
+     "t": "Class vs. object",
+     "en": "A class captures the common properties and behaviour; an object is an instance of it. An object relates to a class like a variable relates to a data type.",
+     "ar": "الكلاس بيوصف الصفات والسلوك المشترك، والـ object نسخة. علاقة الـ object بالكلاس زي علاقة المتغير بنوع البيانات."
+    },
+    {
+     "t": "Writing a class",
+     "en": "class name { private: data; public: functions; }; — the semicolon is required, and the default access is private, so write private and public explicitly.",
+     "ar": "الكلاس بيبدأ بـ class وينتهي بفاصلة منقوطة. الافتراضي private، فاكتب private و public بوضوح."
+    },
+    {
+     "t": "Abstraction",
+     "en": "Show the essential features and hide the details: a named collection of the attributes and behaviour that matter for one purpose.",
+     "ar": "الـ abstraction إنك توري المهم وتخفي التفاصيل: الصفات والسلوك اللي ليها معنى للغرض ده بس."
+    },
+    {
+     "t": "Why OOP",
+     "en": "Reuse of existing classes, easier maintenance, data hiding that keeps data safe, and code that maps onto real-world objects.",
+     "ar": "إعادة استخدام، صيانة أسهل، حماية للبيانات، وكود بيشبه الواقع."
+    }
+   ],
+   "example": {
+    "q": "The smallest complete class",
+    "a": "class smallobj {\nprivate:\n  int somedata;            // data member\npublic:\n  void setdata(int d) { somedata = d; }\n  void showdata() { cout << \"Data is : \" << somedata << endl; }\n};\n\nsmallobj s1, s2;\ns1.setdata(1106);  s2.setdata(1425);\ns1.showdata();     s2.showdata();"
+   },
+   "check": [
+    "أشرح encapsulation و data hiding بفرق واضح",
+    "أفرّق class من object بمثال",
+    "أكتب كلاس بالـ private والـ public صح"
+   ]
+  },
+  {
+   "n": 3,
+   "file": "files/oop/lec3-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 3: Class and Object Examples",
+   "sub": "المحاضرة 3: أمثلة على الكلاس والكائن",
+   "pdf": "files/oop/lec3.pdf",
+   "one_en": "Every program in this lecture has the same skeleton: private data, a public set_data, a public show_data, and an object calling them — write that skeleton from memory and the rest is the maths.",
+   "one_ar": "كل برنامج في المحاضرة بنفس الهيكل: بيانات private، ودالة set_data، ودالة show_data، وكائن بيناديهم. احفظ الهيكل ده، والباقي حساب.",
+   "points": [
+    {
+     "t": "The skeleton",
+     "en": "class X { private: data; public: void set_data(...) { assign; } void show_data() { cout << ...; } }; then in main: X ob; ob.set_data(...); ob.show_data();",
+     "ar": "class فيه private data ودوال public، وبعدها object في main بينادي الدوال. نفس الشكل في كل الأمثلة."
+    },
+    {
+     "t": "The part example",
+     "en": "part class with modelnumber, partnumber and cost, setpart(int, int, float) and showpart(). One object, three values, two calls.",
+     "ar": "كلاس part فيه تلات بيانات ودالة بتستقبل تلات قيم ودالة بتطبع. حاجة واحدة بتتبني من غير أي تعقيد."
+    },
+    {
+     "t": "Two objects, one class",
+     "en": "smallobj ob1, ob2 with set_data(a,b) and show_data() shows each object keeps its own copy of the data: 5 10 and 3 4.",
+     "ar": "كل object ليه نسخته من البيانات. ob1 و ob2 مش بيتشاركوا نفس القيم."
+    },
+    {
+     "t": "Doing the work inside",
+     "en": "The class can compute, not just store: sum and product (num), area and circumference of a circle, triangle area with Heron's formula, factorial.",
+     "ar": "الدالة جوه الكلاس مش بس بتخزن، بتعمل الحساب كمان: جمع وضرب، مساحة دايرة، مساحة مثلث، مضروب."
+    },
+    {
+     "t": "Maths needs the library",
+     "en": "sqrt() needs <cmath>, and 3.14 is used as the value of pi in the lecture's examples.",
+     "ar": "الـ sqrt محتاجة <cmath>، والـ pi في الأمثلة 3.14."
+    }
+   ],
+   "example": {
+    "q": "Circle: area and circumference",
+    "a": "class circle {\nprivate:\n  float r; double area1, circum1;\npublic:\n  void area(float r1) { r = r1; area1 = 3.14*r*r; cout << \"the area = \" << area1 << endl; }\n  void circum()      { circum1 = 2*3.14*r;  cout << \"circle circum = \" << circum1 << endl; }\n};\n\ncircle ob1; ob1.area(10); ob1.circum();   // 314 then 62.8"
+   },
+   "check": [
+    "أكتب الهيكل كامل من الذاكرة في دقيقتين",
+    "أعمل كلاس لمثلث بمعادلة Heron",
+    "أعمل كلاس factorial ب loop جوه الدالة"
+   ]
+  },
+  {
+   "n": 4,
+   "file": "files/oop/lec4-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 4: Constructors",
+   "sub": "المحاضرة 4: الـ Constructors",
+   "pdf": "files/oop/lec4.pdf",
+   "one_en": "A constructor has the same name as the class, no return type, and runs automatically the moment an object is created — so the object starts valid without a separate set_data call.",
+   "one_ar": "الـ constructor اسمه زي اسم الكلاس بالظبط، ملوش return type، وبيتنفذ تلقائيًا لحظة إنشاء الـ object. فالكائن بيبدأ صح من غير ما تنادي set_data.",
+   "points": [
+    {
+     "t": "Instantiation",
+     "en": "Declaring a variable of a class type creates an object and reserves memory for its data members: Circle c; You can create as many as you want.",
+     "ar": "لما تكتب Circle c; إنت عملت object وحجزت ذاكرة لأعضائه. وينفع تعمل منهم كتير."
+    },
+    {
+     "t": "The dot operator",
+     "en": "Members are reached exactly like struct members: object.member, the same dot as in lecture 1.",
+     "ar": "الوصول بنفس نقطة الـ struct: الكائن.العضو."
+    },
+    {
+     "t": "Constructor rules",
+     "en": "Same name as the class, no return type, public, called automatically when the object is created, initialises the data members, and a class can have several of them.",
+     "ar": "نفس اسم الكلاس، مفيش return type، public، بيتنفذ تلقائيًا، وبيهيّئ البيانات. وينفع يكون فيه أكتر من واحد."
+    },
+    {
+     "t": "Why it matters",
+     "en": "Without initialisation an object can hold unexpected values. The constructor guarantees the object is valid and consistent from the moment it exists.",
+     "ar": "من غير تهيئة الكائن ممكن يبقى فيه قيم عشوائية. الـ constructor بيضمن إنه سليم من أول لحظة."
+    },
+    {
+     "t": "Constructor vs. set_data",
+     "en": "The same programs as before, rewritten: myclass ob1(5,7); instead of creating the object then calling set_data(5,7).",
+     "ar": "نفس البرامج بس بدل ما تنشئ object وتنادي set_data، بتبعت القيم مع الإنشاء: myclass ob1(5,7);"
+    },
+    {
+     "t": "Examples to be able to write",
+     "en": "triangle area with a constructor, maximum of three values, factorial, seconds to h:m:s, circle area and circumference — all with the values passed at creation.",
+     "ar": "مثلث، وأكبر قيمة من تلاتة، ومضروب، وتحويل ثواني، ودايرة — كلهم بقيم بتتبعت وقت الإنشاء."
+    }
+   ],
+   "example": {
+    "q": "Before and after",
+    "a": "// lecture 3 style\nsmallobj ob;\nob.set_data(5, 10);\n\n// lecture 4 style: the constructor does it\nclass myclass {\n  int a, b;\npublic:\n  myclass(int i, int j) { a = i; b = j; }\n  void show_data() { cout << \"a= \" << a << \"\\tb= \" << b << endl; }\n};\nmyclass ob1(5, 7);   // constructor runs here\nob1.show_data();"
+   },
+   "check": [
+    "أكتب constructor صح: نفس الاسم، بدون return type",
+    "أحوّل أي برنامج من set_data لـ constructor",
+    "أشرح إمتى بيتنفذ الـ constructor بالظبط"
+   ]
+  },
+  {
+   "n": 5,
+   "file": "files/oop/lec5-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 5: Types of Constructors",
+   "sub": "المحاضرة 5: أنواع الـ Constructors",
+   "pdf": "files/oop/lec5.pdf",
+   "one_en": "Two types carry the exam: a constructor with default arguments (myclass(int a = 2, int b = 7)) lets you create an object with no arguments, and constructor overloading lets the compiler pick by the arguments you pass.",
+   "one_ar": "نوعين مهمين للامتحان: constructor بقيم افتراضية (myclass(int a = 2, int b = 7)) بيخليك تنشئ object من غير وسائط، و constructor overloading بيخلي المترجم يختار حسب الوسائط.",
+   "points": [
+    {
+     "t": "The general form",
+     "en": "The plain constructor with parameters, as in lecture 4: myclass(int i, int j) { a = i; b = j; }",
+     "ar": "الـ constructor العادي بباراميترات زي المحاضرة اللي فاتت."
+    },
+    {
+     "t": "Constant member functions",
+     "en": "A const member function guarantees it will never modify the class's data: it can read, not change.",
+     "ar": "الدالة الـ const بتوعد إنها مش هتغيّر بيانات الكلاس، بتقرأ بس."
+    },
+    {
+     "t": "Pre-defined (default) arguments",
+     "en": "Give the parameters values in the declaration: myclass(int i = 5, int j = 7). Then myclass ob2; works and uses 5 and 7, while myclass ob1(15,70); overrides them.",
+     "ar": "القيم الافتراضية بتتكتب في تعريف الدالة، فلو مبعتتتش قيم بياخد هو القيم دي."
+    },
+    {
+     "t": "Overloading",
+     "en": "Several constructors with the same name and different parameter lists (number, type or order). The compiler runs the one that matches the arguments used at creation.",
+     "ar": "أكتر من constructor بنفس الاسم وباراميترات مختلفة، والمترجم بيختار اللي يطابق الوسائط."
+    },
+    {
+     "t": "The classic overload set",
+     "en": "Rectangle(): default 1x1; Rectangle(int side): a square; Rectangle(int l, int w): a rectangle. Three objects, three different constructors.",
+     "ar": "مثال المستطيل: من غير وسائط مربع 1×1، بواحد مربع، باتنين مستطيل. تلات كائنات وتلات constructors."
+    },
+    {
+     "t": "Overloading by type",
+     "en": "counter(int), counter(double) and counter(char) are three different constructors, chosen by the type of the value you pass.",
+     "ar": "نفس الاسم بأنواع مختلفة: int و double و char. النوع هو اللي بيحدد أي واحد يشتغل."
+    }
+   ],
+   "example": {
+    "q": "Default arguments in action",
+    "a": "class myclass {\n  int a, b;\npublic:\n  myclass(int i = 5, int j = 7) { a = i; b = j; }\n  void show_data() { cout << \"a= \" << a << \"\\tb= \" << b << endl; }\n};\n\nmyclass ob1(15, 70);  // a= 15  b= 70\nmyclass ob2;          // a= 5   b= 7"
+   },
+   "check": [
+    "أكتب constructor بقيم افتراضية وأشرح إمتى تنفع تنشئ object من غير وسائط",
+    "أعمل overload بتلات باراميترات مختلفة وأعرف مين هيتنفذ",
+    "أفرّق الـ const member function من العادية"
+   ]
+  }
+ ]
+}
