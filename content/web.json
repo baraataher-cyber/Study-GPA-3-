@@ -1,0 +1,318 @@
+{
+ "subject": "web",
+ "subject_en": "Programming 2 (Web)",
+ "subject_ar": "برمجة 2 (ويب)",
+ "lectures": [
+  {
+   "n": 1,
+   "file": "files/web/lec1-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 1: How the Web Works & Your First HTML Page",
+   "sub": "المحاضرة 1: إزاي الويب شغال وأول صفحة HTML",
+   "pdf": "files/web/lec1.pdf",
+   "one_en": "The web is one conversation: the browser (client) sends a request, the server sends a response, and DNS turns the name you typed into the IP address it actually goes to.",
+   "one_ar": "الويب كله محادثة واحدة: المتصفح (client) يبعت request، والسيرفر يرد response، والـ DNS بيحوّل الاسم اللي كتبته لعنوان IP. أي حاجة بعد كده تفاصيل فوق الفكرة دي.",
+   "points": [
+    {
+     "t": "Internet vs. the Web",
+     "en": "The Internet is the physical network: cables, routers, satellites. The Web is a service running on top of it: pages linked together. Email and WhatsApp calls use the Internet but are not the Web.",
+     "ar": "الإنترنت هي الشبكة نفسها (كابلات وراوترات)، والويب خدمة شغالة فوقها. الإيميل والواتساب بيستخدموا الإنترنت بس مش ويب."
+    },
+    {
+     "t": "Client and server",
+     "en": "The client (your laptop or phone) asks for things, the server stores the site and answers. Request then response, every time.",
+     "ar": "الـ client بيطلب، والـ server بيرد. الطلب والرد هما أساس كل حاجة على الويب."
+    },
+    {
+     "t": "URL = protocol + domain + path",
+     "en": "https://www.example.com/products/shoes.html — https is the protocol, www.example.com the server, /products/shoes.html the file on it.",
+     "ar": "اللينك تلات أجزاء: البروتوكول (https)، والدومين (اسم السيرفر)، والمسار (الملف). زي العنوان البريدي بالظبط."
+    },
+    {
+     "t": "DNS",
+     "en": "Computers talk in IP addresses, people talk in names. DNS translates google.com into the server's IP so the browser can connect.",
+     "ar": "الكمبيوتر بيفهم أرقام (IP) والبني آدم بيفهم أسماء. الـ DNS هو دفتر التليفونات اللي بيحوّل الاسم لرقم."
+    },
+    {
+     "t": "HTTP verbs and status codes",
+     "en": "GET retrieves a page, POST sends data. 200 OK, 404 not found, 500 server error.",
+     "ar": "GET بيجيب صفحة، POST بيبعت بيانات. 200 تمام، 404 الملف مش موجود، 500 السيرفر نفسه وقع."
+    },
+    {
+     "t": "The HTML skeleton",
+     "en": "<!DOCTYPE html> first, then <html lang=\"en\">, then exactly one <head> (charset UTF-8 and <title>) and exactly one <body> with everything the user sees.",
+     "ar": "ابدأ بـ <!DOCTYPE html>، وبعدها <html>، وجوّاها head (اللي مش بيتشاف) و body (اللي بيتشاف). واحد بس من كل واحد."
+    },
+    {
+     "t": "Tags, attributes, id and class",
+     "en": "Tags come in pairs. Attributes live inside the opening tag as name=\"value\". id is unique on the page, class is shared by many elements.",
+     "ar": "التاج ليه فتح وقفل. الـ attribute جوه تاج الفتح بالشكل name=\"value\". الـ id فريد، والـ class بيتكرر."
+    }
+   ],
+   "example": {
+    "q": "The smallest correct page, and where each part goes",
+    "a": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>My First Page</title>\n  </head>\n  <body>\n    <h1>Welcome</h1>\n    <p>This text is visible.</p>\n  </body>\n</html>"
+   },
+   "check": [
+    "أفرّق بين Internet و Web في سطر",
+    "أفكك أي URL لتلات أجزاء وأقول كل جزء بيعمل إيه",
+    "أكتب صفحة HTML كاملة من الذاكرة من غير ما أنسى DOCTYPE أو charset"
+   ]
+  },
+  {
+   "n": 2,
+   "file": "files/web/lec2-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 2: Links, Images & Lists",
+   "sub": "المحاضرة 2: اللينكات والصور والقوائم",
+   "pdf": "files/web/lec2.pdf",
+   "one_en": "href is where a link goes, src is where a file comes from, and a relative path is what you use inside your own site: ../ climbs one folder.",
+   "one_ar": "href للمكان اللي اللينك بيروحه، و src للمكان اللي الملف بيتجيب منه. جوه موقعك استخدم مسار نسبي، و .. معناها اطلَع فولدر واحد لفوق.",
+   "points": [
+    {
+     "t": "The <a> tag",
+     "en": "<a href=\"page2.html\">Click me</a> — the href is for the browser, the text between the tags is what the user clicks.",
+     "ar": "الـ href مكان الرحلة، والنص اللي بين التاجين هو اللي بيتضغط. من غير href مفيش لينك."
+    },
+    {
+     "t": "Absolute vs. relative URLs",
+     "en": "Absolute names the server (https://google.com) and works from anywhere. Relative (about.html) means from where I am now, and is what you use for your own pages.",
+     "ar": "المطلق فيه السيرفر كامل، والنسبي بيقول «من هنا». مواقعك إنت = نسبي، مواقع غيرك = مطلق."
+    },
+    {
+     "t": "Three relative paths",
+     "en": "about.html same folder, pages/contact.html into a folder, ../index.html up one level. Every .. climbs one folder.",
+     "ar": "نفس الفولدر: الاسم بس. جوّه فولدر: اسم الفولدر/الملف. لفوق: .. وكل .. بترجع فولدر."
+    },
+    {
+     "t": "The <img> tag",
+     "en": "<img src=\"cat.jpg\" alt=\"A sleeping cat\"> — self-closing, no </img>. src is the path, alt describes the picture for screen readers, broken images and search engines.",
+     "ar": "الصورة مش جوه الملف، التاج بيشاور عليها. مفيش </img>، والـ alt مش اختياري: بيوصف الصورة للـ screen reader ولما الصورة تبوظ."
+    },
+    {
+     "t": "Links around images and other targets",
+     "en": "Wrapping an <img> in an <a> makes it clickable. href can also be mailto:, tel:, #section, or a file with download.",
+     "ar": "لو حطيت الصورة جوه <a> بقت لينك. والـ href ينفع mailto و tel و #id ينقلك لنفس الصفحة."
+    },
+    {
+     "t": "Lists",
+     "en": "<ul> when order does not matter, <ol> when it does, and every item in its own <li>. Lists can be nested inside an <li>.",
+     "ar": "ul للعناصر اللي ترتيبها مش مهم، ol للخطوات، وكل عنصر في li. القوائم بتتداخل جوه li."
+    }
+   ],
+   "example": {
+    "q": "From index.html, link to a page inside pages/ and show an image from images/",
+    "a": "<a href=\"pages/contact.html\">Contact</a>\n<img src=\"images/logo.png\" alt=\"Minia University logo\" width=\"300\">\n<a href=\"../index.html\">Up one level</a>"
+   },
+   "check": [
+    "أكتب مسار نسبي لملف جوّه فولدر وللفولدر اللي فوق",
+    "أشرح ليه alt مهم (تلات أسباب)",
+    "أعرف إمتى ul وإمتى ol"
+   ]
+  },
+  {
+   "n": 3,
+   "file": "files/web/lec3-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 3: Tables and Forms",
+   "sub": "المحاضرة 3: الجداول والفورمات",
+   "pdf": "files/web/lec3.pdf",
+   "one_en": "A table is rows (<tr>) and cells inside them (<td> / <th>), and every input in a form needs a name — without it the data is silently never sent.",
+   "one_ar": "الجدول صفوف <tr> وجوّاها خلايا، والفورم كل input ليه name. لو نسيت الـ name، البيانات مش بتتبعت خالص ومفيش رسالة خطأ.",
+   "points": [
+    {
+     "t": "The three table tags",
+     "en": "<table> is the container, <tr> one row, <td> one cell. HTML has no column tag: you build rows and the columns line up.",
+     "ar": "مفيش تاج للعمود. بتبني صف صف، والأعمدة بتظهر لو كل صف ليه نفس عدد الخلايا."
+    },
+    {
+     "t": "th, thead, tbody",
+     "en": "<th> marks a heading cell (bold, centred, and screen readers use it to label the data). <thead> and <tbody> group the heading rows separately from the data.",
+     "ar": "th للعنوان، وبتخلي قارئ الشاشة يقول «الاسم: أحمد». و thead / tbody بيفصلوا صفوف العنوان عن البيانات."
+    },
+    {
+     "t": "colspan and rowspan",
+     "en": "colspan=\"2\" makes a cell two columns wide, rowspan=\"2\" two rows tall. A merged cell takes the place of the cell you no longer write — every row must still add up to the same number of columns.",
+     "ar": "الخلية المدمجة بتاخد مكان خلية مش هتكتبها. عدّ كل صف: لازم كل الصفوف تطلع نفس عدد الأعمدة، وإلا الجدول يتكسر."
+    },
+    {
+     "t": "form and input",
+     "en": "<form> groups the controls. <input type=\"text\"> one line, type=\"password\" hides the characters, type=\"email\" checks for @. name is what the server receives, id is what the page uses.",
+     "ar": "name للسيرفر، و id للصفحة (الـ label والـ CSS). الاتنين غالبًا نفس القيمة، بس الوظيفة مختلفة."
+    },
+    {
+     "t": "Radio vs. checkbox",
+     "en": "Radios with the same name are one question: picking one unpicks the rest. Checkboxes are independent, and an unticked box sends nothing at all.",
+     "ar": "الراديو اللي ليه نفس الـ name اختيار واحد بس. الشيك بوكس مستقل، واللي مش متعلم مش بيتبعت أصلًا."
+    },
+    {
+     "t": "Labels, select, textarea",
+     "en": "<label for=\"email\"> must match the input's id — that is the link. <select> + <option> for long lists, <textarea> for multi-line text.",
+     "ar": "الـ label بيلاقي الـ input من for = id. القوائم الطويلة select، والنص الطويل textarea."
+    }
+   ],
+   "example": {
+    "q": "Why does this table break, and how do you count the columns?",
+    "a": "<tr><th colspan=\"2\">Contact</th></tr>   -> 1 cell x 2 = 2 columns\n<tr><td>Phone</td><td>Email</td></tr>   -> 2 cells    = 2 columns  OK\n\nAdd a third cell to row 2 and the table goes ragged."
+   },
+   "check": [
+    "أبني جدول فيه colspan و rowspan وأعدّ الأعمدة صح",
+    "أكتب فورم فيه label مربوط بـ input بالـ for/id",
+    "أشرح إيه اللي بيحصل للـ input اللي من غير name"
+   ]
+  },
+  {
+   "n": 4,
+   "file": "files/web/lec4-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 4: Introduction to CSS",
+   "sub": "المحاضرة 4: مقدمة CSS",
+   "pdf": "files/web/lec4.pdf",
+   "one_en": "A CSS rule is selector { property: value }, and when two rules fight the winner is decided by specificity: id beats class beats element.",
+   "one_ar": "القاعدة = selector { property: value }. ولما قاعدتين يتخانقوا، اللي بيكسب هو الأكثر تحديدًا: id أقوى من class، و class أقوى من اسم التاج.",
+   "points": [
+    {
+     "t": "HTML vs. CSS",
+     "en": "HTML is structure and meaning, CSS is presentation. Keep them apart: content in the .html, look in the .css.",
+     "ar": "HTML للمعنى والبنية، وCSS للشكل. خلطهم بيصعّب أي تعديل بعدين."
+    },
+    {
+     "t": "Three ways to add CSS",
+     "en": "Inline (style=\"\"), internal (<style> in the head), external (<link rel=\"stylesheet\" href=\"styles.css\">). External is the standard: one file styles the whole site.",
+     "ar": "inline للحالة الواحدة السريعة، internal لصفحة واحدة، external هو الصح: ملف واحد بيظبط الموقع كله."
+    },
+    {
+     "t": "Selectors",
+     "en": "p targets every paragraph, .card targets a class (reusable), #main-header targets one id (unique). You can group with commas and combine like section.card p.",
+     "ar": "التاج عام، والكلاس بيتكرر، والـ id واحد بس. الفاصلة تجمع أكتر من selector على نفس القاعدة."
+    },
+    {
+     "t": "Pseudo-classes",
+     "en": ":hover, :active, :focus change style on interaction. Link states are written in the order L-V-H-A: :link, :visited, :hover, :active.",
+     "ar": "الترتيب في اللينكات إجباري: link ثم visited ثم hover ثم active. لو غلطت الترتيب بعض الحالات مش هتشتغل."
+    },
+    {
+     "t": "The cascade",
+     "en": "From weakest to strongest: browser default, then stylesheets, then inline styles, then !important. At the same level, the rule written last wins.",
+     "ar": "الترتيب: المتصفح، بعدين الستايل شيت، بعدين inline، بعدين !important. وفي نفس المستوى اللي مكتوب الآخر بيكسب."
+    },
+    {
+     "t": "Specificity",
+     "en": "Score each selector as (ids, classes, elements). #unique is (1,0,0) and always beats .special (0,1,0), which beats p (0,0,1).",
+     "ar": "عُدّ (ids، classes، tags). أي id واحد بيغلب أي عدد من الكلاسات. والحساب من الشمال لليمين."
+    }
+   ],
+   "example": {
+    "q": "What colour is the text, and why?",
+    "a": "<p id=\"unique\" class=\"special\">What colour am I?</p>\n\np        { color: blue;  }   (0,0,1)\n.special { color: green; }   (0,1,0)\n#unique  { color: red;   }   (1,0,0)\n\nAnswer: RED — the id wins."
+   },
+   "check": [
+    "أحسب specificity لأي selector بالشكل (a,b,c)",
+    "أربط ملف CSS خارجي بـ link في الـ head",
+    "أرتب pseudo-classes بتاعة اللينك L-V-H-A"
+   ]
+  },
+  {
+   "n": 5,
+   "file": "files/web/lec5-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 5: Page Structure, the Box Model and Basic Layout",
+   "sub": "المحاضرة 5: بناء الصفحة والـ box model",
+   "pdf": "files/web/lec5.pdf",
+   "one_en": "Every element is a box: content, padding, border, margin. And the first line of every stylesheet you write is * { box-sizing: border-box } so width means the real width on screen.",
+   "one_ar": "كل عنصر صندوق: content ثم padding ثم border ثم margin. وأول سطر في أي CSS تكتبه: * { box-sizing: border-box } عشان width تبقى العرض الحقيقي على الشاشة.",
+   "points": [
+    {
+     "t": "Normal flow and page structure",
+     "en": "Elements appear in source order and block boxes stack. A page is header, nav, main, footer — each has its own HTML5 tag.",
+     "ar": "الترتيب الطبيعي: العناصر بتنزل بالترتيب اللي كتبتها بيه. الصفحة = header و nav و main و footer."
+    },
+    {
+     "t": "div vs. section vs. article",
+     "en": "<article> makes sense on its own, <section> is a themed part of this page with a heading, <div> is a box with no meaning used only for styling.",
+     "ar": "لو الحاجة تنفع لوحدها في مكان تاني = article. لو جزء من موضوع الصفحة = section. لو مجرد تجميع للستايل = div."
+    },
+    {
+     "t": "The box model",
+     "en": "From the inside out: content, padding (inside the border, takes the background colour), border, margin (outside, always transparent, can be negative).",
+     "ar": "من جوه لبره: المحتوى، padding (بياخد لون الخلفية)، الإطار، margin (شفاف ومسافته بره وبينفع يبقى سالب)."
+    },
+    {
+     "t": "Shorthand order",
+     "en": "padding: 5px 10px 15px 20px runs clockwise from the top: top, right, bottom, left. Two values mean top/bottom then left/right.",
+     "ar": "الأربع قيم بتبدأ من فوق وتمشي مع عقارب الساعة: فوق، يمين، تحت، شمال. وقيمتين = فوق/تحت ثم يمين/شمال."
+    },
+    {
+     "t": "Width and box-sizing",
+     "en": "By default width sets the content only: width 300 + padding 40 + border 10 = 350 on screen. border-box makes width the whole visible box.",
+     "ar": "width الافتراضي للمحتوى بس، فالـ padding والإطار بيتزادوا عليه. مع border-box العرض بيبقى النهائي."
+    },
+    {
+     "t": "max-width and display",
+     "en": "width: 100% with max-width: 960px and margin: 0 auto fills small screens and centres on big ones. display: block takes a line, inline ignores width, inline-block sits in a row with width, none removes it (visibility: hidden keeps the hole).",
+     "ar": "max-width بيمنع الصندوق إنه يزيد عن حد معين. و block سطر كامل، inline مش بيقبل width، inline-block بيقبل width ويقعد جنب غيره، none بيشيله خالص."
+    }
+   ],
+   "example": {
+    "q": "width: 300px; padding: 20px; border: 5px solid. How wide on screen?",
+    "a": "content-box (default): 300 + 20+20 + 5+5 = 350px\nborder-box:            exactly 300px\n\n* { box-sizing: border-box; }  <- put this at the top of every stylesheet"
+   },
+   "check": [
+    "أرسم الـ box model من جوه لبره وأفرّق padding من margin",
+    "أحسب عرض الصندوق بالـ content-box وبالـ border-box",
+    "أختار بين div و section و article لمحتوى معين"
+   ]
+  },
+  {
+   "n": 6,
+   "file": "files/web/lec6-summary.html",
+   "chip": "Summary",
+   "title": "Lecture 6: Float, Positioning and CSS Tables",
+   "sub": "المحاضرة 6: float والـ position وتنسيق الجداول",
+   "pdf": "files/web/lec6.pdf",
+   "one_en": "position: absolute moves an element relative to the nearest positioned ancestor, fixed relative to the screen — and top/left do nothing until position is set.",
+   "one_ar": "absolute بياخد مكانه بالنسبة لأقرب أب عنده position مش static، و fixed بالنسبة للشاشة نفسها. و top / left مش شغالين خالص لو position لسه static.",
+   "points": [
+    {
+     "t": "Overriding display",
+     "en": "Every element has a default display you can change: li { display: inline } turns a vertical list into a horizontal menu. Changing display does not change what the element is.",
+     "ar": "display بيتغير من غير ما يغير نوع العنصر: li inline = منيو أفقي، بس لسه مش مسموح تحط جواه block."
+    },
+    {
+     "t": "float and clear",
+     "en": "float: left pushes an element to one side and the content after it wraps around it. clear: both starts below anything floating. The element leaves normal flow.",
+     "ar": "float بيطلّع العنصر من الترتيب الطبيعي والباقي بيلف حواليه. clear: both بينزل تحت أي عنصر عايم."
+    },
+    {
+     "t": "The five position values",
+     "en": "static (default, offsets ignored), relative (moved from its normal spot, the gap stays), fixed (stuck to the viewport), absolute (relative to the nearest positioned ancestor), sticky (normal until the offset is reached, then sticks).",
+     "ar": "relative بيتحرك ويسيب مكانه، fixed ثابت على الشاشة، absolute جوه أقرب أب متحدد، sticky بيعلق لما توصل لحد معين."
+    },
+    {
+     "t": "z-index",
+     "en": "Only positioned elements use z-index. Bigger number is in front. With no z-index, the element later in the HTML is on top.",
+     "ar": "الرقم الأكبر قدام. ولو مفيش z-index، اللي مكتوب بعد التاني في الـ HTML هو اللي فوق."
+    },
+    {
+     "t": "Table borders",
+     "en": "Border on table, th and td gives double lines. border-collapse: collapse merges them into single lines. Border on the table alone gives only an outer frame.",
+     "ar": "من غير border-collapse هتشوف خطين. ولو حطيت الإطار على الجدول بس، هيبان برواز من بره فقط."
+    },
+    {
+     "t": "Styling tables",
+     "en": "padding: 15px inside cells, border-bottom for dividers, tr:hover to highlight a row, tr:nth-child(even) for zebra stripes, and a wrapper with overflow-x: auto so a wide table scrolls on a phone.",
+     "ar": "التمييز بين الصفوف بـ nth-child، والـ hover بيلون الصف اللي تحته الماوس، والجدول العريض بيتحط جوه div فيه overflow-x: auto."
+    }
+   ],
+   "example": {
+    "q": "A badge in the corner of a card",
+    "a": ".card   { position: relative; }\n.badge  { position: absolute; top: 0; right: 0; }\n\nWithout position: relative on the card, the badge\npositions itself against the page body instead."
+   },
+   "check": [
+    "أشرح الفرق بين relative و absolute و fixed بمثال لكل واحد",
+    "أخلي منيو أفقي من قائمة ul/li",
+    "أعمل جدول بحدود مفردة وصفوف مخططة"
+   ]
+  }
+ ]
+}

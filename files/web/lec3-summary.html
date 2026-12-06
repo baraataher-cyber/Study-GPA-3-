@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>Lecture 3: Tables and Forms · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub">Programming 2 (Web) · برمجة 2 (ويب)</p>
+<h1>Lecture 3: Tables and Forms<small>المحاضرة 3: الجداول والفورمات</small></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en">A table is rows (&lt;tr&gt;) and cells inside them (&lt;td&gt; / &lt;th&gt;), and every input in a form needs a name — without it the data is silently never sent.</p>
+<p class="ar">الجدول صفوف &lt;tr&gt; وجوّاها خلايا، والفورم كل input ليه name. لو نسيت الـ name، البيانات مش بتتبعت خالص ومفيش رسالة خطأ.</p>
+</section>
+<h2>أهم النقاط · key points</h2>
+<ol class="pts">
+<li><b>The three table tags</b><p class="en">&lt;table&gt; is the container, &lt;tr&gt; one row, &lt;td&gt; one cell. HTML has no column tag: you build rows and the columns line up.</p><p class="ar">مفيش تاج للعمود. بتبني صف صف، والأعمدة بتظهر لو كل صف ليه نفس عدد الخلايا.</p></li>
+<li><b>th, thead, tbody</b><p class="en">&lt;th&gt; marks a heading cell (bold, centred, and screen readers use it to label the data). &lt;thead&gt; and &lt;tbody&gt; group the heading rows separately from the data.</p><p class="ar">th للعنوان، وبتخلي قارئ الشاشة يقول «الاسم: أحمد». و thead / tbody بيفصلوا صفوف العنوان عن البيانات.</p></li>
+<li><b>colspan and rowspan</b><p class="en">colspan=&quot;2&quot; makes a cell two columns wide, rowspan=&quot;2&quot; two rows tall. A merged cell takes the place of the cell you no longer write — every row must still add up to the same number of columns.</p><p class="ar">الخلية المدمجة بتاخد مكان خلية مش هتكتبها. عدّ كل صف: لازم كل الصفوف تطلع نفس عدد الأعمدة، وإلا الجدول يتكسر.</p></li>
+<li><b>form and input</b><p class="en">&lt;form&gt; groups the controls. &lt;input type=&quot;text&quot;&gt; one line, type=&quot;password&quot; hides the characters, type=&quot;email&quot; checks for @. name is what the server receives, id is what the page uses.</p><p class="ar">name للسيرفر، و id للصفحة (الـ label والـ CSS). الاتنين غالبًا نفس القيمة، بس الوظيفة مختلفة.</p></li>
+<li><b>Radio vs. checkbox</b><p class="en">Radios with the same name are one question: picking one unpicks the rest. Checkboxes are independent, and an unticked box sends nothing at all.</p><p class="ar">الراديو اللي ليه نفس الـ name اختيار واحد بس. الشيك بوكس مستقل، واللي مش متعلم مش بيتبعت أصلًا.</p></li>
+<li><b>Labels, select, textarea</b><p class="en">&lt;label for=&quot;email&quot;&gt; must match the input&#x27;s id — that is the link. &lt;select&gt; + &lt;option&gt; for long lists, &lt;textarea&gt; for multi-line text.</p><p class="ar">الـ label بيلاقي الـ input من for = id. القوائم الطويلة select، والنص الطويل textarea.</p></li>
+</ol>
+<h2>مثال سريع · quick example</h2>
+<div class="ex"><p class="q">Why does this table break, and how do you count the columns?</p><p class="a">&lt;tr&gt;&lt;th colspan=&quot;2&quot;&gt;Contact&lt;/th&gt;&lt;/tr&gt;   -&gt; 1 cell x 2 = 2 columns
+&lt;tr&gt;&lt;td&gt;Phone&lt;/td&gt;&lt;td&gt;Email&lt;/td&gt;&lt;/tr&gt;   -&gt; 2 cells    = 2 columns  OK
+
+Add a third cell to row 2 and the table goes ragged.</p></div>
+<h2>قبل الامتحان · before the exam</h2>
+<ul class="chk">
+<li>أبني جدول فيه colspan و rowspan وأعدّ الأعمدة صح</li>
+<li>أكتب فورم فيه label مربوط بـ input بالـ for/id</li>
+<li>أشرح إيه اللي بيحصل للـ input اللي من غير name</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/web/lec3.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>Lecture 5: Page Structure, the Box Model and Basic Layout · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub">Programming 2 (Web) · برمجة 2 (ويب)</p>
+<h1>Lecture 5: Page Structure, the Box Model and Basic Layout<small>المحاضرة 5: بناء الصفحة والـ box model</small></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en">Every element is a box: content, padding, border, margin. And the first line of every stylesheet you write is * { box-sizing: border-box } so width means the real width on screen.</p>
+<p class="ar">كل عنصر صندوق: content ثم padding ثم border ثم margin. وأول سطر في أي CSS تكتبه: * { box-sizing: border-box } عشان width تبقى العرض الحقيقي على الشاشة.</p>
+</section>
+<h2>أهم النقاط · key points</h2>
+<ol class="pts">
+<li><b>Normal flow and page structure</b><p class="en">Elements appear in source order and block boxes stack. A page is header, nav, main, footer — each has its own HTML5 tag.</p><p class="ar">الترتيب الطبيعي: العناصر بتنزل بالترتيب اللي كتبتها بيه. الصفحة = header و nav و main و footer.</p></li>
+<li><b>div vs. section vs. article</b><p class="en">&lt;article&gt; makes sense on its own, &lt;section&gt; is a themed part of this page with a heading, &lt;div&gt; is a box with no meaning used only for styling.</p><p class="ar">لو الحاجة تنفع لوحدها في مكان تاني = article. لو جزء من موضوع الصفحة = section. لو مجرد تجميع للستايل = div.</p></li>
+<li><b>The box model</b><p class="en">From the inside out: content, padding (inside the border, takes the background colour), border, margin (outside, always transparent, can be negative).</p><p class="ar">من جوه لبره: المحتوى، padding (بياخد لون الخلفية)، الإطار، margin (شفاف ومسافته بره وبينفع يبقى سالب).</p></li>
+<li><b>Shorthand order</b><p class="en">padding: 5px 10px 15px 20px runs clockwise from the top: top, right, bottom, left. Two values mean top/bottom then left/right.</p><p class="ar">الأربع قيم بتبدأ من فوق وتمشي مع عقارب الساعة: فوق، يمين، تحت، شمال. وقيمتين = فوق/تحت ثم يمين/شمال.</p></li>
+<li><b>Width and box-sizing</b><p class="en">By default width sets the content only: width 300 + padding 40 + border 10 = 350 on screen. border-box makes width the whole visible box.</p><p class="ar">width الافتراضي للمحتوى بس، فالـ padding والإطار بيتزادوا عليه. مع border-box العرض بيبقى النهائي.</p></li>
+<li><b>max-width and display</b><p class="en">width: 100% with max-width: 960px and margin: 0 auto fills small screens and centres on big ones. display: block takes a line, inline ignores width, inline-block sits in a row with width, none removes it (visibility: hidden keeps the hole).</p><p class="ar">max-width بيمنع الصندوق إنه يزيد عن حد معين. و block سطر كامل، inline مش بيقبل width، inline-block بيقبل width ويقعد جنب غيره، none بيشيله خالص.</p></li>
+</ol>
+<h2>مثال سريع · quick example</h2>
+<div class="ex"><p class="q">width: 300px; padding: 20px; border: 5px solid. How wide on screen?</p><p class="a">content-box (default): 300 + 20+20 + 5+5 = 350px
+border-box:            exactly 300px
+
+* { box-sizing: border-box; }  &lt;- put this at the top of every stylesheet</p></div>
+<h2>قبل الامتحان · before the exam</h2>
+<ul class="chk">
+<li>أرسم الـ box model من جوه لبره وأفرّق padding من margin</li>
+<li>أحسب عرض الصندوق بالـ content-box وبالـ border-box</li>
+<li>أختار بين div و section و article لمحتوى معين</li>
+</ul>
+<footer>
+<a class="pdf" href="../../files/web/lec5.pdf">محاضرة PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+</body>
+</html>
