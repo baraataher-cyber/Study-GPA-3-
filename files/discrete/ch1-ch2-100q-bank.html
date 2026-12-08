@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>Discrete 100-question bank &middot; Ch 1-2</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--sunk:#0f1730;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--ok:#22c55e;--bad:#f87171;--top:56px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,"Segoe UI Symbol","Cambria Math",sans-serif;line-height:1.5}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{position:relative;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 12px;min-height:var(--top)}
+.logo{flex:0 0 auto;width:32px;height:32px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--accent);display:grid;place-items:center;font-size:1.25rem;line-height:1}
+.ttl{flex:1 1 auto;min-width:0}
+.ttl b{display:block;font-size:.95rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl span{display:block;font-size:.75rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{flex:0 0 auto;text-decoration:none;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:40px;display:inline-flex;align-items:center;font-size:.85rem}
+.back:hover{border-color:#3b4f88}
+.bar{position:sticky;top:0;z-index:25;background:rgba(10,15,30,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 12px}
+.stats{flex:1 1 100%;font-size:.79rem;color:var(--dim);order:1;line-height:1.3}
+.stats b{color:var(--txt);font-weight:600}
+.segs{display:flex;gap:6px;order:2}
+.seg{border:1px solid var(--line);background:var(--card);color:var(--dim);border-radius:10px;padding:0 12px;height:34px;font-size:.82rem;cursor:pointer}
+.seg.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.reset{order:3;margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:10px;padding:0 12px;height:34px;font-size:.82rem;cursor:pointer}
+.reset:hover{color:var(--txt);border-color:#3b4f88}
+.pbar{height:3px;background:#16213f}
+.pbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+main{max-width:760px;margin:0 auto;padding:6px 12px 40px}
+h2{font-size:1.1rem;margin:22px 4px 4px}
+h2 small{display:block;font-size:.78rem;color:var(--dim);font-weight:400;margin-top:2px}
+h3.sec{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:16px 4px 2px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin:10px 0}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qn{flex:0 0 auto;min-width:30px;height:30px;padding:0 4px;border-radius:9px;background:#1d2b57;color:var(--accent);display:grid;place-items:center;font-size:.82rem;font-weight:700}
+.stem{margin:0;font-size:.98rem;line-height:1.45;overflow-wrap:anywhere}
+.opts{display:grid;gap:8px;margin-top:11px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:var(--sunk);cursor:pointer;min-height:44px}
+.opt:hover:not(:disabled){border-color:#3b4f88}
+.opt:disabled{cursor:default}
+.ol{flex:0 0 auto;width:24px;height:24px;border-radius:7px;background:#1d2b57;display:grid;place-items:center;font-size:.78rem;font-weight:700;color:var(--dim)}
+.ot{flex:1 1 auto;min-width:0;font-size:.95rem;overflow-wrap:anywhere}
+.opt.ok{border-color:var(--ok);background:rgba(34,197,94,.12)}
+.opt.ok .ol{background:var(--ok);color:#06240f}
+.opt.bad{border-color:var(--bad);background:rgba(248,113,113,.12)}
+.opt.bad .ol{background:var(--bad);color:#2a0606}
+.opt.mute{opacity:.5}
+.sol{margin-top:11px;border:1px solid #2c5a3d;background:rgba(34,197,94,.08);border-radius:12px;padding:10px 12px}
+.sl{margin:0 0 4px;font-size:.82rem;color:#7ee2a8;font-weight:600}
+.sl .slb{color:var(--dim);font-weight:400}
+.ex{margin:0;font-size:.92rem;color:var(--txt)}
+.qfoot{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.solve{background:#1d2b57;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:0 13px;height:38px;font-size:.82rem;cursor:pointer}
+.solve:hover{border-color:#3b4f88}
+.verdict{font-size:.82rem;color:var(--dim)}
+.verdict.ok{color:#7ee2a8;font-weight:600}
+.verdict.bad{color:#fca5a5;font-weight:600}
+footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-size:.78rem}
+[hidden]{display:none!important}
+.hide{display:none!important}
+sup{font-size:.75em;line-height:0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="logo" aria-hidden="true">&#8756;</div>
+    <div class="ttl"><b>100-question bank &middot; Ch 1-2</b><span>Discrete Structures &middot; CS201 &middot; answers + explanations</span></div>
+    <a class="back" href="../../index.html">&larr; Hub</a>
+  </div>
+</header>
+<div class="bar">
+  <div class="bar-in">
+    <div class="stats" id="stats">Answered <b>0</b>/100</div>
+    <div class="segs" role="group" aria-label="Chapter filter">
+      <button type="button" class="seg on" data-ch="all">All 100</button>
+      <button type="button" class="seg" data-ch="1">Ch 1</button>
+      <button type="button" class="seg" data-ch="2">Ch 2</button>
+    </div>
+    <button type="button" class="reset" id="reset">Reset</button>
+  </div>
+  <div class="pbar"><i id="pfill"></i></div>
+</div>
+<main id="app"></main>
+<footer>Questions and explanations from the CS201 student practice bank, Minia National University, Faculty of Computers and Artificial Intelligence (2026/2027). Text kept exactly as printed in the PDFs.</footer>
+<script id="data" type="application/json">[{"n":1,"ch":1,"sec":"Propositions and logical connectives","q":"Which sentence is a proposition?","o":[{"k":"A","t":"x + 5 = 12."},{"k":"B","t":"What is your name?"},{"k":"C","t":"Close the door."},{"k":"D","t":"9 is a prime number."}],"a":"D","e":"A declarative sentence with a definite truth value is a proposition, even when false."},{"n":2,"ch":1,"sec":"Propositions and logical connectives","q":"Which statement is NOT a proposition?","o":[{"k":"A","t":"2 + 7 = 10."},{"k":"B","t":"The number 8 is even."},{"k":"C","t":"Please open the file."},{"k":"D","t":"A triangle has three sides."}],"a":"C","e":"A command has no truth value."},{"n":3,"ch":1,"sec":"Propositions and logical connectives","q":"Let p mean “The lab is open.” Which sentence represents ¬p?","o":[{"k":"A","t":"The lab is always open."},{"k":"B","t":"The lab is open or quiet."},{"k":"C","t":"The lab is open and quiet."},{"k":"D","t":"The lab is not open."}],"a":"D","e":"Negation reverses the truth value of p."},{"n":4,"ch":1,"sec":"Propositions and logical connectives","q":"Let p mean “The server is online” and q mean “The backup is complete.” Which expression means both statements hold?","o":[{"k":"A","t":"¬p ∧ q"},{"k":"B","t":"p ∨ q"},{"k":"C","t":"p ∧ q"},{"k":"D","t":"p ⊕ q"}],"a":"C","e":"Conjunction requires both propositions to be true."},{"n":5,"ch":1,"sec":"Propositions and logical connectives","q":"Which connective is true exactly when its two inputs differ?","o":[{"k":"A","t":"Inclusive OR"},{"k":"B","t":"Exclusive OR (XOR)"},{"k":"C","t":"Conjunction (AND)"},{"k":"D","t":"Biconditional"}],"a":"B","e":"XOR is true when exactly one input is true."},{"n":6,"ch":1,"sec":"Propositions and logical connectives","q":"If p is false and q is true, what is the truth value of ¬(p ∨ q)?","o":[{"k":"A","t":"Both true and false"},{"k":"B","t":"False"},{"k":"C","t":"Cannot be determined"},{"k":"D","t":"True"}],"a":"B","e":"p ∨ q is true, so its negation is false."},{"n":7,"ch":1,"sec":"Propositions and logical connectives","q":"When is p ↔ q false?","o":[{"k":"A","t":"When p and q are both true."},{"k":"B","t":"When p and q have equal truth values."},{"k":"C","t":"When p and q are both false."},{"k":"D","t":"When p and q have different truth values."}],"a":"D","e":"A biconditional is true when the inputs have equal truth values."},{"n":8,"ch":1,"sec":"Propositions and logical connectives","q":"Which statement is the negation of “The printer is on and the scanner is on”?","o":[{"k":"A","t":"The printer is off or the scanner is off (or both)."},{"k":"B","t":"The printer is off and the scanner is off."},{"k":"C","t":"The printer is on and the scanner is on."},{"k":"D","t":"The printer is on or the scanner is on."}],"a":"A","e":"De Morgan's law changes AND to OR and negates each part."},{"n":9,"ch":1,"sec":"Propositions and logical connectives","q":"If p = T, q = F, r = T, what is the truth value of (p ⊕ r) ∨ (q ∧ r)?","o":[{"k":"A","t":"Undefined"},{"k":"B","t":"True"},{"k":"C","t":"False"},{"k":"D","t":"Depends on another variable"}],"a":"C","e":"p ⊕ r = F and q ∧ r = F; F ∨ F = F."},{"n":10,"ch":1,"sec":"Propositions and logical connectives","q":"A system grants access when (p ∧ q) ∨ r is true. If p = F and r = F, which conclusion about access is correct?","o":[{"k":"A","t":"q must be true."},{"k":"B","t":"Access is granted for both values of q."},{"k":"C","t":"Access is impossible for either value of q."},{"k":"D","t":"q must be false."}],"a":"C","e":"With p and r false, the whole expression is false regardless of q."},{"n":11,"ch":1,"sec":"Logical equivalences and truth tables","q":"How many rows are needed for a truth table with three distinct propositional variables?","o":[{"k":"A","t":"6"},{"k":"B","t":"9"},{"k":"C","t":"3"},{"k":"D","t":"8"}],"a":"D","e":"Each variable has two values, so there are 2³ = 8 rows."},{"n":12,"ch":1,"sec":"Logical equivalences and truth tables","q":"Which expression is a contradiction?","o":[{"k":"A","t":"p ∧ ¬p"},{"k":"B","t":"p ∨ q"},{"k":"C","t":"p ∨ ¬p"},{"k":"D","t":"p ∧ q"}],"a":"A","e":"A proposition and its negation cannot both be true."},{"n":13,"ch":1,"sec":"Logical equivalences and truth tables","q":"Which expression is a tautology?","o":[{"k":"A","t":"p ∧ ¬p"},{"k":"B","t":"(p ∧ q) ∨ ¬(p ∧ q)"},{"k":"C","t":"p ∧ q"},{"k":"D","t":"¬p ∧ q"}],"a":"B","e":"An expression OR its negation is always true."},{"n":14,"ch":1,"sec":"Logical equivalences and truth tables","q":"Which expression is equivalent to ¬(p ∨ q)?","o":[{"k":"A","t":"¬p ∧ ¬q"},{"k":"B","t":"¬p ∨ ¬q"},{"k":"C","t":"p ∨ q"},{"k":"D","t":"p ∧ q"}],"a":"A","e":"De Morgan's law negates both operands and replaces OR with AND."},{"n":15,"ch":1,"sec":"Logical equivalences and truth tables","q":"What is the simplification of (p ∧ T) ∨ F?","o":[{"k":"A","t":"p"},{"k":"B","t":"F"},{"k":"C","t":"¬p"},{"k":"D","t":"T"}],"a":"A","e":"p ∧ T = p and p ∨ F = p."},{"n":16,"ch":1,"sec":"Logical equivalences and truth tables","q":"Which law justifies ¬(¬p) ≡ p?","o":[{"k":"A","t":"Distributive law"},{"k":"B","t":"Identity law"},{"k":"C","t":"Double negation"},{"k":"D","t":"Commutative law"}],"a":"C","e":"Two negations cancel."},{"n":17,"ch":1,"sec":"Logical equivalences and truth tables","q":"Which is equivalent to p ∧ (q ∨ r)?","o":[{"k":"A","t":"(p ∨ q) ∧ (p ∨ r)"},{"k":"B","t":"(p ∧ q) ∨ (p ∧ r)"},{"k":"C","t":"(p ∧ q) ∧ r"},{"k":"D","t":"p ∨ (q ∧ r)"}],"a":"B","e":"Distribute conjunction over disjunction."},{"n":18,"ch":1,"sec":"Logical equivalences and truth tables","q":"Which statement is a contingency?","o":[{"k":"A","t":"p ∨ ¬p"},{"k":"B","t":"(p ∨ q) ∨ ¬(p ∨ q)"},{"k":"C","t":"p ∧ ¬p"},{"k":"D","t":"p ∧ q"}],"a":"D","e":"p ∧ q is true on one row and false on other rows."},{"n":19,"ch":1,"sec":"Logical equivalences and truth tables","q":"For how many rows of the four-row truth table is p ↔ q true?","o":[{"k":"A","t":"1"},{"k":"B","t":"2"},{"k":"C","t":"0"},{"k":"D","t":"4"}],"a":"B","e":"It is true for T,T and F,F."},{"n":20,"ch":1,"sec":"Logical equivalences and truth tables","q":"Simplify (p ∧ q) ∨ (p ∧ ¬q).","o":[{"k":"A","t":"p"},{"k":"B","t":"q"},{"k":"C","t":"¬p"},{"k":"D","t":"T"}],"a":"A","e":"Factor p: p ∧ (q ∨ ¬q) = p ∧ T = p."},{"n":21,"ch":1,"sec":"Predicates and quantifiers","q":"Let P(x) mean “x is divisible by 3.” Which value makes P(x) true?","o":[{"k":"A","t":"10"},{"k":"B","t":"12"},{"k":"C","t":"8"},{"k":"D","t":"7"}],"a":"B","e":"12 = 3 × 4."},{"n":22,"ch":1,"sec":"Predicates and quantifiers","q":"Which expression contains a free variable and is not yet a proposition?","o":[{"k":"A","t":"P(12): 12 > 10"},{"k":"B","t":"P(x): x > 10"},{"k":"C","t":"∀x ∈ ℤ, x = x"},{"k":"D","t":"5 > 10"}],"a":"B","e":"P(x) needs a specified value or quantifier."},{"n":23,"ch":1,"sec":"Predicates and quantifiers","q":"What does the symbol ∃ mean?","o":[{"k":"A","t":"There exists exactly zero."},{"k":"B","t":"Not equal to."},{"k":"C","t":"There exists at least one."},{"k":"D","t":"For every."}],"a":"C","e":"The existential quantifier requires at least one satisfying element."},{"n":24,"ch":1,"sec":"Predicates and quantifiers","q":"Let P(x): x + 2 = 5. Over ℤ, which x satisfies P(x)?","o":[{"k":"A","t":"3"},{"k":"B","t":"5"},{"k":"C","t":"7"},{"k":"D","t":"2"}],"a":"A","e":"Subtract 2 from both sides."},{"n":25,"ch":1,"sec":"Predicates and quantifiers","q":"Let R(x,y): x + y = 10. Which ordered pair makes R true?","o":[{"k":"A","t":"(2, 9)"},{"k":"B","t":"(3, 5)"},{"k":"C","t":"(8, 3)"},{"k":"D","t":"(4, 6)"}],"a":"D","e":"4 + 6 = 10."},{"n":26,"ch":1,"sec":"Predicates and quantifiers","q":"Let D = {1, 2, 4}. Which element is a counterexample to “∀x ∈ D, x is even”?","o":[{"k":"A","t":"2"},{"k":"B","t":"1"},{"k":"C","t":"There is no counterexample."},{"k":"D","t":"4"}],"a":"B","e":"1 is in D and is odd."},{"n":27,"ch":1,"sec":"Predicates and quantifiers","q":"Over the domain of positive integers, which quantified statement is true?","o":[{"k":"A","t":"∀x (x < 0)"},{"k":"B","t":"∃x (x = 0)"},{"k":"C","t":"∃x (x + 1 = 6)"},{"k":"D","t":"∀x (x > 6)"}],"a":"C","e":"x = 5 is a positive-integer witness."},{"n":28,"ch":1,"sec":"Predicates and quantifiers","q":"Let P(x) mean “x passed the course,” with students as the domain. What does ∀x P(x) mean?","o":[{"k":"A","t":"Every student passed the course."},{"k":"B","t":"Exactly one student passed."},{"k":"C","t":"At least one student passed."},{"k":"D","t":"No student passed."}],"a":"A","e":"Universal quantification applies to every element of the domain."},{"n":29,"ch":1,"sec":"Predicates and quantifiers","q":"Let Q(x,y): x < y, where x,y are integers in {1, 3, 5}. Which statement is true?","o":[{"k":"A","t":"¬Q(1,3) ∧ Q(3,5)"},{"k":"B","t":"Q(3,3) ∨ Q(5,3)"},{"k":"C","t":"Q(1,5) ∧ ¬Q(5,3)"},{"k":"D","t":"Q(5,1) ∧ Q(1,3)"}],"a":"C","e":"1 < 5 is true and 5 < 3 is false."},{"n":30,"ch":1,"sec":"Predicates and quantifiers","q":"For D = {2, 4, 6, 8}, let P(x): x > 4. How many elements of D make P(x) true?","o":[{"k":"A","t":"0"},{"k":"B","t":"4"},{"k":"C","t":"1"},{"k":"D","t":"2"}],"a":"D","e":"The satisfying values are 6 and 8."},{"n":31,"ch":1,"sec":"Rules of inference","q":"Which rule allows us to infer q from p → q and p?","o":[{"k":"A","t":"Addition"},{"k":"B","t":"Simplification"},{"k":"C","t":"Modus Tollens"},{"k":"D","t":"Modus Ponens"}],"a":"D","e":"A true conditional and its true hypothesis imply the conclusion."},{"n":32,"ch":1,"sec":"Rules of inference","q":"From the premise p ∧ q, which inference is valid by Simplification?","o":[{"k":"A","t":"¬q"},{"k":"B","t":"p ⊕ q"},{"k":"C","t":"p"},{"k":"D","t":"¬p"}],"a":"C","e":"Either conjunct follows from a true conjunction."},{"n":33,"ch":1,"sec":"Rules of inference","q":"If a proposition p is true, which conclusion follows by Addition?","o":[{"k":"A","t":"¬p"},{"k":"B","t":"p ∨ q"},{"k":"C","t":"p ∧ q"},{"k":"D","t":"p ↔ q"}],"a":"B","e":"A disjunction is true if one disjunct is true."},{"n":34,"ch":1,"sec":"Rules of inference","q":"From p → q and ¬q, which conclusion follows?","o":[{"k":"A","t":"¬p"},{"k":"B","t":"p ∧ q"},{"k":"C","t":"q"},{"k":"D","t":"p"}],"a":"A","e":"Modus Tollens negates the hypothesis when the conclusion is false."},{"n":35,"ch":1,"sec":"Rules of inference","q":"Which rule is used to infer p ∧ q from separate true premises p and q?","o":[{"k":"A","t":"Modus Tollens"},{"k":"B","t":"Addition"},{"k":"C","t":"Conjunction"},{"k":"D","t":"Simplification"}],"a":"C","e":"Conjunction combines two true premises."},{"n":36,"ch":1,"sec":"Rules of inference","q":"Given p ∨ q and ¬p, which conclusion follows?","o":[{"k":"A","t":"p"},{"k":"B","t":"p ∧ q"},{"k":"C","t":"¬q"},{"k":"D","t":"q"}],"a":"D","e":"Disjunctive syllogism eliminates the false disjunct."},{"n":37,"ch":1,"sec":"Rules of inference","q":"Given p → q and q → r, what conditional conclusion follows by hypothetical syllogism?","o":[{"k":"A","t":"¬p → r"},{"k":"B","t":"p → r"},{"k":"C","t":"q → p"},{"k":"D","t":"r → p"}],"a":"B","e":"The two implications compose into p → r."},{"n":38,"ch":1,"sec":"Rules of inference","q":"“If the alarm is active, the light is on. The light is off.” What conclusion is valid?","o":[{"k":"A","t":"Nothing follows about the alarm."},{"k":"B","t":"The alarm is active."},{"k":"C","t":"The light is on."},{"k":"D","t":"The alarm is not active."}],"a":"D","e":"Apply Modus Tollens."},{"n":39,"ch":1,"sec":"Rules of inference","q":"Given p ∨ q and ¬p ∨ r, which conclusion follows by resolution?","o":[{"k":"A","t":"p ∧ r"},{"k":"B","t":"q ∧ r"},{"k":"C","t":"q ∨ r"},{"k":"D","t":"¬q ∧ ¬r"}],"a":"C","e":"Resolution eliminates p and ¬p, leaving q ∨ r."},{"n":40,"ch":1,"sec":"Rules of inference","q":"A student argues: “If I study, I pass. I passed. Therefore, I studied.” Which assessment is correct?","o":[{"k":"A","t":"It is valid by Modus Ponens."},{"k":"B","t":"It is valid by Modus Tollens."},{"k":"C","t":"It is valid by Simplification."},{"k":"D","t":"The argument is invalid; passing need not imply studying."}],"a":"D","e":"Affirming the conclusion does not establish the hypothesis."},{"n":41,"ch":1,"sec":"Basic proof techniques","q":"In a direct proof of p → q, what is assumed first?","o":[{"k":"A","t":"p is true."},{"k":"B","t":"q is true."},{"k":"C","t":"q is false."},{"k":"D","t":"p is false."}],"a":"A","e":"A direct proof assumes the hypothesis and derives the conclusion."},{"n":42,"ch":1,"sec":"Basic proof techniques","q":"Which formula represents an arbitrary even integer n?","o":[{"k":"A","t":"n = 3k, k ∈ ℤ"},{"k":"B","t":"n = 2k + 1, k ∈ ℤ"},{"k":"C","t":"n = k + 1, k ∈ ℤ"},{"k":"D","t":"n = 2k, k ∈ ℤ"}],"a":"D","e":"An even integer is an integer multiple of 2."},{"n":43,"ch":1,"sec":"Basic proof techniques","q":"Which formula represents an arbitrary odd integer n?","o":[{"k":"A","t":"n = 2k + 1, k ∈ ℤ"},{"k":"B","t":"n = 6k, k ∈ ℤ"},{"k":"C","t":"n = 4k, k ∈ ℤ"},{"k":"D","t":"n = 2k, k ∈ ℤ"}],"a":"A","e":"Every odd integer is one more than an even integer."},{"n":44,"ch":1,"sec":"Basic proof techniques","q":"To prove p → q by contraposition, which statement must be proved?","o":[{"k":"A","t":"p → ¬q"},{"k":"B","t":"¬q → ¬p"},{"k":"C","t":"¬p → ¬q"},{"k":"D","t":"q → p"}],"a":"B","e":"The contrapositive reverses and negates both parts."},{"n":45,"ch":1,"sec":"Basic proof techniques","q":"For a proof by contradiction of p → q, which initial assumption is appropriate?","o":[{"k":"A","t":"¬p ∧ q"},{"k":"B","t":"p ∧ q"},{"k":"C","t":"p ∧ ¬q"},{"k":"D","t":"¬p ∧ ¬q"}],"a":"C","e":"Assume the hypothesis and denial of the conclusion, then derive a contradiction."},{"n":46,"ch":1,"sec":"Basic proof techniques","q":"If a = 2m and b = 2n (m,n ∈ ℤ), which expression proves a + b is even?","o":[{"k":"A","t":"2m + n"},{"k":"B","t":"2(m + n) + 1"},{"k":"C","t":"m + n"},{"k":"D","t":"2(m + n)"}],"a":"D","e":"The sum is 2 times an integer."},{"n":47,"ch":1,"sec":"Basic proof techniques","q":"If a = 2m + 1 and b = 2n + 1 (m,n ∈ ℤ), which expression shows a + b is even?","o":[{"k":"A","t":"m + n + 1"},{"k":"B","t":"2(m + n) − 1"},{"k":"C","t":"2(m + n) + 1"},{"k":"D","t":"2(m + n + 1)"}],"a":"D","e":"Add the odd forms and factor out 2."},{"n":48,"ch":1,"sec":"Basic proof techniques","q":"Which example disproves “Every positive integer is odd”?","o":[{"k":"A","t":"n = 4"},{"k":"B","t":"n = 1"},{"k":"C","t":"n = 7"},{"k":"D","t":"n = 3"}],"a":"A","e":"4 is positive and even, so it is a counterexample."},{"n":49,"ch":1,"sec":"Basic proof techniques","q":"Let a = 2m + 1 and b = 2n + 1, with m,n ∈ ℤ. Which expression shows ab is odd?","o":[{"k":"A","t":"2mn + 2"},{"k":"B","t":"2(2mn + m + n) + 1"},{"k":"C","t":"2(m + n)"},{"k":"D","t":"2(mn + 1)"}],"a":"B","e":"Expand (2m + 1)(2n + 1) and factor all but the final 1."},{"n":50,"ch":1,"sec":"Basic proof techniques","q":"To disprove “If n is an integer and n² is even, then n is odd,” which value is a counterexample?","o":[{"k":"A","t":"n = 5"},{"k":"B","t":"n = 7"},{"k":"C","t":"n = 3"},{"k":"D","t":"n = 2"}],"a":"D","e":"2² = 4 is even, but 2 is not odd."},{"n":51,"ch":2,"sec":"Set notation, subsets and power sets","q":"Which set is written in roster form?","o":[{"k":"A","t":"{2, 4, 6}"},{"k":"B","t":"The set of even integers."},{"k":"C","t":"The set of positive integers."},{"k":"D","t":"All students in the class."}],"a":"A","e":"Roster notation lists elements explicitly."},{"n":52,"ch":2,"sec":"Set notation, subsets and power sets","q":"Which symbol means “is an element of”?","o":[{"k":"A","t":"∩"},{"k":"B","t":"∪"},{"k":"C","t":"∈"},{"k":"D","t":"⊆"}],"a":"C","e":"Membership is denoted by ∈."},{"n":53,"ch":2,"sec":"Set notation, subsets and power sets","q":"Which statement about the empty set is true?","o":[{"k":"A","t":"|∅| = 0"},{"k":"B","t":"∅ ∈ ∅"},{"k":"C","t":"|∅| = 1"},{"k":"D","t":"∅ = {0}"}],"a":"A","e":"The empty set has no elements."},{"n":54,"ch":2,"sec":"Set notation, subsets and power sets","q":"Let A = {a, b, c}. Which set is a proper subset of A?","o":[{"k":"A","t":"{a, c}"},{"k":"B","t":"{a, b, c}"},{"k":"C","t":"{c, d}"},{"k":"D","t":"{a, d}"}],"a":"A","e":"All elements belong to A, and at least one element of A is omitted."},{"n":55,"ch":2,"sec":"Set notation, subsets and power sets","q":"Which condition means that A and B are equal?","o":[{"k":"A","t":"A ⊆ B but B is not a subset of A"},{"k":"B","t":"A and B have the same cardinality only."},{"k":"C","t":"A ⊆ B and B ⊆ A"},{"k":"D","t":"A ∩ B = ∅"}],"a":"C","e":"Mutual inclusion is equivalent to set equality."},{"n":56,"ch":2,"sec":"Set notation, subsets and power sets","q":"Let A = {1, {2, 3}, 4}. Which statement is true?","o":[{"k":"A","t":"2 ∈ A"},{"k":"B","t":"3 ∈ A"},{"k":"C","t":"{2, 3} ⊆ A"},{"k":"D","t":"{2, 3} ∈ A"}],"a":"D","e":"The set {2, 3} is one element of A; 2 and 3 individually are not."},{"n":57,"ch":2,"sec":"Set notation, subsets and power sets","q":"Which set represents the integers in the interval [−2, 2)?","o":[{"k":"A","t":"{−2, −1, 0, 1, 2}"},{"k":"B","t":"{−1, 0, 1, 2}"},{"k":"C","t":"{−2, −1, 0, 1}"},{"k":"D","t":"{−1, 0, 1}"}],"a":"C","e":"The left endpoint is included and the right endpoint excluded."},{"n":58,"ch":2,"sec":"Set notation, subsets and power sets","q":"What is the power set of {a, b}?","o":[{"k":"A","t":"{∅, a, b}"},{"k":"B","t":"{∅, {a}, {b}, {a,b}}"},{"k":"C","t":"{{a}, {b}}"},{"k":"D","t":"{a, b}"}],"a":"B","e":"The power set contains every subset, including the empty and full sets."},{"n":59,"ch":2,"sec":"Set notation, subsets and power sets","q":"If P(A) contains 32 subsets, what is |A|?","o":[{"k":"A","t":"16"},{"k":"B","t":"4"},{"k":"C","t":"5"},{"k":"D","t":"32"}],"a":"C","e":"2⁵ = 32."},{"n":60,"ch":2,"sec":"Set notation, subsets and power sets","q":"Let A = {1, 2, 3}. How many proper subsets does A have?","o":[{"k":"A","t":"7"},{"k":"B","t":"6"},{"k":"C","t":"8"},{"k":"D","t":"3"}],"a":"A","e":"There are 2³ = 8 subsets, excluding A itself gives 7."},{"n":61,"ch":2,"sec":"Set operations and Cartesian products","q":"Let A = {2, 4, 6}, B = {4, 8}. What is A ∩ B?","o":[{"k":"A","t":"∅"},{"k":"B","t":"{2, 4, 6, 8}"},{"k":"C","t":"{4}"},{"k":"D","t":"{2, 6}"}],"a":"C","e":"Intersection contains elements common to both sets."},{"n":62,"ch":2,"sec":"Set operations and Cartesian products","q":"Let X = {a,b}, Y = {b,c}. What is X ∪ Y?","o":[{"k":"A","t":"{a,b,c}"},{"k":"B","t":"{b}"},{"k":"C","t":"{a,c}"},{"k":"D","t":"{a,b}"}],"a":"A","e":"Union includes each distinct element from either set."},{"n":63,"ch":2,"sec":"Set operations and Cartesian products","q":"Let U = {1, 2, 3, 4, 5} and A = {1, 4}. What is Aᶜ?","o":[{"k":"A","t":"{1,2,3,4,5}"},{"k":"B","t":"{2,3,5}"},{"k":"C","t":"{1,4}"},{"k":"D","t":"∅"}],"a":"B","e":"Complement consists of U's elements outside A."},{"n":64,"ch":2,"sec":"Set operations and Cartesian products","q":"If A = {a, b, d} and B = {a, c}, what is B − A?","o":[{"k":"A","t":"{a,b,c,d}"},{"k":"B","t":"{a}"},{"k":"C","t":"{c}"},{"k":"D","t":"{b,d}"}],"a":"C","e":"B − A contains elements in B but not A."},{"n":65,"ch":2,"sec":"Set operations and Cartesian products","q":"If A ∩ B = ∅, how are A and B described?","o":[{"k":"A","t":"Equal"},{"k":"B","t":"Nonempty subsets of each other"},{"k":"C","t":"Disjoint"},{"k":"D","t":"Complements in every universe"}],"a":"C","e":"Disjoint sets share no element."},{"n":66,"ch":2,"sec":"Set operations and Cartesian products","q":"Let A = {x,y} and B = {1,2}. Which ordered pair belongs to A × B?","o":[{"k":"A","t":"(y,1)"},{"k":"B","t":"(2,1)"},{"k":"C","t":"(x,y)"},{"k":"D","t":"(1,y)"}],"a":"A","e":"The first coordinate comes from A, the second from B."},{"n":67,"ch":2,"sec":"Set operations and Cartesian products","q":"If |A| = 3 and |B| = 4, how many ordered pairs are in A × B?","o":[{"k":"A","t":"8"},{"k":"B","t":"16"},{"k":"C","t":"7"},{"k":"D","t":"12"}],"a":"D","e":"Cartesian product cardinality is the product 3 × 4."},{"n":68,"ch":2,"sec":"Set operations and Cartesian products","q":"Let A = {1,3,5}, B = {3,5,7}, C = {5,7,9}. Find A ∩ B ∩ C.","o":[{"k":"A","t":"{1,3,5,7,9}"},{"k":"B","t":"{3,5}"},{"k":"C","t":"{5,7}"},{"k":"D","t":"{5}"}],"a":"D","e":"5 is the only common member of all three sets."},{"n":69,"ch":2,"sec":"Set operations and Cartesian products","q":"Let U = {a,b,c,d,e}, A = {a,b}, B = {b,c}. Find (A ∪ B)ᶜ.","o":[{"k":"A","t":"{a,b,c}"},{"k":"B","t":"{d,e}"},{"k":"C","t":"{a,c}"},{"k":"D","t":"{b}"}],"a":"B","e":"A ∪ B = {a,b,c}; the remaining members are d,e."},{"n":70,"ch":2,"sec":"Set operations and Cartesian products","q":"Let A = {1,2}, B = {2,3}. Which pair belongs to B × A but not A × B?","o":[{"k":"A","t":"(1,3)"},{"k":"B","t":"(3,1)"},{"k":"C","t":"(2,2)"},{"k":"D","t":"(1,2)"}],"a":"B","e":"3 belongs to B and not A, while 1 belongs to A."},{"n":71,"ch":2,"sec":"Set identities","q":"Which expression is always equal to A?","o":[{"k":"A","t":"A ∩ Aᶜ"},{"k":"B","t":"A ∪ U"},{"k":"C","t":"A ∩ ∅"},{"k":"D","t":"A ∪ ∅"}],"a":"D","e":"The identity law states A ∪ ∅ = A."},{"n":72,"ch":2,"sec":"Set identities","q":"What is A ∩ Aᶜ?","o":[{"k":"A","t":"Aᶜ"},{"k":"B","t":"∅"},{"k":"C","t":"A"},{"k":"D","t":"U"}],"a":"B","e":"A set and its complement share no elements."},{"n":73,"ch":2,"sec":"Set identities","q":"What is U ∩ A?","o":[{"k":"A","t":"∅"},{"k":"B","t":"U"},{"k":"C","t":"Aᶜ"},{"k":"D","t":"A"}],"a":"D","e":"Intersecting a set with the universal set preserves it."},{"n":74,"ch":2,"sec":"Set identities","q":"Which identity is De Morgan's law?","o":[{"k":"A","t":"(A ∩ B)ᶜ = A ∪ B"},{"k":"B","t":"(A ∩ B)ᶜ = Aᶜ ∩ Bᶜ"},{"k":"C","t":"(A ∩ B)ᶜ = Aᶜ ∪ Bᶜ"},{"k":"D","t":"(A ∩ B)ᶜ = A ∩ B"}],"a":"C","e":"Complement changes intersection to union and complements both sets."},{"n":75,"ch":2,"sec":"Set identities","q":"Which expression equals A − B?","o":[{"k":"A","t":"Aᶜ ∩ B"},{"k":"B","t":"A ∩ B"},{"k":"C","t":"A ∪ Bᶜ"},{"k":"D","t":"A ∩ Bᶜ"}],"a":"D","e":"The difference includes members of A outside B."},{"n":76,"ch":2,"sec":"Set identities","q":"Which law is represented by A ∪ A = A?","o":[{"k":"A","t":"Idempotent law"},{"k":"B","t":"De Morgan's law"},{"k":"C","t":"Complement law"},{"k":"D","t":"Domination law"}],"a":"A","e":"Repeating an operation on the same set does not change it."},{"n":77,"ch":2,"sec":"Set identities","q":"Which expression is equivalent to (A ∩ B) ∪ (A ∩ C)?","o":[{"k":"A","t":"A ∩ B ∩ C"},{"k":"B","t":"A ∪ (B ∩ C)"},{"k":"C","t":"A ∩ (B ∪ C)"},{"k":"D","t":"A ∪ B ∪ C"}],"a":"C","e":"Factor A using distributivity."},{"n":78,"ch":2,"sec":"Set identities","q":"Simplify (Aᶜ)ᶜ ∩ U.","o":[{"k":"A","t":"U"},{"k":"B","t":"∅"},{"k":"C","t":"Aᶜ"},{"k":"D","t":"A"}],"a":"D","e":"Double complement returns A, then intersection with U preserves A."},{"n":79,"ch":2,"sec":"Set identities","q":"Simplify (A ∩ B) ∪ (A ∩ Bᶜ).","o":[{"k":"A","t":"∅"},{"k":"B","t":"B"},{"k":"C","t":"A"},{"k":"D","t":"U"}],"a":"C","e":"Factor A; B ∪ Bᶜ = U, and A ∩ U = A."},{"n":80,"ch":2,"sec":"Set identities","q":"If A ⊆ B, which identity must hold?","o":[{"k":"A","t":"A ∪ B = A, always"},{"k":"B","t":"A ∩ B = A"},{"k":"C","t":"A ∩ B = ∅, always"},{"k":"D","t":"A − B = A, always"}],"a":"B","e":"Every element of A is in B, so intersection is A."},{"n":81,"ch":2,"sec":"Functions: domain, range and mappings","q":"For a function f: A → B, what is A called?","o":[{"k":"A","t":"Inverse"},{"k":"B","t":"Range"},{"k":"C","t":"Codomain"},{"k":"D","t":"Domain"}],"a":"D","e":"The domain is the set of allowed inputs."},{"n":82,"ch":2,"sec":"Functions: domain, range and mappings","q":"For f: A → B, what is B called?","o":[{"k":"A","t":"Codomain"},{"k":"B","t":"Preimage"},{"k":"C","t":"Input value"},{"k":"D","t":"Domain"}],"a":"A","e":"The codomain is the declared target set."},{"n":83,"ch":2,"sec":"Functions: domain, range and mappings","q":"If f(x) = x + 4, what is f(3)?","o":[{"k":"A","t":"12"},{"k":"B","t":"3"},{"k":"C","t":"7"},{"k":"D","t":"4"}],"a":"C","e":"Substitute x = 3."},{"n":84,"ch":2,"sec":"Functions: domain, range and mappings","q":"Let A = {1,2,3}, B = {a,b,c}. Suppose f(1)=a, f(2)=a, f(3)=c. What is the range?","o":[{"k":"A","t":"{a,c}"},{"k":"B","t":"{a,b,c}"},{"k":"C","t":"{1,2,3}"},{"k":"D","t":"{b,c}"}],"a":"A","e":"The range contains the actual outputs a and c."},{"n":85,"ch":2,"sec":"Functions: domain, range and mappings","q":"Which assignment does NOT define a function from {1,2} to {a,b}?","o":[{"k":"A","t":"1 maps to a and b; 2 maps to a."},{"k":"B","t":"1 maps to a; 2 maps to b."},{"k":"C","t":"1 maps to a; 2 maps to a."},{"k":"D","t":"1 maps to b; 2 maps to b."}],"a":"A","e":"A single input cannot have two distinct outputs."},{"n":86,"ch":2,"sec":"Functions: domain, range and mappings","q":"Which condition is required for a function to be one-to-one?","o":[{"k":"A","t":"Every codomain element has no preimage."},{"k":"B","t":"Different inputs have different outputs."},{"k":"C","t":"Every input has two outputs."},{"k":"D","t":"All inputs share one output."}],"a":"B","e":"Injectivity prevents distinct inputs from sharing an output."},{"n":87,"ch":2,"sec":"Functions: domain, range and mappings","q":"Let f: ℤ → ℤ with f(x) = x². Which pair demonstrates that f is not injective?","o":[{"k":"A","t":"0 and 1"},{"k":"B","t":"−2 and 2"},{"k":"C","t":"2 and 3"},{"k":"D","t":"1 and 2"}],"a":"B","e":"f(−2) = f(2) = 4."},{"n":88,"ch":2,"sec":"Functions: domain, range and mappings","q":"Let f: A → B, with A = {1,2,3,4}, B = {a,b}. If f(1)=a, f(2)=b, f(3)=a, f(4)=b, which property holds?","o":[{"k":"A","t":"One-to-one but not onto."},{"k":"B","t":"Neither onto nor one-to-one."},{"k":"C","t":"Both onto and one-to-one."},{"k":"D","t":"Onto but not one-to-one."}],"a":"D","e":"Both target values occur, but distinct inputs share outputs."},{"n":89,"ch":2,"sec":"Functions: domain, range and mappings","q":"For f: ℤ → ℤ, f(x)=x²+1, which integer has no preimage?","o":[{"k":"A","t":"2"},{"k":"B","t":"1"},{"k":"C","t":"0"},{"k":"D","t":"5"}],"a":"C","e":"x²+1 ≥ 1, so 0 is outside the range."},{"n":90,"ch":2,"sec":"Functions: domain, range and mappings","q":"Which change makes f(x)=x² a bijection?","o":[{"k":"A","t":"Use domain [0,∞) and codomain [0,∞)."},{"k":"B","t":"Use domain ℝ and codomain [0,∞)."},{"k":"C","t":"Use domain ℝ and codomain ℝ."},{"k":"D","t":"Use domain ℤ and codomain ℤ."}],"a":"A","e":"Squaring on nonnegative real numbers is injective and covers nonnegative reals."},{"n":91,"ch":2,"sec":"Inverse, composition, floor and ceiling","q":"Which statement is true for a bijection f: A → B?","o":[{"k":"A","t":"Every input has several outputs."},{"k":"B","t":"An inverse function f⁻¹: B → A exists."},{"k":"C","t":"Its range is smaller than B."},{"k":"D","t":"Its inverse maps A to A in every case."}],"a":"B","e":"A bijection has exactly one preimage per codomain element."},{"n":92,"ch":2,"sec":"Inverse, composition, floor and ceiling","q":"What is ⌊4.9⌋?","o":[{"k":"A","t":"5"},{"k":"B","t":"4"},{"k":"C","t":"4.9"},{"k":"D","t":"−4"}],"a":"B","e":"Floor is the greatest integer less than or equal to the input."},{"n":93,"ch":2,"sec":"Inverse, composition, floor and ceiling","q":"What is ⌈−7.8⌉?","o":[{"k":"A","t":"−7"},{"k":"B","t":"−8"},{"k":"C","t":"7"},{"k":"D","t":"8"}],"a":"A","e":"Ceiling is the least integer greater than or equal to the input."},{"n":94,"ch":2,"sec":"Inverse, composition, floor and ceiling","q":"For f(x)=x−6 on ℝ, find f⁻¹(x).","o":[{"k":"A","t":"x + 6"},{"k":"B","t":"1/(x − 6)"},{"k":"C","t":"6 − x"},{"k":"D","t":"x − 6"}],"a":"A","e":"Solve y = x − 6 for x."},{"n":95,"ch":2,"sec":"Inverse, composition, floor and ceiling","q":"Let f(x)=3x and g(x)=x+2. Find (f ∘ g)(4).","o":[{"k":"A","t":"6"},{"k":"B","t":"18"},{"k":"C","t":"14"},{"k":"D","t":"12"}],"a":"B","e":"g(4)=6, then f(6)=18."},{"n":96,"ch":2,"sec":"Inverse, composition, floor and ceiling","q":"Let f(x)=2x+6 on ℝ. Which expression gives its inverse?","o":[{"k":"A","t":"(x + 6)/2"},{"k":"B","t":"2x − 6"},{"k":"C","t":"(x − 6)/2"},{"k":"D","t":"x/2 + 6"}],"a":"C","e":"Solve y = 2x + 6 to get x = (y − 6)/2."},{"n":97,"ch":2,"sec":"Inverse, composition, floor and ceiling","q":"What is ⌈3⌉ − ⌊3⌋?","o":[{"k":"A","t":"−1"},{"k":"B","t":"1"},{"k":"C","t":"6"},{"k":"D","t":"0"}],"a":"D","e":"Both floor and ceiling equal the input when it is an integer."},{"n":98,"ch":2,"sec":"Inverse, composition, floor and ceiling","q":"If f(x)=x² and g(x)=x−1 on ℝ, what is (g ∘ f)(3)?","o":[{"k":"A","t":"4"},{"k":"B","t":"8"},{"k":"C","t":"6"},{"k":"D","t":"9"}],"a":"B","e":"f(3)=9 and g(9)=8."},{"n":99,"ch":2,"sec":"Inverse, composition, floor and ceiling","q":"Which real x satisfies ⌊x⌋ = 5?","o":[{"k":"A","t":"4.9"},{"k":"B","t":"5.7"},{"k":"C","t":"−5.2"},{"k":"D","t":"6.0"}],"a":"B","e":"The condition holds for 5 ≤ x < 6."},{"n":100,"ch":2,"sec":"Inverse, composition, floor and ceiling","q":"Let f(x)=4x−1 on ℝ. If f⁻¹(y)=3, what is y?","o":[{"k":"A","t":"11"},{"k":"B","t":"13"},{"k":"C","t":"1"},{"k":"D","t":"8"}],"a":"A","e":"Apply f to both sides: y = f(3) = 12 − 1."}]</script>
+<script>
+(function(){
+"use strict";
+var DATA = JSON.parse(document.getElementById('data').textContent);
+var byN = {}; DATA.forEach(function(q){ byN[q.n] = q; });
+var state = {}; DATA.forEach(function(q){ state[q.n] = {picked:null, solved:false}; });
+var filter = 'all';
+
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function fmt(s){ return esc(s).replace(/\u1D9C/g, '<sup>c</sup>'); }
+function label(n, k){ var q = byN[n]; for (var i=0;i<q.o.length;i++) if (q.o[i].k===k) return q.o[i].t; return ''; }
+
+function card(q){
+  var opts = q.o.map(function(o){
+    return '<button type="button" class="opt" data-n="'+q.n+'" data-k="'+o.k+'">'
+      + '<span class="ol">'+o.k+'</span><span class="ot">'+fmt(o.t)+'</span></button>';
+  }).join('');
+  return '<article class="q" data-n="'+q.n+'" data-ch="'+q.ch+'" id="q'+q.n+'">'
+    + '<div class="qh"><span class="qn">'+q.n+'</span><p class="stem">'+fmt(q.q)+'</p></div>'
+    + '<div class="opts">'+opts+'</div>'
+    + '<div class="sol" id="s'+q.n+'" hidden><p class="sl">Answer '+q.a+' <span class="slb">&middot; '+fmt(label(q.n, q.a))+'</span></p><p class="ex">'+fmt(q.e)+'</p></div>'
+    + '<div class="qfoot"><button type="button" class="solve" data-n="'+q.n+'">Show solution</button><span class="verdict" id="v'+q.n+'"></span></div>'
+    + '</article>';
+}
+
+function build(){
+  var app = document.getElementById('app');
+  var chapters = [
+    {n:1, title:'Chapter 1: Logic and Proofs', range:'Questions 1&ndash;50'},
+    {n:2, title:'Chapter 2: Sets and Functions', range:'Questions 51&ndash;100'}
+  ];
+  var out = '';
+  chapters.forEach(function(c){
+    out += '<section class="chap" data-ch="'+c.n+'"><h2>'+c.title+'<small>'+c.range+'</small></h2>';
+    var sec = null;
+    DATA.forEach(function(q){
+      if (q.ch !== c.n) return;
+      if (q.sec !== sec) { sec = q.sec; out += '<h3 class="sec">'+esc(sec)+'</h3>'; }
+      out += card(q);
+    });
+    out += '</section>';
+  });
+  app.innerHTML = out;
+  applyFilter();
+  update();
+}
+
+function applyFilter(){
+  var chaps = document.querySelectorAll('.chap');
+  for (var i=0;i<chaps.length;i++){
+    chaps[i].classList.toggle('hide', filter !== 'all' && String(chaps[i].dataset.ch) !== filter);
+  }
+  var segs = document.querySelectorAll('.seg');
+  for (var j=0;j<segs.length;j++) segs[j].classList.toggle('on', segs[j].dataset.ch === filter);
+}
+
+function update(){
+  var ans = 0, cor = 0, rev = 0;
+  DATA.forEach(function(q){
+    var st = state[q.n];
+    if (st.picked) { ans++; if (st.picked === q.a) cor++; }
+    else if (st.solved) rev++;
+  });
+  document.getElementById('stats').innerHTML = 'Answered <b>'+ans+'</b>/'+DATA.length
+    + ' &middot; Correct <b>'+cor+'</b> &middot; Solutions shown <b>'+rev+'</b>';
+  document.getElementById('pfill').style.width = (ans / DATA.length * 100) + '%';
+}
+
+function reveal(n, show){
+  var box = document.getElementById('s'+n);
+  if (box) box.hidden = !show;
+}
+
+function answer(n, k){
+  var st = state[n];
+  if (st.picked || st.solved) return;
+  st.picked = k;
+  var q = byN[n], right = (q.a === k);
+  var opts = document.querySelectorAll('.opt[data-n="'+n+'"]');
+  for (var i=0;i<opts.length;i++){
+    var b = opts[i];
+    b.disabled = true;
+    if (b.dataset.k === q.a) b.classList.add('ok');
+    else if (b.dataset.k === k) b.classList.add('bad');
+    else b.classList.add('mute');
+  }
+  reveal(n, true);
+  var v = document.getElementById('v'+n);
+  v.textContent = right ? 'Correct' : 'Not quite. The answer is ' + q.a + '.';
+  v.className = 'verdict ' + (right ? 'ok' : 'bad');
+  var sv = document.querySelector('.solve[data-n="'+n+'"]');
+  if (sv) sv.hidden = true;
+  update();
+}
+
+function toggleSolve(n){
+  var st = state[n];
+  var box = document.getElementById('s'+n);
+  var btn = document.querySelector('.solve[data-n="'+n+'"]');
+  if (!st.solved){
+    st.solved = true;
+    reveal(n, true);
+    var q = byN[n];
+    var opts = document.querySelectorAll('.opt[data-n="'+n+'"]');
+    for (var i=0;i<opts.length;i++){
+      opts[i].disabled = true;
+      if (opts[i].dataset.k === q.a) opts[i].classList.add('ok');
+      else opts[i].classList.add('mute');
+    }
+    btn.textContent = 'Hide solution';
+  } else {
+    reveal(n, box.hidden);
+    btn.textContent = box.hidden ? 'Show solution' : 'Hide solution';
+  }
+  update();
+}
+
+document.getElementById('app').addEventListener('click', function(e){
+  var opt = e.target.closest('.opt');
+  if (opt) { answer(parseInt(opt.dataset.n,10), opt.dataset.k); return; }
+  var sv = e.target.closest('.solve');
+  if (sv) { toggleSolve(parseInt(sv.dataset.n,10)); }
+});
+
+var segs = document.querySelectorAll('.seg');
+for (var i=0;i<segs.length;i++){
+  segs[i].addEventListener('click', function(){ filter = this.dataset.ch; applyFilter(); });
+}
+
+document.getElementById('reset').addEventListener('click', function(){
+  DATA.forEach(function(q){ state[q.n] = {picked:null, solved:false}; });
+  build();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+build();
+})();
+</script>
+</body>
+</html>

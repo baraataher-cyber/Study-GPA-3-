@@ -1,7 +1,7 @@
 {
  "title": "Study Hub",
  "owner": "Baraa",
- "updated": "2026-12-06",
+ "updated": "2026-12-08",
  "subjects": [
   {
    "id": "oop",
@@ -369,6 +369,16 @@
       {
        "label": "HTML",
        "url": "files/discrete/ch1-ch2-questions.html"
+      }
+     ],
+     "pdf": []
+    },
+    {
+     "title": "100-question bank · Ch1 + Ch2 (answers + explanations)",
+     "html": [
+      {
+       "label": "HTML",
+       "url": "files/discrete/ch1-ch2-100q-bank.html"
       }
      ],
      "pdf": []
