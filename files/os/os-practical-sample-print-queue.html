@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>OS Practical Sample: Print Queue Manager (FCFS, C#) · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110;--green:#7dd87d;--code:#0e1730}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.4rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.05rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+h2 .a{display:block;text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--txt);margin-top:2px;direction:rtl;text-align:right;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card p{margin:6px 0 0;font-size:.95rem}
+.card .q{color:var(--dim);font-size:.85rem;margin:0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.steps b{display:block;font-size:1rem;margin-bottom:2px}
+ol.steps p{margin:4px 0 0;font-size:.95rem}
+code.inl{font-family:ui-monospace,Consolas,monospace;background:#0e1730;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.88em;color:#ffd9a0}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;margin:10px 0;direction:ltr;text-align:left}
+pre code{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.84rem;color:#ffd9a0;line-height:1.55;white-space:pre}
+.out{background:#0b1226;border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;padding:10px 12px;margin:10px 0;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.86rem;color:#cfe6cf;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 6px;text-align:center}
+th{background:#1b2850;color:var(--txt);font-weight:600;font-size:.82rem}
+td.l{text-align:left;font-weight:600}
+tr.hl td{background:#16233f}
+.gantt{display:flex;flex-wrap:nowrap;overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0;font-size:.82rem}
+.gantt div{flex:1 1 0;min-width:52px;text-align:center;padding:8px 2px;border-right:1px solid var(--line)}
+.gantt div:last-child{border-right:0}
+.gantt .p{background:#1d2b57;color:var(--txt);font-weight:600}
+.gantt .idle{background:#0e1730;color:#6a7aa5;font-style:italic}
+.gantt .t{background:#0b1226;color:var(--dim);font-size:.75rem;padding:2px 2px 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:.95rem;font-weight:600;cursor:pointer;margin:6px 6px 6px 0}
+.btn.ghost{background:#1d2b57;border-color:var(--line);color:var(--txt);font-weight:500}
+.btn:active{transform:translateY(1px)}
+#sol{display:none}
+#sol.show{display:block}
+ul.mist{padding:0;margin:0;list-style:none}
+ul.mist li{padding:10px 0 10px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.mist li:last-child{border-bottom:0}
+ul.mist li::before{content:"✕";position:absolute;left:2px;top:9px;color:#fca5a5;font-weight:700}
+ul.mist b{color:#fff}
+.note{background:#12203c;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:.92rem}
+.note b{color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+@media print{#sol{display:block!important}.btn{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub">Operating System · نظم التشغيل · practical sample</p>
+<h1>Print Queue Manager — FCFS in C#<small>نموذج عملي: إدارة طابور الطباعة بالـ FCFS</small></h1>
+
+<section class="star">
+<span class="tag">أهم حاجة · the one thing</span>
+<p class="en">FCFS keeps the arrival order, so the only real trap is idle time: if the CPU sits empty between two documents, the next one starts when it arrives, not when the previous one finished.</p>
+<p class="ar">الـ FCFS بيمشي بترتيب الوصول، فالفخ الحقيقي الوحيد هو وقت الفراغ: لو المعالج فضل فاضي بين مستندين، اللي بعده بيبدأ من وقت وصوله مش من وقت ما اللي قبله خلص.</p>
+<p class="ar">Doc3 بيوصل عند 9 واللي قبله خلص عند 8، فالمعالج فاضي دقيقة كاملة. لو ما حسبتهاش، هتطلع WT بالسالب — وده غلط واضح.</p>
+</section>
+
+<h2>The question · السؤال<span class="a">زي ما جالك في النموذج بالحرف</span></h2>
+<div class="card">
+<p class="q">Operating Systems – Practical Exam · Sample Model (for practice) · Time: 45 minutes</p>
+<p><b>Scenario – Print Queue Manager.</b> The faculty print room is building a small console application. It starts a helper program, serves the print requests in the order they arrive (First-Come, First-Served), and then saves a report about the waiting times.</p>
+<p>Write a C# Console App that does the following, in this order:</p>
+</div>
+<pre><code>string[] names = { "Doc1", "Doc2", "Doc3" };
+int[] arrival  = { 0, 2, 9 };
+int[] burst    = { 5, 3, 2 };</code></pre>
+<ol class="steps">
+<li><b>1. Start the helper program</b><p>Starts Notepad (<code class="inl">notepad.exe</code>) and keeps the process in a variable named <code class="inl">mine</code>.</p></li>
+<li><b>2. FCFS calculation</b><p>Using FCFS, calculates CT, TAT and WT of every document, and prints one line per document in the form <code class="inl">Doc1: CT=5, TAT=5, WT=0</code>.</p></li>
+<li><b>3. Save the report</b><p>Saves the same lines in a text file named <code class="inl">print_report.txt</code> (one line per document).</p></li>
+<li><b>4. Read it back and clean up</b><p>Reads the file, prints <code class="inl">Documents in file: N</code> and the average waiting time in the form <code class="inl">Average WT = x.xx</code>, then terminates only the Notepad process started in step 1 and prints <code class="inl">Notepad closed.</code></p></li>
+</ol>
+<div class="card">
+<p class="q">Hints from the paper</p>
+<p>CT = start + BT &nbsp;·&nbsp; TAT = CT − AT &nbsp;·&nbsp; WT = TAT − BT</p>
+</div>
+
+<h2>Expected output · الناتج المطلوب</h2>
+<div class="out">Doc1: CT=5, TAT=5, WT=0
+Doc2: CT=8, TAT=6, WT=3
+Doc3: CT=11, TAT=2, WT=0
+Documents in file: 3
+Average WT = 1.00
+Notepad closed.</div>
+
+<h2>حل نفسك الأول · try it first</h2>
+<div class="card">
+<p>خد ورقة واحسب الـ CT و TAT و WT للتلاتة لوحدك قبل ما تفتح الحل. لو طلعت معاك نفس الأرقام فوق، يبقى إنت جاهز.</p>
+<button class="btn" id="reveal" onclick="document.getElementById('sol').classList.add('show');this.style.display='none'">شوف الحل والشرح ↓</button>
+</div>
+
+<div id="sol">
+<h2>Step by step · الحل خطوة خطوة</h2>
+
+<h2>1) الحساب<span class="a">الجدول اللي بياخد الدرجة</span></h2>
+<table>
+<tr><th>Doc</th><th>AT</th><th>BT</th><th>Start</th><th>CT</th><th>TAT = CT − AT</th><th>WT = TAT − BT</th></tr>
+<tr><td class="l">Doc1</td><td>0</td><td>5</td><td>0</td><td>5</td><td>5 − 0 = 5</td><td>5 − 5 = 0</td></tr>
+<tr><td class="l">Doc2</td><td>2</td><td>3</td><td>5</td><td>8</td><td>8 − 2 = 6</td><td>6 − 3 = 3</td></tr>
+<tr class="hl"><td class="l">Doc3</td><td>9</td><td>2</td><td>9</td><td>11</td><td>11 − 9 = 2</td><td>2 − 2 = 0</td></tr>
+</table>
+<div class="gantt">
+<div class="p">Doc1</div><div class="p">Doc2</div><div class="idle">idle</div><div class="p">Doc3</div>
+<div class="t">0</div><div class="t">5</div><div class="t">8</div><div class="t">9</div><div class="t">11</div>
+</div>
+<p class="ar">Doc3 ليه Start = 9 وليس 8؟ لأنه ما وصلش غير عند 9. الـ idle من 8 لـ 9 هو السبب إن CT = 11 مش 10.</p>
+<p class="ar">متوسط الانتظار = (0 + 3 + 0) ÷ 3 = 1 → يطبع <span dir="ltr">1.00</span>.</p>
+
+<h2>2) الكود كامل<span class="a">انسخه زي ما هو وشغّله</span></h2>
+<button class="btn ghost" onclick="copyCode(this)">انسخ الكود</button>
+<pre id="code"><code>using System;
+using System.Diagnostics;
+using System.IO;
+
+class Program
+{
+    static void Main()
+    {
+        // 1) نشغّل Notepad ونحفظ العملية في mine
+        Process mine = Process.Start(&quot;notepad.exe&quot;);
+
+        string[] names   = { &quot;Doc1&quot;, &quot;Doc2&quot;, &quot;Doc3&quot; };
+        int[]    arrival = { 0, 2, 9 };
+        int[]    burst   = { 5, 3, 2 };
+        int n = names.Length;
+
+        int[] ct  = new int[n];
+        int[] tat = new int[n];
+        int[] wt  = new int[n];
+        int time  = 0;          // الساعة بتاعتنا
+
+        // 2) FCFS
+        for (int i = 0; i &lt; n; i++)
+        {
+            if (time &lt; arrival[i]) time = arrival[i];   // المعالج فاضي لحد ما المستند يوصل
+            time = time + burst[i];
+            ct[i]  = time;
+            tat[i] = ct[i] - arrival[i];
+            wt[i]  = tat[i] - burst[i];
+
+            Console.WriteLine(names[i] + &quot;: CT=&quot; + ct[i] + &quot;, TAT=&quot; + tat[i] + &quot;, WT=&quot; + wt[i]);
+        }
+
+        // 3) نحفظ نفس السطور في ملف
+        string path = &quot;print_report.txt&quot;;
+        using (StreamWriter w = new StreamWriter(path))
+        {
+            for (int i = 0; i &lt; n; i++)
+                w.WriteLine(names[i] + &quot;: CT=&quot; + ct[i] + &quot;, TAT=&quot; + tat[i] + &quot;, WT=&quot; + wt[i]);
+        }
+
+        // 4) نقرأ الملف، نطبع عدد السطور ومتوسط الانتظار، ونقفل Notepad
+        string[] lines = File.ReadAllLines(path);
+        Console.WriteLine(&quot;Documents in file: &quot; + lines.Length);
+
+        int total = 0;
+        foreach (string line in lines)
+        {
+            int p = line.IndexOf(&quot;WT=&quot;) + 3;
+            total += int.Parse(line.Substring(p));
+        }
+        double avg = (double)total / lines.Length;
+        Console.WriteLine(&quot;Average WT = &quot; + avg.ToString(&quot;0.00&quot;));
+
+        mine.Kill();                      // نقفل النسخة اللي إحنا فتحناها بس
+        Console.WriteLine(&quot;Notepad closed.&quot;);
+    }
+}</code></pre>
+
+<h2>3) شرح سطر بسطر<span class="a">اللي بيتسأل عليه في المناقشة</span></h2>
+<ol class="steps">
+<li><b>Process.Start + Process</b><p>محتاج <code class="inl">using System.Diagnostics;</code>. المتغير من نوع <code class="inl">Process</code> وبيحمل العملية نفسها، وده اللي بيخلينا نقفلها لوحدها في الآخر بـ <code class="inl">mine.Kill()</code> من غير ما نلمس أي Notepad تاني مفتوح.</p></li>
+<li><b>time = arrival لو المعالج فاضي</b><p>ده السطر اللي بيفرق بين حل صح وحل غلط. لو الـ time الحالي أصغر من وقت وصول المستند، الساعة بتتقدم لوقت الوصول الأول (idle). من غيره Doc3 بتطلع WT = −1.</p></li>
+<li><b>CT ثم TAT ثم WT</b><p>الترتيب مهم: الـ CT بتتاخد من الساعة بعد ما نضيف الـ burst، وبعدها الـ TAT بالطرح، وبعدها الـ WT. لو حسبت الـ WT من الـ CT على طول هتغلط.</p></li>
+<li><b>StreamWriter و using</b><p><code class="inl">using</code> بتقفل الملف تلقائيًا بعد البلوك، وده مهم لأن الـ <code class="inl">File.ReadAllLines</code> بعده محتاج الملف يكون مقفول ومكتوب.</p></li>
+<li><b>ReadAllLines و Length</b><p><code class="inl">lines.Length</code> هو عدد المستندات اللي في الملف = عدد السطور = 3. ده اللي بيطبع <span dir="ltr">Documents in file: 3</span>.</p></li>
+<li><b>استخراج WT من السطر</b><p><code class="inl">IndexOf("WT=") + 3</code> بيروح لآخر الرقم في السطر، و <code class="inl">Substring</code> بتاخد الباقي، و <code class="inl">int.Parse</code> بتحوله لرقم. ملحوظة: <span dir="ltr">TAT=</span> مش بتلمس <span dir="ltr">WT=</span> فالبحث آمن.</p></li>
+<li><b>ToString("0.00")</b><p>دي اللي بتخلي الناتج <span dir="ltr">1.00</span> مش <span dir="ltr">1</span>. من غيرها هتخسر درجة الشكل في التصحيح.</p></li>
+</ol>
+
+<div class="note"><b>ملاحظة عن المسار:</b> الملف بيتكتب في فولدر التشغيل (غالبًا <span dir="ltr">bin\Debug\net8.0</span> جوه فولدر المشروع)، مش على الديسكتوب. لو عايز تشوفه: من Solution Explorer اعمل Show All Files، أو حط مسار كامل زي <span dir="ltr">Path.Combine(Environment.CurrentDirectory, "print_report.txt")</span>.</div>
+
+<h2>أخطاء بتخسر درجات · common mistakes</h2>
+<ul class="mist">
+<li><b>نسيان الـ idle time</b> — تطلع Doc3: CT=10, TAT=1, WT=−1. أي WT سالب معناه إن الحساب غلط.</li>
+<li><b>الخلط بين الترتيب ووقت الوصول</b> — هنا البيانات متطابقة (Doc1 واصل 0، Doc2 واصل 2، Doc3 واصل 9)، بس لو البيانات مش مرتبة لازم ترتبها بوقت الوصول الأول قبل ما تحسب FCFS.</li>
+<li><b>قفل كل برامج Notepad</b> — <span dir="ltr">taskkill /IM notepad.exe /F</span> بيقفل كل النسخ. المطلوب <span dir="ltr">mine.Kill()</span> على العملية اللي إنت فتحتها بس.</li>
+<li><b>نسيان الملف أو قراءته من المصفوفة بدل الملف</b> — السؤال بيقول يقرأ الملف ويطبع عدد سطوره، فالقراءة من الملف هي المطلوب.</li>
+<li><b>طبع المتوسط من غير تنسيق</b> — <span dir="ltr">Average WT = 1</span> بدل <span dir="ltr">Average WT = 1.00</span>.</li>
+</ul>
+
+<div class="note"><b>على ويندوز 11:</b> Notepad بقى بيفتح تاب في نفس النسخة المفتوحة، فممكن العملية الجديدة تقفل لوحدها و <span dir="ltr">mine.Kill()</span> ترمي استثناء. في الامتحان اكتبها زي ما مطلوب، ولو جرّبتها على جهازك وقفلت على طول، جرّب <span dir="ltr">Process.Start(new ProcessStartInfo { FileName = "notepad.exe" })</span> وشوف.</div>
+</div>
+
+<h2>قبل الامتحان · checklist</h2>
+<ul class="mist">
+<li>أعرف أحسب CT و TAT و WT من الجدول من غير ما أفكر</li>
+<li>أفتكر سطر الـ idle (<span dir="ltr">if (time &lt; arrival[i]) time = arrival[i];</span>)</li>
+<li>أفتكر إن <span dir="ltr">Process.Start</span> بترجع Process أقفلها لوحدها في الآخر</li>
+<li>أفتكر <span dir="ltr">File.ReadAllLines</span> + <span dir="ltr">Length</span> + <span dir="ltr">ToString("0.00")</span></li>
+</ul>
+
+<footer>
+<a class="pdf" href="../../files/os/os-practical-sample-print-queue.pdf">نموذج العملي PDF</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+
+<script>
+function copyCode(btn){
+  var t=document.getElementById('code').innerText;
+  var done=function(){var o=btn.textContent;btn.textContent='تم النسخ ✓';setTimeout(function(){btn.textContent=o},1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done);return}
+  var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done();
+}
+</script>
+</body>
+</html>
