@@ -1,7 +1,7 @@
 {
  "title": "Study Hub",
  "owner": "Baraa",
- "updated": "2026-12-08",
+ "updated": "2026-12-10",
  "subjects": [
   {
    "id": "oop",
@@ -278,6 +278,16 @@
       {
        "label": "HTML",
        "url": "files/web/practical-checklist.html"
+      }
+     ],
+     "pdf": []
+    },
+    {
+     "title": "PL2 practical prep (Lectures 1-9 + Final Quiz)",
+     "html": [
+      {
+       "label": "Open study page",
+       "url": "files/web/2-pl2-practical-prep.html"
       }
      ],
      "pdf": []
