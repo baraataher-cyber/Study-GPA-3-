@@ -142,7 +142,7 @@ class Program
 {
     static void Main()
     {
-        // 1) نشغّل Notepad ونحفظ العملية في mine
+        // 1) نشغّل Notepad ونحفظ العملية
         Process mine = Process.Start(&quot;notepad.exe&quot;);
 
         string[] names   = { &quot;Doc1&quot;, &quot;Doc2&quot;, &quot;Doc3&quot; };
@@ -158,7 +158,7 @@ class Program
         // 2) FCFS
         for (int i = 0; i &lt; n; i++)
         {
-            if (time &lt; arrival[i]) time = arrival[i];   // المعالج فاضي لحد ما المستند يوصل
+            if (time &lt; arrival[i]) time = arrival[i];   // نستنى وصول المستند
             time = time + burst[i];
             ct[i]  = time;
             tat[i] = ct[i] - arrival[i];
@@ -175,7 +175,7 @@ class Program
                 w.WriteLine(names[i] + &quot;: CT=&quot; + ct[i] + &quot;, TAT=&quot; + tat[i] + &quot;, WT=&quot; + wt[i]);
         }
 
-        // 4) نقرأ الملف، نطبع عدد السطور ومتوسط الانتظار، ونقفل Notepad
+        // 4) نقرأ الملف ونطبع العدد والمتوسط ونقفل Notepad
         string[] lines = File.ReadAllLines(path);
         Console.WriteLine(&quot;Documents in file: &quot; + lines.Length);
 
@@ -188,7 +188,7 @@ class Program
         double avg = (double)total / lines.Length;
         Console.WriteLine(&quot;Average WT = &quot; + avg.ToString(&quot;0.00&quot;));
 
-        mine.Kill();                      // نقفل النسخة اللي إحنا فتحناها بس
+        mine.Kill();                      // نقفل نسختنا بس
         Console.WriteLine(&quot;Notepad closed.&quot;);
     }
 }</code></pre>
