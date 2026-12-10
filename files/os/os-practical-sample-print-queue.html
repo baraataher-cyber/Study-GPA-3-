@@ -33,19 +33,20 @@ ol.steps b{display:block;font-size:1rem;margin-bottom:2px}
 ol.steps p{margin:4px 0 0;font-size:.95rem}
 code.inl{font-family:ui-monospace,Consolas,monospace;background:#0e1730;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.88em;color:#ffd9a0}
 pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;margin:10px 0;direction:ltr;text-align:left}
-pre code{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.84rem;color:#ffd9a0;line-height:1.55;white-space:pre}
+pre code{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.84rem;color:#ffd9a0;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .out{background:#0b1226;border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;padding:10px 12px;margin:10px 0;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.86rem;color:#cfe6cf;white-space:pre-wrap}
 table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem}
 th,td{border:1px solid var(--line);padding:8px 6px;text-align:center}
 th{background:#1b2850;color:var(--txt);font-weight:600;font-size:.82rem}
 td.l{text-align:left;font-weight:600}
 tr.hl td{background:#16233f}
-.gantt{display:flex;flex-wrap:nowrap;overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0;font-size:.82rem}
-.gantt div{flex:1 1 0;min-width:52px;text-align:center;padding:8px 2px;border-right:1px solid var(--line)}
-.gantt div:last-child{border-right:0}
-.gantt .p{background:#1d2b57;color:var(--txt);font-weight:600}
-.gantt .idle{background:#0e1730;color:#6a7aa5;font-style:italic}
-.gantt .t{background:#0b1226;color:var(--dim);font-size:.75rem;padding:2px 2px 6px}
+.gantt{display:flex;overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0;font-size:.82rem}
+.gantt .seg{flex:1 1 0;min-width:58px;text-align:center;padding:8px 4px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.gantt .seg:last-child{border-right:0}
+.gantt .seg b{font-weight:600;font-size:.85rem}
+.gantt .seg span{font-size:.72rem;color:var(--dim)}
+.gantt .p{background:#1d2b57;color:var(--txt)}
+.gantt .idle{background:#0e1730;color:#8ea0c9;font-style:italic}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:.95rem;font-weight:600;cursor:pointer;margin:6px 6px 6px 0}
 .btn.ghost{background:#1d2b57;border-color:var(--line);color:var(--txt);font-weight:500}
 .btn:active{transform:translateY(1px)}
@@ -123,8 +124,10 @@ Notepad closed.</div>
 <tr class="hl"><td class="l">Doc3</td><td>9</td><td>2</td><td>9</td><td>11</td><td>11 − 9 = 2</td><td>2 − 2 = 0</td></tr>
 </table>
 <div class="gantt">
-<div class="p">Doc1</div><div class="p">Doc2</div><div class="idle">idle</div><div class="p">Doc3</div>
-<div class="t">0</div><div class="t">5</div><div class="t">8</div><div class="t">9</div><div class="t">11</div>
+<div class="seg p" style="flex:5"><b>Doc1</b><span>0 &rarr; 5</span></div>
+<div class="seg p" style="flex:3"><b>Doc2</b><span>5 &rarr; 8</span></div>
+<div class="seg idle" style="flex:1"><b>idle</b><span>8 &rarr; 9</span></div>
+<div class="seg p" style="flex:2"><b>Doc3</b><span>9 &rarr; 11</span></div>
 </div>
 <p class="ar">Doc3 ليه Start = 9 وليس 8؟ لأنه ما وصلش غير عند 9. الـ idle من 8 لـ 9 هو السبب إن CT = 11 مش 10.</p>
 <p class="ar">متوسط الانتظار = (0 + 3 + 0) ÷ 3 = 1 → يطبع <span dir="ltr">1.00</span>.</p>
