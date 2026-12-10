@@ -1,7 +1,7 @@
 {
  "title": "Study Hub",
  "owner": "Baraa",
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "subjects": [
   {
    "id": "oop",
@@ -489,6 +489,21 @@
     }
    ],
    "extras": [
+    {
+     "title": "Practical sample: Print Queue Manager (FCFS, C#)",
+     "html": [
+      {
+       "label": "Solution",
+       "url": "files/os/os-practical-sample-print-queue.html"
+      }
+     ],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/os/os-practical-sample-print-queue.pdf"
+      }
+     ]
+    },
     {
      "title": "PACER offline site (lectures 1-6, quiz, summaries)",
      "html": [
