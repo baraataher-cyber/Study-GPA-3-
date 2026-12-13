@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Programming 2 Practical Review | Lectures 1–8</title>
+<style>
+  :root{--bg:#1b1520;--card:#262033;--card2:#2e2640;--ink:#f3ead9;--muted:#b9a8c9;--accent:#ffb347;--accent2:#ff7e5f;--green:#7dd87d;--line:#3d3352;--code:#171020}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',Tahoma,Arial,sans-serif;line-height:1.6;padding:20px;max-width:950px;margin:auto}
+  header{text-align:center;padding:26px 16px;background:linear-gradient(135deg,#3a2a4d,#512e3a);border-radius:16px;margin-bottom:16px;border:1px solid var(--line)}
+  header h1{font-size:1.6rem;color:var(--accent)}
+  header p{color:var(--muted);margin-top:6px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+  .tabs button{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.9rem}
+  .tabs button.active{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#241722;font-weight:700;border-color:transparent}
+  .lec{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+  .lec.show{display:block}
+  h2{color:var(--accent);font-size:1.25rem;margin-bottom:4px}
+  h3{color:var(--accent2);font-size:1.05rem;margin:18px 0 6px}
+  .pts{margin:6px 0 6px 20px}
+  .pts li{margin:3px 0}
+  .ar{direction:rtl;text-align:right;background:#2a2136;border-right:3px solid var(--accent);padding:10px 14px;border-radius:8px;color:var(--muted);margin:10px 0;font-size:.95rem}
+  .ar b{color:var(--accent)}
+  pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;margin:8px 0;direction:ltr;text-align:left}
+  code{font-family:Consolas,'Courier New',monospace;font-size:.85rem;color:#ffd9a0}
+  .file-tag{color:var(--green);font-family:Consolas,monospace;font-size:.9rem;font-weight:700}
+  .steps{margin:6px 0 6px 20px;font-size:.92rem}
+  .steps li{margin:2px 0}
+  .note{background:#2a2136;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;direction:rtl;text-align:right}
+  .note b{color:var(--accent)}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin:24px 0}
+
+  .preview{border:1px dashed var(--line);border-radius:10px;padding:10px;margin:4px 0 14px;background:#14101b;break-inside:avoid;page-break-inside:avoid}
+  .preview img{width:100%;border-radius:6px;background:#fff;display:block}
+  .prev-label{color:var(--green);font-size:.85rem;display:block;margin-bottom:6px}
+  @media print{
+    body{background:#fff;color:#222;max-width:100%}
+    header{background:#f5f0ff;border:1px solid #ccc}
+    header h1,h2{color:#7a4a00}
+    header p,h3{color:#555}
+    h3{color:#a04a00}
+    .tabs{display:none}
+    .lec{display:block;background:#fff;border:1px solid #bbb;break-inside:avoid-page}
+    .preview{background:#fff;border-color:#bbb;break-inside:avoid;page-break-inside:avoid}
+    .preview img{width:auto;max-width:100%;max-height:8.3in;margin:0 auto}
+    pre{background:#f4f0fa;border-color:#ccc;white-space:pre-wrap;word-break:break-word;overflow-x:visible}
+    code{color:#333}
+    .ar,.note{background:#f6f6f6;color:#333}
+    .pts li,.steps li{color:#222}
+    footer{color:#666}
+  }
+
+  /* ---- questions ---- */
+  .qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 6px;border-top:1px dashed var(--line);padding-top:14px}
+  .qhead h3{margin:0}
+  .badge{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.78rem;color:var(--muted);white-space:nowrap}
+  .badge.ok{color:var(--green);border-color:#3f6b3f}
+  .qsub{color:var(--muted);font-size:.85rem;margin:0 0 6px}
+  .qitem{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+  .qt{font-weight:600;margin-bottom:8px;font-size:.95rem}
+  .qtag{font-size:.7rem;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:middle}
+  .opt{display:block;width:100%;text-align:left;background:#221a2e;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer;font-size:.9rem;font-family:inherit}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{background:#1f3a24;border-color:var(--green)}
+  .opt.wrong{background:#3a1f22;border-color:#c96b6b}
+  .fb{display:none;margin-top:8px;font-size:.88rem;border-left:3px solid var(--accent);padding-left:10px}
+  .fb.show{display:block}
+  .fb .whyAr{direction:rtl;text-align:right;color:var(--muted);margin-top:4px}
+  .ansbtn{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#241722;border:0;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer;font-size:.84rem;margin-top:8px;font-family:inherit}
+  .ansbox{display:none;margin-top:10px;background:#1d1728;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.9rem}
+  .ansbox.show{display:block}
+  .ansbox pre{background:var(--code);border-radius:6px;padding:8px 10px;overflow-x:auto;margin:6px 0;font-size:.85rem}
+  .ansbox .whyAr{direction:rtl;text-align:right;color:var(--muted);margin-top:6px}
+  .mockbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+  .mockbar button{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-family:inherit;font-size:.88rem}
+  .mockbar button.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#241722;font-weight:700;border-color:transparent}
+  .mockscore{font-weight:700;color:var(--accent);font-size:.9rem}
+  .preview iframe{width:100%;height:160px;border:0;border-radius:6px;background:#fff;display:block}
+  .plan{width:100%;border-collapse:collapse;margin:10px 0;font-size:.9rem}
+  .plan th,.plan td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+  .plan th{background:var(--card2);color:var(--accent)}
+  @media print{.preview iframe{height:120px}}
+.eyebrow{font-size:.72rem;letter-spacing:.15em;font-weight:700}.subhead{font-weight:650}.badge#totalScore{display:inline-block;margin-top:12px}.tabs button,.ansbtn,.opt,.mockbar button,.labdemo summary{min-height:44px}.opt:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.qitem{overflow-wrap:anywhere;min-width:0}.qitem pre,.lec>pre{overflow-x:auto;overflow-wrap:normal}.ansbox .preview{margin-top:12px}.prev-label{font-weight:650}.labdemo{margin:4px 0 14px}.labdemo summary{display:flex;align-items:center;color:var(--green);cursor:pointer;padding:6px 8px}.labdemo summary::before{content:'▸';margin-inline-end:7px}.labdemo[open] summary::before{content:'▾'}.question-link{display:inline-flex;align-items:center;min-height:44px;color:var(--green)}.lec{scroll-margin-top:10px}@media(max-width:480px){body{padding:10px}.lec{padding:12px}.qitem{padding:10px}.qhead{flex-wrap:wrap}.tabs{justify-content:flex-start;gap:6px}.tabs button{padding:6px 9px}.preview{padding:6px}}
+</style>
+</head>
+<body>
+<header>
+<p class="eyebrow">STUDY HUB / PROGRAMMING 2</p>
+<h1>Web Practical Review</h1>
+<p class="subhead">Lectures 1–8 · HTML &amp; CSS</p>
+<p dir="rtl" lang="ar-EG">٨٠ سؤال من ورقة المراجعة، مع الحل والكود ومعاينة بعد كل سؤال كود.</p>
+<p aria-live="polite" class="badge" id="totalScore">0/40 correct</p>
+</header>
+<div class="note" dir="rtl" lang="ar-EG"><b>ابدأ من السؤال.</b> اختار محاضرة وجرّب تحل من غير ما تبص. افتح الحل عشان تقارن الكود وتشوف النتيجة. المحاضرة التاسعة مش في مراجعة العملي دي.</div>
+<div class="tabs" id="tabs"></div>
+<!-- ==================== LECTURE 1 ==================== -->
+<div class="lec" data-name="L1 · First Page">
+<h2>Lecture 1 · How the Web Works &amp; Your First HTML Page</h2><a class="question-link" href="#questions-1">Jump to the 10 review questions ↓</a>
+<h3>Key points</h3>
+<ul class="pts">
+<li>The <b>Internet</b> is the physical infrastructure (cables, routers, satellites); the <b>Web (WWW)</b> is a service that runs on top of it — a collection of documents (pages) linked together.</li>
+<li><b>Client–Server:</b> the browser (client) sends a <b>request</b>, the server sends back a <b>response</b> (the page's files).</li>
+<li>A <b>URL</b> is the address of a page; <b>DNS</b> translates the domain name into the server's IP; <b>HTTP</b> is the protocol of the request/response.</li>
+<li>Page skeleton: <code>&lt;!DOCTYPE html&gt;</code> then <code>&lt;html&gt;</code> → <code>&lt;head&gt;</code> (invisible info: title, meta) + <code>&lt;body&gt;</code> (what the user sees).</li>
+<li>Essential tags: <code>&lt;h1&gt;</code>…<code>&lt;h6&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;br&gt;</code> (line break, no closing tag), <code>&lt;hr&gt;</code> (horizontal line).</li>
+<li><b>Attributes</b> live inside the opening tag as name="value": <code>id</code> (unique), <code>class</code> (shared group), <code>lang</code> (page language).</li>
+<li>Tags come in pairs; the last opened is the first closed.</li>
+</ul>
+<div class="ar" lang="ar-EG"><b>الشرح:</b> الإنترنت هو الطريق، والويب هو الخدمة اللي شغالة عليه. لما تكتب لينك في المتصفح: المتصفح (client) يبعت request للسيرفر، والسيرفر يرد بالملفات. DNS بيحوّل اسم الموقع لرقم السيرفر (IP)، وHTTP هو نظام الطلب والرد نفسه. أي صفحة بتتكتب بنفس الهيكل: DOCTYPE وبعدين html جواها head (معلومات مش بتظهر) و body (اللي المستخدم يشوفه). الوسوم بتتقفل بالعكس: آخر واحد اتفتح أول واحد يتقفل.</div>
+<h3>Lab solution · "My Favorite Book" page <span class="file-tag">book.html</span></h3>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My Favorite Book&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;The Alchemist&lt;/h1&gt;
+
+    &lt;h2&gt;About the Author&lt;/h2&gt;
+    &lt;p&gt;Paulo Coelho is a Brazilian writer, born in 1947.&lt;/p&gt;
+
+    &lt;hr&gt;
+
+    &lt;h2&gt;Plot Summary&lt;/h2&gt;
+    &lt;p&gt;A shepherd boy travels from Spain to Egypt looking for treasure.&lt;/p&gt;
+    &lt;p&gt;On the way he learns to listen to his heart.&lt;/p&gt;
+
+    &lt;address&gt;
+      HarperCollins Publishers&lt;br&gt;
+      195 Broadway&lt;br&gt;
+      New York, NY
+    &lt;/address&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre><details class="labdemo preview"><summary>Browser preview</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;h1&gt;The Alchemist&lt;/h1&gt;
+
+    &lt;h2&gt;About the Author&lt;/h2&gt;
+    &lt;p&gt;Paulo Coelho is a Brazilian writer, born in 1947.&lt;/p&gt;
+
+    &lt;hr&gt;
+
+    &lt;h2&gt;Plot Summary&lt;/h2&gt;
+    &lt;p&gt;A shepherd boy travels from Spain to Egypt looking for treasure.&lt;/p&gt;
+    &lt;p&gt;On the way he learns to listen to his heart.&lt;/p&gt;
+
+    &lt;address&gt;
+      HarperCollins Publishers&lt;br&gt;
+      195 Broadway&lt;br&gt;
+      New York, NY
+    &lt;/address&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
+<ul class="steps">
+<li>The tab title comes from <code>&lt;title&gt;</code> inside <code>&lt;head&gt;</code>, not from the h1.</li>
+<li><code>&lt;hr&gt;</code> and <code>&lt;br&gt;</code> have no closing tag.</li>
+<li><code>&lt;br&gt;</code> makes the line breaks inside the address.</li>
+</ul>
+<div class="ar" lang="ar-EG">بالعربي: عنوان التاب بيجي من title اللي في الـ head. hr بيرسم الخط الأفقي بين الأقسام، وbr بينزّل سطر جوه نفس العنصر، والاتنين ملهمش قفلة. جرّب تغيّر المحتوى لكتابك المفضل — دي Task 3 بتاعة اللاب.</div>
+<div class="qwrap" data-lec="1"></div>
+</div>
+<!-- ==================== LECTURE 2 ==================== -->
+<div class="lec" data-name="L2 · Links &amp; Images">
+<h2>Lecture 2 · Links, Images &amp; Lists</h2><a class="question-link" href="#questions-2">Jump to the 10 review questions ↓</a>
+<h3>Key points</h3>
+<ul class="pts">
+<li>Links: <code>&lt;a href="..."&gt;</code> — href holds the destination.</li>
+<li><b>Absolute URL</b> = full address (protocol + domain). <b>Relative URL</b> = path from the current file; <code>../</code> goes up one folder.</li>
+<li><code>target="_blank"</code> opens a new tab (add <code>rel="noopener"</code>); <code>href="#id"</code> jumps to an element on the same page; <code>mailto:</code> opens the mail app.</li>
+<li>Images: <code>&lt;img src="..." alt="..." width="..."&gt;</code> — alt text for screen readers and when the image fails; the browser keeps proportions when only one size is given.</li>
+<li>Lists: <code>&lt;ol&gt;</code> (ordered — <code>start</code>, <code>reversed</code>), <code>&lt;ul&gt;</code> (unordered). A nested list goes <b>inside</b> the parent <code>&lt;li&gt;</code>, before its closing tag.</li>
+<li>Comments: <code>&lt;!-- ... --&gt;</code> — never rendered.</li>
+</ul>
+<div class="ar" lang="ar-EG"><b>الشرح:</b> اللينك وجهته في href. لو الملف جنبك اكتب اسمه بس، لو في فولدر تحت اكتب اسم الفولدر/الملف، ولو فوق استخدم ../ لكل فولدر تطلعه. الصورة alt بتاعها بيوصفها لقارئ الشاشة ولو الصورة مشتغلتش. القايمة المتداخلة مكانها جوه الـ li الأب قبل ما يتقفل. الكومنت بيوضحلك الكود ومبيظهرش في الصفحة.</div>
+<h3>Lab solution 1 · My Favourite Things <span class="file-tag">index.html</span></h3>
+<pre><code>&lt;!-- My Favourite Things page --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My Favourite Things&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Baraa's Favourite Things&lt;/h1&gt;
+
+    &lt;ul&gt;
+      &lt;li&gt;
+        Gym
+        &lt;img src="images/gym.jpg" alt="Weights in a gym" width="200"&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        Coding
+        &lt;img src="images/coding.jpg" alt="Code on a screen" width="200"&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        Reading
+        &lt;img src="images/book.jpg" alt="An open book" width="200"&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        Football
+        &lt;img src="images/football.jpg" alt="A football on grass" width="200"&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;a href="links.html"&gt;Go to my Links Hub&lt;/a&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre><details class="labdemo preview"><summary>Browser preview</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- My Favourite Things page --&gt;
+
+
+  
+    
+    
+  
+  
+    &lt;h1&gt;Baraa's Favourite Things&lt;/h1&gt;
+
+    &lt;ul&gt;
+      &lt;li&gt;
+        Gym
+        &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;Weights in a gym&quot; width=&quot;200&quot;&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        Coding
+        &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;Code on a screen&quot; width=&quot;200&quot;&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        Reading
+        &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;An open book&quot; width=&quot;200&quot;&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        Football
+        &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;A football on grass&quot; width=&quot;200&quot;&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;a href=&quot;#&quot;&gt;Go to my Links Hub&lt;/a&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
+<h3>Lab solution 2 · Links Hub <span class="file-tag">links.html</span></h3>
+<pre><code>&lt;!-- Links Hub page --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;My Links Hub&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;My Links Hub&lt;/h1&gt;
+
+    &lt;ol&gt;
+      &lt;li&gt;
+        &lt;a href="https://www.youtube.com" target="_blank" rel="noopener"&gt;YouTube&lt;/a&gt;
+        &lt;ul&gt;
+          &lt;li&gt;Free courses&lt;/li&gt;
+          &lt;li&gt;Coding tutorials&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li&gt;&lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener"&gt;MDN&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="https://www.w3schools.com" target="_blank" rel="noopener"&gt;W3Schools&lt;/a&gt;&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;a href="index.html"&gt;Back to My Favourite Things&lt;/a&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre><details class="labdemo preview"><summary>Browser preview</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- Links Hub page --&gt;
+
+
+  
+    
+    
+  
+  
+    &lt;h1&gt;My Links Hub&lt;/h1&gt;
+
+    &lt;ol&gt;
+      &lt;li&gt;
+        &lt;a href=&quot;#&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;YouTube&lt;/a&gt;
+        &lt;ul&gt;
+          &lt;li&gt;Free courses&lt;/li&gt;
+          &lt;li&gt;Coding tutorials&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;MDN&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;W3Schools&lt;/a&gt;&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;a href=&quot;#&quot;&gt;Back to My Favourite Things&lt;/a&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
+<ul class="steps">
+<li>All images live in an <code>images/</code> folder next to the file, so <code>src="images/gym.jpg"</code>.</li>
+<li>External links are absolute URLs with <code>target="_blank"</code>; the two pages link to each other with relative URLs (just the file name — they are in the same folder).</li>
+<li>The nested <code>&lt;ul&gt;</code> sits inside YouTube's <code>&lt;li&gt;</code>, giving the two reasons.</li>
+</ul>
+<div class="ar" lang="ar-EG">بالعربي: الصفحتين لينكاتهم بعض باسم الملف بس عشان هما في نفس الفولدر، واللينكات الخارجية بعنوان كامل وتفتح في تاب جديدة. القايمة اللي فيها سببين بتحب يوتيوب متعششة جوه الـ li بتاع يوتيوب نفسه.</div>
+<div class="qwrap" data-lec="2"></div>
+</div>
+<!-- ==================== LECTURE 3 ==================== -->
+<div class="lec" data-name="L3 · Tables &amp; Forms">
+<h2>Lecture 3 · Tables &amp; Forms</h2><a class="question-link" href="#questions-3">Jump to the 10 review questions ↓</a>
+<h3>Key points</h3>
+<ul class="pts">
+<li>Table: <code>&lt;table&gt;</code> → one <code>&lt;tr&gt;</code> per row → <code>&lt;td&gt;</code> data cell, <code>&lt;th&gt;</code> heading cell (bold, and screen readers use it to label data).</li>
+<li>Structure: <code>&lt;thead&gt;</code> groups the heading rows, <code>&lt;tbody&gt;</code> groups the data rows. HTML has no "column" tag — you build a table one row at a time.</li>
+<li>Merging: <code>colspan="n"</code> stretches a cell across columns, <code>rowspan="n"</code> down across rows. A spanned cell "eats" cells, so later rows get fewer <code>&lt;td&gt;</code>.</li>
+<li>Form: <code>&lt;form action="..." method="post"&gt;</code> — action = where the data goes, method = how (login forms use post).</li>
+<li>Inputs: <code>text</code>, <code>email</code>, <code>password</code>, <code>radio</code> (one choice — share one <code>name</code>), <code>checkbox</code> (many choices), <code>submit</code>; plus <code>&lt;select&gt;</code> + <code>&lt;option&gt;</code> for dropdowns and <code>&lt;textarea&gt;</code> for multi-line text.</li>
+<li><code>id</code> is for the page (label, CSS, JS); <code>name</code> is the label the server receives. The label's <code>for</code> must match the input's <code>id</code>. Placeholder is not a label.</li>
+</ul>
+<div class="ar" lang="ar-EG"><b>الشرح:</b> الجدول بيتبني صف صف، ومفيش وسم للعمود. الـ th للخلايا اللي بتوضح البيانات سواء فوق أو على الجنب. لما خلية تاخد rowspan بتاكل مكان خلايا في الصفوف اللي تحتها فعدد الـ td فيهم بيقل. في الفورم: الـ id بيربط الـ label بالـ input (لازم for = id بالظبط)، والـ name هو اللي بيوصل للسيرفر. الـ radio buttons لازم كلهم نفس الـ name عشان تختار واحد بس منهم.</div>
+<h3>Lab solution 1 · Class Schedule <span class="file-tag">schedule.html</span></h3>
+<pre><code>&lt;!-- schedule.html — my class schedule --&gt;
+&lt;table border="1"&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Day&lt;/th&gt;
+      &lt;th&gt;9-11&lt;/th&gt;
+      &lt;th&gt;11-1&lt;/th&gt;
+      &lt;th&gt;1-3&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Saturday&lt;/th&gt;
+      &lt;td colspan="2"&gt;Web Programming&lt;/td&gt;
+      &lt;td&gt;Database&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Sunday&lt;/th&gt;
+      &lt;td&gt;Networks&lt;/td&gt;
+      &lt;td rowspan="2"&gt;Lab&lt;/td&gt;
+      &lt;td&gt;OS&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Monday&lt;/th&gt;
+      &lt;td&gt;Discrete&lt;/td&gt;
+      &lt;td&gt;OOP&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre><details class="labdemo preview"><summary>Browser preview</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- schedule.html — my class schedule --&gt;
+&lt;table border=&quot;1&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Day&lt;/th&gt;
+      &lt;th&gt;9-11&lt;/th&gt;
+      &lt;th&gt;11-1&lt;/th&gt;
+      &lt;th&gt;1-3&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Saturday&lt;/th&gt;
+      &lt;td colspan=&quot;2&quot;&gt;Web Programming&lt;/td&gt;
+      &lt;td&gt;Database&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Sunday&lt;/th&gt;
+      &lt;td&gt;Networks&lt;/td&gt;
+      &lt;td rowspan=&quot;2&quot;&gt;Lab&lt;/td&gt;
+      &lt;td&gt;OS&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Monday&lt;/th&gt;
+      &lt;td&gt;Discrete&lt;/td&gt;
+      &lt;td&gt;OOP&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
+<ul class="steps">
+<li><code>colspan="2"</code>: Web Programming is a two-hour lecture, so that row has 3 cells covering 4 slots.</li>
+<li><code>rowspan="2"</code>: the Lab covers Sunday and Monday, so Monday's row has one <code>&lt;td&gt;</code> less.</li>
+<li><code>&lt;th&gt;</code> for every heading cell — the time row across the top and the days down the side.</li>
+</ul>
+<div class="ar" lang="ar-EG">بالعربي: ارسم الجدول على ورقة الأول زي ما الدكتورة قالت. كل صف لازم يحسب الأعمدة صح: اللي فيه colspan خلية واحدة بتحسب كعمودين، واللي فوقه rowspan الخلية جاية من الصف اللي فوق فمتحسبهاش تاني.</div>
+<h3>Lab solution 2 · Registration Form <span class="file-tag">register.html</span></h3>
+<pre><code>&lt;!-- register.html — registration form --&gt;
+&lt;form action="register.php" method="post"&gt;
+
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input type="text" id="name" name="name"&gt;
+
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input type="email" id="email" name="email"&gt;
+
+  &lt;label for="pass"&gt;Password&lt;/label&gt;
+  &lt;input type="password" id="pass" name="password"&gt;
+
+  &lt;p&gt;Gender:&lt;/p&gt;
+  &lt;input type="radio" id="m" name="gender" value="male"&gt;
+  &lt;label for="m"&gt;Male&lt;/label&gt;
+  &lt;input type="radio" id="f" name="gender" value="female"&gt;
+  &lt;label for="f"&gt;Female&lt;/label&gt;
+
+  &lt;p&gt;Hobbies:&lt;/p&gt;
+  &lt;input type="checkbox" id="h1" name="hobby" value="reading"&gt;
+  &lt;label for="h1"&gt;Reading&lt;/label&gt;
+  &lt;input type="checkbox" id="h2" name="hobby" value="sports"&gt;
+  &lt;label for="h2"&gt;Sports&lt;/label&gt;
+  &lt;input type="checkbox" id="h3" name="hobby" value="music"&gt;
+  &lt;label for="h3"&gt;Music&lt;/label&gt;
+
+  &lt;label for="country"&gt;Country&lt;/label&gt;
+  &lt;select id="country" name="country"&gt;
+    &lt;option&gt;Egypt&lt;/option&gt;
+    &lt;option&gt;Saudi Arabia&lt;/option&gt;
+    &lt;option&gt;UAE&lt;/option&gt;
+    &lt;option&gt;Jordan&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label for="comments"&gt;Comments&lt;/label&gt;
+  &lt;textarea id="comments" name="comments" rows="4"&gt;&lt;/textarea&gt;
+
+  &lt;input type="submit" value="Register"&gt;
+&lt;/form&gt;</code></pre><details class="labdemo preview"><summary>Browser preview</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- register.html — registration form --&gt;
+&lt;form action=&quot;#&quot; method=&quot;post&quot;&gt;
+
+  &lt;label for=&quot;name&quot;&gt;Name&lt;/label&gt;
+  &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot;&gt;
+
+  &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+  &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot;&gt;
+
+  &lt;label for=&quot;pass&quot;&gt;Password&lt;/label&gt;
+  &lt;input type=&quot;password&quot; id=&quot;pass&quot; name=&quot;password&quot;&gt;
+
+  &lt;p&gt;Gender:&lt;/p&gt;
+  &lt;input type=&quot;radio&quot; id=&quot;m&quot; name=&quot;gender&quot; value=&quot;male&quot;&gt;
+  &lt;label for=&quot;m&quot;&gt;Male&lt;/label&gt;
+  &lt;input type=&quot;radio&quot; id=&quot;f&quot; name=&quot;gender&quot; value=&quot;female&quot;&gt;
+  &lt;label for=&quot;f&quot;&gt;Female&lt;/label&gt;
+
+  &lt;p&gt;Hobbies:&lt;/p&gt;
+  &lt;input type=&quot;checkbox&quot; id=&quot;h1&quot; name=&quot;hobby&quot; value=&quot;reading&quot;&gt;
+  &lt;label for=&quot;h1&quot;&gt;Reading&lt;/label&gt;
+  &lt;input type=&quot;checkbox&quot; id=&quot;h2&quot; name=&quot;hobby&quot; value=&quot;sports&quot;&gt;
+  &lt;label for=&quot;h2&quot;&gt;Sports&lt;/label&gt;
+  &lt;input type=&quot;checkbox&quot; id=&quot;h3&quot; name=&quot;hobby&quot; value=&quot;music&quot;&gt;
+  &lt;label for=&quot;h3&quot;&gt;Music&lt;/label&gt;
+
+  &lt;label for=&quot;country&quot;&gt;Country&lt;/label&gt;
+  &lt;select id=&quot;country&quot; name=&quot;country&quot;&gt;
+    &lt;option&gt;Egypt&lt;/option&gt;
+    &lt;option&gt;Saudi Arabia&lt;/option&gt;
+    &lt;option&gt;UAE&lt;/option&gt;
+    &lt;option&gt;Jordan&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label for=&quot;comments&quot;&gt;Comments&lt;/label&gt;
+  &lt;textarea id=&quot;comments&quot; name=&quot;comments&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;
+
+  &lt;input type=&quot;submit&quot; value=&quot;Register&quot;&gt;
+&lt;/form&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
+<ul class="steps">
+<li>Every field has a <code>&lt;label&gt;</code> whose <code>for</code> equals the input's <code>id</code> — clicking the label focuses the input.</li>
+<li>Both gender radios share <code>name="gender"</code>, so only one can be picked; checkboxes allow many.</li>
+<li>The submit button need not work — there is no server in the lab.</li>
+</ul>
+<div class="ar" lang="ar-EG">بالعربي: القاعدة الذهبية: for بتاع الـ label يساوي id بتاع الـ input حرف بحرف. الـ type="email" كلمة ثابتة في HTML مش حاجة من عندك. الفورم method="post" لأن فيها باسورد، والـ action ممكن أي اسم صفحة لأن مش مطلوب يشتغل فعلاً.</div>
+<div class="qwrap" data-lec="3"></div>
+</div>
+<!-- ==================== LECTURE 4 ==================== -->
+<div class="lec" data-name="L4 · Intro to CSS">
+<h2>Lecture 4 · Introduction to CSS</h2><a class="question-link" href="#questions-4">Jump to the 10 review questions ↓</a>
+<h3>Key points</h3>
+<ul class="pts">
+<li>CSS = <b>Cascading Style Sheets</b>; it controls how content looks. HTML is the structure, CSS is the presentation — keep them separate.</li>
+<li>Three ways to add CSS: <b>inline</b> (<code>style="..."</code> on one element), <b>internal</b> (<code>&lt;style&gt;</code> in the <code>&lt;head&gt;</code>), <b>external</b> (a separate <code>.css</code> file linked with <code>&lt;link&gt;</code>) — external is the best practice.</li>
+<li>Syntax: <code>selector { property: value; }</code> — every declaration ends with a semicolon.</li>
+<li>Selectors: element name (<code>h1</code>), <code>.class</code> (shared, reusable), <code>#id</code> (unique, one per page).</li>
+<li>Toolkit: <code>color</code>, <code>background-color</code>, <code>font-family</code>, <code>font-size</code>, <code>text-align</code>.</li>
+<li><b>Cascade &amp; specificity:</b> when rules fight, the more specific selector wins (id &gt; class &gt; element); at the same specificity the later rule wins; inline beats both.</li>
+</ul>
+<div class="ar" lang="ar-EG"><b>الشرح:</b> HTML بيبني الصفحة وCSS بيلوّنها ويظبط شكلها، وعشان كده الأفضل يبقى في ملف لوحده. القاعدة بتتكتب: المحدد وبعدين أقواس فيها خاصية: قيمة; وكل سطر بيخلص بفاصلة منقوطة. لو قاعدتين على نفس العنصر بيتعارضوا: الـ id أقوى من الـ class والـ class أقوى من اسم العنصر، ولو نفس القوة يكسب اللي مكتوب تحت، والـ inline بيكسب الكل.</div>
+<h3>Lab solution · external stylesheet + classes/IDs + cascade <span class="file-tag">style.css + index.html</span></h3>
+<pre><code>&lt;!-- index.html --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Week 1 — Styled&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+    &lt;style&gt;
+      p { color: green; }   /* internal CSS */
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1 id="main-title"&gt;Web Programming&lt;/h1&gt;
+    &lt;p class="note"&gt;Hello, World!&lt;/p&gt;
+    &lt;p class="note highlight"&gt;A second note.&lt;/p&gt;
+    &lt;p style="color: red;"&gt;Inline wins here.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre><code>/* style.css — external stylesheet */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f7f3ea;
+}
+
+#main-title {          /* one unique element */
+  color: navy;
+  text-align: center;
+}
+
+.note {                /* shared by several elements */
+  font-size: 18px;
+  color: #333;
+}
+
+.highlight {
+  background-color: yellow;
+}
+
+p { color: blue; }     /* element selector */</code></pre><details class="labdemo preview"><summary>Browser preview</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;/* style.css — external stylesheet */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f7f3ea;
+}
+
+#main-title {          /* one unique element */
+  color: navy;
+  text-align: center;
+}
+
+.note {                /* shared by several elements */
+  font-size: 18px;
+  color: #333;
+}
+
+.highlight {
+  background-color: yellow;
+}
+
+p { color: blue; }     /* element selector */&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- index.html --&gt;
+
+
+  
+    
+    
+    
+    &lt;style&gt;
+      p { color: green; }   /* internal CSS */
+    &lt;/style&gt;
+  
+  
+    &lt;h1 id=&quot;main-title&quot;&gt;Web Programming&lt;/h1&gt;
+    &lt;p class=&quot;note&quot;&gt;Hello, World!&lt;/p&gt;
+    &lt;p class=&quot;note highlight&quot;&gt;A second note.&lt;/p&gt;
+    &lt;p style=&quot;color: red;&quot;&gt;Inline wins here.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
+<ul class="steps">
+<li><b>Task 1:</b> all the styling lives in <code>style.css</code>, linked with one <code>&lt;link&gt;</code> line in the head.</li>
+<li><b>Task 2:</b> <code>#main-title</code> targets one element, <code>.note</code> targets a group, and an element can carry two classes (<code>class="note highlight"</code>).</li>
+<li><b>Task 3 — the cascade:</b> the external <code>p{color:blue}</code> and internal <code>p{color:green}</code> have the same specificity, so the later one (internal) wins; the inline <code>style="color:red"</code> beats both on its paragraph.</li>
+</ul>
+<div class="ar" lang="ar-EG">بالعربي: الربط بسطر link واحد في الـ head. الـ class بنقطة والـ id بشباك. جرّب التجربة بنفسك: نفس العنصر عليه external وinternal وinline — هتلاقي الـ inline كسب، وبين الاتنين التانيين يكسب اللي تحت لأن نفس القوة. دي تجربة Task 3 بالظبط.</div>
+<div class="qwrap" data-lec="4"></div>
+</div>
+<!-- ==================== LECTURE 5 ==================== -->
+<div class="lec" data-name="L5 · Box Model">
+<h2>Lecture 5 · Page Structure, the Box Model &amp; Basic Layout</h2><a class="question-link" href="#questions-5">Jump to the 10 review questions ↓</a>
+<h3>Key points</h3>
+<ul class="pts">
+<li>Normal flow: blocks stack vertically, inlines sit side by side. Containers: <code>&lt;div&gt;</code> (no meaning), <code>&lt;section&gt;</code> and <code>&lt;article&gt;</code> (meaningful).</li>
+<li><b>Box model:</b> every element is a box = content + <code>padding</code> (inside) + <code>border</code> + <code>margin</code> (outside).</li>
+<li>Sizing: <code>width</code>, <code>height</code>, <code>max-width</code>. <code>* { box-sizing: border-box; }</code> makes width include padding and border — predictable sizes.</li>
+<li><code>display</code>: <code>block</code> (full width, new line), <code>inline</code> (only as wide as content, no width/height), <code>inline-block</code> (sits in a line but takes width/height), <code>none</code> (removed).</li>
+<li>Backgrounds: <code>background-image</code>, and gradients with <code>linear-gradient(...)</code>.</li>
+</ul>
+<div class="ar" lang="ar-EG"><b>الشرح:</b> أي عنصر هو بوكس: المحتوى، حواليه padding جوه الحدود، وبعدين الحدود نفسها، وبعدين margin بره البوكس بينه وبين غيره. أهم سطر box-sizing: border-box بيخلي العرض اللي تكتبه شامل الـ padding والحدود فالمقاسات متهربش منك. الـ block بياخد السطر كله، والـ inline-block بيوقف جنب غيره وفي نفس الوقت تقدر تديله عرض وطول — وهو الحل لما عايز كروت جنب بعض من غير flex.</div>
+<h3>Lab solution 1 · Boxes <span class="file-tag">boxes.html</span></h3>
+<pre><code>&lt;!-- boxes.html — box model experiments --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Box Model&lt;/title&gt;
+    &lt;style&gt;
+      * { box-sizing: border-box; }
+
+      .box1 {                 /* padding only: space INSIDE, around the text */
+        background: #ffd166;
+        padding: 30px;
+      }
+      .box2 {                 /* margin only: space OUTSIDE, away from others */
+        background: #8ecae6;
+        margin: 40px;
+      }
+      .box3 {                 /* both, plus a border */
+        background: #ffb4a2;
+        padding: 30px;
+        margin: 40px;
+        border: 4px dashed #6d3b47;
+      }
+      .hero {                 /* one section with a gradient */
+        background: linear-gradient(to right, #ff7e5f, #feb47b);
+        padding: 40px;
+        color: white;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class="box1"&gt;Box 1 — padding only.&lt;/div&gt;
+    &lt;!-- padding pushes the background wider around the text --&gt;
+
+    &lt;div class="box2"&gt;Box 2 — margin only.&lt;/div&gt;
+    &lt;!-- margin leaves transparent space around the box --&gt;
+
+    &lt;div class="box3"&gt;Box 3 — padding + margin + border.&lt;/div&gt;
+    &lt;!-- the border sits between the padding and the margin --&gt;
+
+    &lt;section class="hero"&gt;
+      &lt;h2&gt;A section with a gradient background&lt;/h2&gt;
+    &lt;/section&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre><details class="labdemo preview"><summary>Browser preview</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- boxes.html — box model experiments --&gt;
+
+
+  
+    
+    
+    &lt;style&gt;
+      * { box-sizing: border-box; }
+
+      .box1 {                 /* padding only: space INSIDE, around the text */
+        background: #ffd166;
+        padding: 30px;
+      }
+      .box2 {                 /* margin only: space OUTSIDE, away from others */
+        background: #8ecae6;
+        margin: 40px;
+      }
+      .box3 {                 /* both, plus a border */
+        background: #ffb4a2;
+        padding: 30px;
+        margin: 40px;
+        border: 4px dashed #6d3b47;
+      }
+      .hero {                 /* one section with a gradient */
+        background: linear-gradient(to right, #ff7e5f, #feb47b);
+        padding: 40px;
+        color: white;
+      }
+    &lt;/style&gt;
+  
+  
+    &lt;div class=&quot;box1&quot;&gt;Box 1 — padding only.&lt;/div&gt;
+    &lt;!-- padding pushes the background wider around the text --&gt;
+
+    &lt;div class=&quot;box2&quot;&gt;Box 2 — margin only.&lt;/div&gt;
+    &lt;!-- margin leaves transparent space around the box --&gt;
+
+    &lt;div class=&quot;box3&quot;&gt;Box 3 — padding + margin + border.&lt;/div&gt;
+    &lt;!-- the border sits between the padding and the margin --&gt;
+
+    &lt;section class=&quot;hero&quot;&gt;
+      &lt;h2&gt;A section with a gradient background&lt;/h2&gt;
+    &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
+<div class="ar" lang="ar-EG">بالعربي: هتلاحظ إن Box 1 لونه اتمدد حوالين الكلام (ده الـ padding)، وBox 2 اتباعد عن اللي حواليه من غير ما لونه يتغير (ده الـ margin)، وBox 3 الاتنين مع بعض والحدود بينهم. افتح dev tools وهوفر على أي بوكس يطلعلك الـ box model مرسوم.</div>
+<h3>Lab solution 2 · Product Card <span class="file-tag">card.html</span></h3>
+<pre><code>&lt;!-- card.html — product cards --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Product Cards&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;section&gt;
+      &lt;h2&gt;Our Products&lt;/h2&gt;
+
+      &lt;article class="card"&gt;
+        &lt;img src="images/mouse.jpg" alt="Wireless mouse"&gt;
+        &lt;h3&gt;Wireless Mouse&lt;/h3&gt;
+        &lt;p&gt;Light, silent and precise.&lt;/p&gt;
+        &lt;p class="price"&gt;250 EGP&lt;/p&gt;
+        &lt;button&gt;Add to cart&lt;/button&gt;
+      &lt;/article&gt;
+
+      &lt;article class="card"&gt;
+        &lt;img src="images/keyboard.jpg" alt="Mechanical keyboard"&gt;
+        &lt;h3&gt;Keyboard&lt;/h3&gt;
+        &lt;p&gt;Mechanical, backlit keys.&lt;/p&gt;
+        &lt;p class="price"&gt;900 EGP&lt;/p&gt;
+        &lt;button&gt;Add to cart&lt;/button&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre><code>/* style.css */
+* { box-sizing: border-box; }
+
+.card {
+  display: inline-block;      /* cards side by side */
+  width: 220px;               /* fixed width */
+  border: 2px solid #ddd;
+  border-radius: 12px;        /* rounded corners */
+  padding: 16px;              /* space inside the card */
+  margin: 10px;               /* space between cards */
+  vertical-align: top;
+}
+
+.card img {
+  width: 100%;                /* image fits the card */
+}
+
+.price {
+  font-weight: bold;
+  color: #c1121f;
+}</code></pre><details class="labdemo preview"><summary>Browser preview</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;/* style.css */
+* { box-sizing: border-box; }
+
+.card {
+  display: inline-block;      /* cards side by side */
+  width: 220px;               /* fixed width */
+  border: 2px solid #ddd;
+  border-radius: 12px;        /* rounded corners */
+  padding: 16px;              /* space inside the card */
+  margin: 10px;               /* space between cards */
+  vertical-align: top;
+}
+
+.card img {
+  width: 100%;                /* image fits the card */
+}
+
+.price {
+  font-weight: bold;
+  color: #c1121f;
+}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- card.html — product cards --&gt;
+
+
+  
+    
+    
+    
+  
+  
+    &lt;section&gt;
+      &lt;h2&gt;Our Products&lt;/h2&gt;
+
+      &lt;article class=&quot;card&quot;&gt;
+        &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;Wireless mouse&quot;&gt;
+        &lt;h3&gt;Wireless Mouse&lt;/h3&gt;
+        &lt;p&gt;Light, silent and precise.&lt;/p&gt;
+        &lt;p class=&quot;price&quot;&gt;250 EGP&lt;/p&gt;
+        &lt;button&gt;Add to cart&lt;/button&gt;
+      &lt;/article&gt;
+
+      &lt;article class=&quot;card&quot;&gt;
+        &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;Mechanical keyboard&quot;&gt;
+        &lt;h3&gt;Keyboard&lt;/h3&gt;
+        &lt;p&gt;Mechanical, backlit keys.&lt;/p&gt;
+        &lt;p class=&quot;price&quot;&gt;900 EGP&lt;/p&gt;
+        &lt;button&gt;Add to cart&lt;/button&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
+<ul class="steps">
+<li>Each card is an <code>&lt;article&gt;</code>; the group is a <code>&lt;section&gt;</code> with an <code>&lt;h2&gt;</code>.</li>
+<li><code>display: inline-block</code> puts the cards side by side; <code>width: 100%</code> on the image makes it fit the card.</li>
+<li>No <code>style</code> attributes anywhere — everything is in the external stylesheet.</li>
+</ul>
+<div class="ar" lang="ar-EG">بالعربي: الكارت بوكس له عرض ثابت وحدود مدوّرة، جواه padding والمسافة بين الكروت margin. الصورة width:100% عشان تملى الكارت من غير ما تخرج بره. وinline-block هو اللي خلى الكارتين جنب بعض.</div>
+<div class="qwrap" data-lec="5"></div>
+</div>
+<!-- ==================== LECTURE 6 ==================== -->
+<div class="lec" data-name="L6 · Position &amp; Tables">
+<h2>Lecture 6 · Float, Positioning &amp; CSS Tables</h2><a class="question-link" href="#questions-6">Jump to the 10 review questions ↓</a>
+<h3>Key points</h3>
+<ul class="pts">
+<li><code>float: left</code> takes an element out of normal flow and text wraps around it; <code>clear: both</code> makes what follows drop below the float.</li>
+<li><code>position</code>: <code>static</code> (default), <code>relative</code> (nudged from its place, keeps its space), <code>absolute</code> (placed against the nearest positioned ancestor), <code>fixed</code> (against the viewport — stays while scrolling), <code>sticky</code> (normal until a scroll point, then sticks — needs e.g. <code>top: 0</code>).</li>
+<li><code>z-index</code> controls which overlapping element is on top.</li>
+<li>CSS tables: <code>border-collapse: collapse</code> for single borders, padding on cells, colored header row, zebra stripes with <code>tr:nth-child(even)</code>, row highlight with <code>tr:hover</code>, and <code>overflow-x: auto</code> on a wrapper for small screens.</li>
+</ul>
+<div class="ar" lang="ar-EG"><b>الشرح:</b> الـ float بيطلع العنصر من التدفق العادي والكلام بيلف حواليه، ولو اللي تحته اتخبط تحطله clear. أهم فكرة في position: الـ absolute بيتظبط بالنسبة لأقرب أب متظبط (relative مثلاً)، عشان كده الكارت بيبقى relative والبادج absolute. الـ fixed بيفضل ثابت مكانه مهما نزلت، والـ sticky بيلزق لما توصل لنقطة ولازم تديله قيمة زي top: 0.</div>
+<h3>Lab solution 1 · Layout page <span class="file-tag">layout.html</span></h3>
+<pre><code>&lt;!-- layout.html — float + positioning --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Layout&lt;/title&gt;
+    &lt;style&gt;
+      nav {
+        position: sticky;     /* sticks to the top while scrolling */
+        top: 0;
+        background: #333;
+        padding: 10px;
+      }
+      nav ul { list-style: none; padding: 0; margin: 0; }
+      nav li { display: inline; margin-right: 20px; }  /* horizontal menu */
+      nav a { color: white; }
+
+      .photo {
+        float: left;          /* text wraps around it */
+        margin: 0 15px 15px 0;
+      }
+
+      .card {
+        position: relative;   /* the badge positions against this */
+        width: 220px;
+        border: 2px solid #ddd;
+        padding: 16px;
+      }
+      .badge {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: #c1121f;
+        color: white;
+        padding: 4px 10px;
+      }
+
+      .top-btn {
+        position: fixed;      /* stays in the corner while scrolling */
+        bottom: 20px;
+        right: 20px;
+      }
+
+      footer { clear: both; } /* drops below the floated image */
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;nav&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Products&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+
+    &lt;img class="photo" src="images/campus.jpg" alt="Campus" width="200"&gt;
+    &lt;p&gt;Long text that wraps around the floated image...&lt;/p&gt;
+
+    &lt;div class="card"&gt;
+      &lt;span class="badge"&gt;SALE&lt;/span&gt;
+      &lt;h3&gt;Wireless Mouse&lt;/h3&gt;
+      &lt;p&gt;250 EGP&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;button class="top-btn"&gt;Back to top&lt;/button&gt;
+
+    &lt;footer&gt;Footer — cleared below the float.&lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre><details class="labdemo preview"><summary>Browser preview</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- layout.html — float + positioning --&gt;
+
+
+  
+    
+    
+    &lt;style&gt;
+      nav {
+        position: sticky;     /* sticks to the top while scrolling */
+        top: 0;
+        background: #333;
+        padding: 10px;
+      }
+      nav ul { list-style: none; padding: 0; margin: 0; }
+      nav li { display: inline; margin-right: 20px; }  /* horizontal menu */
+      nav a { color: white; }
+
+      .photo {
+        float: left;          /* text wraps around it */
+        margin: 0 15px 15px 0;
+      }
+
+      .card {
+        position: relative;   /* the badge positions against this */
+        width: 220px;
+        border: 2px solid #ddd;
+        padding: 16px;
+      }
+      .badge {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: #c1121f;
+        color: white;
+        padding: 4px 10px;
+      }
+
+      .top-btn {
+        position: fixed;      /* stays in the corner while scrolling */
+        bottom: 20px;
+        right: 20px;
+      }
+
+      footer { clear: both; } /* drops below the floated image */
+    &lt;/style&gt;
+  
+  
+    &lt;nav&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Products&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+
+    &lt;img class=&quot;photo&quot; src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;Campus&quot; width=&quot;200&quot;&gt;
+    &lt;p&gt;Long text that wraps around the floated image...&lt;/p&gt;
+
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;span class=&quot;badge&quot;&gt;SALE&lt;/span&gt;
+      &lt;h3&gt;Wireless Mouse&lt;/h3&gt;
+      &lt;p&gt;250 EGP&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;button class=&quot;top-btn&quot;&gt;Back to top&lt;/button&gt;
+
+    &lt;footer&gt;Footer — cleared below the float.&lt;/footer&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
+<ul class="steps">
+<li>The menu is a <code>&lt;ul&gt;</code> shown horizontally with <code>display: inline</code> on the <code>li</code>s.</li>
+<li>The SALE badge is <code>absolute</code> inside a <code>relative</code> card; the button is <code>fixed</code> in the corner; the nav is <code>sticky</code> with <code>top: 0</code>.</li>
+</ul>
+<div class="ar" lang="ar-EG">بالعربي: المينيو عبارة عن ul وعناصرها display:inline فبقت سطر واحد. البادج absolute وجده المباشر (الكارت) relative فاتظبط على ركنه. زرار back to top ثابت fixed في الركن مهما تعمل سكرول. والفوتر clear:both عشان ينزل تحت الصورة الـ floated.</div>
+<h3>Lab solution 2 · Styled table <span class="file-tag">table.html</span></h3>
+<pre><code>&lt;!-- table.html — styled table --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Styled Table&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class="table-wrap"&gt;
+      &lt;table&gt;
+        &lt;caption&gt;Students and Grades&lt;/caption&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Course&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Ahmed&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Mona&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;B+&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Omar&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;A-&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Sara&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Ali&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;C+&lt;/td&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre><code>/* style.css */
+.table-wrap { overflow-x: auto; }   /* scrolls on small screens */
+
+table {
+  border-collapse: collapse;        /* single borders */
+  width: 100%;
+}
+
+caption { font-weight: bold; padding: 8px; }
+
+th, td {
+  border: 1px solid #999;
+  padding: 10px;
+  text-align: left;
+}
+
+th { background: #2b2d42; color: white; }   /* colored header row */
+
+tr:nth-child(even) { background: #f2f2f2; } /* zebra stripes */
+
+tr:hover { background: #ffe8a3; }           /* hover row */</code></pre><details class="labdemo preview"><summary>Browser preview</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;/* style.css */
+.table-wrap { overflow-x: auto; }   /* scrolls on small screens */
+
+table {
+  border-collapse: collapse;        /* single borders */
+  width: 100%;
+}
+
+caption { font-weight: bold; padding: 8px; }
+
+th, td {
+  border: 1px solid #999;
+  padding: 10px;
+  text-align: left;
+}
+
+th { background: #2b2d42; color: white; }   /* colored header row */
+
+tr:nth-child(even) { background: #f2f2f2; } /* zebra stripes */
+
+tr:hover { background: #ffe8a3; }           /* hover row */&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- table.html — styled table --&gt;
+
+
+  
+    
+    
+    
+  
+  
+    &lt;div class=&quot;table-wrap&quot;&gt;
+      &lt;table&gt;
+        &lt;caption&gt;Students and Grades&lt;/caption&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Course&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Ahmed&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Mona&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;B+&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Omar&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;A-&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Sara&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Ali&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;C+&lt;/td&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
+<div class="ar" lang="ar-EG">بالعربي: border-collapse بيخلي حدود الخلايا خط واحد مش خطين متلاصقين. الـ zebra stripes بتتعمل بـ nth-child(even) على الصفوف الزوجية، والـ hover بيلوّن الصف اللي واقف عليه الماوس. الـ div اللي حوالين الجدول بـ overflow-x:auto بيخليه يعمل سكرول على الموبايل بدل ما يبوظ الصفحة.</div>
+<div class="qwrap" data-lec="6"></div>
+</div>
+<!-- ==================== LECTURE 7 ==================== -->
+<div class="lec" data-name="L7 · Flexbox">
+<h2>Lecture 7 · Flexbox Layout</h2><a class="question-link" href="#questions-7">Jump to the 10 review questions ↓</a>
+<h3>Key points</h3>
+<ul class="pts">
+<li><code>display: flex</code> goes on the <b>parent</b>; its direct children become flex items.</li>
+<li>Two axes: <b>main axis</b> (along <code>flex-direction</code>) and <b>cross axis</b> (across it). <code>flex-direction: row | column</code>, <code>flex-wrap: wrap</code> lets items drop to a new line.</li>
+<li>Aligning: <code>justify-content</code> on the main axis (space-between, center, ...), <code>align-items</code> on the cross axis, <code>align-content</code> for wrapped lines, <code>gap</code> between items — no margins needed.</li>
+<li>One child can override: <code>align-self</code>, and <code>order</code> changes visual order (default 0).</li>
+<li>Sizing: <code>flex-grow</code> (take free space), <code>flex-shrink</code>, <code>flex-basis</code>; shorthand <code>flex: 1</code>.</li>
+</ul>
+<div class="ar" lang="ar-EG"><b>الشرح:</b> الفليكس كله بيتكتب على الأب مش على العيال. احفظها كده: justify-content بيظبط على المحور الرئيسي (عرضي في الحالة العادية) وalign-items على المحور التاني (رأسي). عشان كده ناف بار فيه اللوجو شمال واللينكات يمين = justify-content: space-between، وتوسيط رأسي = align-items: center. الـ gap بيعمل مسافات متساوية من غير ولا margin.</div>
+<h3>Lab solution 1 · Flex nav <span class="file-tag">nav.html</span></h3>
+<pre><code>&lt;!-- nav.html — flexbox navigation bar --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Flex Nav&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;nav&gt;
+      &lt;span class="logo"&gt;MySite&lt;/span&gt;
+      &lt;div class="links"&gt;
+        &lt;a href="#"&gt;Home&lt;/a&gt;
+        &lt;a href="#"&gt;Products&lt;/a&gt;
+        &lt;a href="#"&gt;About&lt;/a&gt;
+        &lt;a href="#"&gt;Contact&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre><code>/* style.css */
+nav {
+  display: flex;
+  justify-content: space-between;  /* logo one side, links the other */
+  align-items: center;             /* vertically centered */
+  background: #2b2d42;
+  padding: 12px 20px;
+}
+
+.logo { color: #ffb347; font-weight: bold; }
+
+.links {
+  display: flex;
+  gap: 24px;                       /* even spacing, no margins */
+}
+
+.links a { color: white; text-decoration: none; }</code></pre><details class="labdemo preview"><summary>Browser preview</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;/* style.css */
+nav {
+  display: flex;
+  justify-content: space-between;  /* logo one side, links the other */
+  align-items: center;             /* vertically centered */
+  background: #2b2d42;
+  padding: 12px 20px;
+}
+
+.logo { color: #ffb347; font-weight: bold; }
+
+.links {
+  display: flex;
+  gap: 24px;                       /* even spacing, no margins */
+}
+
+.links a { color: white; text-decoration: none; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- nav.html — flexbox navigation bar --&gt;
+
+
+  
+    
+    
+    
+  
+  
+    &lt;nav&gt;
+      &lt;span class=&quot;logo&quot;&gt;MySite&lt;/span&gt;
+      &lt;div class=&quot;links&quot;&gt;
+        &lt;a href=&quot;#&quot;&gt;Home&lt;/a&gt;
+        &lt;a href=&quot;#&quot;&gt;Products&lt;/a&gt;
+        &lt;a href=&quot;#&quot;&gt;About&lt;/a&gt;
+        &lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/nav&gt;&lt;/body&gt;&lt;/html&gt;" style="height:120px" title="Browser preview"></iframe></template></details>
+<div class="ar" lang="ar-EG">بالعربي: الـ nav هو الأب وعليه flex. اللوجو واللينكات ولاده، فـ space-between حطهم في الطرفين. واللينكات نفسها flex تاني عليه gap عشان المسافات تطلع مظبوطة من غير margins.</div>
+<h3>Lab solution 2 · Wrapping cards <span class="file-tag">cards.html</span></h3>
+<pre><code>&lt;!-- cards.html — wrapping product cards --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Cards&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class="cards"&gt;
+      &lt;article class="card featured"&gt;Featured&lt;/article&gt;
+      &lt;article class="card"&gt;2&lt;/article&gt;
+      &lt;article class="card"&gt;3&lt;/article&gt;
+      &lt;article class="card"&gt;4&lt;/article&gt;
+      &lt;article class="card"&gt;5&lt;/article&gt;
+      &lt;article class="card"&gt;6&lt;/article&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre><code>/* style.css */
+.cards {
+  display: flex;
+  flex-wrap: wrap;   /* wrap on small screens */
+  gap: 16px;         /* even gap between cards */
+}
+
+.card {
+  width: 180px;
+  padding: 24px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.featured {
+  order: -1;         /* default order is 0, so -1 jumps to the front */
+  border-color: #ffb347;
+}</code></pre><details class="labdemo preview"><summary>Browser preview</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;/* style.css */
+.cards {
+  display: flex;
+  flex-wrap: wrap;   /* wrap on small screens */
+  gap: 16px;         /* even gap between cards */
+}
+
+.card {
+  width: 180px;
+  padding: 24px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.featured {
+  order: -1;         /* default order is 0, so -1 jumps to the front */
+  border-color: #ffb347;
+}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- cards.html — wrapping product cards --&gt;
+
+
+  
+    
+    
+    
+  
+  
+    &lt;div class=&quot;cards&quot;&gt;
+      &lt;article class=&quot;card featured&quot;&gt;Featured&lt;/article&gt;
+      &lt;article class=&quot;card&quot;&gt;2&lt;/article&gt;
+      &lt;article class=&quot;card&quot;&gt;3&lt;/article&gt;
+      &lt;article class=&quot;card&quot;&gt;4&lt;/article&gt;
+      &lt;article class=&quot;card&quot;&gt;5&lt;/article&gt;
+      &lt;article class=&quot;card&quot;&gt;6&lt;/article&gt;
+    &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
+<ul class="steps">
+<li>Without <code>flex-wrap: wrap</code> the cards squeeze into one line.</li>
+<li><code>order: -1</code> moves the featured card to the front — every item's default order is 0.</li>
+</ul>
+<div class="ar" lang="ar-EG">بالعربي: من غير wrap الكروت بتتعصر في سطر واحد مهما ضاقت الشاشة. الـ order الافتراضي بتاع كل كارت صفر، فأي رقم أقل من صفر بيطلع الأول. جرّب لعبة الفليكس من المحاضرة (nouvil.net/flex-box-game) عشان تثبت الخواص دي في دماغك.</div>
+<div class="qwrap" data-lec="7"></div>
+</div>
+<!-- ==================== LECTURE 8 ==================== -->
+<div class="lec" data-name="L8 · CSS Grid">
+<h2>Lecture 8 · CSS Grid Layout</h2><a class="question-link" href="#questions-8">Jump to the 10 review questions ↓</a>
+<h3>Key points</h3>
+<ul class="pts">
+<li>Flexbox is one dimension (a row or a column); <b>Grid is two</b> — rows and columns together. <code>display: grid</code> on the container.</li>
+<li>Tracks: <code>px</code>, <code>%</code>, <code>auto</code>, and the <code>fr</code> unit (share of the free space). <code>repeat(3, 1fr)</code> = three equal columns.</li>
+<li>Smarter tracks: <code>minmax(150px, 1fr)</code> sets a range; <code>auto-fill</code> makes as many columns as fit — <code>repeat(auto-fill, minmax(150px, 1fr))</code> is the responsive magic line. <code>gap</code> between cells.</li>
+<li>Placing by lines: <code>grid-column: 1 / 3</code> (from line 1 to line 3). The last line number = number of columns + 1.</li>
+<li>Naming the layout: <code>grid-template-areas</code> draws the page with names; a dot <code>.</code> is an empty cell; each part gets <code>grid-area: name</code>.</li>
+</ul>
+<div class="ar" lang="ar-EG"><b>الشرح:</b> الفليكس بيظبط اتجاه واحد، أما الجريد بيظبط صفوف وأعمدة مع بعض — عشان كده بيبني هيكل صفحة كامل. وحدة الـ fr معناها "نصيب من المساحة الفاضية" فتلات أعمدة متساوية = repeat(3, 1fr). السطر repeat(auto-fill, minmax(150px, 1fr)) بيخلي عدد الأعمدة يتغير لوحده مع عرض الشاشة. التظبيط بطريقتين: بأرقام الخطوط (grid-column: 1 / 3) أو بالأسماء (grid-template-areas) والنقطة معناها خلية فاضية.</div>
+<h3>Lab solution 1 · Photo gallery <span class="file-tag">gallery.html</span></h3>
+<pre><code>&lt;!-- gallery.html — responsive photo grid --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Gallery&lt;/title&gt;
+    &lt;style&gt;
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+      .gallery img { width: 100%; display: block; }
+      /* At 500px wide: 3 columns. At 900px: 5. At 1300px: 8. */
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class="gallery"&gt;
+      &lt;img src="images/1.jpg" alt="Photo 1"&gt;
+      &lt;img src="images/2.jpg" alt="Photo 2"&gt;
+      &lt;img src="images/3.jpg" alt="Photo 3"&gt;
+      &lt;img src="images/4.jpg" alt="Photo 4"&gt;
+      &lt;img src="images/5.jpg" alt="Photo 5"&gt;
+      &lt;img src="images/6.jpg" alt="Photo 6"&gt;
+      &lt;img src="images/7.jpg" alt="Photo 7"&gt;
+      &lt;img src="images/8.jpg" alt="Photo 8"&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre><details class="labdemo preview"><summary>Browser preview</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- gallery.html — responsive photo grid --&gt;
+
+
+  
+    
+    
+    &lt;style&gt;
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+      .gallery img { width: 100%; display: block; }
+      /* At 500px wide: 3 columns. At 900px: 5. At 1300px: 8. */
+    &lt;/style&gt;
+  
+  
+    &lt;div class=&quot;gallery&quot;&gt;
+      &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;Photo 1&quot;&gt;
+      &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;Photo 2&quot;&gt;
+      &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;Photo 3&quot;&gt;
+      &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;Photo 4&quot;&gt;
+      &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;Photo 5&quot;&gt;
+      &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;Photo 6&quot;&gt;
+      &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;Photo 7&quot;&gt;
+      &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;Photo 8&quot;&gt;
+    &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
+<div class="ar" lang="ar-EG">بالعربي: السطر السحري repeat(auto-fill, minmax(150px, 1fr)) معناه: اعمل أكبر عدد أعمدة يستحمله العرض، كل عمود عرضه بين 150px ونصيب متساوي. صغّر وكبّر المتصفح وهتشوف الأعمدة بتتعدل لوحدها — واكتب في كومنت عدد الأعمدة عند 3 مقاسات زي ما اللاب طالب.</div>
+<h3>Lab solution 2 · Page skeleton, both ways <span class="file-tag">layout.html</span></h3>
+<pre><code>&lt;!-- Version A: grid lines --&gt;
+&lt;style&gt;
+  .page {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 10px;
+  }
+  header  { grid-column: 1 / 3; grid-row: 1 / 2; }
+  nav     { grid-column: 1 / 3; grid-row: 2 / 3; }
+  aside   { grid-column: 1 / 2; grid-row: 3 / 4; }   /* sidebar */
+  main    { grid-column: 2 / 3; grid-row: 3 / 4; }
+  footer  { grid-column: 1 / 3; grid-row: 4 / 5; }
+&lt;/style&gt;</code></pre>
+<pre><code>&lt;!-- Version B: grid-template-areas --&gt;
+&lt;style&gt;
+  .page {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-areas:
+      "header header"
+      "nav    nav"
+      "side   main"
+      "footer footer";
+    gap: 10px;
+  }
+  header { grid-area: header; }
+  nav    { grid-area: nav; }
+  aside  { grid-area: side; }
+  main   { grid-area: main; }
+  footer { grid-area: footer; }
+  /* an empty cell would be a dot, e.g. "side ." */
+&lt;/style&gt;
+&lt;div class="page"&gt;
+  &lt;header&gt;Header&lt;/header&gt;
+  &lt;nav&gt;Nav&lt;/nav&gt;
+  &lt;aside&gt;Sidebar&lt;/aside&gt;
+  &lt;main&gt;Main&lt;/main&gt;
+  &lt;footer&gt;Footer&lt;/footer&gt;
+&lt;/div&gt;</code></pre><details class="labdemo preview"><summary>Version A: Grid lines</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- Version A: grid lines --&gt;
+&lt;style&gt;
+  .page {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 10px;
+  }
+  header  { grid-column: 1 / 3; grid-row: 1 / 2; }
+  nav     { grid-column: 1 / 3; grid-row: 2 / 3; }
+  aside   { grid-column: 1 / 2; grid-row: 3 / 4; }   /* sidebar */
+  main    { grid-column: 2 / 3; grid-row: 3 / 4; }
+  footer  { grid-column: 1 / 3; grid-row: 4 / 5; }
+&lt;/style&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Version A: Grid lines"></iframe></template></details><details class="labdemo preview"><summary>Version B: Grid areas</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;!-- Version B: grid-template-areas --&gt;
+&lt;style&gt;
+  .page {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-areas:
+      &quot;header header&quot;
+      &quot;nav    nav&quot;
+      &quot;side   main&quot;
+      &quot;footer footer&quot;;
+    gap: 10px;
+  }
+  header { grid-area: header; }
+  nav    { grid-area: nav; }
+  aside  { grid-area: side; }
+  main   { grid-area: main; }
+  footer { grid-area: footer; }
+  /* an empty cell would be a dot, e.g. &quot;side .&quot; */
+&lt;/style&gt;
+&lt;div class=&quot;page&quot;&gt;
+  &lt;header&gt;Header&lt;/header&gt;
+  &lt;nav&gt;Nav&lt;/nav&gt;
+  &lt;aside&gt;Sidebar&lt;/aside&gt;
+  &lt;main&gt;Main&lt;/main&gt;
+  &lt;footer&gt;Footer&lt;/footer&gt;
+&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Version B: Grid areas"></iframe></template></details>
+<ul class="steps">
+<li>Version A: two columns, so lines are numbered 1, 2, 3 — <code>grid-column: 1 / 3</code> spans the whole width.</li>
+<li>Version B draws the same skeleton with names; a dot in the string would leave that cell empty.</li>
+</ul>
+<div class="ar" lang="ar-EG">بالعربي: في نسخة الأرقام، عمودين يعني 3 خطوط، فأي جزء عايزه ياخد العرض كله بيكتب grid-column: 1 / 3. وفي نسخة الأسماء بترسم شكل الصفحة بالكلمات سطر سطر، وكل جزء بياخد grid-area بنفس اسمه. لو عايز خلية فاضية حط نقطة مكانها.</div>
+<h3>Lab solution 3 · Pricing section</h3>
+<pre><code>&lt;style&gt;
+  .pricing {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  /* three equal cards */
+    gap: 16px;
+  }
+  .plan { border: 2px solid #ddd; padding: 20px; }
+  .featured {
+    grid-row: span 2;      /* spans two rows */
+    border-color: #ffb347;
+  }
+&lt;/style&gt;
+&lt;div class="pricing"&gt;
+  &lt;div class="plan featured"&gt;Pro — featured&lt;/div&gt;
+  &lt;div class="plan"&gt;Basic&lt;/div&gt;
+  &lt;div class="plan"&gt;Team&lt;/div&gt;
+&lt;/div&gt;</code></pre><details class="labdemo preview"><summary>Browser preview</summary><template><iframe referrerpolicy="no-referrer" sandbox="" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'&quot;&gt;&lt;style&gt;html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}&lt;/style&gt;&lt;style&gt;&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;style&gt;
+  .pricing {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  /* three equal cards */
+    gap: 16px;
+  }
+  .plan { border: 2px solid #ddd; padding: 20px; }
+  .featured {
+    grid-row: span 2;      /* spans two rows */
+    border-color: #ffb347;
+  }
+&lt;/style&gt;
+&lt;div class=&quot;pricing&quot;&gt;
+  &lt;div class=&quot;plan featured&quot;&gt;Pro — featured&lt;/div&gt;
+  &lt;div class=&quot;plan&quot;&gt;Basic&lt;/div&gt;
+  &lt;div class=&quot;plan&quot;&gt;Team&lt;/div&gt;
+&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
+<div class="ar" lang="ar-EG">بالعربي: تلات أعمدة متساوية بـ repeat(3, 1fr)، والكارت المميز بياخد صفين بـ grid-row: span 2. كلمة span معناها "يمتد" عدد صفوف أو أعمدة.</div>
+<div class="qwrap" data-lec="8"></div>
+</div>
+<!-- ==================== FINAL QUIZ ==================== -->
+<div class="lec" data-name="Final Quiz · 80">
+<h2>Final Review Quiz · 80 questions</h2>
+<p class="qsub">أسئلة ورقة المراجعة (Lectures 1–8): 40 اختيار من متعدد + 16 Find the Error + 16 What Is the Output + 8 Complete the Program. كل سؤال كمان موجود جوه محاضرته فوق، عشان تراجعه مع موضوعه.</p>
+<div class="mockbar">
+<button class="primary" id="mockStart">ابدأ Mock (١٠ اختيار من متعدد)</button>
+<button id="mockReset">مسح الـ Mock</button>
+<span class="mockscore" id="mockScore"></span>
+</div>
+<div id="mockArea"></div>
+</div>
+<footer>Programming 2 · HTML &amp; CSS practical review</footer>
+<script>
+const ITEMS = [{"l":1,"q":"What does DNS do?","o":["Encrypts data sent over the Internet","Translates domain names into IP addresses","Renders HTML on the screen","Stores the files of a website"],"a":1,"w":"DNS is the translator: you type a name, it returns the server's IP address. Rendering is the browser's job; storing files is the server's.","wa":"الـ DNS بياخد اسم الموقع ويرجّع رقم الـ IP بتاع السيرفر.","t":"mcq","id":"m1"},{"l":1,"q":"In the URL https://www.example.com/products/shoes.html, the part /products/shoes.html is the:","o":["Protocol","Domain name","Path","IP address"],"a":2,"w":"Protocol = https, domain = www.example.com, and everything after it is the path to the file on the server.","wa":"اللي بعد الدومين هو المسار (path) للملف على السيرفر.","t":"mcq","id":"m2"},{"l":1,"q":"Which HTTP status code means the server broke on its end, usually because of bad code?","o":["200","404","500","301"],"a":2,"w":"200 = OK, 404 = page not found, 301 = moved permanently, 500 = internal server error.","wa":"200 تمام، 404 مش موجود، 301 اتنقل، 500 خطأ في السيرفر نفسه.","t":"mcq","id":"m3"},{"l":1,"q":"Which element holds the page's metadata (title, character set) and is not shown inside the page?","o":["\u003chead>","\u003cbody>","\u003ch1>","\u003cp>"],"a":0,"w":"\u003chead> carries the invisible info (title, meta charset, linked files). \u003cbody> is what the user sees.","wa":"الـ head فيه معلومات مش بتظهر، والـ body هو اللي المستخدم بيشوفه.","t":"mcq","id":"m4"},{"l":1,"q":"Which statement about the id attribute is true?","o":["Many elements can share the same id","It can only be used inside \u003chead>","It is written without quotes","It must be unique on the page"],"a":3,"w":"id is unique: one element only. The shared one is class. Attribute values always go in quotes.","wa":"الـ id لازم يكون فريد مرة واحدة في الصفحة، والـ class هو اللي بيتشارك.","t":"mcq","id":"m5"},{"l":2,"q":"Which attribute tells the browser where a link goes?","o":["href","src","alt","link"],"a":0,"w":"Links use href. src is for images and scripts, alt is the image's text description.","wa":"اللينك بياخد href، والصورة بتاخد src.","t":"mcq","id":"m6"},{"l":2,"q":"You are editing pages/contact.html and want to link to index.html in the parent folder. Which href is correct?","o":["index.html","pages/index.html","../index.html","./pages/index.html"],"a":2,"w":"You are inside the pages folder, so ../ climbs one level up first, then index.html.","wa":"انت جوه فولدر pages، فـ ../ بيطلعك مستوى لفوق وبعدين index.html.","t":"mcq","id":"m7"},{"l":2,"q":"Which attribute opens a link in a new browser tab?","o":["target=\"_self\"","target=\"_blank\"","target=\"_new\"","newtab=\"yes\""],"a":1,"w":"target=\"_blank\" is the new tab (_self is the same tab). Add rel=\"noopener\" with it.","wa":"target=\"_blank\" بيفتح تاب جديدة، ومعاه rel=\"noopener\".","t":"mcq","id":"m8"},{"l":2,"q":"Which is the best alt text for a picture of the Minia University logo?","o":["alt=\"image\"","alt=\"logo.png\"","alt=\"Minia University logo\"","alt=\"\""],"a":2,"w":"alt describes what the picture shows. A file name or the word image tells a screen-reader user nothing.","wa":"الـ alt بيوصف الصورة نفسها، مش اسم الملف ولا كلمة image.","t":"mcq","id":"m9"},{"l":2,"q":"Which list should you use for the steps of a recipe?","o":["\u003cul>","\u003cli>","\u003cdl>","\u003col>"],"a":3,"w":"Steps have an order, so ordered list \u003col>. \u003cli> is the item tag, not the list.","wa":"خطوات الوصفة ليها ترتيب، فبتاخد ol مش ul.","t":"mcq","id":"m10"},{"l":3,"q":"Which tag creates a new row in a table?","o":["\u003ctr>","\u003ctd>","\u003cth>","\u003ctbody>"],"a":0,"w":"\u003ctr> = table row. \u003ctd> is a data cell and \u003cth> a heading cell inside the row.","wa":"الصف هو tr، وجواه td أو th.","t":"mcq","id":"m11"},{"l":3,"q":"A cell should stretch across three columns. Which attribute do you use?","o":["rowspan=\"3\"","colspan=\"3\"","width=\"3\"","span=\"3\""],"a":1,"w":"colspan stretches across columns (width), rowspan across rows (height).","wa":"colspan بيمد الخلية بالعرض على أعمدة، وrowspan بالطول على صفوف.","t":"mcq","id":"m12"},{"l":3,"q":"Three radio buttons should act as one group, so only one can be selected. What must they share?","o":["The same id","The same value","The same name","The same label"],"a":2,"w":"Radios with the same name form one group. ids must stay unique, and value is the data that gets sent.","wa":"الراديو بيتجمع بالـ name. الـ id لازم يفضل فريد.","t":"mcq","id":"m13"},{"l":3,"q":"How is a \u003clabel> linked to its input?","o":["Label's name = input's name","Label's id = input's for","Writing them next to each other","Label's for = input's id"],"a":3,"w":"for on the label must match the id on the input exactly. Then clicking the word focuses the box.","wa":"for بتاع الـ label = id بتاع الـ input بالحرف.","t":"mcq","id":"m14"},{"l":3,"q":"Which method should a login form use?","o":["get","post","send","link"],"a":1,"w":"post hides the data in the request body; get puts it in the URL where anyone can read the password.","wa":"post بيخفي البيانات في الـ body، وget بيحطها في اللينك.","t":"mcq","id":"m15"},{"l":4,"q":"In the rule p { color: blue; }, what is color?","o":["A selector","A property","A value","A declaration block"],"a":1,"w":"p is the selector, color is the property, blue is the value, and the braces hold the declaration block.","wa":"p محدد، color خاصية، blue قيمة.","t":"mcq","id":"m16"},{"l":4,"q":"Which way of adding CSS is the best practice for styling a whole website?","o":["Inline CSS","Internal CSS","External CSS","!important on every rule"],"a":2,"w":"One external file styles every page and can be cached. Inline repeats the same rules in every element.","wa":"ملف خارجي واحد لكل الصفحات، بدل ما تكرر نفس الكلام في كل عنصر.","t":"mcq","id":"m17"},{"l":4,"q":"A class selector starts with which character?","o":[".","#","*","@"],"a":0,"w":".card is a class, #main-title is an id, * is everything.","wa":"الكلاس بنقطة، والـ id بشباك.","t":"mcq","id":"m18"},{"l":4,"q":"Which is the correct order of precedence in the cascade, from lowest to highest?","o":["Inline, stylesheets, browser default, !important","Browser default, stylesheets, inline, !important","!important, inline, stylesheets, browser default","Stylesheets, browser default, !important, inline"],"a":1,"w":"Browser default is weakest, then your stylesheets, then inline style, and !important beats all of them.","wa":"الأضعف: المتصفح، وبعده الستايل شيت، وبعده inline، والأقوى !important.","t":"mcq","id":"m19"},{"l":4,"q":"In what order should link pseudo-classes be written?","o":[":hover :link :visited :active",":active :hover :visited :link",":visited :link :active :hover",":link :visited :hover :active"],"a":3,"w":"LVHA: :link, :visited, :hover, :active. Writing them in another order makes some states never show.","wa":"الترتيب LVHA: link ثم visited ثم hover ثم active.","t":"mcq","id":"m20"},{"l":5,"q":"What is the order of the box model layers, from the inside out?","o":["Content, margin, border, padding","Content, padding, border, margin","Padding, content, border, margin","Margin, border, padding, content"],"a":1,"w":"Content, then padding, then border, then margin on the outside.","wa":"من جوه لبره: المحتوى، padding، الحدود، margin.","t":"mcq","id":"m21"},{"l":5,"q":"Which layer takes the element's background color?","o":["Margin","Padding","Both margin and padding","Neither"],"a":1,"w":"The background paints the content and the padding. The margin is always transparent.","wa":"اللون بيمتد على المحتوى والـ padding، والـ margin شفاف دايماً.","t":"mcq","id":"m22"},{"l":5,"q":"A blog post that would still make sense if shared on its own belongs in which tag?","o":["\u003cdiv>","\u003csection>","\u003carticle>","\u003cspan>"],"a":2,"w":"\u003carticle> is a self-contained piece. \u003csection> groups related content inside the page, \u003cdiv> has no meaning, \u003cspan> is inline.","wa":"article للحتة المستقلة اللي تنفع لوحدها، section لمجموعة جوه الصفحة.","t":"mcq","id":"m23"},{"l":5,"q":"You want three cards side by side, each exactly 200px wide. Which display value do you use?","o":["block","inline","inline-block","none"],"a":2,"w":"inline-block sits elements on one line and still accepts width and height. Plain inline ignores width; block takes a whole line.","wa":"inline-block بيقعدهم جنب بعض وبيسمع للعرض والطول. الـ inline بيهمل العرض.","t":"mcq","id":"m24"},{"l":5,"q":"Given html { font-size: 16px; } and .card { font-size: 20px; padding: 2em; }, what is the padding of .card?","o":["16px","20px","32px","40px"],"a":3,"w":"em inside a property uses the element's own font-size: 2 x 20px = 40px. rem would use the root 16px.","wa":"الـ em بياخد من فونت العنصر نفسه: 2 × 20 = 40px. الـ rem هو اللي بياخد من الـ html.","t":"mcq","id":"m25"},{"l":6,"q":"Which element stays in the same place on screen even when the page is scrolled?","o":["position: static","position: relative","position: absolute","position: fixed"],"a":3,"w":"fixed is positioned against the viewport, so it does not move with the scroll.","wa":"fixed بيتثبت بالنسبة للشاشة، فمش بيتحرك مع السكرول.","t":"mcq","id":"m26"},{"l":6,"q":"An element with position: absolute is positioned relative to:","o":["Its normal position","The nearest positioned ancestor","Always the viewport","The element before it"],"a":1,"w":"absolute looks for the nearest ancestor that is not static. If there is none, it falls back to the page.","wa":"absolute بيتمسك بأقرب أب عنده position مش static.","t":"mcq","id":"m27"},{"l":6,"q":"What is the default value of the position property?","o":["static","relative","absolute","fixed"],"a":0,"w":"static is the default, and that is why left/top/z-index do nothing until you set a position.","wa":"الافتراضي static، وعشان كده left وtop وz-index مش بيشتغلوا غير لما تغيّره.","t":"mcq","id":"m28"},{"l":6,"q":"A table shows double lines between its cells. Which property merges them into single lines?","o":["border: none","border-collapse: collapse","caption-side: bottom","border-spacing: double"],"a":1,"w":"border-collapse: collapse merges the cell borders into one line.","wa":"border-collapse: collapse بيخلي حدود الخلايا خط واحد.","t":"mcq","id":"m29"},{"l":6,"q":"Which selector colors every second row of a table?","o":["tr:hover","th:first","tr:active","tr:nth-child(even)"],"a":3,"w":"nth-child(even) picks the even rows (2, 4, 6...). :hover only while the mouse is over.","wa":"nth-child(even) بياخد الصفوف الزوجية (زبرا سترايبس).","t":"mcq","id":"m30"},{"l":7,"q":"What is the default value of flex-direction?","o":["column","row","row-reverse","column-reverse"],"a":1,"w":"row is the default: items line up horizontally, and the main axis is horizontal.","wa":"الافتراضي row، فالعناصر بتتصف أفقي.","t":"mcq","id":"m31"},{"l":7,"q":"justify-content aligns flex items along which axis?","o":["Always the x-axis","Always the y-axis","The main axis","The cross axis"],"a":2,"w":"justify-content = main axis, align-items = cross axis. In a column the main axis becomes vertical.","wa":"justify-content على المحور الرئيسي، وalign-items على المحور التاني.","t":"mcq","id":"m32"},{"l":7,"q":"Which value makes the flex container only as wide as its items?","o":["display: flex","display: inline-flex","display: block","display: inline-block"],"a":1,"w":"inline-flex keeps the flex layout but shrinks the container to fit its items.","wa":"inline-flex بيفضل فليكس بس بيصغّر الأب على قد عياله.","t":"mcq","id":"m33"},{"l":7,"q":"You wrote align-content: center; and nothing happened. What is the most likely reason?","o":["Items are not wrapping onto 2+ lines","The parent has display: flex","The direction is row","The parent has a gap"],"a":0,"w":"align-content spaces the lines of a multi-line flex container. With one line it has nothing to space; you need flex-wrap.","wa":"align-content بيشتغل بس لما يكون فيه أكتر من سطر، يعني محتاج flex-wrap.","t":"mcq","id":"m34"},{"l":7,"q":"All items have order: 0. You give item 3 order: -1. Where does it appear?","o":["First","Last","It stays third","It is hidden"],"a":0,"w":"order sorts items ascending, so -1 comes before 0.","wa":"الـ order بيترتب تصاعدي، فـ -1 بيبقى الأول.","t":"mcq","id":"m35"},{"l":8,"q":"What is the main difference between Flexbox and Grid?","o":["Grid is 2-D (rows and columns); Flexbox is 1-D","Grid is 1-D; Flexbox is 2-D","Grid is only for HTML tables","Flexbox cannot make columns"],"a":0,"w":"Grid places items in rows and columns at the same time. Flexbox arranges them along one direction.","wa":"الجريد بيظبط صفوف وأعمدة مع بعض، والفليكس اتجاه واحد بس.","t":"mcq","id":"m36"},{"l":8,"q":"How many column lines does a grid with 4 columns have?","o":["3","4","5","8"],"a":2,"w":"n columns always have n+1 lines, so 4 columns = 5 lines and the last one is 5 or -1.","wa":"كل n عمود ليهم n+1 خط، فـ 4 أعمدة = 5 خطوط.","t":"mcq","id":"m37"},{"l":8,"q":"Which value always gives three exactly equal columns, at any container width?","o":["33% 33% 33%","133px 133px 133px","repeat(3, 1fr)","auto 1fr auto"],"a":2,"w":"1fr splits the free space equally. Percentages ignore the gaps, and pixels do not follow the container.","wa":"1fr بيقسم المساحة الفاضية بالتساوي، والنسبة المئوية بتتوه مع الـ gap.","t":"mcq","id":"m38"},{"l":8,"q":"How wide can a column defined as minmax(100px, 200px) get?","o":["Exactly 150px","Anything from 100px to 200px","At least 200px","At most 100px"],"a":1,"w":"minmax(min, max) means the column never goes below 100px and never above 200px.","wa":"minmax من 100 لـ 200: مش أقل من الأول ولا أكبر من التاني.","t":"mcq","id":"m39"},{"l":8,"q":"In grid-template-areas, what does a dot ( . ) mean?","o":["An empty cell","Repeat the previous name","The end of the row","A comment"],"a":0,"w":"A dot leaves that cell empty, which is how you skip a position in the map.","wa":"النقطة معناها خلية فاضية، بتسيب مكان من غير عنصر.","t":"mcq","id":"m40"},{"l":1,"f":"index.html","c":"\u003c!DOCTYPE html>\n\u003chtml lang=\"en\">\n\u003chead>\n  \u003ctitle>My Page\u003c/title>\n\u003c/head>\n\u003cbody>\n  \u003cp>Welcome to \u003cstrong>\u003cem>HTML\u003c/strong>\u003c/em>\u003c/p>\n\u003c/body>\n\u003c/html>","task":"The word HTML should appear bold and italic. Find the error and correct it.","ans":"Wrong nesting: the tag opened last must close first.","fix":"\u003cp>Welcome to \u003cstrong>\u003cem>HTML\u003c/em>\u003c/strong>\u003c/p>","a":"الوسوم بتتقفل بالعكس: em اللي اتفتح آخر واحد هو اللي يتقفل الأول، وبعده strong.","t":"err","id":"e41"},{"l":1,"f":"contact.html","c":"\u003cbody>\n  \u003ch1>Contact\u003c/h1>\n  \u003cp class=info>Address:\u003cbr>12 Nile Street\u003cbr>Cairo\u003c/br>\u003c/p>\n\u003c/body>","task":"This code has two errors. Find both and correct them.","ans":"(1) The worksheet expects quoted attribute values. HTML allows class=info because this is a simple value, so this is a style fix. (2) \u003cbr> is a void element and must not have a closing tag.","fix":"\u003cp class=\"info\">Address:\u003cbr>12 Nile Street\u003cbr>Cairo\u003c/p>","a":"كتابة class=\"info\" أوضح، بس class=info صحيحة هنا في HTML. الغلط الفعلي إن \u003cbr> مالوش قفلة.","t":"err","id":"e42"},{"l":2,"f":"index.html","c":"\u003ca src=\"about.html\">About us\u003c/a>\n\u003cimg href=\"images/cat.jpg\" alt=\"A sleeping cat\">","task":"The link should go to the About page and the image should show a cat. Find the two errors and correct them.","ans":"The two attributes are swapped.","fix":"\u003ca href=\"about.html\">About us\u003c/a>\n\u003cimg src=\"images/cat.jpg\" alt=\"A sleeping cat\">","a":"اللينك بياخد href والصورة بتاخد src — الاتنين متعكوسين.","t":"err","id":"e43"},{"l":2,"f":"menu.html","c":"\u003cul>\n  \u003cli>Hot drinks\u003c/li>\n  \u003cul>\n    \u003cli>Coffee\u003c/li>\n    \u003cli>Tea\u003c/li>\n  \u003c/ul>\n  \u003cli>Cold drinks\u003c/li>\n\u003c/ul>","task":"Coffee and Tea should appear as a sub-list under Hot drinks. Find the error and correct it.","ans":"The inner \u003cul> must go inside the Hot drinks \u003cli>, before its closing tag.","fix":"\u003cli>Hot drinks\n  \u003cul>\n    \u003cli>Coffee\u003c/li>\n    \u003cli>Tea\u003c/li>\n  \u003c/ul>\n\u003c/li>","a":"القايمة المتداخلة مكانها جوه الـ li بتاع Hot drinks قبل ما يتقفل.","t":"err","id":"e44"},{"l":3,"f":"table.html","c":"\u003ctable border=\"1\">\n  \u003ctr>\n    \u003cth rowspan=\"2\">Sunday\u003c/th>\n    \u003ctd>9:00 HTML\u003c/td>\n  \u003c/tr>\n  \u003ctr>\n    \u003ctd>Sunday\u003c/td>\n    \u003ctd>11:00 CSS\u003c/td>\n  \u003c/tr>\n\u003c/table>","task":"Sunday's cell should span two rows, but an extra cell sticks out on the right. Find the error and correct it.","ans":"Sunday already spans down into row 2, so row 2 must skip that position.","fix":"\u003ctr>\n  \u003ctd>11:00 CSS\u003c/td>\n\u003c/tr>","a":"الخلية اللي عليها rowspan بتاكل مكانها في الصف اللي بعدها، فالصف التاني يبدأ بالخلية التانية.","t":"err","id":"e45"},{"l":3,"f":"register.html","c":"\u003cform action=\"/register\" method=\"post\">\n  \u003clabel for=\"email\">Email\u003c/label>\n  \u003cinput type=\"email\" id=\"mail\" name=\"email\">\n  \u003cinput type=\"radio\" id=\"m\" name=\"gender1\" value=\"male\">\n  \u003clabel for=\"m\">Male\u003c/label>\n  \u003cinput type=\"radio\" id=\"f\" name=\"gender2\" value=\"female\">\n  \u003clabel for=\"f\">Female\u003c/label>\n\u003c/form>","task":"Clicking the word Email does not focus the box, and the user can select Male and Female at the same time. Find both errors.","ans":"(1) for must match the input's id. (2) Radios in one group share a name.","fix":"\u003cinput type=\"email\" id=\"email\" name=\"email\">\n\u003cinput type=\"radio\" id=\"m\" name=\"gender\" value=\"male\">\n\u003cinput type=\"radio\" id=\"f\" name=\"gender\" value=\"female\">","a":"for = id بالحرف، والراديو بيتجمع بـ name واحد.","t":"err","id":"e46"},{"l":4,"f":"index.html","c":"\u003chead>\n  \u003clink href=\"styles.css\">\n\u003c/head>","task":"styles.css is in the same folder and its path is correct, but no styles are applied. Find the error and correct it.","ans":"The rel attribute is missing, so the browser does not know it is a stylesheet.","fix":"\u003clink rel=\"stylesheet\" href=\"styles.css\">","a":"من غير rel=\"stylesheet\" المتصفح مش عارف إن الملف ستايل.","t":"err","id":"e47"},{"l":4,"f":"index.html + styles.css","c":"\u003ch1>Welcome\u003c/h1>\n\u003cp class=\"intro\">Hello students\u003c/p>\n\nh1 {\n  color = navy;\n  font-size: 32px;\n}\n#intro {\n  background-color: yellow;\n}","task":"The heading should be navy and the paragraph should have a yellow background. Find the two errors and correct them.","ans":"(1) A declaration uses a colon, not an equals sign. (2) The paragraph has a class, not an id.","fix":"h1 { color: navy; font-size: 32px; }\n.intro { background-color: yellow; }","a":"التصريح بنقطتين مش بـ =، والكلاس بنقطة مش بشباك.","t":"err","id":"e48"},{"l":5,"f":"style.css","c":".box {\n  width: 300px;\n  border: 2px navy;\n  text-align: center;   /* center the box itself */\n}","task":"The box should have a visible navy border and should be centered inside its parent. Find the two errors and correct them.","ans":"(1) The border style is missing. (2) text-align centers the content, not the box.","fix":".box {\n  width: 300px;\n  border: 2px solid navy;\n  margin: 0 auto;\n}","a":"الحدود محتاجة النوع (solid) وكمان العرض واللون. وتوسيط البوكس نفسه بـ margin: 0 auto مش text-align.","t":"err","id":"e49"},{"l":5,"f":"style.css","c":"span.badge {\n  width: 120px;\n  height: 40px;\n  padding: -10px;\n}","task":"The badge is a \u003cspan> that should be 120px wide and 40px tall. Find the two errors and correct them.","ans":"(1) A span is inline, so width and height are ignored. (2) Padding cannot be negative.","fix":"span.badge {\n  display: inline-block;\n  width: 120px;\n  height: 40px;\n  padding: 10px;\n}","a":"الـ span inline فبيتجاهل العرض والطول، والـ padding مينفعش يكون سالب.","t":"err","id":"e50"},{"l":6,"f":"style.css","c":".box {\n  left: 30px;\n  top: 10px;\n}","task":"The box should move 30px right and 10px down from its normal position, but it does not move at all. Find the error.","ans":"Offsets do nothing on a static element, which is the default.","fix":".box {\n  position: relative;\n  left: 30px;\n  top: 10px;\n}","a":"left وtop مش بيشتغلوا على static. محتاج position: relative.","t":"err","id":"e51"},{"l":6,"f":"index.html + style.css","c":"\u003cnav>Home | Shop | Contact\u003c/nav>\n\u003cdiv class=\"card\">\n  \u003cspan class=\"badge\">SALE\u003c/span>\n  \u003cp>Wireless Headphones\u003c/p>\n\u003c/div>\n\nnav {\n  position: sticky;\n}\n.card {\n  border: 1px solid #ccc;\n}\n.badge {\n  position: absolute;\n  top: 0;\n  right: 0;\n}","task":"The nav should stick to the top while scrolling, and the SALE badge should sit in the card's top-right corner. Find the two errors.","ans":"(1) Sticky needs an offset. (2) The badge has no positioned ancestor.","fix":"nav { position: sticky; top: 0; }\n.card { position: relative; border: 1px solid #ccc; }","a":"sticky محتاج top، والبادج absolute محتاج الأب يكون position: relative.","t":"err","id":"e52"},{"l":7,"f":"index.html + style.css","c":"\u003cdiv class=\"parent\">\n  \u003cdiv class=\"item\">1\u003c/div>\n  \u003cdiv class=\"item\">2\u003c/div>\n\u003c/div>\n\n.item {\n  display: flex;\n  justify-content: center;\n}","task":"The two items should be centered horizontally inside the parent, but nothing changes. Find the error and correct it.","ans":"Flex properties belong on the parent, not the children.","fix":".parent {\n  display: flex;\n  justify-content: center;\n}","a":"الفليكس بيتكتب على الأب، مش على العيال.","t":"err","id":"e53"},{"l":7,"f":"style.css","c":".parent {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  /* goal: center items vertically on a 400px-tall area */\n}\n.products {\n  display: flex;\n  align-content: space-between;\n  /* goal: spread the rows apart */\n}","task":"Each rule has one error that stops it from reaching the goal in its comment. Find both and correct them.","ans":"(1) A column needs free space to center in. (2) align-content needs wrapping lines.","fix":".parent { display: flex; flex-direction: column; height: 400px; justify-content: center; }\n.products { display: flex; flex-wrap: wrap; align-content: space-between; }","a":"في العمود لازم height عشان يبقى فيه مساحة يتوسط فيها، وalign-content محتاج wrap.","t":"err","id":"e54"},{"l":8,"f":"style.css","c":".container {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  justify-content: center; /* center the columns */\n}\n.header {\n  grid-column: 1 / 3;      /* full width */\n}","task":"The header should span all three columns, and the columns should be centered in the container. Find the two errors.","ans":"(1) 1fr columns fill the width, so there is no free space to center. (2) 3 columns have 4 lines, so full width is 1 / 4 (or 1 / -1).","fix":".container { grid-template-columns: 100px 100px 100px; justify-content: center; }\n.header { grid-column: 1 / 4; }","a":"1fr بيملى العرض فمفيش فراغ يتوسط، و3 أعمدة = 4 خطوط فالعرض الكامل 1 / 4.","t":"err","id":"e55"},{"l":8,"f":"style.css","c":".container {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  grid-template-areas:\n    \"head head head\"\n    \"nav main\"\n    \"foot foot foot\";\n}\n.header { grid-area: head; }\n.nav    { grid-area: nav; }\n.main   { grid-area: main; }\n.footer { grid-area: footer; }","task":"The browser ignores this layout, and the footer is not placed. Find the two errors and correct them.","ans":"(1) Every row needs three names. (2) The name must match the map.","fix":"grid-template-areas:\n  \"head head head\"\n  \"nav main main\"\n  \"foot foot foot\";\n.footer { grid-area: foot; }","a":"كل سطر لازم 3 أسماء، والاسم في grid-area لازم يطابق اللي في الخريطة.","t":"err","id":"e56"},{"l":1,"f":"index.html","c":"\u003cp>Line one\n   Line two\n   Line three\u003c/p>","task":"How does the browser display this paragraph? Explain why.","out":"On one line: Line one Line two Line three","why":"The browser collapses line breaks and extra spaces into a single space. You need \u003cbr> for a real line break.","a":"المتصفح بيلغي السطور والمسافات الزيادة ويخليهم مسافة واحدة، عشان كده لازم br.","t":"out","id":"o57"},{"l":1,"f":"index.html","c":"\u003c!DOCTYPE html>\n\u003chtml lang=\"en\">\n\u003chead>\n  \u003ctitle>Shop\u003c/title>\n\u003c/head>\n\u003cbody>\n  \u003ch1>Sale\u003c/h1>\n  \u003chr>\n  \u003cp>Up to\u003cbr>50% off\u003c/p>\n\u003c/body>\n\u003c/html>","task":"Describe what appears in the browser tab and on the page.","out":"Tab: Shop. Page: the heading Sale, a horizontal line, then Up to and 50% off on two separate lines.","why":"The title fills the tab, \u003chr> draws the line, \u003cbr> breaks the line inside the same paragraph.","a":"التاب بياخد العنوان من title، وhr خط أفقي، وbr ينزل سطر جوه نفس الفقرة.","t":"out","id":"o58"},{"l":2,"f":"index.html","c":"\u003col start=\"3\">\n  \u003cli>HTML\u003c/li>\n  \u003cli>CSS\u003c/li>\n  \u003cli>JavaScript\u003c/li>\n\u003c/ol>","task":"Write exactly what the browser displays.","out":"3. HTML\n4. CSS\n5. JavaScript","why":"start=\"3\" makes the list begin at 3 and count up from there.","a":"start=3 بيخلي الترقيم يبدأ من 3 ويكمل.","t":"out","id":"o59"},{"l":2,"f":"index.html","c":"\u003cp>Visible text\u003c/p>\n\u003c!-- \u003cp>Hidden note\u003c/p> -->\n\u003cimg src=\"missing.jpg\" alt=\"Team photo\">","task":"The file missing.jpg does not exist. Describe what the browser shows.","out":"Visible text is shown; the comment is ignored. A broken-image icon with the alt text Team photo.","why":"Comments are never rendered, and a failed image shows its alt text in its place.","a":"الكومنت مش بيظهر، والصورة اللي مش موجودة بتظهر مكانها أيقونة مكسورة ونص الـ alt.","t":"out","id":"o60"},{"l":3,"f":"table.html","c":"\u003ctable border=\"1\">\n  \u003ctr>\u003cth colspan=\"2\">Contact\u003c/th>\u003c/tr>\n  \u003ctr>\u003ctd>Phone\u003c/td>\u003ctd>Email\u003c/td>\u003c/tr>\n\u003c/table>","task":"Describe the table: how many columns and rows, and what each row contains.","out":"2 columns, 2 rows.\nRow 1: one bold, centered cell Contact spanning both columns.\nRow 2: Phone | Email","why":"colspan=\"2\" makes one heading cell take both columns, so the row below keeps two normal cells.","a":"colspan=2 خلى خلية العنوان تاخد العمودين، فالصف اللي تحته عادي خليتين.","t":"out","id":"o61"},{"l":3,"f":"form.html","c":"\u003cform action=\"/save\" method=\"get\">\n  \u003cinput type=\"checkbox\" name=\"hobbies\" value=\"reading\" checked>\n  \u003cinput type=\"checkbox\" name=\"hobbies\" value=\"sports\">\n  \u003cinput type=\"checkbox\" name=\"hobbies\" value=\"music\" checked>\n  \u003cinput type=\"submit\" value=\"Save\">\n\u003c/form>","task":"The user clicks Save without changing anything. What data is sent, and where does it appear?","out":"hobbies=reading&hobbies=music\n(sports is unticked, so it is not sent.)\nWith GET it appears in the URL: /save?hobbies=reading&hobbies=music","why":"Only checked boxes are sent, and each keeps its own value. GET puts the data in the URL.","a":"اللي متشيّك بس هو اللي بيتبعت، وGET بيحطهم في اللينك.","t":"out","id":"o62"},{"l":4,"f":"index.html + styles.css","c":"\u003cp class=\"note alert\">Read me\u003c/p>\n\n.note { color: green; }\np      { color: blue; }\n.alert { color: red; }\n.note { color: purple; }","task":"What color is the text? Explain why.","out":"Purple.","why":".note and .alert have the same specificity (one class), so the rule written last wins.","a":"الكلاسين نفس القوة، فالأخير في الكتابة هو اللي بيكسب.","t":"out","id":"o63"},{"l":4,"f":"index.html + styles.css","c":"\u003csection class=\"shop\">\n  \u003cp id=\"price\" class=\"tag\">100 EGP\u003c/p>\n  \u003cp class=\"tag\">Free shipping\u003c/p>\n\u003c/section>\n\n#price     { color: red; }\n.shop .tag { color: green; }\nsection p { color: black; }","task":"What color is each paragraph? Explain why.","out":"100 EGP is red: #price (1,0,0) beats .shop .tag (0,2,0).\nFree shipping is green: .shop .tag (0,2,0) beats section p (0,0,2).","why":"Count ids first, then classes, then tags: one id beats any number of classes.","a":"الـ id أقوى من أي عدد كلاسات، وبعدها الكلاسات، وبعدها الوسوم.","t":"out","id":"o64"},{"l":5,"f":"style.css","c":".box {\n  width: 200px;\n  padding: 10px;\n  border: 5px solid black;\n  margin: 20px;\n}","task":"How wide is the box from border edge to border edge? (a) With the default box-sizing. (b) After adding * { box-sizing: border-box; }","out":"(a) 200 + 10 + 10 + 5 + 5 = 230px\n(b) 200px (the content shrinks to 170px). Margin is outside in both cases.","why":"By default width is the content only. border-box makes width include padding and border.","a":"افتراضياً العرض للمحتوى بس. border-box بيخلي العرض شامل الـ padding والحدود.","t":"out","id":"o65"},{"l":5,"f":"index.html + style.css","c":"\u003cp class=\"a\">First\u003c/p>\n\u003cp class=\"b\">Second\u003c/p>\n\u003cp class=\"c\">Third\u003c/p>\n\u003cp>Fourth\u003c/p>\n\n.a { margin-bottom: 20px; }\n.b { margin-top: 30px; visibility: hidden; }\n.c { display: none; }","task":"Which paragraphs are visible, and how big is the gap below First?","out":"First and Fourth are visible. The gap below First is 30px (margins collapse).\nSecond is invisible but keeps its space; Third takes no space at all.","why":"Vertical margins collapse to the larger one. visibility: hidden hides but keeps the space; display: none removes it.","a":"الهوامش بتتطابق فتاخد الأكبر، وvisibility بيخفي ويسيب مكانه، وdisplay: none بيشيله خالص.","t":"out","id":"o66"},{"l":6,"f":"index.html + style.css","c":"\u003cdiv class=\"one\">One\u003c/div>\n\u003cdiv class=\"two\">Two\u003c/div>\n\u003cdiv class=\"three\">Three\u003c/div>\n\ndiv {\n  position: absolute; top: 0; left: 0;\n  width: 100px; height: 100px;\n  background: white;\n}\n.one   { z-index: 3; }\n.two   { z-index: 1; }\n.three { }","task":"The three boxes sit in the same spot. List them from front to back. Whose text can you see?","out":"Front to back: One (3), Two (1), Three (no z-index, so 0).\nOnly One is visible.","why":"z-index decides the stacking order; the biggest number is in front, and the default is 0.","a":"الـ z-index هو الترتيب: الأكبر قدام، والافتراضي صفر.","t":"out","id":"o67"},{"l":6,"f":"table.html + style.css","c":"\u003ctable>\n  \u003ccaption>Savings\u003c/caption>\n  \u003ctr>\u003cth>Name\u003c/th>\u003cth>Amount\u003c/th>\u003c/tr>\n  \u003ctr>\u003ctd>Tamer\u003c/td>\u003ctd>$100\u003c/td>\u003c/tr>\n\u003c/table>\n\ntable          { border-collapse: collapse; }\ntable, th, td  { border: 1px solid black; }\ncaption        { caption-side: bottom; }","task":"Describe the borders, the header alignment, and where the caption appears.","out":"Single-line borders around the table and every cell.\nName and Amount are bold and centered.\nThe caption Savings appears below the table.","why":"collapse merges the borders, th is bold and centered by default, and caption-side moves the caption.","a":"الحدود بقت خط واحد، والـ th عريض ومتوسط افتراضياً، والكابشن نزل تحت.","t":"out","id":"o68"},{"l":7,"f":"index.html + style.css","c":"\u003cdiv class=\"parent\">\n  \u003cdiv>A\u003c/div>\n  \u003cdiv class=\"b\">B\u003c/div>\n  \u003cdiv>C\u003c/div>\n  \u003cdiv>D\u003c/div>\n\u003c/div>\n\n.parent { display: flex; flex-direction: row-reverse; }\n.b      { order: 1; }","task":"Write the order of the items on screen, from left to right.","out":"B D C A","why":"order sorts them A, C, D, B; row-reverse then lays them out right to left.","a":"الـ order رتبهم A, C, D, B وبعدين row-reverse قلبهم من اليمين للشمال.","t":"out","id":"o69"},{"l":7,"f":"index.html + style.css","c":"\u003cdiv class=\"parent\">\n  \u003cdiv class=\"a\">A\u003c/div>\n  \u003cdiv class=\"b\">B\u003c/div>\n  \u003cdiv class=\"c\">C\u003c/div>\n\u003c/div>\n\n.parent     { display: flex; width: 500px; }\n.parent div { width: 100px; }\n.a          { flex-grow: 1; }\n.b          { flex-grow: 3; }\n.c          { flex-grow: 0; }","task":"The parent is 500px wide. What is the final width of each item?","out":"Free space = 500 - 300 = 200px, shared 1 : 3.\nA = 150px, B = 250px, C = 100px","why":"flex-grow shares only the free space, added to each item's base width.","a":"flex-grow بيقسم المساحة الفاضية بس، وبيتضاف على العرض الأساسي.","t":"out","id":"o70"},{"l":8,"f":"style.css","c":".container {\n  display: grid;\n  width: 500px;\n  grid-template-columns: 100px 2fr 1fr;\n}","task":"The container holds 7 items. (a) How wide is each column? (b) How many rows are created?","out":"(a) 100px, then 400px shared 2 : 1 = 266.7px and 133.3px\n(b) 7 items in 3 columns = 3 rows","why":"fr shares the space left after the fixed column; items fill row by row.","a":"الـ fr بيقسم الباقي بعد العمود الثابت، والعناصر بتتملى صف صف.","t":"out","id":"o71"},{"l":8,"f":"index.html + style.css","c":"\u003cdiv class=\"container\">\n  \u003cdiv class=\"featured\">F\u003c/div>\n  \u003cdiv>A\u003c/div> \u003cdiv>B\u003c/div> \u003cdiv>C\u003c/div>\n  \u003cdiv>D\u003c/div> \u003cdiv>E\u003c/div>\n\u003c/div>\n\n.container { display: grid;\n  grid-template-columns: repeat(4, 1fr); }\n.featured { grid-column: 1 / 3;\n            grid-row: 1 / 3; }","task":"Which cells does F cover, and where do A, B, C, D and E land?","out":"F: columns 1-2, rows 1-2 (a 2 x 2 block)\nRow 1: A (col 3), B (col 4)\nRow 2: C (col 3), D (col 4)\nRow 3: E (col 1)","why":"grid-column 1 / 3 means start at line 1 and stop at line 3 (two columns). Auto-placement fills around it.","a":"من خط 1 لخط 3 يعني عمودين، والباقي بيتملى أوتوماتيك حواليه.","t":"out","id":"o72"},{"l":1,"f":"book.html","c":"___(1)___\n\u003chtml lang=\"en\">\n\u003chead>\n  \u003cmeta ___(2)___>\n  \u003ctitle>My Favorite Book\u003c/title>\n\u003c/head>\n\u003cbody>\n  \u003ch1>The Alchemist\u003c/h1>\n  \u003cp>Published by: ___(3)___ HarperCollins\u003c/p>\n\u003c/body>\n\u003c/html>","task":"Fill in the blanks so that: (1) the page is declared as HTML5, (2) special characters such as e-acute display correctly, (3) the publisher's name starts on a new line in the same paragraph.","ans":"(1) \u003c!DOCTYPE html>\n(2) charset=\"UTF-8\"\n(3) \u003cbr>","a":"DOCTYPE أول سطر، وcharset في meta، وbr ينزل سطر جوه نفس الفقرة.","t":"fill","id":"f73","fix":"\u003c!DOCTYPE html>\n\u003chtml lang=\"en\">\n\u003chead>\n  \u003cmeta charset=\"UTF-8\">\n  \u003ctitle>My Favorite Book\u003c/title>\n\u003c/head>\n\u003cbody>\n  \u003ch1>The Alchemist\u003c/h1>\n  \u003cp>Published by: \u003cbr> HarperCollins\u003c/p>\n\u003c/body>\n\u003c/html>"},{"l":2,"f":"index.html","c":"\u003ca ___(1)___>\n  \u003cimg ___(2)___ alt=\"Site logo\">\n\u003c/a>\n\u003ca href=\"https://www.wikipedia.org\" ___(3)___>\n  Wikipedia\n\u003c/a>","task":"Fill in the blanks so that: (1) clicking the logo opens pages/contact.html, (2) the logo comes from the images folder (images/logo.png), (3) the Wikipedia link opens in a new tab.","ans":"(1) href=\"pages/contact.html\"\n(2) src=\"images/logo.png\"\n(3) target=\"_blank\"","a":"اللينك href، والصورة src بمسار الفولدر، والتاب الجديدة target=_blank.","t":"fill","id":"f74","fix":"\u003ca href=\"pages/contact.html\">\n  \u003cimg src=\"images/logo.png\" alt=\"Site logo\">\n\u003c/a>\n\u003ca href=\"https://www.wikipedia.org\" target=\"_blank\">\n  Wikipedia\n\u003c/a>"},{"l":3,"f":"feedback.html","c":"\u003cform action=\"/feedback\" ___(1)___>\n  \u003clabel for=\"country\">Country\u003c/label>\n  \u003c___(2)___ id=\"country\" name=\"country\">\n    \u003coption value=\"eg\">Egypt\u003c/option>\n    \u003coption value=\"jo\">Jordan\u003c/option>\n  \u003c/___(2)___>\n\n  \u003clabel for=\"msg\">Comments\u003c/label>\n  \u003ctextarea id=\"msg\" name=\"msg\">\u003c/textarea>\n\n  \u003cinput ___(3)___ value=\"Send\">\n\u003c/form>","task":"Fill in the blanks so that: (1) the data is sent hidden inside the request body, (2) a dropdown menu tag (same tag in both blanks 2), (3) the button sends the form.","ans":"(1) method=\"post\"\n(2) select\n(3) type=\"submit\"","a":"post بيخفي البيانات، والمنسدلة select، والزرار اللي بيبعت type=submit.","t":"fill","id":"f75","fix":"\u003cform action=\"/feedback\" method=\"post\">\n  \u003clabel for=\"country\">Country\u003c/label>\n  \u003cselect id=\"country\" name=\"country\">\n    \u003coption value=\"eg\">Egypt\u003c/option>\n    \u003coption value=\"jo\">Jordan\u003c/option>\n  \u003c/select>\n\n  \u003clabel for=\"msg\">Comments\u003c/label>\n  \u003ctextarea id=\"msg\" name=\"msg\">\u003c/textarea>\n\n  \u003cinput type=\"submit\" value=\"Send\">\n\u003c/form>"},{"l":4,"f":"index.html + styles.css","c":"\u003chead>\n  \u003clink ___(1)___ href=\"styles.css\">\n\u003c/head>\n\u003cbody>\n  \u003ch1 id=\"main-title\">My Shop\u003c/h1>\n  \u003cp class=\"highlight\">New arrivals\u003c/p>\n  \u003ca href=\"#\">Shop now\u003c/a>\n\u003c/body>\n\n___(2)___ { color: navy; }\n.highlight { background-color: yellow; }\na___(3)___ { color: red; }","task":"Fill in the blanks so that: (1) styles.css loads as a stylesheet, (2) only the heading with id main-title turns navy, (3) the link turns red while the mouse is over it.","ans":"(1) rel=\"stylesheet\"\n(2) #main-title\n(3) :hover","a":"rel للربط، والـ id بالشباك، والهوفر :hover.","t":"fill","id":"f76","fix":"\u003chead>\n  \u003clink rel=\"stylesheet\" href=\"styles.css\">\n\u003c/head>\n\u003cbody>\n  \u003ch1 id=\"main-title\">My Shop\u003c/h1>\n  \u003cp class=\"highlight\">New arrivals\u003c/p>\n  \u003ca href=\"#\">Shop now\u003c/a>\n\u003c/body>\n\n#main-title { color: navy; }\n.highlight { background-color: yellow; }\na:hover { color: red; }"},{"l":5,"f":"style.css","c":"___(1)___ {\n  box-sizing: border-box;\n}\n.container {\n  max-width: 960px;\n  margin: ___(2)___;\n}\n.hero {\n  background-image: url(\"images/bg.jpg\");\n  background-size: ___(3)___;\n  background-repeat: no-repeat;\n}","task":"Fill in the blanks so that: (1) box-sizing applies to every element, (2) the container is centered horizontally, (3) the image fills the whole box and crops the overflow.","ans":"(1) *\n(2) 0 auto\n(3) cover","a":"النجمة لكل العناصر، و0 auto للتوسيط الأفقي، وcover بيملى ويقص.","t":"fill","id":"f77","fix":"* {\n  box-sizing: border-box;\n}\n.container {\n  max-width: 960px;\n  margin: 0 auto;\n}\n.hero {\n  background-image: url(\"images/bg.jpg\");\n  background-size: cover;\n  background-repeat: no-repeat;\n}"},{"l":6,"f":"style.css","c":"img {\n  ___(1)___: left;\n}\nfooter {\n  clear: both;\n}\n.table-wrapper {\n  overflow-x: ___(2)___;\n}\ntr___(3)___ {\n  background-color: #f5f5f5;\n}","task":"Fill in the blanks so that: (1) text wraps around the image placed on the left, (2) a horizontal scroll bar appears only when it is needed, (3) a table row is highlighted while the mouse is over it.","ans":"(1) float\n(2) auto\n(3) :hover","a":"float بيلف الكلام حوالين الصورة، وauto بيظهر السكرول وقت الحاجة، وhover للتمييز.","t":"fill","id":"f78","fix":"img {\n  float: left;\n}\nfooter {\n  clear: both;\n}\n.table-wrapper {\n  overflow-x: auto;\n}\ntr:hover {\n  background-color: #f5f5f5;\n}"},{"l":7,"f":"store.css","c":".navbar {\n  ___(1)___;\n  justify-content: ___(2)___;\n  align-items: center;\n}\n.products {\n  display: flex;\n  ___(3)___;\n  gap: 16px;\n}","task":"Fill in the blanks so that: (1) Flexbox is turned on for the navbar, (2) the logo is at the left end, the cart at the right end, the links between, (3) cards move onto a new line when they do not fit.","ans":"(1) display: flex\n(2) space-between\n(3) flex-wrap: wrap","a":"display:flex بيشغّل الفليكس، وspace-between بيوزع الأطراف، وwrap بينزل سطر جديد.","t":"fill","id":"f79","fix":".navbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n.products {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 16px;\n}"},{"l":8,"f":"gallery.css","c":".gallery {\n  ___(1)___;\n  grid-template-columns:\n      repeat(___(2)___, minmax(150px, 1fr));\n  ___(3)___: 8px;\n}","task":"Fill in the blanks so that: (1) Grid is turned on for the gallery, (2) as many columns as fit, each at least 150px wide, (3) an 8px space between the images.","ans":"(1) display: grid\n(2) auto-fill\n(3) gap","a":"display:grid للجريد، وauto-fill بيعمل أكبر عدد أعمدة ينفع، وgap للمسافات.","t":"fill","id":"f80","fix":".gallery {\n  display: grid;\n  grid-template-columns:\n      repeat(auto-fill, minmax(150px, 1fr));\n  gap: 8px;\n}"}];
+const CODE_PREVIEWS = {"e41":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003cp>Welcome to \u003cstrong>\u003cem>HTML\u003c/em>\u003c/strong>\u003c/p>\u003c/body>\u003c/html>","Rendered answer","",125],"e42":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003ch1>Contact\u003c/h1>\u003cp class=\"info\">Address:\u003cbr>12 Nile Street\u003cbr>Cairo\u003c/p>\u003c/body>\u003c/html>","Rendered answer","",125],"e43":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003ca href=\"#\">About us\u003c/a>\n\u003cimg src=\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E\" alt=\"A sleeping cat\">\u003c/body>\u003c/html>","Rendered answer","Image placeholder shown. Demo links don’t open another page.",125],"e44":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003cul>\u003cli>Hot drinks\n  \u003cul>\n    \u003cli>Coffee\u003c/li>\n    \u003cli>Tea\u003c/li>\n  \u003c/ul>\n\u003c/li>\u003cli>Cold drinks\u003c/li>\u003c/ul>\u003c/body>\u003c/html>","Rendered answer","",115],"e45":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003ctable border=\"1\">\n  \u003ctr>\n    \u003cth rowspan=\"2\">Sunday\u003c/th>\n    \u003ctd>9:00 HTML\u003c/td>\n  \u003c/tr>\n  \u003ctr>\n    \u003ctd>11:00 CSS\u003c/td>\n  \u003c/tr>\n\u003c/table>\u003c/body>\u003c/html>","Rendered answer","",125],"e46":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003cform action=\"#\" method=\"post\">\n  \u003clabel for=\"email\">Email\u003c/label>\n  \u003cinput type=\"email\" id=\"email\" name=\"email\">\n  \u003cinput type=\"radio\" id=\"m\" name=\"gender\" value=\"male\">\n  \u003clabel for=\"m\">Male\u003c/label>\n  \u003cinput type=\"radio\" id=\"f\" name=\"gender\" value=\"female\">\n  \u003clabel for=\"f\">Female\u003c/label>\n\u003c/form>\u003c/body>\u003c/html>","Rendered answer","",125],"e47":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.demo{color:navy;font-weight:bold}.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003cp class=\"demo\">External stylesheet applied.\u003c/p>\u003c/body>\u003c/html>","Rendered answer","The preview substitutes a tiny example stylesheet so it works offline.",125],"e48":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>h1 { color: navy; font-size: 32px; }\n.intro { background-color: yellow; }.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003ch1>Welcome\u003c/h1>\n\u003cp class=\"intro\">Hello students\u003c/p>\u003c/body>\u003c/html>","Rendered answer","",125],"e49":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.box {\n  width: 300px;\n  border: 2px solid navy;\n  margin: 0 auto;\n}.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003cdiv class=\"box\">Centered box\u003c/div>\u003c/body>\u003c/html>","Rendered answer","The preview adds sample markup or styling only where needed to show the result.",125],"e50":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>span.badge {\n  display: inline-block;\n  width: 120px;\n  height: 40px;\n  padding: 10px;\n} span.badge{background:#e1f1ed}.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>Before \u003cspan class=\"badge\">Badge\u003c/span> after\u003c/body>\u003c/html>","Rendered answer","The preview adds sample markup or styling only where needed to show the result.",125],"e51":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.box {\n  position: relative;\n  left: 30px;\n  top: 10px;\n} .box{max-width:220px;background:#e1f1ed}.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003cdiv class=\"box\">Relative box\u003c/div>\u003c/body>\u003c/html>","Rendered answer","The preview adds sample markup or styling only where needed to show the result.",125],"e52":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>nav { position: sticky; top: 0; }\n.card { position: relative; border: 1px solid #ccc; } nav{background:#e1f1ed} .badge{position:absolute;top:0;right:0;background:#f7df99}.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003cnav>Home | Shop | Contact\u003c/nav>\n\u003cdiv class=\"card\">\n  \u003cspan class=\"badge\">SALE\u003c/span>\n  \u003cp>Wireless Headphones\u003c/p>\n\u003c/div>\u003cdiv style=\"height:130px\">\u003c/div>\u003c/body>\u003c/html>","Rendered answer","The preview adds sample markup or styling only where needed to show the result.",125],"e53":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.parent {\n  display: flex;\n  justify-content: center;\n}.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003cdiv class=\"parent\">\n  \u003cdiv class=\"item\">1\u003c/div>\n  \u003cdiv class=\"item\">2\u003c/div>\n\u003c/div>\u003c/body>\u003c/html>","Rendered answer","The preview adds sample markup or styling only where needed to show the result.",125],"e54":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.parent { display: flex; flex-direction: column; height: 400px; justify-content: center; }\n.products { display: flex; flex-wrap: wrap; align-content: space-between; } .parent{outline:1px dashed #6b807a}.products{min-height:100px;max-width:280px;outline:1px dashed #6b807a}.products .item{flex:0 0 45%;padding:10px}.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003cp class=\"frame-title\">Centered column (scroll to see the wrapped rows)\u003c/p>\u003cdiv class=\"parent\">\u003cdiv class=\"item\">A\u003c/div>\u003cdiv class=\"item\">B\u003c/div>\u003c/div>\u003cdiv class=\"products\">\u003cdiv class=\"item\">1\u003c/div>\u003cdiv class=\"item\">2\u003c/div>\u003cdiv class=\"item\">3\u003c/div>\u003cdiv class=\"item\">4\u003c/div>\u003c/div>\u003c/body>\u003c/html>","Rendered answer","The preview adds sample markup or styling only where needed to show the result.",235],"e55":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.container{display:grid}.container { grid-template-columns: 100px 100px 100px; justify-content: center; }\n.header { grid-column: 1 / 4; } .container{gap:2px;padding:4px}.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003cdiv class=\"container\">\u003cdiv class=\"header demo-tile\">Full-width header\u003c/div>\u003cdiv class=\"demo-tile\">A\u003c/div>\u003cdiv class=\"demo-tile\">B\u003c/div>\u003cdiv class=\"demo-tile\">C\u003c/div>\u003c/div>\u003c/body>\u003c/html>","Rendered answer","The preview adds sample markup or styling only where needed to show the result.",125],"e56":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.container{display:grid;grid-template-columns:repeat(3,1fr);grid-template-areas:\n  \"head head head\"\n  \"nav main main\"\n  \"foot foot foot\";\n} .header{grid-area:head}.nav{grid-area:nav}.main{grid-area:main}.footer{grid-area:foot}.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003cdiv class=\"container\">\u003cdiv class=\"header demo-tile\">Header\u003c/div>\u003cdiv class=\"nav demo-tile\">Nav\u003c/div>\u003cdiv class=\"main demo-tile\">Main\u003c/div>\u003cdiv class=\"footer demo-tile\">Footer\u003c/div>\u003c/div>\u003c/body>\u003c/html>","Rendered answer","The preview adds sample markup or styling only where needed to show the result.",125],"o57":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>\u003c/style>\u003c/head>\u003cbody>\u003cp>Line one\n   Line two\n   Line three\u003c/p>\u003c/body>\u003c/html>","Rendered output","",125],"o58":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>\u003c/style>\u003c/head>\u003cbody>\u003ch1>Sale\u003c/h1>\n  \u003chr>\n  \u003cp>Up to\u003cbr>50% off\u003c/p>\u003c/body>\u003c/html>","Rendered output","An embedded preview cannot change the browser tab; the example title is Shop.",125],"o59":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>\u003c/style>\u003c/head>\u003cbody>\u003col start=\"3\">\n  \u003cli>HTML\u003c/li>\n  \u003cli>CSS\u003c/li>\n  \u003cli>JavaScript\u003c/li>\n\u003c/ol>\u003c/body>\u003c/html>","Rendered output","",125],"o60":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>\u003c/style>\u003c/head>\u003cbody>\u003cp>Visible text\u003c/p>\n\u003c!-- \u003cp>Hidden note\u003c/p> -->\n\u003cimg src=\"missing.jpg\" alt=\"Team photo\">\u003c/body>\u003c/html>","Rendered output","",125],"o61":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>\u003c/style>\u003c/head>\u003cbody>\u003ctable border=\"1\">\n  \u003ctr>\u003cth colspan=\"2\">Contact\u003c/th>\u003c/tr>\n  \u003ctr>\u003ctd>Phone\u003c/td>\u003ctd>Email\u003c/td>\u003c/tr>\n\u003c/table>\u003c/body>\u003c/html>","Rendered output","",125],"o62":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>\u003c/style>\u003c/head>\u003cbody>\u003cform action=\"#\" method=\"get\">\n  \u003cinput type=\"checkbox\" name=\"hobbies\" value=\"reading\" checked>\n  \u003cinput type=\"checkbox\" name=\"hobbies\" value=\"sports\">\n  \u003cinput type=\"checkbox\" name=\"hobbies\" value=\"music\" checked>\n  \u003cinput type=\"submit\" value=\"Save\">\n\u003c/form>\u003c/body>\u003c/html>","Rendered output","The checkboxes work; form submission is disabled. The expected URL is shown above.",125],"o63":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.note { color: green; }\np      { color: blue; }\n.alert { color: red; }\n.note { color: purple; }\u003c/style>\u003c/head>\u003cbody>\u003cp class=\"note alert\">Read me\u003c/p>\u003c/body>\u003c/html>","Rendered output","",125],"o64":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>#price     { color: red; }\n.shop .tag { color: green; }\nsection p { color: black; }\u003c/style>\u003c/head>\u003cbody>\u003csection class=\"shop\">\n  \u003cp id=\"price\" class=\"tag\">100 EGP\u003c/p>\n  \u003cp class=\"tag\">Free shipping\u003c/p>\n\u003c/section>\u003c/body>\u003c/html>","Rendered output","",125],"o65":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.box {\n  width: 200px;\n  padding: 10px;\n  border: 5px solid black;\n  margin: 20px;\n} .borderbox{box-sizing:border-box}.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003cp>Content box: 230px\u003c/p>\u003cdiv class=\"box\">Content\u003c/div>\u003cp>Border box: 200px\u003c/p>\u003cdiv class=\"box borderbox\">Content\u003c/div>\u003c/body>\u003c/html>","Rendered output","The preview adds sample markup or styling only where needed to show the result.",205],"o66":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.a { margin-bottom: 20px; }\n.b { margin-top: 30px; visibility: hidden; }\n.c { display: none; }\u003c/style>\u003c/head>\u003cbody>\u003cp class=\"a\">First\u003c/p>\n\u003cp class=\"b\">Second\u003c/p>\n\u003cp class=\"c\">Third\u003c/p>\n\u003cp>Fourth\u003c/p>\u003c/body>\u003c/html>","Rendered output","",125],"o67":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>div {\n  position: absolute; top: 0; left: 0;\n  width: 100px; height: 100px;\n  background: white;\n}\n.one   { z-index: 3; }\n.two   { z-index: 1; }\n.three { }\u003c/style>\u003c/head>\u003cbody>\u003cdiv class=\"one\">One\u003c/div>\n\u003cdiv class=\"two\">Two\u003c/div>\n\u003cdiv class=\"three\">Three\u003c/div>\u003c/body>\u003c/html>","Rendered output","",125],"o68":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>table          { border-collapse: collapse; }\ntable, th, td  { border: 1px solid black; }\ncaption        { caption-side: bottom; }\u003c/style>\u003c/head>\u003cbody>\u003ctable>\n  \u003ccaption>Savings\u003c/caption>\n  \u003ctr>\u003cth>Name\u003c/th>\u003cth>Amount\u003c/th>\u003c/tr>\n  \u003ctr>\u003ctd>Tamer\u003c/td>\u003ctd>$100\u003c/td>\u003c/tr>\n\u003c/table>\u003c/body>\u003c/html>","Rendered output","",125],"o69":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.parent { display: flex; flex-direction: row-reverse; }\n.b      { order: 1; }\u003c/style>\u003c/head>\u003cbody>\u003cdiv class=\"parent\">\n  \u003cdiv>A\u003c/div>\n  \u003cdiv class=\"b\">B\u003c/div>\n  \u003cdiv>C\u003c/div>\n  \u003cdiv>D\u003c/div>\n\u003c/div>\u003c/body>\u003c/html>","Rendered output","",125],"o70":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.parent     { display: flex; width: 500px; }\n.parent div { width: 100px; }\n.a          { flex-grow: 1; }\n.b          { flex-grow: 3; }\n.c          { flex-grow: 0; } .parent div{box-shadow:inset 0 0 0 1px #4f756b;background:#e1f1ed;padding-block:8px}\u003c/style>\u003c/head>\u003cbody>\u003cdiv class=\"parent\">\n  \u003cdiv class=\"a\">A\u003c/div>\n  \u003cdiv class=\"b\">B\u003c/div>\n  \u003cdiv class=\"c\">C\u003c/div>\n\u003c/div>\u003c/body>\u003c/html>","Rendered output","Swipe the preview sideways on a narrow screen. The example keeps its original 500px width.",90],"o71":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.container {\n  display: grid;\n  width: 500px;\n  grid-template-columns: 100px 2fr 1fr;\n}.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0}\u003c/style>\u003c/head>\u003cbody>\u003cdiv class=\"container\">\u003cdiv class=\"demo-tile\">1\u003c/div>\u003cdiv class=\"demo-tile\">2\u003c/div>\u003cdiv class=\"demo-tile\">3\u003c/div>\u003cdiv class=\"demo-tile\">4\u003c/div>\u003cdiv class=\"demo-tile\">5\u003c/div>\u003cdiv class=\"demo-tile\">6\u003c/div>\u003cdiv class=\"demo-tile\">7\u003c/div>\u003c/div>\u003c/body>\u003c/html>","Rendered output","Swipe the preview sideways on a narrow screen. The example keeps its original 500px width.",120],"o72":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.container { display: grid;\n  grid-template-columns: repeat(4, 1fr); }\n.featured { grid-column: 1 / 3;\n            grid-row: 1 / 3; }\u003c/style>\u003c/head>\u003cbody>\u003cdiv class=\"container\">\n  \u003cdiv class=\"featured\">F\u003c/div>\n  \u003cdiv>A\u003c/div> \u003cdiv>B\u003c/div> \u003cdiv>C\u003c/div>\n  \u003cdiv>D\u003c/div> \u003cdiv>E\u003c/div>\n\u003c/div>\u003c/body>\u003c/html>","Rendered output","",125],"f73":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>\u003c/style>\u003c/head>\u003cbody>\u003ch1>The Alchemist\u003c/h1>\n  \u003cp>Published by: \u003cbr> HarperCollins\u003c/p>\u003c/body>\u003c/html>","Rendered answer","",125],"f74":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>\u003c/style>\u003c/head>\u003cbody>\u003ca href=\"#\">\n  \u003cimg src=\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E\" alt=\"Site logo\">\n\u003c/a>\n\u003ca href=\"#\" target=\"_blank\">\n  Wikipedia\n\u003c/a>\u003c/body>\u003c/html>","Rendered answer","Image placeholder shown. Demo links don’t open another page.",125],"f75":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>\u003c/style>\u003c/head>\u003cbody>\u003cform action=\"#\" method=\"post\">\n  \u003clabel for=\"country\">Country\u003c/label>\n  \u003cselect id=\"country\" name=\"country\">\n    \u003coption value=\"eg\">Egypt\u003c/option>\n    \u003coption value=\"jo\">Jordan\u003c/option>\n  \u003c/select>\n\n  \u003clabel for=\"msg\">Comments\u003c/label>\n  \u003ctextarea id=\"msg\" name=\"msg\">\u003c/textarea>\n\n  \u003cinput type=\"submit\" value=\"Send\">\n\u003c/form>\u003c/body>\u003c/html>","Rendered answer","",220],"f76":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>#main-title { color: navy; }\n.highlight { background-color: yellow; }\na:hover { color: red; }\u003c/style>\u003c/head>\u003cbody>\u003ch1 id=\"main-title\">My Shop\u003c/h1>\n  \u003cp class=\"highlight\">New arrivals\u003c/p>\n  \u003ca href=\"#\">Shop now\u003c/a>\u003c/body>\u003c/html>","Rendered answer","",125],"f77":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>* {\n  box-sizing: border-box;\n}\n.container {\n  max-width: 960px;\n  margin: 0 auto;\n}\n.hero {\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E\");\n  background-size: cover;\n  background-repeat: no-repeat;\n}.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0} .hero{padding:32px} .products .demo-tile,.gallery .demo-tile{padding:10px} .products .demo-tile{flex:0 0 130px} .navbar .demo-tile{padding:4px}\u003c/style>\u003c/head>\u003cbody>\u003cdiv class=\"container\">\u003cdiv class=\"hero\">Hero banner\u003c/div>\u003c/div>\u003c/body>\u003c/html>","Rendered answer","The preview adds sample markup or styling only where needed to show the result.",125],"f78":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>img {\n  float: left;\n}\nfooter {\n  clear: both;\n}\n.table-wrapper {\n  overflow-x: auto;\n}\ntr:hover {\n  background-color: #f5f5f5;\n}.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0} .hero{padding:32px} .products .demo-tile,.gallery .demo-tile{padding:10px} .products .demo-tile{flex:0 0 130px} .navbar .demo-tile{padding:4px}\u003c/style>\u003c/head>\u003cbody>\u003cimg width=\"92\" src=\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E\" alt=\"Placeholder\">\u003cp>Text wraps around the image.\u003c/p>\u003cfooter>Footer clears the float.\u003c/footer>\u003cdiv class=\"table-wrapper\">\u003ctable style=\"min-width:360px\">\u003ctr>\u003ctd>Hover on this row\u003c/td>\u003c/tr>\u003c/table>\u003c/div>\u003c/body>\u003c/html>","Rendered answer","The preview adds sample markup or styling only where needed to show the result.",125],"f79":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.navbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n.products {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 16px;\n}.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0} .hero{padding:32px} .products .demo-tile,.gallery .demo-tile{padding:10px} .products .demo-tile{flex:0 0 130px} .navbar .demo-tile{padding:4px}\u003c/style>\u003c/head>\u003cbody>\u003cdiv class=\"navbar\">\u003cdiv class=\"demo-tile\">Logo\u003c/div>\u003cdiv class=\"demo-tile\">Home\u003c/div>\u003cdiv class=\"demo-tile\">Shop\u003c/div>\u003c/div>\u003cdiv class=\"products\">\u003cdiv class=\"demo-tile\">Product A\u003c/div>\u003cdiv class=\"demo-tile\">Product B\u003c/div>\u003cdiv class=\"demo-tile\">Product C\u003c/div>\u003cdiv class=\"demo-tile\">Product D\u003c/div>\u003c/div>\u003c/body>\u003c/html>","Rendered answer","The preview adds sample markup or styling only where needed to show the result.",125],"f80":["\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'\">\u003cstyle>html{background:white;color:#111}body{padding:4px}img{max-width:100%;height:auto}\u003c/style>\u003cstyle>.gallery {\n  display: grid;\n  grid-template-columns:\n      repeat(auto-fill, minmax(150px, 1fr));\n  gap: 8px;\n}.demo-tile,.box,.item,.example span{background:#e1f1ed;outline:1px solid #4f756b}.example span{padding:4px}.preview-note{color:#42554f;font:14px system-ui;margin:0 0 8px}.frame-title{font:600 14px system-ui;margin:8px 0} .hero{padding:32px} .products .demo-tile,.gallery .demo-tile{padding:10px} .products .demo-tile{flex:0 0 130px} .navbar .demo-tile{padding:4px}\u003c/style>\u003c/head>\u003cbody>\u003cdiv class=\"gallery\">\u003cdiv class=\"demo-tile\">Photo 1\u003c/div>\u003cdiv class=\"demo-tile\">Photo 2\u003c/div>\u003cdiv class=\"demo-tile\">Photo 3\u003c/div>\u003cdiv class=\"demo-tile\">Photo 4\u003c/div>\u003c/div>\u003c/body>\u003c/html>","Rendered answer","The preview adds sample markup or styling only where needed to show the result.",125]};
+const STORE_KEY = 'pl2_practical_v1';
+let ANS = {};
+try { ANS = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { ANS = {}; }
+function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(ANS)); } catch (e) {} }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+const LET = ['A','B','C','D','E'];
+
+/* ---------- tabs ---------- */
+const lecs=[...document.querySelectorAll('.lec')];
+const tabs=document.getElementById('tabs');
+lecs.forEach((l)=>{
+  const b=document.createElement('button');
+  b.innerHTML=l.dataset.name;
+  b.onclick=()=>{lecs.forEach(x=>x.classList.remove('show'));l.classList.add('show');
+    tabs.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});};
+  tabs.appendChild(b);
+});
+
+/* ---------- MCQ ---------- */
+function mcqEl(it, store){
+  const wrap=document.createElement('div');
+  wrap.className='qitem'; wrap.dataset.id=it.id;
+  const qt=document.createElement('div'); qt.className='qt';
+  qt.innerHTML='<span class="qtag">MCQ</span>'+esc(it.q);
+  wrap.appendChild(qt);
+  const opts=document.createElement('div');
+  it.o.forEach((txt,i)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='opt'; b.dataset.i=i;
+    b.innerHTML='<b>'+LET[i]+'.</b> '+esc(txt);
+    b.addEventListener('click',()=>choose(wrap,it,i,store));
+    opts.appendChild(b);
+  });
+  wrap.appendChild(opts);
+  const fb=document.createElement('div'); fb.className='fb';
+  fb.innerHTML='<div class="why"></div><div class="whyAr"></div>';
+  wrap.appendChild(fb);
+  if(store[it.id]!==undefined) paint(wrap,it,store);
+  return wrap;
+}
+function choose(wrap,it,i,store){
+  if(store[it.id]!==undefined) return;
+  store[it.id]=i; if(store===ANS) save();
+  paint(wrap,it,store); updateScores(); updateMockScore();
+}
+function paint(wrap,it,store){
+  const pick=store[it.id];
+  wrap.querySelectorAll('.opt').forEach(b=>{
+    const i=+b.dataset.i;
+    b.classList.remove('right','wrong');
+    if(i===it.a) b.classList.add('right');
+    else if(i===pick) b.classList.add('wrong');
+  });
+  const fb=wrap.querySelector('.fb');
+  fb.classList.add('show');
+  const ok = pick===it.a;
+  fb.querySelector('.why').innerHTML=(ok?'<b style="color:var(--green)">صح ✓</b> ':'<b style="color:#e08b8b">غلط ✗</b> ')+esc(it.w);
+  fb.querySelector('.whyAr').innerHTML=esc(it.wa);
+}
+
+/* ---------- reveal items (find the error / output / complete) ---------- */
+function revealEl(it){
+  const wrap=document.createElement('div');
+  wrap.className='qitem';
+  let tag='Find the error', body='';
+  if(it.t==='err'){ tag='Find the error'; }
+  else if(it.t==='out'){ tag='What is the output?'; }
+  else { tag='Complete the program'; }
+  const qt=document.createElement('div'); qt.className='qt';
+  qt.innerHTML='<span class="qtag">'+tag+'</span>'+esc(it.task);
+  wrap.appendChild(qt);
+  const f=document.createElement('div'); f.className='qsub'; f.textContent=it.f; wrap.appendChild(f);
+  const pre=document.createElement('pre'); const code=document.createElement('code');
+  code.textContent=it.c; pre.appendChild(code); wrap.appendChild(pre);
+  const btn=document.createElement('button'); btn.type='button'; btn.className='ansbtn';
+  btn.textContent='Show answer & preview'; btn.setAttribute('aria-expanded','false');
+  const box=document.createElement('div'); box.className='ansbox';
+  let inner='';
+  if(it.t==='out'){
+    inner='<b>Output</b><pre>'+esc(it.out)+'</pre><div>'+esc(it.why)+'</div>';
+  } else {
+    inner='<div>'+esc(it.ans)+'</div>';
+    if(it.fix) inner+='<pre>'+esc(it.fix)+'</pre>';
+  }
+  if(it.a) inner+='<div class="whyAr">'+esc(it.a)+'</div>';
+  box.innerHTML=inner;
+  const metadata=CODE_PREVIEWS[it.id];
+  let attached=false;
+  function renderPreview(){
+    if(attached || !metadata) return;
+    attached=true;
+    const [source,label,note,height]=metadata;
+    const panel=document.createElement('div'); panel.className='preview';
+    const title=document.createElement('span'); title.className='prev-label'; title.textContent=label;
+    panel.appendChild(title);
+    if(note){const detail=document.createElement('p'); detail.className='qsub'; detail.textContent=note; panel.appendChild(detail);}
+    const frame=document.createElement('iframe'); frame.title=label; frame.setAttribute('sandbox','');
+    frame.setAttribute('referrerpolicy','no-referrer'); frame.style.height=height+'px'; frame.srcdoc=source;
+    panel.appendChild(frame); box.appendChild(panel);
+  }
+  btn.addEventListener('click',()=>{
+    box.classList.toggle('show');
+    const shown=box.classList.contains('show'); btn.setAttribute('aria-expanded',String(shown));
+    btn.textContent=shown?'Hide answer & preview':'Show answer & preview'; if(shown)renderPreview();
+  });
+  wrap.appendChild(btn); wrap.appendChild(box);
+  return wrap;
+}
+
+/* ---------- per-lecture render ---------- */
+document.querySelectorAll('.qwrap').forEach(q=>{
+  const L=+q.dataset.lec;
+  const mine=ITEMS.filter(it=>it.l===L);
+  if(!mine.length) return;
+  const mcqs=mine.filter(it=>it.t==='mcq');
+  const head=document.createElement('div'); head.className='qhead';
+  head.innerHTML='<h3>أسئلة المحاضرة — Questions ('+mine.length+')</h3>'+
+    '<span class="badge" data-score="'+L+'">0/'+mcqs.length+' MCQ</span>';
+  q.id='questions-'+L; q.appendChild(head);
+  const sub=document.createElement('p'); sub.className='qsub';
+  sub.textContent = 'من كويز المراجعة النهائي: 5 اختيار من متعدد + 2 Find the Error + 2 What Is the Output + 1 Complete the Program.';
+  q.appendChild(sub);
+  mine.forEach(it=>{
+    if(it.t==='mcq') q.appendChild(mcqEl(it,ANS));
+    else q.appendChild(revealEl(it));
+  });
+});
+
+/* ---------- scores ---------- */
+function updateScores(){
+  let total=0, done=0, right=0;
+  document.querySelectorAll('.qwrap').forEach(q=>{
+    const L=+q.dataset.lec;
+    const mcqs=ITEMS.filter(it=>it.l===L&&(it.t==='mcq'));
+    let d=0,c=0;
+    mcqs.forEach(it=>{ if(ANS[it.id]!==undefined){ d++; if(ANS[it.id]===it.a) c++; } });
+    const badge=q.querySelector('[data-score]');
+    if(badge){ badge.textContent=c+'/'+mcqs.length+' MCQ'; badge.classList.toggle('ok',d===mcqs.length); }
+    total+=mcqs.length; done+=d; right+=c;
+  });
+  const t=document.getElementById('totalScore');
+  if(t){ t.textContent=right+'/'+total+' correct · '+done+' answered'; t.classList.toggle('ok',done===total); }
+}
+updateScores();
+
+/* ---------- mock ---------- */
+let MOCK={}, mockList=[];
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const mockArea=document.getElementById('mockArea');
+function updateMockScore(){
+  const el=document.getElementById('mockScore');
+  if(!el) return;
+  if(!mockList.length){ el.textContent=''; return; }
+  let d=0,c=0;
+  mockList.forEach(it=>{ if(MOCK[it.id]!==undefined){ d++; if(MOCK[it.id]===it.a) c++; } });
+  el.textContent = 'Mock: '+c+'/'+mockList.length+' correct · '+d+' of '+mockList.length+' answered';
+}
+function startMock(){
+  if(!mockArea) return;
+  MOCK={}; mockList=shuffle(ITEMS.filter(it=>it.t==='mcq')).slice(0,10);
+  mockArea.innerHTML='';
+  mockList.forEach(it=>mockArea.appendChild(mcqEl(it,MOCK)));
+  updateMockScore();
+}
+const ms=document.getElementById('mockStart');
+if(ms) ms.addEventListener('click',startMock);
+const mr=document.getElementById('mockReset');
+if(mr) mr.addEventListener('click',()=>{ MOCK={}; mockList=[]; if(mockArea) mockArea.innerHTML=''; updateMockScore(); });
+document.querySelectorAll('.labdemo').forEach(d=>d.addEventListener('toggle',()=>{
+  if(!d.open || d.dataset.ready) return;
+  const t=d.querySelector('template'); d.appendChild(t.content.cloneNode(true)); d.dataset.ready='1';
+}));
+const initial=location.hash.match(/^#lecture-([1-8])$/); tabs.children[initial?Number(initial[1])-1:0].click();
+</script>
+</body>
+</html>
