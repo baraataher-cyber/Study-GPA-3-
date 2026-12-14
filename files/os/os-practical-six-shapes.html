@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OS Practical — الأشكال الستة (C#)</title>
+<meta name="robots" content="noindex">
+<style>
+
+:root{
+  --bg:#0a0e13; --bg2:#0f151d; --card:#131b25; --card2:#0d141c;
+  --line:#22303f; --line2:#1a2532;
+  --tx:#dce7f3; --mut:#8ea2b7; --dim:#6b7f94;
+  --acc:#38d9a9; --acc-d:#1f9e7a; --amb:#ffc861; --red:#ff7b72; --blu:#6cb6ff; --vio:#b197fc;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 80% -10%,#14202b 0%,transparent 60%),var(--bg);
+  color:var(--tx);
+  font:15px/1.85 "Segoe UI",Tahoma,Arial,sans-serif;
+  direction:rtl; -webkit-font-smoothing:antialiased;
+  padding:0 0 60px;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.top{
+  padding:34px 0 18px;border-bottom:1px solid var(--line2);margin-bottom:0;
+}
+h1{font-size:26px;margin:0 0 6px;font-weight:700;letter-spacing:.2px}
+h1 span{color:var(--acc)}
+.sub{color:var(--mut);font-size:14px}
+.badges{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.badge{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut)}
+.badge.ok{color:var(--acc);border-color:#1f4d40;background:#0e1c19}
+.badge.no{color:var(--red);border-color:#4d2622;background:#1c1113}
+
+nav.tabs{
+  position:sticky;top:0;z-index:50;background:rgba(10,14,19,.93);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line2);
+  display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin-bottom:24px;
+  scrollbar-width:thin;
+}
+nav.tabs::-webkit-scrollbar{height:5px}
+nav.tabs::-webkit-scrollbar-thumb{background:#243244;border-radius:9px}
+.tabbtn{
+  flex:0 0 auto;background:transparent;border:1px solid transparent;color:var(--mut);
+  font:inherit;font-size:13.5px;padding:6px 13px;border-radius:9px;cursor:pointer;
+  white-space:nowrap;transition:.15s;
+}
+.tabbtn:hover{color:var(--tx);background:#111a24}
+.tabbtn.on{color:#04120e;background:linear-gradient(180deg,#4ee0b1,#2fc79a);border-color:#2fc79a;font-weight:600}
+.tabbtn .dot{color:var(--acc);font-size:11px;margin-inline-start:5px}
+.tab{display:none;animation:fade .18s ease}
+.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+h2{font-size:21px;margin:26px 0 10px;padding-inline-start:11px;border-inline-start:3px solid var(--acc)}
+h2:first-child{margin-top:0}
+h3{font-size:16.5px;margin:22px 0 8px;color:#eaf2fb}
+h4{font-size:14.5px;margin:16px 0 6px;color:var(--amb)}
+p{margin:9px 0}
+ul,ol{margin:9px 0;padding-inline-start:22px}
+li{margin:5px 0}
+small{color:var(--dim)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.card.flat{background:var(--card2)}
+.card.warn{border-color:#4a3520;background:#191308}
+.card.bad{border-color:#4d2622;background:#1a1012}
+.card.good{border-color:#1f4d40;background:#0e1a17}
+.card h3:first-child,.card h4:first-child{margin-top:0}
+.tag{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:999px;background:#16222f;color:var(--blu);border:1px solid #22384d;margin-inline-end:6px}
+.tag.acc{color:var(--acc);border-color:#1f4d40;background:#0e1a17}
+.tag.amb{color:var(--amb);border-color:#4a3520;background:#191308}
+.tag.red{color:var(--red);border-color:#4d2622;background:#1a1012}
+.tag.vio{color:var(--vio);border-color:#3a2f52;background:#151020}
+
+pre{
+  direction:ltr;text-align:left;unicode-bidi:isolate;
+  background:#080d13;border:1px solid var(--line2);border-radius:11px;
+  padding:13px 15px;overflow-x:auto;margin:10px 0;
+  font:13px/1.65 Consolas,"Courier New",monospace;color:#c8dbf0;
+}
+pre .k{color:#ff8ab3}
+pre .s{color:#a5e0a0}
+pre .c{color:#5d7288;font-style:italic}
+pre .n{color:#ffc861}
+code.i{
+  direction:ltr;unicode-bidi:isolate;display:inline-block;
+  background:#0d1620;border:1px solid #1e2b3a;border-radius:5px;
+  padding:0 5px;font-family:Consolas,monospace;font-size:12.8px;color:#bfd6ec;
+}
+b,strong{color:#f0f6fc;font-weight:600}
+.ar{color:var(--mut);font-size:14px}
+.lead{font-size:15.5px;color:#c9d8e8}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.8px}
+th,td{border:1px solid var(--line2);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:#101a24;color:#cfdded;font-weight:600;font-size:13px}
+td.ltr{direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:12.6px;color:#bcd3e9}
+tr:hover td{background:#0f1822}
+
+details.sol{margin:10px 0;border:1px solid var(--line);border-radius:11px;background:var(--card2);overflow:hidden}
+details.sol>summary{
+  cursor:pointer;list-style:none;padding:9px 14px;font-size:13.5px;font-weight:600;
+  color:var(--acc);background:#0f1a1d;border-bottom:1px solid transparent;user-select:none;
+  display:flex;align-items:center;gap:8px;
+}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>summary:before{content:"▸";font-size:12px;color:var(--acc-d);transition:.15s}
+details.sol[open]>summary:before{transform:rotate(90deg)}
+details.sol[open]>summary{border-bottom-color:var(--line2)}
+details.sol>.body{padding:12px 15px}
+details.sol>.body>pre:first-child{margin-top:0}
+details.hint{border-color:#3a3520;background:#141105}
+details.hint>summary{color:var(--amb);background:#171305}
+details.hint>summary:before{color:#8a7524}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.kv{display:flex;gap:10px;font-size:13.5px;padding:5px 0;border-bottom:1px dashed var(--line2)}
+.kv:last-child{border:0}
+.kv b{min-width:120px;color:var(--mut);font-weight:500}
+
+.io{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:760px){.io{grid-template-columns:1fr}}
+.io .box{background:#080d13;border:1px solid var(--line2);border-radius:10px;padding:10px 13px}
+.io .box .h{font-size:11.5px;color:var(--dim);letter-spacing:.5px;margin-bottom:6px}
+.io pre{margin:0;background:none;border:0;padding:0}
+
+.calc{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px;margin:14px 0}
+.calc .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.calc input{
+  background:#080d13;border:1px solid var(--line);color:var(--tx);border-radius:8px;
+  padding:7px 10px;font:inherit;font-size:13.5px;width:120px;direction:ltr;text-align:left;
+}
+.calc input:focus{outline:0;border-color:var(--acc-d)}
+.calc button{
+  background:#16222f;border:1px solid #253a4f;color:var(--tx);border-radius:8px;
+  padding:7px 15px;font:inherit;font-size:13.5px;cursor:pointer;transition:.15s;
+}
+.calc button:hover{background:#1d2d3d;border-color:#33506d}
+.calc button.acc{background:linear-gradient(180deg,#4ee0b1,#2fc79a);color:#04120e;border-color:#2fc79a;font-weight:600}
+.out{background:#080d13;border:1px solid var(--line2);border-radius:10px;padding:11px 13px;margin-top:10px;font-family:Consolas,monospace;font-size:12.8px;direction:ltr;text-align:left;white-space:pre-wrap;color:#bcd3e9;min-height:22px}
+
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px;margin:12px 0}
+.quiz .q{font-weight:600;margin-bottom:8px}
+.quiz .opt{display:block;padding:7px 11px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;font-size:13.8px;transition:.12s;background:var(--card2);unicode-bidi:plaintext}
+.quiz .opt:hover{border-color:#33506d}
+.quiz .opt.right{border-color:var(--acc-d);background:#0d1f1a;color:#c8f5e4}
+.quiz .opt.wrong{border-color:#5c2a26;background:#1b1113;color:#ffb3ad}
+.quiz .why{display:none;margin-top:8px;font-size:13.3px;color:var(--mut);border-top:1px dashed var(--line2);padding-top:8px}
+.quiz .why.show{display:block}
+
+.done{margin:26px 0 0;padding:11px 14px;border:1px dashed var(--line);border-radius:11px;background:#0c1219;font-size:13.5px;color:var(--mut);display:flex;align-items:center;gap:9px}
+.done input{width:17px;height:17px;accent-color:#2fc79a;cursor:pointer}
+.done.checked{color:var(--acc);border-color:#1f4d40;background:#0c1a16}
+
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line2);color:var(--dim);font-size:12.5px;text-align:center}
+
+
+/* زر الرجوع للـ Study Hub — ثابت في كل التابات */
+.hubback{
+  position:fixed;inset-inline-start:14px;bottom:14px;z-index:999;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:10px 16px;border-radius:999px;
+  background:linear-gradient(180deg,#4ee0b1,#2fc79a);color:#04120e;
+  font:700 13.5px/1 "Segoe UI",Tahoma,Arial,sans-serif;text-decoration:none;
+  border:1px solid #2fc79a;box-shadow:0 6px 18px rgba(0,0,0,.45);
+}
+.hubback:hover{filter:brightness(1.07)}
+.hubback:active{transform:translateY(1px)}
+body{padding-bottom:96px}
+/* على الموبايل: الجداول اللي فيها كود طويل تتزحلق جوه نفسها بدل ما تزحلق الصفحة كلها */
+@media(max-width:560px){
+  table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  th,td{white-space:normal}
+  td.ltr{word-break:break-word}
+}
+
+</style>
+</head>
+<body>
+<a class="hubback" href="https://baraataher-cyber.github.io/Study-GPA-3-/" aria-label="رجوع للـ Study Hub">&#127968; رجوع للـHub</a>
+
+<div class="wrap">
+<header class="top">
+  <h1>OS Practical <span>— الأشكال الستة</span></h1>
+  <div class="sub">ستة أشكال بس. كل شكل: السؤال بيطلب إيه، الكود بيعمل إيه، ليه مهم، الهيكل، وتمرين بأرقام مختلفة.</div>
+  <div class="badges">
+    <span class="badge ok">C# Console</span>
+    <span class="badge">مفيش حفظ كود</span>
+    <span class="badge">6 أشكال</span>
+    <span class="badge">يشتغل أوفلاين</span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tabbtn on" data-tab="start">ابدأ من هنا</button>
+  <button class="tabbtn" data-tab="paging">1 · Paging</button>
+  <button class="tabbtn" data-tab="proc">2 · Processes</button>
+  <button class="tabbtn" data-tab="files">3 · Files</button>
+  <button class="tabbtn" data-tab="threads">4 · Threads</button>
+  <button class="tabbtn" data-tab="fcfs">5 · FCFS</button>
+  <button class="tabbtn" data-tab="sem">6 · Semaphore</button>
+</nav>
+
+<section class="tab on" id="start">
+  <h2>الفكرة كلها في سطرين</h2>
+  <p class="lead">محدش بيحفظ كود. الأسئلة بتتكرر في كام شكل، وكل شكل ليه هيكل ثابت بتفتحه وتملا الأرقام. اللي بتتعلمه هو <b>تعرف الشكل</b> — والباقي بييجي لوحده.</p>
+
+  <div class="card good">
+    <div class="kv"><b>عدد الأشكال</b><span>ستة. خلاص. مفيش سابع.</span></div>
+    <div class="kv"><b>الشكل الواحد</b><span>6–8 سطور. مش صفحة كود.</span></div>
+    <div class="kv"><b>اللي بيتغير</b><span>الأرقام وأسماء الملفات والبرامج بس. الهيكل ثابت.</span></div>
+    <div class="kv"><b>الترتيب</b><span>الأشكال مرتبة: الأسهل في الفهم الأول، والأغلى في الدرجات آخر واحد.</span></div>
+  </div>
+
+  <h2>إزاي تستخدم الصفحة</h2>
+  <div class="card">
+    <ol>
+      <li>اقرأ تاب الشكل: <b>السؤال بيطلب إيه</b> ثم <b>الكود بيعمل إيه</b>. متبصش للهيكل لسه.</li>
+      <li>افتح <b>الهيكل</b> وقارنه بالشرح. الأجزاء الملوّنة بالأصفر هي اللي بتتغير في السؤال.</li>
+      <li>اقفل الصفحة. اكتب الهيكل من دماغك في Visual Studio مرة واحدة. لو وقفت، افتح وشوف السطر وبس.</li>
+      <li>حل <b>التمرين</b> بأرقام مختلفة قبل ما تفتح الإجابة.</li>
+      <li>بعد يومين: افتح الشكل واكتب الهيكل تاني في دقيقتين. لو طلع صح، الشكل ده خلص.</li>
+    </ol>
+  </div>
+
+  <h2>قبل ما تبدأ — 4 حاجات في كل برنامج</h2>
+  <pre><span class="k">using</span> System;
+<span class="k">using</span> System.IO;            <span class="c">// File</span>
+<span class="k">using</span> System.Diagnostics;   <span class="c">// Process</span>
+<span class="k">using</span> System.Threading;     <span class="c">// Thread, Thread.Sleep</span>
+
+<span class="k">class</span> Program
+{
+    <span class="k">static</span> <span class="k">void</span> Main()
+    {
+        <span class="c">// الكود هنا</span>
+    }
+}</pre>
+  <p class="ar">لو VS قالتلك الاسم مش موجود، يبقى ناقص <code class="i">using</code> من التلاتة اللي فوق. ضيفه وكمّل.</p>
+
+  <div class="card flat">
+    <h4>ملاحظة على الترتيب</h4>
+    <p class="ar">الـ Semaphore آخر تاب مش لأنه أصعب، لأنه بياخد أكبر عدد درجات في السيناريو. لو الوقت ضاق في الامتحان، اعمله قبل الفلاش الأخير.</p>
+  </div>
+
+  <div class="done" data-done="start"><input type="checkbox" id="d-start"><label for="d-start">خلصت الجزء ده</label></div>
+</section>
+
+<section class="tab" id="paging">
+  <h2>1 · Paging — من عنوان منطقي لعنوان فيزيائي</h2>
+
+  <div class="card good">
+    <h4>السؤال بيطلب منك إيه</h4>
+    <p>معاك عنوان منطقي (logical address) وحجم الصفحة (page size) وجدول صفحات (page table). المطلوب تحوّل العنوان المنطقي لعنوان فيزيائي (physical address) وتطبعه.</p>
+  </div>
+
+  <h3>الكود بيعمل إيه — سطر سطر</h3>
+  <table>
+    <thead><tr><th style="width:46%">السطر</th><th>معناه</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">int pageSize = 100;</td><td>حجم الصفحة الواحدة: كل صفحة شايلة 100 عنوان.</td></tr>
+      <tr><td class="ltr">int[] pageTable = { 5, 2, 7 };</td><td>جدول الصفحات: الصفحة 0 محطوطة في الفريم 5، والصفحة 1 في الفريم 2، والصفحة 2 في الفريم 7.</td></tr>
+      <tr><td class="ltr">int logical = 250;</td><td>العنوان المنطقي اللي البرنامج بيشوفه. ده اللي بيتحوّل.</td></tr>
+      <tr><td class="ltr">int page = logical / pageSize;</td><td>رقم الصفحة: قسمة صحيحة. 250 ÷ 100 = 2، يبقى العنوان في الصفحة رقم 2.</td></tr>
+      <tr><td class="ltr">int offset = logical % pageSize;</td><td>الأوفست: الباقي جوه الصفحة. 250 % 100 = 50، يبقى هو ساكن على بُعد 50 من أول الصفحة.</td></tr>
+      <tr><td class="ltr">int physical = pageTable[page] * pageSize + offset;</td><td>هات الفريم بتاع الصفحة دي من الجدول (7)، اضربه في حجم الصفحة (700)، وزوّد الأوفست (50) = 750.</td></tr>
+      <tr><td class="ltr">Console.WriteLine(physical);</td><td>يطبع العنوان الفيزيائي: 750.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card flat">
+    <h4>الجزء اللي الناس بتنساه</h4>
+    <p class="ar">العنوان بيتقسم نصين: <b>رقم الصفحة</b> و<b>الأوفست</b>. الجدول بيترجم <b>رقم الصفحة</b> لفريم، ومش بيلمس الأوفست. الأوفست بيفضل زي ما هو وانت داخل الفريم الجديد.</p>
+  </div>
+
+  <h3>ليه مهم — الامتحان بيختبر إيه</h3>
+  <div class="card warn">
+    <p class="ar">بيختبر إنك فاهم إن العنوان مش رقم واحد، وإن الـ page table هي اللي بتربط الصفحة بالفريم.</p>
+    <ul>
+      <li><b>لو استخدمت رقم الفريم كأنه العنوان:</b> هتطبع 7 بدل 750. غلط، لأن الفريم بيبدأ من عنوان 700.</li>
+      <li><b>لو نسيت الأوفست:</b> هتطبع 700، وكل حاجة جوه الصفحة هتبقى نفس العنوان.</li>
+      <li><b>لو استخدمت القسمة العشرية:</b> 250 ÷ 100 = 2.5 مش رقم صفحة. في C# خلي المتغيرين <code class="i">int</code> وبس.</li>
+      <li><b>لو رقم الصفحة أكبر من طول الجدول:</b> العنوان غلط (invalid). في الامتحان اكتب ملاحظة كده وسيب القيمة.</li>
+    </ul>
+  </div>
+
+  <h3>الهيكل</h3>
+  <pre><span class="k">int</span> pageSize = <span class="n">100</span>;                     <span class="c">// [page size]</span>
+<span class="k">int</span>[] pageTable = { <span class="n">5</span>, <span class="n">2</span>, <span class="n">7</span> };            <span class="c">// [frame numbers]</span>
+<span class="k">int</span> logical = <span class="n">250</span>;                    <span class="c">// [address]</span>
+
+<span class="k">int</span> page = logical / pageSize;         <span class="c">// رقم الصفحة</span>
+<span class="k">int</span> offset = logical % pageSize;       <span class="c">// الأوفست</span>
+<span class="k">int</span> physical = pageTable[page] * pageSize + offset;
+
+Console.WriteLine(<span class="s">"Page = "</span> + page);
+Console.WriteLine(<span class="s">"Offset = "</span> + offset);
+Console.WriteLine(<span class="s">"Physical Address = "</span> + physical);</pre>
+  <p class="ar">الأرقام الملوّنة بالأصفر هي اللي السؤال بيغيّرها. الأسطر التلاتة الأخيرة اختيارية — لو السؤال طلب الطباعة بس، سطر واحد كفاية.</p>
+
+  <details class="sol">
+    <summary>تمرين 1 — pageSize = 100، pageTable = {5, 2, 7}، logical = 250</summary>
+    <div class="body">
+      <p class="ar">رقم الصفحة = 250 ÷ 100 = <b>2</b>. الأوفست = 250 % 100 = <b>50</b>. الفريم = pageTable[2] = <b>7</b>. العنوان الفيزيائي = 7 × 100 + 50 = <b>750</b>.</p>
+      <pre><span class="k">int</span> pageSize = <span class="n">100</span>;
+<span class="k">int</span>[] pageTable = { <span class="n">5</span>, <span class="n">2</span>, <span class="n">7</span> };
+<span class="k">int</span> logical = <span class="n">250</span>;
+<span class="k">int</span> page = logical / pageSize;      <span class="c">// 2</span>
+<span class="k">int</span> offset = logical % pageSize;    <span class="c">// 50</span>
+<span class="k">int</span> physical = pageTable[page] * pageSize + offset;  <span class="c">// 7*100+50 = 750</span>
+Console.WriteLine(physical);        <span class="c">// 750</span></pre>
+      <p class="ar">تمرين تاني في دماغك: نفس الجدول بـ logical = 40 → الصفحة 0، الأوفست 40، الفريم 5، الفيزيائي 540.</p>
+    </div>
+  </details>
+
+  <details class="hint">
+    <summary>لو السؤال صاغها بكلام تاني</summary>
+    <div class="body">
+      <ul>
+        <li>«frame size» = نفس الـ pageSize، الصفحة والفريم بنفس الحجم.</li>
+        <li>«page number» = <code class="i">logical / pageSize</code>، و«displacement / offset» = <code class="i">logical % pageSize</code>.</li>
+        <li>لو ادّاك الفريم على طول بدون جدول: physical = frame * pageSize + offset.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="done" data-done="paging"><input type="checkbox" id="d-paging"><label for="d-paging">خلصت الشكل ده</label></div>
+</section>
+
+<section class="tab" id="proc">
+  <h2>2 · Processes — تشغيل برنامج وقراءة بياناته وقفله</h2>
+
+  <div class="card good">
+    <h4>السؤال بيطلب منك إيه</h4>
+    <p>افتح برنامج من الكود (Notepad أو Calculator)، اطبع الـ Id والاسم بتاعه، وفي الآخر اقفل <b>هو بس</b>. ولو طلب يعرض كل البرامج الشغالة، تلف على <code class="i">Process.GetProcesses()</code> وتطبع الأسماء.</p>
+  </div>
+
+  <h3>الكود بيعمل إيه — سطر سطر</h3>
+  <table>
+    <thead><tr><th style="width:48%">السطر</th><th>معناه</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">Process mine = Process.Start("notepad.exe");</td><td>يشغّل Notepad ويرجّع <b>object</b> بيمثّل العملية اللي فتحها. خزّنه في متغير — ده اللي هتقفل بيه بعدين.</td></tr>
+      <tr><td class="ltr">Console.WriteLine(mine.Id);</td><td>الـ PID: رقم العملية عند الويندوز. بيتغير كل مرة تشغّل.</td></tr>
+      <tr><td class="ltr">Console.WriteLine(mine.ProcessName);</td><td>اسم العملية من غير <code class="i">.exe</code> — هيطبع <code class="i">notepad</code>.</td></tr>
+      <tr><td class="ltr">mine.Kill();</td><td>يقفل العملية اللي في المتغير <code class="i">mine</code> وبس. مش أي Notepad تاني.</td></tr>
+      <tr><td class="ltr">Console.WriteLine("Notepad closed");</td><td>رسالة تأكيد إن القفل حصل.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card flat">
+    <h4>الشكل التاني — اعرض كل البرامج الشغالة</h4>
+    <pre><span class="k">Process</span>[] all = Process.GetProcesses();
+<span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; all.Length; i++)
+{
+    Console.WriteLine(all[i].ProcessName);
+}</pre>
+    <p class="ar">السطر الأول بيجيب <b>مصفوفة</b> فيها كل العملية الشغالة دلوقتي. الـ <code class="i">for</code> بيلف عليها من 0 لآخر واحدة ويطبع اسم كل واحدة. لو عايز العدد: <code class="i">Console.WriteLine(all.Length);</code></p>
+  </div>
+
+  <h3>ليه مهم — الامتحان بيختبر إيه</h3>
+  <div class="card warn">
+    <ul>
+      <li><b>إنك ماسك الـ object:</b> السؤال بيقول «اقفل البرنامج اللي انت فتحته». عشان تعمل كده لازم تكون خزّنت ناتج <code class="i">Process.Start</code> في متغير.</li>
+      <li><b>لو استخدمت <code class="i">GetProcessesByName("notepad")</code>:</b> ده بيرجّع مصفوفة فيها كل النوتبادات، وممكن تقفل واحد المستخدم فاتحه. غلط في الامتحان.</li>
+      <li><b>لو نسيت <code class="i">using System.Diagnostics;</code>:</b> الاسم <code class="i">Process</code> مش هيتعرف خالص.</li>
+      <li><b>لو نسيت الـ Kill:</b> البرنامج بيفضل مفتوح بعد ما البرنامج بتاعك يخلص، والسؤال غالبًا بيحاسبك على الخطوة دي.</li>
+    </ul>
+  </div>
+
+  <h3>الهيكل</h3>
+  <pre><span class="k">using</span> System.Diagnostics;
+
+<span class="k">Process</span> mine = Process.Start(<span class="s">"notepad.exe"</span>);   <span class="c">// [program.exe]</span>
+Console.WriteLine(mine.Id);                          <span class="c">// PID</span>
+Console.WriteLine(mine.ProcessName);                 <span class="c">// notepad</span>
+
+mine.Kill();
+Console.WriteLine(<span class="s">"Notepad closed"</span>);               <span class="c">// [closed message]</span></pre>
+  <p class="ar">اللي بيتغير: اسم البرنامج (<code class="i">notepad.exe</code> / <code class="i">calc.exe</code> / <code class="i">mspaint.exe</code>) ونص رسالة القفل. الهيكل نفسه ما بيتغيرش.</p>
+
+  <details class="sol">
+    <summary>تمرين — افتح Calculator، اطبع Id والاسم، اقفله، واطبع «Calculator closed»</summary>
+    <div class="body">
+      <pre><span class="k">using</span> System;
+<span class="k">using</span> System.Diagnostics;
+
+<span class="k">class</span> Program
+{
+    <span class="k">static</span> <span class="k">void</span> Main()
+    {
+        <span class="k">Process</span> calc = Process.Start(<span class="s">"calc.exe"</span>);
+
+        Console.WriteLine(<span class="s">"Process Id = "</span> + calc.Id);
+        Console.WriteLine(<span class="s">"Process Name = "</span> + calc.ProcessName);
+
+        calc.Kill();
+        Console.WriteLine(<span class="s">"Calculator closed"</span>);
+    }
+}</pre>
+      <p class="ar">المخرَج المتوقع: رقم Id مختلف كل مرة، والاسم <code class="i">Calculator</code> (في ويندوز 10 و11 الاسم كده مش <code class="i">calc</code>)، وبعدها رسالة القفل.</p>
+      <p class="ar">خد بالك: <code class="i">calc.exe</code> في ويندوز 11 بيقفل نفسه لو حاولت تقرأ بياناته بسرعة، فلو VS رميتلك استثناء، جرّب <code class="i">notepad.exe</code> — ونفس الهيكل بالظبط.</p>
+    </div>
+  </details>
+
+  <details class="sol">
+    <summary>تمرين 2 — اطبع أول 10 أسماء برامج شغالة وعددهم الكلي</summary>
+    <div class="body">
+      <pre><span class="k">Process</span>[] all = Process.GetProcesses();
+
+<span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; all.Length &amp;&amp; i &lt; <span class="n">10</span>; i++)
+{
+    Console.WriteLine(all[i].ProcessName);
+}
+
+Console.WriteLine(<span class="s">"Total = "</span> + all.Length);</pre>
+      <p class="ar">الشرط <code class="i">i &lt; 10</code> هو اللي بيوقف اللوب بعد 10. من غير الجزء ده هيلف على كل البرامج وده بياخد وقت على جهاز فيه عمليات كتير.</p>
+    </div>
+  </details>
+
+  <div class="done" data-done="proc"><input type="checkbox" id="d-proc"><label for="d-proc">خلصت الشكل ده</label></div>
+</section>
+
+<section class="tab" id="files">
+  <h2>3 · Files — اكتب، ضيف، اقرأ، اطبع العدد</h2>
+
+  <div class="card good">
+    <h4>السؤال بيطلب منك إيه</h4>
+    <p>خزّن نتايج في ملف نصّي: اكتب سطور، بعدين ضيف سطور على اللي مكتوب، بعدين اقرأ الملف تاني واطبع عدد السطور أو اطبعهم واحد واحد.</p>
+  </div>
+
+  <h3>الكود بيعمل إيه — سطر سطر</h3>
+  <table>
+    <thead><tr><th style="width:50%">السطر</th><th>معناه</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">string path = "report.txt";</td><td>اسم الملف. من غير مسار، بيتعمل جنب ملف الـ exe بتاع البرنامج.</td></tr>
+      <tr><td class="ltr">string[] lines = { "Line 1", "Line 2" };</td><td>المصفوفة اللي هتتكتب. كل عنصر = سطر في الملف.</td></tr>
+      <tr><td class="ltr">File.WriteAllLines(path, lines);</td><td>يكتب السطور في الملف. <b>لو الملف موجود بيمسح اللي فيه ويكتب من الأول.</b></td></tr>
+      <tr><td class="ltr">File.AppendAllLines(path, new string[] { "Line 3" });</td><td>يضيف سطر في آخر الملف من غير ما يمسح حاجة. المصفوفة هنا معمولة على الطاير من غير اسم.</td></tr>
+      <tr><td class="ltr">string[] read = File.ReadAllLines(path);</td><td>يقرأ الملف كله ويرجّع مصفوفة، كل عنصر سطر. دلوقتي فيها 3 سطور.</td></tr>
+      <tr><td class="ltr">Console.WriteLine(read.Length);</td><td><code class="i">Length</code> = عدد السطور. هيطبع 3.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card flat">
+    <h4>لو عايز تطبع السطور نفسها</h4>
+    <pre><span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; read.Length; i++)
+{
+    Console.WriteLine(read[i]);
+}</pre>
+    <p class="ar">نفس اللوب اللي بتستخدمه في أي مصفوفة. الفرق الوحيد إن المصفوفة جاية من ملف.</p>
+  </div>
+
+  <h3>ليه مهم — الامتحان بيختبر إيه</h3>
+  <div class="card warn">
+    <ul>
+      <li><b>الفرق بين Write و Append:</b> دي أكتر حاجة بيتلخبطوا فيها. «اكتب النتايج» = <code class="i">WriteAllLines</code>. «ضيف على الملف» = <code class="i">AppendAllLines</code>. لو عكستهم، بيانات أول خطوة بتتمسح.</li>
+      <li><b>القراءة بعد الكتابة:</b> لازم <code class="i">ReadAllLines</code> بعد ما تخلص كتابة، عشان تقرأ الملف النهائي مش نصه.</li>
+      <li><b><code class="i">using System.IO;</code>:</b> من غيره <code class="i">File</code> مش هيتعرف.</li>
+      <li><b>الملف مش هيتشال لوحده:</b> لو السؤال قال «خزّن النتايج»، الملف بيفضل موجود بعد ما البرنامج يقفل — وده المطلوب.</li>
+    </ul>
+  </div>
+
+  <h3>الهيكل</h3>
+  <pre><span class="k">using</span> System.IO;
+
+<span class="k">string</span> path = <span class="s">"report.txt"</span>;                          <span class="c">// [file.txt]</span>
+<span class="k">string</span>[] lines = { <span class="s">"Line 1"</span>, <span class="s">"Line 2"</span> };            <span class="c">// [line 1], [line 2]</span>
+
+File.WriteAllLines(path, lines);
+
+File.AppendAllLines(path, <span class="k">new</span> <span class="k">string</span>[] { <span class="s">"Line 3"</span> }); <span class="c">// [extra line]</span>
+
+<span class="k">string</span>[] read = File.ReadAllLines(path);
+Console.WriteLine(read.Length);</pre>
+  <p class="ar">اللي بيتغير: اسم الملف، والسطور، وعددهم. الأربع دوال هما اللي ثابتين: Write / Append / Read / Length.</p>
+
+  <details class="sol">
+    <summary>تمرين — 3 سطور في students.txt، ضيف سطر رابع، اقرأ، اطبع كل سطر وعدد السطور</summary>
+    <div class="body">
+      <pre><span class="k">using</span> System;
+<span class="k">using</span> System.IO;
+
+<span class="k">class</span> Program
+{
+    <span class="k">static</span> <span class="k">void</span> Main()
+    {
+        <span class="k">string</span> path = <span class="s">"students.txt"</span>;
+
+        <span class="k">string</span>[] lines = { <span class="s">"Ali"</span>, <span class="s">"Mona"</span>, <span class="s">"Omar"</span> };
+        File.WriteAllLines(path, lines);
+
+        File.AppendAllLines(path, <span class="k">new</span> <span class="k">string</span>[] { <span class="s">"Sara"</span> });
+
+        <span class="k">string</span>[] read = File.ReadAllLines(path);
+
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; read.Length; i++)
+        {
+            Console.WriteLine(read[i]);
+        }
+
+        Console.WriteLine(<span class="s">"Count = "</span> + read.Length);
+    }
+}</pre>
+      <p class="ar">المخرَج: Ali / Mona / Omar / Sara، وبعدهم <code class="i">Count = 4</code>.</p>
+      <p class="ar">لو شلت سطر الـ Append، الـ Count هيبقى 3. ده أسرع اختبار لنفسك: تعرف تقول الفرق قبل ما تشغّل؟</p>
+    </div>
+  </details>
+
+  <details class="hint">
+    <summary>لو السؤال طلب تكرار الكتابة جوّه لوب</summary>
+    <div class="body">
+      <p class="ar">اكتب المصفوفة مرة واحدة بالـ Write، وبعدين جوّه اللوب استخدم Append:</p>
+      <pre><span class="k">string</span>[] header = { <span class="s">"Name,Grade"</span> };
+File.WriteAllLines(<span class="s">"grades.txt"</span>, header);
+
+<span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++)
+{
+    File.AppendAllLines(<span class="s">"grades.txt"</span>, <span class="k">new</span> <span class="k">string</span>[] { <span class="s">"Student"</span> + i });
+}</pre>
+      <p class="ar">لو استخدمت <code class="i">WriteAllLines</code> جوّه اللوب، كل لفة هتمسح اللي قبلها، وفي الآخر هتلاقي سطر واحد بس.</p>
+    </div>
+  </details>
+
+  <div class="done" data-done="files"><input type="checkbox" id="d-files"><label for="d-files">خلصت الشكل ده</label></div>
+</section>
+
+<section class="tab" id="threads">
+  <h2>4 · Threads — حاجتين بيحصلوا في نفس الوقت</h2>
+
+  <div class="card good">
+    <h4>السؤال بيطلب منك إيه</h4>
+    <p>شغّل حاجتين في نفس الوقت (مثلًا اتنين يطبعوا)، وبعدين استنى الاتنين يخلصوا، وبعدها اطبع رسالة إن كل حاجة خلصت.</p>
+  </div>
+
+  <h3>الكود بيعمل إيه — سطر سطر</h3>
+  <table>
+    <thead><tr><th style="width:48%">السطر</th><th>معناه</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">static void Work() { Console.WriteLine("Working..."); }</td><td>الدالة اللي الـ thread هيشغّلها. أي دالة بترجع <code class="i">void</code> ومن غير باراميتر تنفع.</td></tr>
+      <tr><td class="ltr">Thread t1 = new Thread(Work), t2 = new Thread(Work);</td><td>بيعمل اتنين thread، كل واحد متظبّط على نفس الدالة. لحد دلوقتي مفيش حاجة اشتغلت.</td></tr>
+      <tr><td class="ltr">t1.Start();</td><td>يبدأ الأول. من هنا بقى شغال في نفس وقت الـ Main.</td></tr>
+      <tr><td class="ltr">t2.Start();</td><td>يبدأ التاني. الاتنين شغالين مع بعض دلوقتي.</td></tr>
+      <tr><td class="ltr">t1.Join();</td><td>الـ Main يقف هنا ويستنى لحد ما t1 يخلص. مش بيقفله — بيستناه.</td></tr>
+      <tr><td class="ltr">t2.Join();</td><td>نفس الحكاية للتاني.</td></tr>
+      <tr><td class="ltr">Console.WriteLine("Done");</td><td>السطر ده بيوصل بعد ما الاتنين خلصوا. مضمون إنه آخر حاجة.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>ليه مهم — الامتحان بيختبر إيه</h3>
+  <div class="card warn">
+    <ul>
+      <li><b>الترتيب Start ثم Join:</b> لو عملت <code class="i">t1.Join()</code> قبل <code class="i">t2.Start()</code>، التاني مش هيبدأ غير بعد ما الأول يخلص — يبقى مش concurrent، والسؤال كان عايز الاتنين مع بعض.</li>
+      <li><b>Join معناه «استنى»، مش «اقفل»:</b> ده الفرق اللي بيتسأل عليه في الشفوي كتير.</li>
+      <li><b>لو نسيت الـ Join:</b> رسالة «خلصنا» ممكن تطبع قبل شغل الـ threads، والبرنامج يقفل والشغل لسه مكمّل.</li>
+      <li><b>الترتيب بين السطور:</b> مين هيطبع الأول؟ مش مضمون. الامتحان بيسألك عن السلوك، فمتكتبش تعليق يقول الترتيب ثابت.</li>
+    </ul>
+  </div>
+
+  <h3>الهيكل</h3>
+  <pre><span class="k">using</span> System.Threading;
+
+<span class="k">static</span> <span class="k">void</span> Work()
+{
+    Console.WriteLine(<span class="s">"Working..."</span>);          <span class="c">// [work]</span>
+}
+
+<span class="c">// جوّه Main:</span>
+<span class="k">Thread</span> t1 = <span class="k">new</span> <span class="k">Thread</span>(Work), t2 = <span class="k">new</span> <span class="k">Thread</span>(Work);
+
+t1.Start();
+t2.Start();
+
+t1.Join();
+t2.Join();
+
+Console.WriteLine(<span class="s">"Done"</span>);                   <span class="c">// [done]</span></pre>
+  <p class="ar">اللي بيتغير: اللي جوه الدالة والرسالة الأخيرة. الأربع سطور <code class="i">Start/Join</code> هما قلب الشكل.</p>
+
+  <details class="sol">
+    <summary>تمرين — thread بيطبع A تلات مرات، وthread بيطبع B تلات مرات، وبعدين Finished</summary>
+    <div class="body">
+      <pre><span class="k">using</span> System;
+<span class="k">using</span> System.Threading;
+
+<span class="k">class</span> Program
+{
+    <span class="k">static</span> <span class="k">void</span> PrintA()
+    {
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++)
+        {
+            Console.WriteLine(<span class="s">"A is running"</span>);
+        }
+    }
+
+    <span class="k">static</span> <span class="k">void</span> PrintB()
+    {
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++)
+        {
+            Console.WriteLine(<span class="s">"B is running"</span>);
+        }
+    }
+
+    <span class="k">static</span> <span class="k">void</span> Main()
+    {
+        <span class="k">Thread</span> t1 = <span class="k">new</span> <span class="k">Thread</span>(PrintA);
+        <span class="k">Thread</span> t2 = <span class="k">new</span> <span class="k">Thread</span>(PrintB);
+
+        t1.Start();
+        t2.Start();
+
+        t1.Join();
+        t2.Join();
+
+        Console.WriteLine(<span class="s">"Finished"</span>);
+    }
+}</pre>
+      <p class="ar">المخرَج: 6 سطور فيهم 3 × A و3 × B بترتيب مش مضمون، وبعدهم <code class="i">Finished</code> مضمون إنه آخر سطر.</p>
+    </div>
+  </details>
+
+  <details class="hint">
+    <summary>إزاي تعرف إن الـ Join شغال فعلًا</summary>
+    <div class="body">
+      <p class="ar">زوّد <code class="i">Thread.Sleep(1000);</code> جوّه الدالة قبل الطباعة. لو الـ Join موجود، رسالة «Done» هتستنى ثانية. لو شيلت الـ Join، هتلاقي «Done» طلعت الأول — وده بالظبط اللي السؤال بيقيسه.</p>
+    </div>
+  </details>
+
+  <div class="done" data-done="threads"><input type="checkbox" id="d-threads"><label for="d-threads">خلصت الشكل ده</label></div>
+</section>
+
+<section class="tab" id="fcfs">
+  <h2>5 · FCFS — امشي بالساعة واحسب CT و TAT و WT</h2>
+
+  <div class="card good">
+    <h4>السؤال بيطلب منك إيه</h4>
+    <p>معاك مصفوفة وصول (arrival) ومصفوفة تنفيذ (burst) بالترتيب. المطلوب لكل عملية: وقت الخلاص (CT)، زمن الاستدارة (TAT)، ووقت الانتظار (WT) — وفي الآخر متوسطاتهم.</p>
+  </div>
+
+  <h3>الكود بيعمل إيه — سطر سطر</h3>
+  <table>
+    <thead><tr><th style="width:52%">السطر</th><th>معناه</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">int time = 0;</td><td>الساعة. بتبدأ من الصفر وبتمشي مع الوقت.</td></tr>
+      <tr><td class="ltr">int n = arrival.Length;</td><td>عدد العملية. مش هتكتبه رقم — بياخده من المصفوفة.</td></tr>
+      <tr><td class="ltr">for (int i = 0; i &lt; n; i++)</td><td>لفة لكل عملية بالترتيب اللي وصلت بيه. ده اللي بيخليها FCFS.</td></tr>
+      <tr><td class="ltr">if (time &lt; arrival[i]) time = arrival[i];</td><td>لو الساعة لسه قبل وصول العملية، الساعة تستنى لحد ما توصل. الـ CPU مش بيشتغل على حاجة لسه مجتش.</td></tr>
+      <tr><td class="ltr">ct[i] = time + burst[i];</td><td>خلصت بعد ما تشتغل مدة الـ burst.</td></tr>
+      <tr><td class="ltr">tat[i] = ct[i] - arrival[i];</td><td>من لحظة وصولها لحد ما خلصت — كل الوقت اللي قعدته في النظام.</td></tr>
+      <tr><td class="ltr">wt[i] = tat[i] - burst[i];</td><td>من الـ TAT شيل الوقت اللي اشتغلت فيه فعلًا، يبقى اللي فاضل هو الانتظار.</td></tr>
+      <tr><td class="ltr">time = ct[i];</td><td>الساعة تكمّل من وقت الخلاص، عشان العملية اللي بعدها تبدأ من هنا.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card flat">
+    <h4>التلات معادلات اللي بيتبني عليها السؤال</h4>
+    <pre>CT  = (وقت ما تبدأ) + burst
+TAT = CT - arrival
+WT  = TAT - burst</pre>
+    <p class="ar">لو حفظت التلاتة دول وعرفت إن الساعة لازم تستنى الوصول، تقدر تحل السؤال على ورق من غير كود.</p>
+  </div>
+
+  <h3>ليه مهم — الامتحان بيختبر إيه</h3>
+  <div class="card warn">
+    <ul>
+      <li><b>سطر الـ <code class="i">if</code>:</b> هو أكتر سطر بيتنسى. من غيره العملية اللي لسه مجتش بتبدأ بدري، والـ CT والتواريخ كلها تطلع غلط.</li>
+      <li><b>الترتيب:</b> FCFS = بترتيب الوصول. لو رتبت بالـ burst يبقى عملت SJF — سؤال تاني خالص.</li>
+      <li><b>الوسط الحسابي:</b> لازم تجمع وتقسم على <code class="i">n</code>. لو نسيت القسمة، الرقم غلط والدرجة بتضيع.</li>
+      <li><b>الأرقام مش دائمًا تبدأ من صفر:</b> لو أول arrival = 2، أول CT = 2 + burst مش burst لوحدها.</li>
+    </ul>
+  </div>
+
+  <h3>الهيكل</h3>
+  <pre><span class="k">int</span>[] arrival = { <span class="n">0</span>, <span class="n">1</span>, <span class="n">3</span> };         <span class="c">// [arrival times]</span>
+<span class="k">int</span>[] burst   = { <span class="n">5</span>, <span class="n">2</span>, <span class="n">4</span> };         <span class="c">// [burst times]</span>
+
+<span class="k">int</span> time = <span class="n">0</span>, n = arrival.Length;
+<span class="k">int</span>[] ct = <span class="k">new</span> <span class="k">int</span>[n];
+<span class="k">int</span>[] tat = <span class="k">new</span> <span class="k">int</span>[n];
+<span class="k">int</span>[] wt = <span class="k">new</span> <span class="k">int</span>[n];
+
+<span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; n; i++)
+{
+    <span class="k">if</span> (time &lt; arrival[i]) time = arrival[i];
+    ct[i] = time + burst[i];
+    tat[i] = ct[i] - arrival[i];
+    wt[i] = tat[i] - burst[i];
+    time = ct[i];
+}</pre>
+  <p class="ar">اللي بيتغير: الأرقام في المصفوفتين وعدد العملية. الستة سطور جوّه اللوب ما بيتغيروش.</p>
+
+  <details class="sol">
+    <summary>تمرين — arrival = {0, 1, 3}، burst = {5, 2, 4} — احسب CT و TAT و WT والمتوسطات</summary>
+    <div class="body">
+      <p class="ar">على ورق: P1 تبدأ 0 → CT 5، TAT 5−0 = 5، WT 5−5 = 0. الساعة بقت 5. P2 وصلت 1 والساعة 5 → تبدأ 5، CT 7، TAT 6، WT 4. الساعة 7. P3 وصلت 3 والساعة 7 → تبدأ 7، CT 11، TAT 8، WT 4.</p>
+      <pre><span class="k">using</span> System;
+
+<span class="k">class</span> Program
+{
+    <span class="k">static</span> <span class="k">void</span> Main()
+    {
+        <span class="k">int</span>[] arrival = { <span class="n">0</span>, <span class="n">1</span>, <span class="n">3</span> };
+        <span class="k">int</span>[] burst   = { <span class="n">5</span>, <span class="n">2</span>, <span class="n">4</span> };
+
+        <span class="k">int</span> time = <span class="n">0</span>, n = arrival.Length;
+        <span class="k">int</span>[] ct = <span class="k">new</span> <span class="k">int</span>[n];
+        <span class="k">int</span>[] tat = <span class="k">new</span> <span class="k">int</span>[n];
+        <span class="k">int</span>[] wt = <span class="k">new</span> <span class="k">int</span>[n];
+
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; n; i++)
+        {
+            <span class="k">if</span> (time &lt; arrival[i]) time = arrival[i];
+            ct[i] = time + burst[i];
+            tat[i] = ct[i] - arrival[i];
+            wt[i] = tat[i] - burst[i];
+            time = ct[i];
+        }
+
+        <span class="k">int</span> sumTat = <span class="n">0</span>, sumWt = <span class="n">0</span>;
+
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; n; i++)
+        {
+            Console.WriteLine(<span class="s">"P"</span> + (i + <span class="n">1</span>) + <span class="s">": CT="</span> + ct[i] + <span class="s">" TAT="</span> + tat[i] + <span class="s">" WT="</span> + wt[i]);
+            sumTat = sumTat + tat[i];
+            sumWt = sumWt + wt[i];
+        }
+
+        <span class="k">double</span> avgTat = (<span class="k">double</span>)sumTat / n;
+        <span class="k">double</span> avgWt = (<span class="k">double</span>)sumWt / n;
+
+        Console.WriteLine(<span class="s">"Average TAT = "</span> + avgTat.ToString(<span class="s">"F2"</span>));
+        Console.WriteLine(<span class="s">"Average WT  = "</span> + avgWt.ToString(<span class="s">"F2"</span>));
+    }
+}</pre>
+      <p class="ar">المخرَج: P1: CT=5 TAT=5 WT=0 · P2: CT=7 TAT=6 WT=4 · P3: CT=11 TAT=8 WT=4 · Average TAT = 6.33 · Average WT = 2.67.</p>
+    </div>
+  </details>
+
+  <details class="hint">
+    <summary>غلطة شائعة في نفس التمرين</summary>
+    <div class="body">
+      <p class="ar">لو شلت سطر الـ <code class="i">if</code>، P2 هتاخد CT = 5 + 2 = 7 (صح هنا بالحظ لأن الساعة 5 أصلًا أكبر من وصولها 1). لكن جرّب arrival = {0, 8} وburst = {3, 2}: من غير الـ <code class="i">if</code> هتطلع CT للثانية = 5 وTAT = −3. بالسطر هتطلع CT = 10 وTAT = 2. ده اللي بيبان في التصحيح.</p>
+    </div>
+  </details>
+
+  <div class="done" data-done="fcfs"><input type="checkbox" id="d-fcfs"><label for="d-fcfs">خلصت الشكل ده</label></div>
+</section>
+
+<section class="tab" id="sem">
+  <h2>6 · Semaphore — متغير مشترك وممنوع اتنين يلمسوه في نفس اللحظة</h2>
+
+  <div class="card good">
+    <h4>السؤال بيطلب منك إيه</h4>
+    <p>اتنين threads بيغيّروا نفس المتغير. المطلوب تحمي كل تغيير بـ <code class="i">Wait()</code> قبله و<code class="i">Signal()</code> بعده، عشان thread واحد بس يدخل في المرة.</p>
+  </div>
+
+  <h3>الكود بيعمل إيه — سطر سطر</h3>
+  <table>
+    <thead><tr><th style="width:48%">السطر</th><th>معناه</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">static MySemaphore gate = new MySemaphore();</td><td>البوابة. <code class="i">static</code> عشان الـ threads الاتنين يشوفوا نفس الكائن، مش كل واحد يبقى له واحد.</td></tr>
+      <tr><td class="ltr">static int shared = 0;</td><td>المتغير المشترك اللي بيتغير. <code class="i">static</code> لنفس السبب.</td></tr>
+      <tr><td class="ltr">for (int i = 0; i &lt; 5; i++)</td><td>كل thread هيعدّل المتغير خمس مرات. العدد ده هو اللي السؤال بيغيّره.</td></tr>
+      <tr><td class="ltr">gate.Wait();</td><td>اطلب البوابة. لو حد جوّه، استنى لحد ما يخرج.</td></tr>
+      <tr><td class="ltr">shared = shared + 1;</td><td>التغيير نفسه. ده الجزء اللي لازم يبقى محمي — قراءة ثم جمع ثم كتابة.</td></tr>
+      <tr><td class="ltr">gate.Signal();</td><td>خرجت. سيب حد تاني يدخل.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>ليه مهم — الامتحان بيختبر إيه</h3>
+  <div class="card warn">
+    <p class="ar">السطر <code class="i">shared = shared + 1</code> مش عملية واحدة. هو تلاتة: اقرأ القيمة، اجمع واحد، اكتب. لو threadين عملوا التلاتة دول في نفس اللحظة، ممكن الاتنين يقرأوا نفس القيمة القديمة وواحد منهم يضيع — دي اسمها <b>race condition</b>.</p>
+    <ul>
+      <li><b>Wait قبل التغيير وSignal بعده، حوالين كل تغيير:</b> لو حطيتهم حوالين اللوب كله، هتبقى حماية أوسع من المطلوب. لو نسيت واحد، الحماية بتبقى صفر.</li>
+      <li><b>الـ <code class="i">static</code>:</b> من غيرها كل thread هيبقى له متغير وبوابة خاصة، ومفيش أي حماية فعلية.</li>
+      <li><b>الامتحان بيسألك على القيمة النهائية:</b> لو الحماية صح، الناتج = عدد الـ threads × عدد اللفات × التغيير. لو غلط، الناتج بيطلع أقل من كده.</li>
+    </ul>
+  </div>
+
+  <div class="card warn">
+    <p class="ar"><b>سطر واحد بس لازم تعرفه:</b> كلاس <code class="i">MySemaphore</code> بتاع اللاب مكتوب بـ check-then-set (يشوف العداد بعدين ينقّصه) — دي طريقة للتعليم والامتحان، مش semaphore مضمون في برنامج حقيقي. في الامتحان اكتبها زي ما هي، وخلاص.</p>
+  </div>
+
+  <h3>الهيكل</h3>
+  <pre><span class="k">static</span> MySemaphore gate = <span class="k">new</span> MySemaphore();   <span class="c">// البوابة</span>
+<span class="k">static</span> <span class="k">int</span> shared = <span class="n">0</span>;                          <span class="c">// المتغير المشترك</span>
+
+<span class="k">static</span> <span class="k">void</span> Work()
+{
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">5</span>; i++)               <span class="c">// [count]</span>
+    {
+        gate.Wait();
+        shared = shared + <span class="n">1</span>;                     <span class="c">// [change]</span>
+        gate.Signal();
+    }
+}</pre>
+  <p class="ar">اللي بيتغير: عدد اللفات، ومقدار التغيير (+1 أو +2 أو ×2). الشكل نفسه: Wait، سطر التغيير، Signal.</p>
+
+  <details class="sol">
+    <summary>تمرين — threadين، كل واحد يزوّد المتغير 1 خمس مرات. كام القيمة النهائية؟</summary>
+    <div class="body">
+      <p class="ar">القيمة النهائية = 2 × 5 × 1 = <b>10</b>. الكلاس تحت هو اللي في اللاب:</p>
+      <pre><span class="k">using</span> System;
+<span class="k">using</span> System.Threading;
+
+<span class="k">class</span> MySemaphore
+{
+    <span class="k">private</span> <span class="k">int</span> count = <span class="n">1</span>;
+
+    <span class="k">public</span> <span class="k">void</span> Wait()
+    {
+        <span class="k">while</span> (count &lt;= <span class="n">0</span>)
+        {
+            Thread.Sleep(<span class="n">1</span>);      <span class="c">// استنى</span>
+        }
+        count = count - <span class="n">1</span>;
+    }
+
+    <span class="k">public</span> <span class="k">void</span> Signal()
+    {
+        count = count + <span class="n">1</span>;
+    }
+}
+
+<span class="k">class</span> Program
+{
+    <span class="k">static</span> MySemaphore gate = <span class="k">new</span> MySemaphore();
+    <span class="k">static</span> <span class="k">int</span> shared = <span class="n">0</span>;
+
+    <span class="k">static</span> <span class="k">void</span> Work()
+    {
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">5</span>; i++)
+        {
+            gate.Wait();
+            shared = shared + <span class="n">1</span>;
+            gate.Signal();
+        }
+    }
+
+    <span class="k">static</span> <span class="k">void</span> Main()
+    {
+        <span class="k">Thread</span> t1 = <span class="k">new</span> <span class="k">Thread</span>(Work);
+        <span class="k">Thread</span> t2 = <span class="k">new</span> <span class="k">Thread</span>(Work);
+
+        t1.Start();
+        t2.Start();
+
+        t1.Join();
+        t2.Join();
+
+        Console.WriteLine(<span class="s">"shared = "</span> + shared);
+    }
+}</pre>
+      <p class="ar">المخرَج: <code class="i">shared = 10</code>. لو شلت <code class="i">Wait</code> و<code class="i">Signal</code>، الرقم بيطلع أقل من 10 في أغلب التشغيلات — وده بالظبط اللي السؤال بيختبره.</p>
+    </div>
+  </details>
+
+  <details class="hint">
+    <summary>لو السؤال مدّاك كلاس MySemaphore جاهز</summary>
+    <div class="body">
+      <p class="ar">متكتبوش تاني. ابدأ من <code class="i">static MySemaphore gate</code> وكمّل. الدرجة في حماية المتغير مش في كتابة الكلاس.</p>
+      <p class="ar">ولو السؤال عايز thread واحد بس في المرة، أي بوابة واحدة كفاية. الكلام عن «n سماحات» بيبقى في الأسئلة النظرية، مش هنا.</p>
+    </div>
+  </details>
+
+  <div class="done" data-done="sem"><input type="checkbox" id="d-sem"><label for="d-sem">خلصت الشكل ده</label></div>
+</section>
+
+  <footer>
+    صفحة الأشكال الستة للعملي — C# Console · اتعملت ليك يا براء · شغالة أوفلاين<br>
+    الشكل الكامل للامتحان (خطة الحل والنموذج المحلول) في صفحة <a href="os-practical-exam-prep.html" style="color:var(--acc)">دليل العملي</a>
+  </footer>
+</div>
+
+<script>
+// ---------- tabs ----------
+var btns = document.querySelectorAll('.tabbtn');
+var secs = document.querySelectorAll('.tab');
+btns.forEach(function (b) {
+  b.addEventListener('click', function () {
+    btns.forEach(function (x) { x.classList.remove('on'); });
+    secs.forEach(function (x) { x.classList.remove('on'); });
+    b.classList.add('on');
+    var t = document.getElementById(b.dataset.tab);
+    if (t) { t.classList.add('on'); }
+    try { localStorage.setItem('os-shapes-tab', b.dataset.tab); } catch (e) {}
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// restore last tab
+try {
+  var last = localStorage.getItem('os-shapes-tab');
+  if (last) {
+    btns.forEach(function (b) {
+      if (b.dataset.tab === last) { b.click(); }
+    });
+  }
+} catch (e) {}
+
+// ---------- done checkboxes ----------
+document.querySelectorAll('.done input').forEach(function (cb) {
+  var key = 'os-shapes-done-' + cb.id;
+  try {
+    if (localStorage.getItem(key) === '1') {
+      cb.checked = true;
+      cb.closest('.done').classList.add('checked');
+    }
+  } catch (e) {}
+  cb.addEventListener('change', function () {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+    cb.closest('.done').classList.toggle('checked', cb.checked);
+  });
+});
+</script>
+</body>
+</html>
+
