@@ -179,6 +179,10 @@ body{padding-bottom:96px}
 }
 
 </style>
+<style>
+/* معادلات وسط الكلام العربي: تتقري من الشمال لليمين بالترتيب الصح */
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Consolas,"Courier New",monospace;font-size:12.9px;color:#cfe3f7;background:#0d1620;border:1px solid #1e2b3a;border-radius:5px;padding:0 5px}
+</style>
 </head>
 <body>
 <a class="hubback" href="https://baraataher-cyber.github.io/Study-GPA-3-/" aria-label="رجوع للـ Study Hub">&#127968; رجوع للـHub</a>
@@ -265,9 +269,9 @@ body{padding-bottom:96px}
       <tr><td class="ltr">int pageSize = 100;</td><td>حجم الصفحة الواحدة: كل صفحة شايلة 100 عنوان.</td></tr>
       <tr><td class="ltr">int[] pageTable = { 5, 2, 7 };</td><td>جدول الصفحات: الصفحة 0 محطوطة في الفريم 5، والصفحة 1 في الفريم 2، والصفحة 2 في الفريم 7.</td></tr>
       <tr><td class="ltr">int logical = 250;</td><td>العنوان المنطقي اللي البرنامج بيشوفه. ده اللي بيتحوّل.</td></tr>
-      <tr><td class="ltr">int page = logical / pageSize;</td><td>رقم الصفحة: قسمة صحيحة. 250 ÷ 100 = 2، يبقى العنوان في الصفحة رقم 2.</td></tr>
-      <tr><td class="ltr">int offset = logical % pageSize;</td><td>الأوفست: الباقي جوه الصفحة. 250 % 100 = 50، يبقى هو ساكن على بُعد 50 من أول الصفحة.</td></tr>
-      <tr><td class="ltr">int physical = pageTable[page] * pageSize + offset;</td><td>هات الفريم بتاع الصفحة دي من الجدول (7)، اضربه في حجم الصفحة (700)، وزوّد الأوفست (50) = 750.</td></tr>
+      <tr><td class="ltr">int page = logical / pageSize;</td><td>رقم الصفحة: قسمة صحيحة. <span class="m">250 / 100 = 2</span>، يبقى العنوان في الصفحة رقم 2.</td></tr>
+      <tr><td class="ltr">int offset = logical % pageSize;</td><td>الأوفست: الباقي جوه الصفحة. <span class="m">250 % 100 = 50</span>، يبقى هو ساكن على بُعد 50 من أول الصفحة.</td></tr>
+      <tr><td class="ltr">int physical = pageTable[page] * pageSize + offset;</td><td>هات الفريم بتاع الصفحة دي من الجدول (7)، اضربه في حجم الصفحة (100) وزوّد الأوفست (50): <span class="m">7 * 100 + 50 = 750</span>.</td></tr>
       <tr><td class="ltr">Console.WriteLine(physical);</td><td>يطبع العنوان الفيزيائي: 750.</td></tr>
     </tbody>
   </table>
@@ -305,7 +309,7 @@ Console.WriteLine(<span class="s">"Physical Address = "</span> + physical);</pre
   <details class="sol">
     <summary>تمرين 1 — pageSize = 100، pageTable = {5, 2, 7}، logical = 250</summary>
     <div class="body">
-      <p class="ar">رقم الصفحة = 250 ÷ 100 = <b>2</b>. الأوفست = 250 % 100 = <b>50</b>. الفريم = pageTable[2] = <b>7</b>. العنوان الفيزيائي = 7 × 100 + 50 = <b>750</b>.</p>
+      <p class="ar">رقم الصفحة <span class="m">250 / 100 = 2</span> · الأوفست <span class="m">250 % 100 = 50</span> · الفريم <span class="m">pageTable[2] = 7</span> · العنوان الفيزيائي <span class="m">7 * 100 + 50 = 750</span>.</p>
       <pre><span class="k">int</span> pageSize = <span class="n">100</span>;
 <span class="k">int</span>[] pageTable = { <span class="n">5</span>, <span class="n">2</span>, <span class="n">7</span> };
 <span class="k">int</span> logical = <span class="n">250</span>;
@@ -313,7 +317,7 @@ Console.WriteLine(<span class="s">"Physical Address = "</span> + physical);</pre
 <span class="k">int</span> offset = logical % pageSize;    <span class="c">// 50</span>
 <span class="k">int</span> physical = pageTable[page] * pageSize + offset;  <span class="c">// 7*100+50 = 750</span>
 Console.WriteLine(physical);        <span class="c">// 750</span></pre>
-      <p class="ar">تمرين تاني في دماغك: نفس الجدول بـ logical = 40 → الصفحة 0، الأوفست 40، الفريم 5، الفيزيائي 540.</p>
+      <p class="ar">تمرين تاني في دماغك: نفس الجدول بـ <span class="m">logical = 40</span> → الصفحة 0، الأوفست 40، الفريم 5، العنوان الفيزيائي 540.</p>
     </div>
   </details>
 
@@ -695,7 +699,10 @@ WT  = TAT - burst</pre>
   <details class="sol">
     <summary>تمرين — arrival = {0, 1, 3}، burst = {5, 2, 4} — احسب CT و TAT و WT والمتوسطات</summary>
     <div class="body">
-      <p class="ar">على ورق: P1 تبدأ 0 → CT 5، TAT 5−0 = 5، WT 5−5 = 0. الساعة بقت 5. P2 وصلت 1 والساعة 5 → تبدأ 5، CT 7، TAT 6، WT 4. الساعة 7. P3 وصلت 3 والساعة 7 → تبدأ 7، CT 11، TAT 8، WT 4.</p>
+      <p class="ar">على ورق، الساعة بتمشي كده:</p>
+      <pre>P1: وصلت 0، الساعة 0  →  CT = 0+5 = 5    TAT = 5-0 = 5    WT = 5-5 = 0
+P2: وصلت 1، الساعة 5  →  CT = 5+2 = 7    TAT = 7-1 = 6    WT = 6-2 = 4
+P3: وصلت 3، الساعة 7  →  CT = 7+4 = 11   TAT = 11-3 = 8   WT = 8-4 = 4</pre>
       <pre><span class="k">using</span> System;
 
 <span class="k">class</span> Program
@@ -802,7 +809,7 @@ WT  = TAT - burst</pre>
   <details class="sol">
     <summary>تمرين — threadين، كل واحد يزوّد المتغير 1 خمس مرات. كام القيمة النهائية؟</summary>
     <div class="body">
-      <p class="ar">القيمة النهائية = 2 × 5 × 1 = <b>10</b>. الكلاس تحت هو اللي في اللاب:</p>
+      <p class="ar">القيمة النهائية <span class="m">2 * 5 * 1 = 10</span>. الكلاس تحت هو اللي في اللاب:</p>
       <pre><span class="k">using</span> System;
 <span class="k">using</span> System.Threading;
 
