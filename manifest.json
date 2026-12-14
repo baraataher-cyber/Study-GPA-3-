@@ -478,6 +478,14 @@
       {
        "label": "PDF",
        "url": "files/os/lec5-cpu-scheduling.pdf"
+      },
+      {
+       "label": "Lab 05",
+       "url": "files/os/Lab05_OS_FCFS_Scheduling.pdf"
+      },
+      {
+       "label": "Section",
+       "url": "files/os/secFCFS_١٠٢٦٠٦.pdf"
       }
      ]
     },
@@ -485,7 +493,16 @@
      "n": 7,
      "title": "Process Synchronization",
      "html": [],
-     "pdf": []
+     "pdf": [
+      {
+       "label": "Lab 06",
+       "url": "files/os/Lab06_OS_Semaphore.pdf"
+      },
+      {
+       "label": "Section",
+       "url": "files/os/sec_semaphore_١٠١٠٣٣.pdf"
+      }
+     ]
     }
    ],
    "extras": [
@@ -533,6 +550,26 @@
       }
      ],
      "pdf": []
+    },
+    {
+     "title": "Lab 07: Paging (lab sheet)",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/os/Lab07_OS_Paging.pdf"
+      }
+     ]
+    },
+    {
+     "title": "OS labs 02-07: functions and codes",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/os/OS_Labs_Functions_and_Codes.pdf"
+      }
+     ]
     }
    ]
   },
