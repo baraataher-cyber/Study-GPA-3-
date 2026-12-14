@@ -76,14 +76,14 @@ h2{font-size:20px;margin:0 0 4px;padding-inline-start:11px;border-inline-start:3
 .exam .when b{display:block;font-size:15px;color:#eaf2fb}
 .exam .when span{display:block;font-size:12.5px;color:var(--mut)}
 .exam .what{flex:1 1 auto;min-width:0}
-.exam .what b{display:block;font-size:15.5px;color:#f0f6fc;line-height:1.4}
+.exam .what>b{display:block;font-size:15.5px;color:#f0f6fc;line-height:1.4}
 .exam .what .en{display:block;font-size:13px;color:var(--mut);unicode-bidi:isolate}
 .exam .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .mchip{font-size:12px;padding:2px 9px;border-radius:8px;border:1px solid var(--line);background:#0d1620;color:#bcd3e9;white-space:nowrap}
-.mchip.time{color:var(--acc);border-color:#1f4d40;background:#0e1c19}
+.mchip.time{color:var(--acc);border-color:#1f4d40;background:#0e1c19;direction:ltr;unicode-bidi:isolate}
 .mchip.unk{color:var(--dim);border-style:dashed}
-.exam .fmt{font-size:12.8px;color:var(--mut);margin-top:6px}
-.exam .fmt b{color:#c9d8e8;font-weight:600}
+.exam .fmt{font-size:12.8px;color:var(--mut);margin-top:6px;line-height:1.7}
+.exam .fmt b{display:inline;color:#c9d8e8;font-weight:600}
 .exam .cd{
   flex:0 0 auto;font-size:12.5px;padding:5px 12px;border-radius:999px;
   border:1px solid var(--line);background:#0d1620;color:var(--mut);white-space:nowrap;
@@ -132,7 +132,7 @@ body{padding-bottom:96px}
   .exam .when b{font-size:14.5px}
   .exam .when span{font-size:12.5px}
   .exam .what{flex:1 1 auto}
-  .exam .what b{font-size:14.5px}
+  .exam .what>b{font-size:14.5px}
   .exam .cd{margin-inline-start:auto}
   .nextline{font-size:13.5px;padding:12px 14px}
   .mchip{font-size:11.5px}
