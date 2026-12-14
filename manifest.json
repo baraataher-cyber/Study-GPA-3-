@@ -1,7 +1,7 @@
 {
  "title": "Study Hub",
  "owner": "Baraa",
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "subjects": [
   {
    "id": "oop",
@@ -489,6 +489,16 @@
     }
    ],
    "extras": [
+    {
+     "title": "Practical exam guide (C#, all labs)",
+     "html": [
+      {
+       "label": "HTML",
+       "url": "files/os/os-practical-exam-prep.html"
+      }
+     ],
+     "pdf": []
+    },
     {
      "title": "Practical sample: Print Queue Manager (FCFS, C#)",
      "html": [
