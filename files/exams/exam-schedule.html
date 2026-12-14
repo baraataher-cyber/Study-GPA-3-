@@ -30,6 +30,7 @@ h1 span{color:var(--acc)}
 .badges{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
 .badge{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut)}
 .badge.ok{color:var(--acc);border-color:#1f4d40;background:#0e1c19}
+.badge.warn{color:var(--amb);border-color:#4a3520;background:#191308}
 
 /* شريط الامتحان الجاي */
 .nextline{
@@ -76,7 +77,13 @@ h2{font-size:20px;margin:0 0 4px;padding-inline-start:11px;border-inline-start:3
 .exam .when span{display:block;font-size:12.5px;color:var(--mut)}
 .exam .what{flex:1 1 auto;min-width:0}
 .exam .what b{display:block;font-size:15.5px;color:#f0f6fc;line-height:1.4}
-.exam .what span{display:block;font-size:13px;color:var(--mut);direction:ltr;text-align:right;unicode-bidi:isolate}
+.exam .what .en{display:block;font-size:13px;color:var(--mut);unicode-bidi:isolate}
+.exam .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mchip{font-size:12px;padding:2px 9px;border-radius:8px;border:1px solid var(--line);background:#0d1620;color:#bcd3e9;white-space:nowrap}
+.mchip.time{color:var(--acc);border-color:#1f4d40;background:#0e1c19}
+.mchip.unk{color:var(--dim);border-style:dashed}
+.exam .fmt{font-size:12.8px;color:var(--mut);margin-top:6px}
+.exam .fmt b{color:#c9d8e8;font-weight:600}
 .exam .cd{
   flex:0 0 auto;font-size:12.5px;padding:5px 12px;border-radius:999px;
   border:1px solid var(--line);background:#0d1620;color:var(--mut);white-space:nowrap;
@@ -88,10 +95,15 @@ h2{font-size:20px;margin:0 0 4px;padding-inline-start:11px;border-inline-start:3
 .exam.tbd .when b{color:var(--amb)}
 .exam.tbd .cd{color:var(--amb);border-color:#4a3520;background:#191308}
 
-/* ملاحظات هادية تحت */
+/* كروت */
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
 .card.flat{background:var(--card2)}
-.notes{margin-top:26px;font-size:13.2px;color:var(--mut);line-height:1.9}
+.card.warn{border-color:#4a3520;background:#191308}
+.card.warn h4{color:var(--amb);font-size:14px;margin:0 0 8px}
+.card.warn p{margin:7px 0;font-size:13.5px;color:#d8c8a7;line-height:1.9}
+.card.warn b{color:#f4e3bd}
+
+.notes{margin-top:22px;font-size:13.2px;color:var(--mut);line-height:1.9}
 .notes h3{font-size:13px;color:var(--dim);letter-spacing:.3px;margin:0 0 8px;font-weight:600}
 .notes ul{margin:0;padding-inline-start:20px}
 .notes li{margin:6px 0}
@@ -123,6 +135,7 @@ body{padding-bottom:96px}
   .exam .what b{font-size:14.5px}
   .exam .cd{margin-inline-start:auto}
   .nextline{font-size:13.5px;padding:12px 14px}
+  .mchip{font-size:11.5px}
 }
 </style>
 </head>
@@ -136,7 +149,7 @@ body{padding-bottom:96px}
   <div class="badges">
     <span class="badge ok">العملي: 19–27 ديسمبر</span>
     <span class="badge ok">الفاينل: 2–16 يناير</span>
-    <span class="badge">الأوقات والقاعات مش في الملفات</span>
+    <span class="badge warn">قاعة ووقت اتأكدوا لاتنين بس</span>
   </div>
   <div class="nextline" id="nextline">
     <span class="lbl">الأقرب</span>
@@ -152,77 +165,136 @@ body{padding-bottom:96px}
 <!-- ================= العملي ================= -->
 <section class="tab on" id="prac">
   <h2>العملي — ديسمبر 2026</h2>
-  <p class="lead">خمسة امتحانات عملي، من السبت 19 ديسمبر للأحد 27 ديسمبر.</p>
+  <p class="lead">خمسة امتحانات عملي، من السبت 19 ديسمبر للأحد 27 ديسمبر. كلامه: 100 درجة في الأسبوع ده.</p>
 
   <div class="exam next" data-date="2026-12-19">
     <div class="when"><b>السبت</b><span>19 ديسمبر</span></div>
-    <div class="what"><b>برمجة 2</b><span>Programming 2 — HTML/CSS</span></div>
+    <div class="what">
+      <b>برمجة 2</b>
+      <span class="en">Programming 2 — HTML/CSS</span>
+      <div class="meta"><span class="mchip unk">القاعة والوقت لسه مش معلنين</span></div>
+    </div>
     <div class="cd">باقي 5 أيام</div>
   </div>
 
   <div class="exam" data-date="2026-12-21">
     <div class="when"><b>الاثنين</b><span>21 ديسمبر</span></div>
-    <div class="what"><b>شبكات الحاسب</b><span>Computer Network</span></div>
+    <div class="what">
+      <b>شبكات الحاسب</b>
+      <span class="en">Computer Network</span>
+      <div class="meta">
+        <span class="mchip time">09:00</span>
+        <span class="mchip">Lab 7</span>
+        <span class="mchip">رقمك في الكشف 63</span>
+      </div>
+    </div>
     <div class="cd">باقي 7 أيام</div>
   </div>
 
   <div class="exam" data-date="2026-12-22">
     <div class="when"><b>الثلاثاء</b><span>22 ديسمبر</span></div>
-    <div class="what"><b>قواعد البيانات</b><span>Database</span></div>
+    <div class="what">
+      <b>قواعد البيانات</b>
+      <span class="en">Database</span>
+      <div class="meta">
+        <span class="mchip time">09:00 – 10:00</span>
+        <span class="mchip">Lab 5</span>
+        <span class="mchip">رقمك في الكشف 14</span>
+        <span class="mchip">SQL بس</span>
+      </div>
+    </div>
     <div class="cd">باقي 8 أيام</div>
   </div>
 
   <div class="exam" data-date="2026-12-23">
     <div class="when"><b>الأربعاء</b><span>23 ديسمبر</span></div>
-    <div class="what"><b>نظم التشغيل</b><span>Operating System</span></div>
+    <div class="what">
+      <b>نظم التشغيل</b>
+      <span class="en">Operating System</span>
+      <div class="meta"><span class="mchip unk">القاعة والوقت لسه مش معلنين</span></div>
+    </div>
     <div class="cd">باقي 9 أيام</div>
   </div>
 
   <div class="exam" data-date="2026-12-27">
     <div class="when"><b>الأحد</b><span>27 ديسمبر</span></div>
-    <div class="what"><b>البرمجة الكائنية</b><span>OOP (C++)</span></div>
+    <div class="what">
+      <b>البرمجة الكائنية</b>
+      <span class="en">OOP (C++)</span>
+      <div class="meta"><span class="mchip unk">القاعة والوقت لسه مش معلنين</span></div>
+    </div>
     <div class="cd">باقي 13 يوم</div>
+  </div>
+
+  <div class="card warn">
+    <h4>قاعدة الحضور في العملي (من إشعار الداتابيز)</h4>
+    <p>الطالب اللي مبيحضرش <b>اللجنة واللاب المخصصين ليه</b> بيتلغي عمله العملي، و<b>مفيش إعادة في أي حالة</b>.</p>
+    <p>والموبايلات بتتساب <b>بره قاعة اللجنة</b>.</p>
+    <p>روح في اللجنة واللاب المكتوبين ليك بالظبط، وفي الميعاد. والورقة اللي فيها رقمك خدها معاك.</p>
   </div>
 </section>
 
 <!-- ================= الفاينل ================= -->
 <section class="tab" id="final">
   <h2>الفاينل — يناير 2027</h2>
-  <p class="lead">خمسة مواعيد في الجدول، والداتابيز لسه من غير تاريخ.</p>
+  <p class="lead">خمسة مواعيد في الجدول، والداتابيز لسه من غير تاريخ. تحت كل مادة شكل الامتحان زي ما الدكاترة قالوه.</p>
 
   <div class="exam" data-date="2027-01-02">
     <div class="when"><b>السبت</b><span>2 يناير</span></div>
-    <div class="what"><b>الرياضيات المنفصلة</b><span>Discrete Structure</span></div>
+    <div class="what">
+      <b>الرياضيات المنفصلة</b>
+      <span class="en">Discrete Structure</span>
+    </div>
     <div class="cd">باقي 19 يوم</div>
   </div>
 
   <div class="exam" data-date="2027-01-09">
     <div class="when"><b>السبت</b><span>9 يناير</span></div>
-    <div class="what"><b>برمجة 2</b><span>PL2 — Programming 2 (HTML/CSS)</span></div>
+    <div class="what">
+      <b>برمجة 2</b>
+      <span class="en">PL2 — Programming 2 (HTML/CSS)</span>
+      <div class="fmt">الشكل: <b>MCQ</b>، وعدد الأسئلة مش محدد.</div>
+    </div>
     <div class="cd">باقي 26 يوم</div>
   </div>
 
   <div class="exam" data-date="2027-01-11">
     <div class="when"><b>الاثنين</b><span>11 يناير</span></div>
-    <div class="what"><b>البرمجة الكائنية</b><span>OOP (C++)</span></div>
+    <div class="what">
+      <b>البرمجة الكائنية</b>
+      <span class="en">OOP (C++)</span>
+      <div class="fmt">الشكل: <b>مش متأكد</b> — ممكن MCQ أو كود ومخرج.</div>
+    </div>
     <div class="cd">باقي 28 يوم</div>
   </div>
 
   <div class="exam" data-date="2027-01-13">
     <div class="when"><b>الأربعاء</b><span>13 يناير</span></div>
-    <div class="what"><b>شبكات الحاسب</b><span>Computer Network</span></div>
+    <div class="what">
+      <b>شبكات الحاسب</b>
+      <span class="en">Computer Network</span>
+      <div class="fmt">الشكل: الدكتور ما حددش — ممكن سؤال عملي <b>20 درجة</b> أو أسئلة شفوية.</div>
+    </div>
     <div class="cd">باقي 30 يوم</div>
   </div>
 
   <div class="exam" data-date="2027-01-16">
     <div class="when"><b>السبت</b><span>16 يناير</span></div>
-    <div class="what"><b>نظم التشغيل</b><span>Operating System</span></div>
+    <div class="what">
+      <b>نظم التشغيل</b>
+      <span class="en">Operating System</span>
+      <div class="fmt">الشكل: <b>آخر 3 محاضرات بس</b> — غالباً مسألة، أو رسمة، أو MCQ.</div>
+    </div>
     <div class="cd">باقي 33 يوم</div>
   </div>
 
   <div class="exam tbd" data-date="">
     <div class="when"><b>تاريخ غير مؤكد</b><span>لسه مش معلن</span></div>
-    <div class="what"><b>قواعد البيانات</b><span>Database — كان 4 يناير في المقترح القديم</span></div>
+    <div class="what">
+      <b>قواعد البيانات</b>
+      <span class="en">Database — كان 4 يناير في المقترح القديم</span>
+      <div class="fmt">الشكل: <b>خمس أسئلة صح/غلط</b>.</div>
+    </div>
     <div class="cd">بانتظار الإعلان</div>
   </div>
 </section>
@@ -231,10 +303,12 @@ body{padding-bottom:96px}
 <div class="card flat notes">
   <h3>قبل ما تعتمد على الجدول ده</h3>
   <ul>
-    <li>الجدولين متاخدين من ملفات الكلية المكتوب عليها <b>«مقترح»</b>. يعني مش الجدول الرسمي لسه.</li>
-    <li>مفيش في الملفين <b>أوقات ولا قاعات ولا أرقام جلوس</b>. الحاجات دي مش موجودة في الملفات خالص، فاتأكد من إعلان الكلية قبل كل امتحان.</li>
+    <li>المواعيد متاخدة من ملفات الكلية المكتوب عليها <b>«مقترح»</b>، يعني مش الجدول الرسمي لسه.</li>
+    <li>ملفات الجدول نفسها <b>مفيهاش أوقات ولا قاعات</b>. اللي فوق في الشبكات والداتابيز (09:00، Lab 7، Lab 5، وأرقام الكشوف) جاي من إشعارات تانية من الكلية.</li>
+    <li>عملي <b>البرمجة ونظم التشغيل والـOOP</b>: القاعة والوقت لسه مش معلنين. اتأكد من إعلان الكلية قبل كل واحد.</li>
     <li>مادة <b>قواعد البيانات</b> مش موجودة في جدول الفاينل الجديد (12-5). كانت <b>4 يناير</b> في المقترح القديم، فتاريخها غير مؤكد لحد ما الكلية تنزّل تاريخ.</li>
     <li>مادة <b>الرياضيات المنفصلة</b> ملهاش امتحان عملي. الشفوي كان الأربعاء 9 ديسمبر، والفاينل السبت 2 يناير.</li>
+    <li>شيت تدريب <b>SQL</b> اللي بعته (Students / Courses / Enrollments: SELECT و DML و INNER JOIN) ده تدريب منك، مش محتوى الامتحان.</li>
   </ul>
 </div>
 
@@ -291,7 +365,7 @@ body{padding-bottom:96px}
       var wb = best.querySelector('.when b').textContent;
       var ws = best.querySelector('.when span').textContent;
       var what = best.querySelector('.what b').textContent;
-      var en = best.querySelector('.what span').textContent;
+      var en = best.querySelector('.what .en').textContent;
       line.innerHTML = '<span class="lbl">الأقرب</span><span>' + what + ' (' + en + ') · ' +
         wb + ' ' + ws + ' · <span class="hl">' + label(bestDays) + '</span></span>';
     } else {
