@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جدول الامتحانات — العملي والفاينل</title>
+<meta name="robots" content="noindex">
+<style>
+
+:root{
+  --bg:#0a0e13; --bg2:#0f151d; --card:#131b25; --card2:#0d141c;
+  --line:#22303f; --line2:#1a2532;
+  --tx:#dce7f3; --mut:#8ea2b7; --dim:#6b7f94;
+  --acc:#38d9a9; --acc-d:#1f9e7a; --amb:#ffc861; --red:#ff7b72; --blu:#6cb6ff; --vio:#b197fc;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 80% -10%,#14202b 0%,transparent 60%),var(--bg);
+  color:var(--tx);
+  font:15px/1.8 "Segoe UI",Tahoma,Arial,sans-serif;
+  direction:rtl; -webkit-font-smoothing:antialiased;
+  padding:0 0 60px;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.top{padding:30px 0 16px;border-bottom:1px solid var(--line2)}
+h1{font-size:26px;margin:0 0 6px;font-weight:700;letter-spacing:.2px}
+h1 span{color:var(--acc)}
+.sub{color:var(--mut);font-size:14px}
+.badges{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.badge{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut)}
+.badge.ok{color:var(--acc);border-color:#1f4d40;background:#0e1c19}
+
+/* شريط الامتحان الجاي */
+.nextline{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin:16px 0 0;padding:13px 16px;border-radius:14px;
+  background:linear-gradient(180deg,#0f1f1c,#0c1418);
+  border:1px solid var(--acc-d);
+  font-size:14.5px;
+}
+.nextline .lbl{font-size:12px;color:var(--acc);border:1px solid #1f4d40;background:#0e1c19;border-radius:999px;padding:2px 10px;flex:0 0 auto}
+.nextline b{color:#f0f6fc}
+.nextline .hl{color:var(--acc);font-weight:700}
+
+nav.tabs{
+  position:sticky;top:0;z-index:50;background:rgba(10,14,19,.93);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line2);
+  display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:18px 0 20px;
+  scrollbar-width:thin;
+}
+nav.tabs::-webkit-scrollbar{height:5px}
+nav.tabs::-webkit-scrollbar-thumb{background:#243244;border-radius:9px}
+.tabbtn{
+  flex:0 0 auto;background:transparent;border:1px solid transparent;color:var(--mut);
+  font:inherit;font-size:13.5px;padding:6px 14px;border-radius:9px;cursor:pointer;
+  white-space:nowrap;transition:.15s;
+}
+.tabbtn:hover{color:var(--tx);background:#111a24}
+.tabbtn.on{color:#04120e;background:linear-gradient(180deg,#4ee0b1,#2fc79a);border-color:#2fc79a;font-weight:600}
+.tab{display:none;animation:fade .18s ease}
+.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+h2{font-size:20px;margin:0 0 4px;padding-inline-start:11px;border-inline-start:3px solid var(--acc)}
+.lead{color:var(--mut);font-size:13.5px;margin:0 0 16px;padding-inline-start:14px}
+
+/* سطر امتحان */
+.exam{
+  display:flex;align-items:center;gap:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:13px 16px;margin:10px 0;transition:.15s;
+}
+.exam .when{flex:0 0 auto;min-width:104px;padding-inline-end:12px;border-inline-end:1px dashed var(--line2)}
+.exam .when b{display:block;font-size:15px;color:#eaf2fb}
+.exam .when span{display:block;font-size:12.5px;color:var(--mut)}
+.exam .what{flex:1 1 auto;min-width:0}
+.exam .what b{display:block;font-size:15.5px;color:#f0f6fc;line-height:1.4}
+.exam .what span{display:block;font-size:13px;color:var(--mut);direction:ltr;text-align:right;unicode-bidi:isolate}
+.exam .cd{
+  flex:0 0 auto;font-size:12.5px;padding:5px 12px;border-radius:999px;
+  border:1px solid var(--line);background:#0d1620;color:var(--mut);white-space:nowrap;
+}
+.exam.next{border-color:var(--acc-d);background:linear-gradient(180deg,#0f1f1c,#0c1418);box-shadow:0 0 0 3px rgba(56,217,169,.07)}
+.exam.next .cd{color:#04120e;background:linear-gradient(180deg,#4ee0b1,#2fc79a);border-color:#2fc79a;font-weight:700}
+.exam.past{opacity:.5}
+.exam.past .cd{color:var(--dim);background:transparent}
+.exam.tbd .when b{color:var(--amb)}
+.exam.tbd .cd{color:var(--amb);border-color:#4a3520;background:#191308}
+
+/* ملاحظات هادية تحت */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.card.flat{background:var(--card2)}
+.notes{margin-top:26px;font-size:13.2px;color:var(--mut);line-height:1.9}
+.notes h3{font-size:13px;color:var(--dim);letter-spacing:.3px;margin:0 0 8px;font-weight:600}
+.notes ul{margin:0;padding-inline-start:20px}
+.notes li{margin:6px 0}
+.notes b{color:#c9d8e8;font-weight:600}
+
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line2);color:var(--dim);font-size:12.5px;text-align:center}
+
+/* زر الرجوع للـ Study Hub */
+.hubback{
+  position:fixed;inset-inline-start:14px;bottom:14px;z-index:999;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:10px 16px;border-radius:999px;
+  background:linear-gradient(180deg,#4ee0b1,#2fc79a);color:#04120e;
+  font:700 13.5px/1 "Segoe UI",Tahoma,Arial,sans-serif;text-decoration:none;
+  border:1px solid #2fc79a;box-shadow:0 6px 18px rgba(0,0,0,.45);
+}
+.hubback:hover{filter:brightness(1.07)}
+.hubback:active{transform:translateY(1px)}
+body{padding-bottom:96px}
+
+/* الموبايل */
+@media(max-width:560px){
+  h1{font-size:22px}
+  .exam{flex-wrap:wrap;gap:8px;padding:12px 14px}
+  .exam .when{flex:1 1 100%;min-width:0;display:flex;align-items:baseline;gap:8px;border:0;padding:0}
+  .exam .when b{font-size:14.5px}
+  .exam .when span{font-size:12.5px}
+  .exam .what{flex:1 1 auto}
+  .exam .what b{font-size:14.5px}
+  .exam .cd{margin-inline-start:auto}
+  .nextline{font-size:13.5px;padding:12px 14px}
+}
+</style>
+</head>
+<body>
+<a class="hubback" href="https://baraataher-cyber.github.io/Study-GPA-3-/" aria-label="رجوع للـ Study Hub">&#127968; رجوع للـHub</a>
+
+<div class="wrap">
+<header class="top">
+  <h1>جدول الامتحانات <span>— العملي والفاينل</span></h1>
+  <div class="sub">العملي في ديسمبر، والفاينل في يناير. والعدّاد بيتحسب لوحده كل يوم.</div>
+  <div class="badges">
+    <span class="badge ok">العملي: 19–27 ديسمبر</span>
+    <span class="badge ok">الفاينل: 2–16 يناير</span>
+    <span class="badge">الأوقات والقاعات مش في الملفات</span>
+  </div>
+  <div class="nextline" id="nextline">
+    <span class="lbl">الأقرب</span>
+    <span>برمجة 2 (Programming 2 — HTML/CSS) · السبت 19 ديسمبر · <span class="hl">باقي 5 أيام</span></span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tabbtn on" data-tab="prac">العملي</button>
+  <button class="tabbtn" data-tab="final">الفاينل</button>
+</nav>
+
+<!-- ================= العملي ================= -->
+<section class="tab on" id="prac">
+  <h2>العملي — ديسمبر 2026</h2>
+  <p class="lead">خمسة امتحانات عملي، من السبت 19 ديسمبر للأحد 27 ديسمبر.</p>
+
+  <div class="exam next" data-date="2026-12-19">
+    <div class="when"><b>السبت</b><span>19 ديسمبر</span></div>
+    <div class="what"><b>برمجة 2</b><span>Programming 2 — HTML/CSS</span></div>
+    <div class="cd">باقي 5 أيام</div>
+  </div>
+
+  <div class="exam" data-date="2026-12-21">
+    <div class="when"><b>الاثنين</b><span>21 ديسمبر</span></div>
+    <div class="what"><b>شبكات الحاسب</b><span>Computer Network</span></div>
+    <div class="cd">باقي 7 أيام</div>
+  </div>
+
+  <div class="exam" data-date="2026-12-22">
+    <div class="when"><b>الثلاثاء</b><span>22 ديسمبر</span></div>
+    <div class="what"><b>قواعد البيانات</b><span>Database</span></div>
+    <div class="cd">باقي 8 أيام</div>
+  </div>
+
+  <div class="exam" data-date="2026-12-23">
+    <div class="when"><b>الأربعاء</b><span>23 ديسمبر</span></div>
+    <div class="what"><b>نظم التشغيل</b><span>Operating System</span></div>
+    <div class="cd">باقي 9 أيام</div>
+  </div>
+
+  <div class="exam" data-date="2026-12-27">
+    <div class="when"><b>الأحد</b><span>27 ديسمبر</span></div>
+    <div class="what"><b>البرمجة الكائنية</b><span>OOP (C++)</span></div>
+    <div class="cd">باقي 13 يوم</div>
+  </div>
+</section>
+
+<!-- ================= الفاينل ================= -->
+<section class="tab" id="final">
+  <h2>الفاينل — يناير 2027</h2>
+  <p class="lead">خمسة مواعيد في الجدول، والداتابيز لسه من غير تاريخ.</p>
+
+  <div class="exam" data-date="2027-01-02">
+    <div class="when"><b>السبت</b><span>2 يناير</span></div>
+    <div class="what"><b>الرياضيات المنفصلة</b><span>Discrete Structure</span></div>
+    <div class="cd">باقي 19 يوم</div>
+  </div>
+
+  <div class="exam" data-date="2027-01-09">
+    <div class="when"><b>السبت</b><span>9 يناير</span></div>
+    <div class="what"><b>برمجة 2</b><span>PL2 — Programming 2 (HTML/CSS)</span></div>
+    <div class="cd">باقي 26 يوم</div>
+  </div>
+
+  <div class="exam" data-date="2027-01-11">
+    <div class="when"><b>الاثنين</b><span>11 يناير</span></div>
+    <div class="what"><b>البرمجة الكائنية</b><span>OOP (C++)</span></div>
+    <div class="cd">باقي 28 يوم</div>
+  </div>
+
+  <div class="exam" data-date="2027-01-13">
+    <div class="when"><b>الأربعاء</b><span>13 يناير</span></div>
+    <div class="what"><b>شبكات الحاسب</b><span>Computer Network</span></div>
+    <div class="cd">باقي 30 يوم</div>
+  </div>
+
+  <div class="exam" data-date="2027-01-16">
+    <div class="when"><b>السبت</b><span>16 يناير</span></div>
+    <div class="what"><b>نظم التشغيل</b><span>Operating System</span></div>
+    <div class="cd">باقي 33 يوم</div>
+  </div>
+
+  <div class="exam tbd" data-date="">
+    <div class="when"><b>تاريخ غير مؤكد</b><span>لسه مش معلن</span></div>
+    <div class="what"><b>قواعد البيانات</b><span>Database — كان 4 يناير في المقترح القديم</span></div>
+    <div class="cd">بانتظار الإعلان</div>
+  </div>
+</section>
+
+<!-- ================= ملاحظات ================= -->
+<div class="card flat notes">
+  <h3>قبل ما تعتمد على الجدول ده</h3>
+  <ul>
+    <li>الجدولين متاخدين من ملفات الكلية المكتوب عليها <b>«مقترح»</b>. يعني مش الجدول الرسمي لسه.</li>
+    <li>مفيش في الملفين <b>أوقات ولا قاعات ولا أرقام جلوس</b>. الحاجات دي مش موجودة في الملفات خالص، فاتأكد من إعلان الكلية قبل كل امتحان.</li>
+    <li>مادة <b>قواعد البيانات</b> مش موجودة في جدول الفاينل الجديد (12-5). كانت <b>4 يناير</b> في المقترح القديم، فتاريخها غير مؤكد لحد ما الكلية تنزّل تاريخ.</li>
+    <li>مادة <b>الرياضيات المنفصلة</b> ملهاش امتحان عملي. الشفوي كان الأربعاء 9 ديسمبر، والفاينل السبت 2 يناير.</li>
+  </ul>
+</div>
+
+<footer>
+  جدول الامتحانات · اتعمل ليك يا براء · شغال أوفلاين<br>
+  لو الجدول الرسمي نزل، ابعتلي وأنا أحدّث الصفحة
+</footer>
+</div>
+
+<script>
+(function () {
+  var DAY = 86400000;
+
+  function today0() {
+    var n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+  function parseDate(s) {
+    var p = s.split('-');
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+  function label(days) {
+    if (days === 0) return 'النهاردة';
+    if (days === 1) return 'باقي يوم';
+    if (days === 2) return 'باقي يومين';
+    if (days <= 10) return 'باقي ' + days + ' أيام';
+    return 'باقي ' + days + ' يوم';
+  }
+
+  var today = today0();
+  var rows = [].slice.call(document.querySelectorAll('.exam'));
+  var best = null, bestDays = Infinity;
+
+  rows.forEach(function (r) {
+    r.classList.remove('next');
+    var ds = r.getAttribute('data-date');
+    var pill = r.querySelector('.cd');
+    if (!ds) { r.classList.add('tbd'); return; }
+    var days = Math.round((parseDate(ds) - today) / DAY);
+    if (days < 0) {
+      r.classList.add('past');
+      pill.textContent = 'انتهى';
+      return;
+    }
+    pill.textContent = label(days);
+    if (days < bestDays) { bestDays = days; best = r; }
+  });
+
+  if (best) { best.classList.add('next'); }
+
+  var line = document.getElementById('nextline');
+  if (line) {
+    if (best) {
+      var wb = best.querySelector('.when b').textContent;
+      var ws = best.querySelector('.when span').textContent;
+      var what = best.querySelector('.what b').textContent;
+      var en = best.querySelector('.what span').textContent;
+      line.innerHTML = '<span class="lbl">الأقرب</span><span>' + what + ' (' + en + ') · ' +
+        wb + ' ' + ws + ' · <span class="hl">' + label(bestDays) + '</span></span>';
+    } else {
+      line.innerHTML = '<span class="lbl">خلصت</span><span>كل امتحانات الجدول عدّت.</span>';
+    }
+  }
+
+  /* التابات */
+  var btns = document.querySelectorAll('.tabbtn');
+  var secs = document.querySelectorAll('.tab');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.remove('on'); });
+      secs.forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      var t = document.getElementById(b.dataset.tab);
+      if (t) { t.classList.add('on'); }
+      try { localStorage.setItem('exam-sched-tab', b.dataset.tab); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  try {
+    var last = localStorage.getItem('exam-sched-tab');
+    if (last) {
+      btns.forEach(function (b) {
+        if (b.dataset.tab === last) { b.click(); }
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
