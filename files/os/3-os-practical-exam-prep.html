@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OS Practical — دليل العملي (C#)</title>
+<style>
+:root{
+  --bg:#0a0e13; --bg2:#0f151d; --card:#131b25; --card2:#0d141c;
+  --line:#22303f; --line2:#1a2532;
+  --tx:#dce7f3; --mut:#8ea2b7; --dim:#6b7f94;
+  --acc:#38d9a9; --acc-d:#1f9e7a; --amb:#ffc861; --red:#ff7b72; --blu:#6cb6ff; --vio:#b197fc;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 80% -10%,#14202b 0%,transparent 60%),var(--bg);
+  color:var(--tx);
+  font:15px/1.85 "Segoe UI",Tahoma,Arial,sans-serif;
+  direction:rtl; -webkit-font-smoothing:antialiased;
+  padding:0 0 60px;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header.top{
+  padding:34px 0 18px;border-bottom:1px solid var(--line2);margin-bottom:0;
+}
+h1{font-size:26px;margin:0 0 6px;font-weight:700;letter-spacing:.2px}
+h1 span{color:var(--acc)}
+.sub{color:var(--mut);font-size:14px}
+.badges{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.badge{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut)}
+.badge.ok{color:var(--acc);border-color:#1f4d40;background:#0e1c19}
+.badge.no{color:var(--red);border-color:#4d2622;background:#1c1113}
+
+nav.tabs{
+  position:sticky;top:0;z-index:50;background:rgba(10,14,19,.93);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line2);
+  display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin-bottom:24px;
+  scrollbar-width:thin;
+}
+nav.tabs::-webkit-scrollbar{height:5px}
+nav.tabs::-webkit-scrollbar-thumb{background:#243244;border-radius:9px}
+.tabbtn{
+  flex:0 0 auto;background:transparent;border:1px solid transparent;color:var(--mut);
+  font:inherit;font-size:13.5px;padding:6px 13px;border-radius:9px;cursor:pointer;
+  white-space:nowrap;transition:.15s;
+}
+.tabbtn:hover{color:var(--tx);background:#111a24}
+.tabbtn.on{color:#04120e;background:linear-gradient(180deg,#4ee0b1,#2fc79a);border-color:#2fc79a;font-weight:600}
+.tabbtn .dot{color:var(--acc);font-size:11px;margin-inline-start:5px}
+.tab{display:none;animation:fade .18s ease}
+.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+h2{font-size:21px;margin:26px 0 10px;padding-inline-start:11px;border-inline-start:3px solid var(--acc)}
+h2:first-child{margin-top:0}
+h3{font-size:16.5px;margin:22px 0 8px;color:#eaf2fb}
+h4{font-size:14.5px;margin:16px 0 6px;color:var(--amb)}
+p{margin:9px 0}
+ul,ol{margin:9px 0;padding-inline-start:22px}
+li{margin:5px 0}
+small{color:var(--dim)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.card.flat{background:var(--card2)}
+.card.warn{border-color:#4a3520;background:#191308}
+.card.bad{border-color:#4d2622;background:#1a1012}
+.card.good{border-color:#1f4d40;background:#0e1a17}
+.card h3:first-child,.card h4:first-child{margin-top:0}
+.tag{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:999px;background:#16222f;color:var(--blu);border:1px solid #22384d;margin-inline-end:6px}
+.tag.acc{color:var(--acc);border-color:#1f4d40;background:#0e1a17}
+.tag.amb{color:var(--amb);border-color:#4a3520;background:#191308}
+.tag.red{color:var(--red);border-color:#4d2622;background:#1a1012}
+.tag.vio{color:var(--vio);border-color:#3a2f52;background:#151020}
+
+pre{
+  direction:ltr;text-align:left;unicode-bidi:isolate;
+  background:#080d13;border:1px solid var(--line2);border-radius:11px;
+  padding:13px 15px;overflow-x:auto;margin:10px 0;
+  font:13px/1.65 Consolas,"Courier New",monospace;color:#c8dbf0;
+}
+pre .k{color:#ff8ab3}
+pre .s{color:#a5e0a0}
+pre .c{color:#5d7288;font-style:italic}
+pre .n{color:#ffc861}
+code.i{
+  direction:ltr;unicode-bidi:isolate;display:inline-block;
+  background:#0d1620;border:1px solid #1e2b3a;border-radius:5px;
+  padding:0 5px;font-family:Consolas,monospace;font-size:12.8px;color:#bfd6ec;
+}
+b,strong{color:#f0f6fc;font-weight:600}
+.ar{color:var(--mut);font-size:14px}
+.lead{font-size:15.5px;color:#c9d8e8}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.8px}
+th,td{border:1px solid var(--line2);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:#101a24;color:#cfdded;font-weight:600;font-size:13px}
+td.ltr{direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:12.6px;color:#bcd3e9}
+tr:hover td{background:#0f1822}
+
+details.sol{margin:10px 0;border:1px solid var(--line);border-radius:11px;background:var(--card2);overflow:hidden}
+details.sol>summary{
+  cursor:pointer;list-style:none;padding:9px 14px;font-size:13.5px;font-weight:600;
+  color:var(--acc);background:#0f1a1d;border-bottom:1px solid transparent;user-select:none;
+  display:flex;align-items:center;gap:8px;
+}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>summary:before{content:"▸";font-size:12px;color:var(--acc-d);transition:.15s}
+details.sol[open]>summary:before{transform:rotate(90deg)}
+details.sol[open]>summary{border-bottom-color:var(--line2)}
+details.sol>.body{padding:12px 15px}
+details.sol>.body>pre:first-child{margin-top:0}
+details.hint{border-color:#3a3520;background:#141105}
+details.hint>summary{color:var(--amb);background:#171305}
+details.hint>summary:before{color:#8a7524}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.kv{display:flex;gap:10px;font-size:13.5px;padding:5px 0;border-bottom:1px dashed var(--line2)}
+.kv:last-child{border:0}
+.kv b{min-width:120px;color:var(--mut);font-weight:500}
+
+.io{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:760px){.io{grid-template-columns:1fr}}
+.io .box{background:#080d13;border:1px solid var(--line2);border-radius:10px;padding:10px 13px}
+.io .box .h{font-size:11.5px;color:var(--dim);letter-spacing:.5px;margin-bottom:6px}
+.io pre{margin:0;background:none;border:0;padding:0}
+
+.calc{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px;margin:14px 0}
+.calc .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.calc input{
+  background:#080d13;border:1px solid var(--line);color:var(--tx);border-radius:8px;
+  padding:7px 10px;font:inherit;font-size:13.5px;width:120px;direction:ltr;text-align:left;
+}
+.calc input:focus{outline:0;border-color:var(--acc-d)}
+.calc button{
+  background:#16222f;border:1px solid #253a4f;color:var(--tx);border-radius:8px;
+  padding:7px 15px;font:inherit;font-size:13.5px;cursor:pointer;transition:.15s;
+}
+.calc button:hover{background:#1d2d3d;border-color:#33506d}
+.calc button.acc{background:linear-gradient(180deg,#4ee0b1,#2fc79a);color:#04120e;border-color:#2fc79a;font-weight:600}
+.out{background:#080d13;border:1px solid var(--line2);border-radius:10px;padding:11px 13px;margin-top:10px;font-family:Consolas,monospace;font-size:12.8px;direction:ltr;text-align:left;white-space:pre-wrap;color:#bcd3e9;min-height:22px}
+
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 16px;margin:12px 0}
+.quiz .q{font-weight:600;margin-bottom:8px}
+.quiz .opt{display:block;padding:7px 11px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;font-size:13.8px;transition:.12s;background:var(--card2);unicode-bidi:plaintext}
+.quiz .opt:hover{border-color:#33506d}
+.quiz .opt.right{border-color:var(--acc-d);background:#0d1f1a;color:#c8f5e4}
+.quiz .opt.wrong{border-color:#5c2a26;background:#1b1113;color:#ffb3ad}
+.quiz .why{display:none;margin-top:8px;font-size:13.3px;color:var(--mut);border-top:1px dashed var(--line2);padding-top:8px}
+.quiz .why.show{display:block}
+
+.done{margin:26px 0 0;padding:11px 14px;border:1px dashed var(--line);border-radius:11px;background:#0c1219;font-size:13.5px;color:var(--mut);display:flex;align-items:center;gap:9px}
+.done input{width:17px;height:17px;accent-color:#2fc79a;cursor:pointer}
+.done.checked{color:var(--acc);border-color:#1f4d40;background:#0c1a16}
+
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line2);color:var(--dim);font-size:12.5px;text-align:center}
+</style>
+<style>
+/* زر الرجوع للـ Study Hub — ثابت في كل التابات */
+.hubback{
+  position:fixed;inset-inline-start:14px;bottom:14px;z-index:999;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:10px 16px;border-radius:999px;
+  background:linear-gradient(180deg,#4ee0b1,#2fc79a);color:#04120e;
+  font:700 13.5px/1 "Segoe UI",Tahoma,Arial,sans-serif;text-decoration:none;
+  border:1px solid #2fc79a;box-shadow:0 6px 18px rgba(0,0,0,.45);
+}
+.hubback:hover{filter:brightness(1.07)}
+.hubback:active{transform:translateY(1px)}
+body{padding-bottom:96px}
+</style>
+</head>
+<body>
+<a class="hubback" href="https://baraataher-cyber.github.io/Study-GPA-3-/" aria-label="رجوع للـ Study Hub">&#127968; رجوع للـHub</a>
+
+
+<div class="wrap">
+<header class="top">
+  <h1>OS Practical <span>— دليل العملي</span></h1>
+  <div class="sub">كل حاجة محتاجها في امتحان الـ Operating Systems العملي: C# Console App، 45 دقيقة، سيناريو واحد على خطوات.</div>
+  <div class="badges">
+    <span class="badge ok">C# فقط</span>
+    <span class="badge no">مفيش PowerShell في الامتحان</span>
+    <span class="badge">Labs 02–07</span>
+    <span class="badge">نموذج الدكتور محلول</span>
+    <span class="badge">يشتغل أوفلاين</span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tabbtn on" data-tab="start">ابدأ من هنا</button>
+  <button class="tabbtn" data-tab="plan">خطة الحل</button>
+  <button class="tabbtn" data-tab="model">نموذج الامتحان محلول</button>
+  <button class="tabbtn" data-tab="lab02">02 · Processes</button>
+  <button class="tabbtn" data-tab="lab03">03 · Threads</button>
+  <button class="tabbtn" data-tab="lab04">04 · Files</button>
+  <button class="tabbtn" data-tab="lab05">05 · FCFS</button>
+  <button class="tabbtn" data-tab="lab06">06 · Semaphore</button>
+  <button class="tabbtn" data-tab="lab07">07 · Paging</button>
+  <button class="tabbtn" data-tab="drill">تمرين</button>
+  <button class="tabbtn" data-tab="notes">ملاحظات الملف</button>
+</nav>
+
+<!-- ================= 1. START ================= -->
+<section class="tab on" id="start">
+
+  <h2>شكل الامتحان</h2>
+  <div class="card good">
+    <div class="kv"><b>النوع</b><span>C# Console App — زي شغل السكشن بالظبط</span></div>
+    <div class="kv"><b>الوقت</b><span>45 دقيقة</span></div>
+    <div class="kv"><b>الشكل</b><span>سيناريو واحد (حكاية) فيه خطوات مرقّمة، وكل خطوة تطبيق على موضوع من اللي درسناه</span></div>
+    <div class="kv"><b>المطلوب منك</b><span>تفهم السيناريو وتحدد كل خطوة تبع أي موضوع، وتكتب كودها — مش حفظ</span></div>
+  </div>
+  <p class="lead">كلام الدكتور: «لو طلب منك تحفظ النتائج في ملف يبقى دا تطبيق File operations، لو طلب منك تشغيل برنامج دا تطبيق Process management». يعني كل خطوة في السيناريو هي اسم موضوع لبس شكل طلب.</p>
+
+  <h2>الجدول اللي بيحل الامتحان كله</h2>
+  <p class="ar">ده أهم جزء في الملف. أول ما تقرأ الخطوة، دوّر على كلمتها هنا:</p>
+  <table>
+    <thead><tr><th style="width:38%">لو السؤال قال…</th><th style="width:22%">الموضوع</th><th>الكود</th></tr></thead>
+    <tbody>
+      <tr><td>شغّل برنامج / افتح Notepad / start a program</td><td><span class="tag">Processes</span></td><td class="ltr">Process mine = Process.Start("notepad.exe");</td></tr>
+      <tr><td>اقفل البرنامج اللي انت فتحته / close only that process</td><td><span class="tag">Processes</span></td><td class="ltr">mine.Kill();</td></tr>
+      <tr><td>اعرف الـ PID / معلومات العملية</td><td><span class="tag">Processes</span></td><td class="ltr">mine.Id · mine.ProcessName · mine.WorkingSet64</td></tr>
+      <tr><td>اعرض كل البرامج الشغالة</td><td><span class="tag">Processes</span></td><td class="ltr">Process.GetProcesses()</td></tr>
+      <tr><td>اعمل حاجتين في نفس الوقت</td><td><span class="tag vio">Threads</span></td><td class="ltr">Thread t = new Thread(M); t.Start();</td></tr>
+      <tr><td>استنى لحد ما الحاجة تخلص</td><td><span class="tag vio">Threads</span></td><td class="ltr">t.Join();</td></tr>
+      <tr><td>احفظ النتائج في ملف</td><td><span class="tag acc">Files</span></td><td class="ltr">File.WriteAllLines("report.txt", lines);</td></tr>
+      <tr><td>ضيف على الملف من غير ما تمسح اللي فيه</td><td><span class="tag acc">Files</span></td><td class="ltr">File.AppendAllLines("report.txt", more);</td></tr>
+      <tr><td>اقرأ الملف / اطبع عدد السطور</td><td><span class="tag acc">Files</span></td><td class="ltr">File.ReadAllLines(path).Length</td></tr>
+      <tr><td>احسب CT / TAT / WT بالترتيب اللي وصلوا بيه</td><td><span class="tag amb">FCFS</span></td><td class="ltr">ST = max(time, AT); CT = ST + BT; TAT = CT − AT; WT = TAT − BT;</td></tr>
+      <tr><td>متوسط وقت الانتظار</td><td><span class="tag amb">FCFS</span></td><td class="ltr">wt.Average()  // :F2</td></tr>
+      <tr><td>امنع تداخل / متغير مشترك / thread واحد بس يدخل</td><td><span class="tag red">Semaphore</span></td><td class="ltr">s1.Wait(); … s1.Signal();</td></tr>
+      <tr><td>حوّل عنوان logical لـ physical / page &amp; frame</td><td><span class="tag">Paging</span></td><td class="ltr">page = a / pageSize; off = a % pageSize; phys = pageTable[page] * pageSize + off;</td></tr>
+    </tbody>
+  </table>
+
+  <h2>خطة الـ 45 دقيقة</h2>
+  <div class="card">
+    <ol>
+      <li><b>2 دقايق:</b> اقرأ السيناريو كله لآخره الأول. ماتكتبش حرف قبل ما تعرف الخطوات كلها.</li>
+      <li><b>3 دقايق:</b> اكتب قصاد كل خطوة اسم الموضوع من الجدول اللي فوق (في ورقة الأسئلة).</li>
+      <li><b>5 دقايق:</b> افتح Console App واكتب الهيكل: <code class="i">class Program</code> + <code class="i">Main</code> + بيانات السؤال (المصفوفات) زي ما هي.</li>
+      <li><b>20 دقيقة:</b> الحساب (FCFS) الأول — لأنه أطول جزء ولو غلط فيه بيضيّع كل حاجة بعده.</li>
+      <li><b>8 دقايق:</b> الملف: ابنِ <code class="i">string[] lines</code> مرة واحدة، اطبعها، واكتبها بنفس المصفوفة.</li>
+      <li><b>5 دقايق:</b> Processes: <code class="i">Process.Start</code> في الأول و<code class="i">mine.Kill()</code> في الآخر + الرسالة.</li>
+      <li><b>2 دقيقة:</b> F5 وجرّب، وشوف الـ output شبه الـ example اللي في السؤال ولا لأ.</li>
+    </ol>
+  </div>
+
+  <h2>خمس غلطات بتضيّع درجات</h2>
+  <div class="card bad">
+    <ol>
+      <li><b>تقتل كل الـ Notepad:</b> لو السؤال قال «اقفل بس اللي انت فتحته»، لازم تكون ماسك العملية في متغير. <code class="i">mine.Kill()</code> مش <code class="i">GetProcessesByName("notepad")[0].Kill()</code>.</li>
+      <li><b>Write بدل Append:</b> <code class="i">WriteAllLines</code> بيمسح الملف ويكتب من الأول. لو السؤال قال «ضيف» يبقى <code class="i">AppendAllLines</code>.</li>
+      <li><b>نسيان الـ using:</b> <code class="i">OrderBy</code> و<code class="i">Average</code> و<code class="i">Sum</code> محتاجة <code class="i">using System.Linq;</code> و<code class="i">File</code> محتاج <code class="i">using System.IO;</code> و<code class="i">Process</code> محتاج <code class="i">using System.Diagnostics;</code>.</li>
+      <li><b>الـ CPU مش بيستنى:</b> لو العملية الجديدة لسه مجتش، لازم <code class="i">if (time &lt; AT) time = AT;</code> — غير كده الـ CT والتواريخ كلها بتطلع غلط.</li>
+      <li><b>المتوسط بيطلع 1 بدل 1.00:</b> استخدم <code class="i">:F2</code> في الـ string interpolation.</li>
+    </ol>
+  </div>
+
+  <h2>الـ using اللي هتكتبهم في أول الملف</h2>
+  <pre><span class="k">using</span> System;
+<span class="k">using</span> System.Diagnostics;   <span class="c">// Process</span>
+<span class="k">using</span> System.IO;            <span class="c">// File, StreamWriter, StreamReader</span>
+<span class="k">using</span> System.Linq;          <span class="c">// OrderBy, Average, Sum, Max</span>
+<span class="k">using</span> System.Threading;     <span class="c">// Thread</span></pre>
+  <p class="ar">لو نسيت واحد منهم، Visual Studio هتقولك الاسم مش موجود — وقتها ضيف الـ using ومتغيّرش الكود.</p>
+
+  <div class="done" data-done="start"><input type="checkbox" id="d-start"><label for="d-start">خلصت الجزء ده</label></div>
+</section>
+
+<!-- ================= 1b. PLAN ================= -->
+<section class="tab" id="plan">
+  <h2>خطة الحل — إزاي تعرف المسألة وإزاي تحلها في اللاب</h2>
+  <p class="lead">ده مش حفظ. كل خطوة في السيناريو فيها كلمة مفتاحية بتنقلك على الموضوع، ولكل موضوع خطوات ثابتة بتكتبها بنفس الترتيب كل مرة. تحت: 6 أنواع، ولكل نوع العلامة اللي تعرفه بيها، الخطوات، وأغلى غلطة.</p>
+
+  <div class="card good">
+    <h4>أول دقيقة في الامتحان — قبل أي كود</h4>
+    <ol>
+      <li>اقرأ السيناريو مرة كاملة من غير ما تفتح Visual Studio.</li>
+      <li>علّم على كل خطوة مرقّمة واكتب جنبها الموضوع بـ 3 حروف: <code class="i">Proc</code> / <code class="i">Thr</code> / <code class="i">File</code> / <code class="i">FCFS</code> / <code class="i">Sem</code> / <code class="i">Page</code>.</li>
+      <li>ابدأ بالخطوة اللي انت متأكد منها، مش بالترتيب.</li>
+      <li>اكتب أبسط كود بيطلّع المطلوب، واعمل Run بعد كل خطوة — مش في الآخر.</li>
+      <li>لو الكود بيهنج: غالبًا ناسي <code class="i">Signal()</code> أو ناسي <code class="i">Join()</code>.</li>
+    </ol>
+  </div>
+
+  <h2>جدول العلامات — الكلمة اللي في السؤال ← الموضوع</h2>
+  <table>
+    <thead><tr><th style="width:44%">الكلمة اللي تقراها</th><th style="width:20%">الموضوع</th><th>أول سطر بتكتبه</th></tr></thead>
+    <tbody>
+      <tr><td>شغّل برنامج / افتح Notepad / اقفل البرنامج</td><td><span class="tag">Processes</span></td><td class="ltr">Process mine = Process.Start("notepad.exe");</td></tr>
+      <tr><td>في نفس الوقت / بالتوازي / استنى لحد ما يخلص</td><td><span class="tag vio">Threads</span></td><td class="ltr">Thread t = new Thread(Worker); t.Start();</td></tr>
+      <tr><td>احفظ / اكتب تقرير / اقرأ الملف / عدد السطور</td><td><span class="tag acc">Files</span></td><td class="ltr">File.WriteAllLines("report.txt", lines);</td></tr>
+      <tr><td>بالترتيب اللي وصلوا بيه / CT / TAT / WT / متوسط</td><td><span class="tag amb">FCFS</span></td><td class="ltr">ct = time + burst[i];</td></tr>
+      <tr><td>واحد بس يدخل / متغيّر مشترك / رتّب بين threadين</td><td><span class="tag red">Semaphore</span></td><td class="ltr">s1.Wait(); ... s1.Signal();</td></tr>
+      <tr><td>حوّل عنوان / page و offset / page table</td><td><span class="tag">Paging</span></td><td class="ltr">page = logical / pageSize;</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1 · Processes — «شغّل برنامج» و«اقفل اللي انت فتحته بس»</h3>
+  <div class="card">
+    <div class="kv"><b>العلامة</b><span>السؤال بيقول «شغّل» أو «افتح Notepad» أو «اقفل البرنامج» → كائن <code class="i">Process</code>، مش thread ومش ملف.</span></div>
+    <div class="kv"><b>افتكرها</b><span>«شغّل = امسكه في إيدك، اقفل = من نفس الإيد» — العملية تتولد في متغير، وتتقفل من نفس المتغير.</span></div>
+    <h4>الخطوات بالترتيب</h4>
+    <ol>
+      <li>ضيف <code class="i">using System.Diagnostics;</code> فوق.</li>
+      <li>شغّل وخزّن في متغير: <code class="i">Process mine = Process.Start("notepad.exe");</code></li>
+      <li>لو السؤال طلب بياناتها: <code class="i">mine.Id</code> و<code class="i">mine.ProcessName</code> و<code class="i">mine.WorkingSet64</code>.</li>
+      <li>كمّل باقي الخطوات (حسابات أو ملف) والعملية ماسكة في المتغير.</li>
+      <li>في الآخر: <code class="i">mine.Kill();</code> وبعدها <code class="i">Console.WriteLine("Notepad closed.");</code></li>
+    </ol>
+    <p class="ar"><b>أغلى غلطة:</b> إنك تسيبه وتدوّر عليه بالاسم في الآخر — <code class="i">Process.GetProcessesByName("notepad")</code> — وتقتل كل اللي اسمه Notepad. السؤال بيقول «بس اللي انت فتحته»، وده الفرق بين درجة كاملة وغلطة قاتلة. الغلطة التانية: <code class="i">Kill()</code> على عملية مقفولة أصلًا، أو نسيان الـ using فيطلع <code class="i">Process</code> مش معروف.</p>
+  </div>
+  <details class="sol"><summary>اعرض الحل</summary><div class="body">
+<pre><span class="k">using</span> System;
+<span class="k">using</span> System.Diagnostics;
+
+<span class="k">class</span> Program
+{
+    <span class="k">static</span> <span class="k">void</span> Main()
+    {
+        Process mine = Process.Start(<span class="s">"notepad.exe"</span>);
+        Console.WriteLine(<span class="s">"Notepad started, PID = "</span> + mine.Id);
+
+        <span class="c">// ... باقي خطوات السؤال ...</span>
+
+        mine.Kill();                      <span class="c">// يقفل اللي انت فتحته بس</span>
+        Console.WriteLine(<span class="s">"Notepad closed."</span>);
+    }
+}</pre>
+  </div></details>
+
+  <h3>2 · Threads — «في نفس الوقت» و«استنى لحد ما يخلص»</h3>
+  <div class="card">
+    <div class="kv"><b>العلامة</b><span>«في نفس الوقت» / «بالتوازي» / «thread تاني» / «استنى لحد ما يخلص» → انت محتاج <code class="i">Thread</code>.</span></div>
+    <div class="kv"><b>افتكرها</b><span>«اعمل — شغّل — استنى»: <code class="i">new</code> يعمل، <code class="i">Start</code> يشغّل، <code class="i">Join</code> يستنى. كل الـ Start الأول، وكل الـ Join في الآخر.</span></div>
+    <h4>الخطوات بالترتيب</h4>
+    <ol>
+      <li>ضيف <code class="i">using System.Threading;</code></li>
+      <li>اكتب الدالة اللي هتشتغل في الـ thread: <code class="i">static void Worker()</code> جوه <code class="i">class Program</code>.</li>
+      <li>اعمل الـ threads وسمّيهم: <code class="i">Thread t1 = new Thread(Worker); t1.Name = "T1";</code></li>
+      <li>شغّلهم كلهم: <code class="i">t1.Start(); t2.Start();</code></li>
+      <li>استنى عليهم لو السؤال طلب ترتيب أو مجموع بعدين: <code class="i">t1.Join(); t2.Join();</code></li>
+      <li>لو عايز إحساس التزامن يبان في الـ output: <code class="i">Thread.Sleep(300)</code> جوه الدالة.</li>
+    </ol>
+    <p class="ar"><b>أغلى غلطة:</b> <code class="i">Start</code> و<code class="i">Join</code> ورا بعض جوه نفس الـ loop → الـ threads بتشتغل واحد ورا التاني (تتابع مش توازي)، والسؤال كان بيطلب في نفس الوقت. والغلطة التانية: تعتمد على <code class="i">Join</code> إنها تضمن مين يطبع الأول — هي بتضمن إنه خلص بس، مش إنه بدأ الأول (ده شغل الـ semaphore).</p>
+  </div>
+  <details class="sol"><summary>اعرض الحل</summary><div class="body">
+<pre><span class="k">using</span> System;
+<span class="k">using</span> System.Threading;
+
+<span class="k">class</span> Program
+{
+    <span class="k">static</span> <span class="k">void</span> Worker()
+    {
+        <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt;= 5; i++)
+        {
+            Console.WriteLine(Thread.CurrentThread.Name + <span class="s">": "</span> + i);
+            Thread.Sleep(300);
+        }
+    }
+
+    <span class="k">static</span> <span class="k">void</span> Main()
+    {
+        Thread t1 = <span class="k">new</span> Thread(Worker); t1.Name = <span class="s">"T1"</span>;
+        Thread t2 = <span class="k">new</span> Thread(Worker); t2.Name = <span class="s">"T2"</span>;
+
+        t1.Start();
+        t2.Start();
+
+        t1.Join();
+        t2.Join();
+
+        Console.WriteLine(<span class="s">"All threads finished"</span>);
+    }
+}</pre>
+  </div></details>
+
+  <h3>3 · Files — «احفظ النتائج في ملف» و«اقرأ الملف»</h3>
+  <div class="card">
+    <div class="kv"><b>العلامة</b><span>«احفظ» / «اكتب تقرير» / «ضيف على الملف» / «اقرأ الملف» / «عدد السطور» → File operations (كلام الدكتور بالنص).</span></div>
+    <div class="kv"><b>افتكرها</b><span>«Write بيمسح، Append بيضيف، Read بيرجّع سطور» — و<code class="i">ReadAllLines().Length</code> هو عدّاد السطور الجاهز.</span></div>
+    <h4>الخطوات بالترتيب</h4>
+    <ol>
+      <li>ضيف <code class="i">using System.IO;</code> (و<code class="i">System.Collections.Generic</code> لو هتجمّع في <code class="i">List</code>).</li>
+      <li>حدّد المسار مرة واحدة: <code class="i">string path = "print_report.txt";</code></li>
+      <li>جمّع السطور في <code class="i">List&lt;string&gt;</code> وانت شغال في الـ loop.</li>
+      <li>اكتب مرة واحدة بعد الـ loop: <code class="i">File.WriteAllLines(path, lines);</code></li>
+      <li>لو عايز تضيف بعد كده: <code class="i">File.AppendAllLines(path, more);</code></li>
+      <li>اقرأ: <code class="i">string[] read = File.ReadAllLines(path);</code> واطبع <code class="i">read.Length</code>.</li>
+    </ol>
+    <p class="ar"><b>أغلى غلطة:</b> <code class="i">WriteAllLines</code> جوه الـ loop → كل لفة بتمسح اللي قبلها، والملف في الآخر فيه سطر واحد بس. الحل: <code class="i">List</code> + كتابة مرة واحدة، أو <code class="i">AppendAllLines</code> جوه الـ loop. والغلطة التانية: <code class="i">AppendAllText</code> مش بتحط سطر جديد لوحدها — لو عايز سطر جديد اكتب <code class="i">"\n"</code> في أول النص.</p>
+  </div>
+  <details class="sol"><summary>اعرض الحل</summary><div class="body">
+<pre><span class="k">using</span> System;
+<span class="k">using</span> System.IO;
+<span class="k">using</span> System.Collections.Generic;
+
+<span class="k">class</span> Program
+{
+    <span class="k">static</span> <span class="k">void</span> Main()
+    {
+        <span class="k">string</span> path = <span class="s">"print_report.txt"</span>;
+
+        List&lt;<span class="k">string</span>&gt; lines = <span class="k">new</span> List&lt;<span class="k">string</span>&gt;();
+        lines.Add(<span class="s">"Doc1: CT=5, TAT=5, WT=0"</span>);
+        lines.Add(<span class="s">"Doc2: CT=10, TAT=8, WT=5"</span>);
+
+        File.WriteAllLines(path, lines);                       <span class="c">// ملف جديد من الأول</span>
+        File.AppendAllLines(path, <span class="k">new</span> <span class="k">string</span>[] { <span class="s">"Doc3: CT=12, TAT=3, WT=1"</span> });   <span class="c">// يضيف</span>
+
+        <span class="k">string</span>[] read = File.ReadAllLines(path);
+        Console.WriteLine(<span class="s">"Documents in file: "</span> + read.Length);
+    }
+}</pre>
+  </div></details>
+
+  <h3>4 · FCFS — CT و TAT و WT والمتوسط</h3>
+  <div class="card">
+    <div class="kv"><b>العلامة</b><span>«بالترتيب اللي وصلوا بيه» / «CT / TAT / WT» / «average waiting time» → FCFS scheduling.</span></div>
+    <div class="kv"><b>افتكرها</b><span>ساعة واحدة ماشية: «لو الساعة قبل الوصول، الساعة تستناه» — وبعدها CT = ST + BT، TAT = CT − AT، WT = TAT − BT، والساعة تبقى CT.</span></div>
+    <h4>الخطوات بالترتيب</h4>
+    <ol>
+      <li>جهّز البيانات: 3 مصفوفات متوازية <code class="i">names</code> و<code class="i">arrival</code> و<code class="i">burst</code> (أو <code class="i">internal class Job</code> زي اللاب).</li>
+      <li>اعمل 3 مصفوفات نتايج بنفس الطول، و<code class="i">int time = 0;</code></li>
+      <li>في الـ loop: <code class="i">if (time &lt; arrival[i]) time = arrival[i];</code></li>
+      <li><code class="i">ct[i] = time + burst[i];</code> بعدها <code class="i">tat[i] = ct[i] - arrival[i];</code> بعدها <code class="i">wt[i] = tat[i] - burst[i];</code></li>
+      <li><code class="i">time = ct[i];</code> واطبع السطر بالشكل اللي السؤال طالبه.</li>
+      <li>المتوسط: <code class="i">wt.Average().ToString("F2")</code> — أو اقسم على <code class="i">(double)n</code> لو مش مستخدم Linq.</li>
+    </ol>
+    <p class="ar"><b>أغلى غلطة:</b> نسيان <code class="i">if (time &lt; arrival[i])</code> → كل الأرقام اللي بعده تطلع غلط، مش سطر واحد. والغلطة التانية: القسمة على <code class="i">int</code> في المتوسط فتطلع 1 بدل 1.00 — اقسم على <code class="i">double</code> أو استخدم <code class="i">Average()</code>.</p>
+  </div>
+  <details class="sol"><summary>اعرض الحل</summary><div class="body">
+<pre><span class="k">using</span> System;
+<span class="k">using</span> System.Linq;
+
+<span class="k">class</span> Program
+{
+    <span class="k">static</span> <span class="k">void</span> Main()
+    {
+        <span class="k">string</span>[] names  = { <span class="s">"Doc1"</span>, <span class="s">"Doc2"</span>, <span class="s">"Doc3"</span> };
+        <span class="k">int</span>[] arrival   = { 0, 2, 9 };
+        <span class="k">int</span>[] burst     = { 5, 3, 2 };
+        <span class="k">int</span> n = names.Length;
+
+        <span class="k">int</span>[] ct = <span class="k">new</span> <span class="k">int</span>[n], tat = <span class="k">new</span> <span class="k">int</span>[n], wt = <span class="k">new</span> <span class="k">int</span>[n];
+        <span class="k">int</span> time = 0;
+
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++)
+        {
+            <span class="k">if</span> (time &lt; arrival[i]) time = arrival[i];   <span class="c">// الـ CPU بيستنى لحد الوصول</span>
+            ct[i]  = time + burst[i];
+            tat[i] = ct[i] - arrival[i];
+            wt[i]  = tat[i] - burst[i];
+            time   = ct[i];
+
+            Console.WriteLine(names[i] + <span class="s">": CT="</span> + ct[i] + <span class="s">", TAT="</span> + tat[i] + <span class="s">", WT="</span> + wt[i]);
+        }
+
+        Console.WriteLine(<span class="s">"Average WT = "</span> + wt.Average().ToString(<span class="s">"F2"</span>));
+    }
+}</pre>
+  </div></details>
+
+  <h3>5 · Semaphore — «واحد بس يدخل» و«متغيّر مشترك»</h3>
+  <div class="card">
+    <div class="kv"><b>العلامة</b><span>«متبدّلش المتغيّر في نفس الوقت» / «thread واحد بس» / «رتّب بين threadين» → تزامن بـ semaphore.</span></div>
+    <div class="kv"><b>افتكرها</b><span>«Wait = اقفل الباب وراك، Signal = افتحه» — أي حاجة بتلمس المتغيّر المشترك لازم تكون بين الاتنين، والـ Sleep برة.</span></div>
+    <h4>الخطوات بالترتيب</h4>
+    <ol>
+      <li>ضيف <code class="i">using System.Threading;</code></li>
+      <li>انسخ كلاس <code class="i">MySemaphore</code> زي اللاب: <code class="i">int s = 1;</code> و<code class="i">Wait()</code> (while s==0 ثم s=0) و<code class="i">Signal()</code> (s=1).</li>
+      <li>عرّف: <code class="i">static MySemaphore s1 = new MySemaphore();</code> و<code class="i">static int x = 0;</code></li>
+      <li>في كل دالة: <code class="i">s1.Wait();</code> → عدّل المتغيّر → <code class="i">s1.Signal();</code></li>
+      <li>حط <code class="i">Thread.Sleep</code> بعد الـ Signal، مش جوه المنطقة الحرجة.</li>
+      <li>شغّل الاتنين <code class="i">Start</code> ثم <code class="i">Join</code>.</li>
+    </ol>
+    <p class="ar"><b>أغلى غلطة:</b> نسيان <code class="i">Signal()</code> في دالة واحدة → البرنامج بيهنج ومش بيخلص (deadlock)، والامتحان بيخلص وانت مستني. والغلطة التانية: <code class="i">Sleep</code> جوه المنطقة الحرجة، فالتاني يفضل يلف على الـ while ومفيش تزامن بيبان في الـ output.</p>
+  </div>
+  <details class="sol"><summary>اعرض الحل</summary><div class="body">
+<pre><span class="k">using</span> System;
+<span class="k">using</span> System.Threading;
+
+<span class="k">class</span> MySemaphore
+{
+    <span class="k">int</span> s = 1;
+    <span class="k">public</span> <span class="k">void</span> Wait()   { <span class="k">while</span> (s == 0) ; s = 0; }
+    <span class="k">public</span> <span class="k">void</span> Signal() { s = 1; }
+}
+
+<span class="k">class</span> Program
+{
+    <span class="k">static</span> MySemaphore s1 = <span class="k">new</span> MySemaphore();
+    <span class="k">static</span> <span class="k">int</span> x = 0;
+
+    <span class="k">static</span> <span class="k">void</span> Add()
+    {
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 5; i++)
+        {
+            s1.Wait();
+            x++;
+            Console.WriteLine(<span class="s">"x = "</span> + x + <span class="s">"   "</span> + Thread.CurrentThread.Name);
+            s1.Signal();
+            Thread.Sleep(300);        <span class="c">// النوم برة الـ critical section</span>
+        }
+    }
+
+    <span class="k">static</span> <span class="k">void</span> Main()
+    {
+        Thread t1 = <span class="k">new</span> Thread(Add); t1.Name = <span class="s">"T1"</span>;
+        Thread t2 = <span class="k">new</span> Thread(Add); t2.Name = <span class="s">"T2"</span>;
+        t1.Start();
+        t2.Start();
+        t1.Join();
+        t2.Join();
+    }
+}</pre>
+  </div></details>
+
+  <h3>6 · Paging — تحويل عنوان logical لـ physical</h3>
+  <div class="card">
+    <div class="kv"><b>العلامة</b><span>«حوّل العنوان» / «page و offset» / «page table» → paging.</span></div>
+    <div class="kv"><b>افتكرها</b><span>«اقسم تطلع الصفحة، خد الباقي تطلع الـ offset، دوّر على الإطار، اضرب واجمع».</span></div>
+    <h4>الخطوات بالترتيب</h4>
+    <ol>
+      <li>حدّد <code class="i">pageSize</code> والـ <code class="i">pageTable</code> من السؤال.</li>
+      <li><code class="i">int page = logical / pageSize;</code></li>
+      <li><code class="i">int offset = logical % pageSize;</code></li>
+      <li><code class="i">int frame = pageTable[page];</code></li>
+      <li><code class="i">int physical = frame * pageSize + offset;</code></li>
+      <li>اطبع الخمسة بأسماء واضحة، سطر لكل حاجة.</li>
+    </ol>
+    <p class="ar"><b>أغلى غلطة:</b> خلط القسمة بالباقي، أو استخدام <code class="i">logical</code> بدل <code class="i">offset</code> في آخر سطر. وكمان رقم الصفحة لازم يكون جوه حدود الـ <code class="i">pageTable</code> — عنوان أكبر من <code class="i">pageSize * pageTable.Length</code> بيعمل <code class="i">IndexOutOfRangeException</code>.</p>
+  </div>
+  <details class="sol"><summary>اعرض الحل</summary><div class="body">
+<pre><span class="k">using</span> System;
+
+<span class="k">class</span> Program
+{
+    <span class="k">static</span> <span class="k">int</span> pageSize = 100;
+    <span class="k">static</span> <span class="k">int</span>[] pageTable = { 2, 4, 5, 1 };
+
+    <span class="k">static</span> <span class="k">void</span> Main()
+    {
+        <span class="k">int</span> logical = 250;
+
+        <span class="k">int</span> page     = logical / pageSize;
+        <span class="k">int</span> offset   = logical % pageSize;
+        <span class="k">int</span> frame    = pageTable[page];
+        <span class="k">int</span> physical = frame * pageSize + offset;
+
+        Console.WriteLine(<span class="s">"Page = "</span> + page + <span class="s">", Offset = "</span> + offset);
+        Console.WriteLine(<span class="s">"Frame = "</span> + frame + <span class="s">", Physical = "</span> + physical);
+    }
+}</pre>
+  </div></details>
+
+  <div class="card warn">
+    <h4>الترتيب اللي تشتغل بيه في الـ 45 دقيقة</h4>
+    <ol>
+      <li><b>5 دقايق:</b> اقرأ السيناريو وحط الموضوع جنب كل خطوة.</li>
+      <li><b>10 دقايق:</b> اكتب الهيكل: الـ usings، والمتغيرات، والدوال الفاضية.</li>
+      <li><b>20 دقيقة:</b> املأ الدوال بالكود اللي انت حافظه من التابات، واعمل Run بعد كل خطوة.</li>
+      <li><b>10 دقايق:</b> راجع الـ output مقابل اللي السؤال طالبه بالحرف (نفس الصياغة والأرقام العشرية).</li>
+    </ol>
+    <p class="ar">لو الوقت ضاق: سيب أي خطوة انت واقف فيها وكمّل الباقي — الخطوات مستقلة، والدرجة بتتقسم عليها.</p>
+  </div>
+
+  <div class="done" data-done="plan"><input type="checkbox" id="d-plan"><label for="d-plan">خلصت خطة الحل</label></div>
+</section>
+
+<!-- ================= 2. MODEL ================= -->
+<section class="tab" id="model">
+
+  <h2>نموذج الامتحان — Print Queue Manager</h2>
+  <p class="lead">ده النموذج اللي الدكتور باعته للتمرين. شكله هو شكل الامتحان: سيناريو، وبعده خطوات مرقّمة. الحل الكامل تحت.</p>
+
+  <div class="card flat">
+    <h4>السيناريو</h4>
+    <p>غرفة الطباعة في الكلية عايزة برنامج Console اسمه Print Queue Manager. البرنامج بيشغّل برنامج مساعد، بيخدم طلبات الطباعة بالترتيب اللي وصلوا بيه (FCFS)، وبعدين بيحفظ تقرير عن أوقات الانتظار.</p>
+    <h4>البيانات (Documents مرتّبة بالفعل حسب الوصول)</h4>
+    <pre>string[] names = { <span class="s">"Doc1"</span>, <span class="s">"Doc2"</span>, <span class="s">"Doc3"</span> };
+<span class="k">int</span>[] arrival = { 0, 2, 9 };
+<span class="k">int</span>[] burst   = { 5, 3, 2 };</pre>
+    <h4>الخطوات</h4>
+    <ol>
+      <li>شغّل Notepad وخلّي العملية في متغير اسمه <code class="i">mine</code>.</li>
+      <li>احسب بـ FCFS الـ CT و TAT و WT لكل مستند، واطبع سطر لكل مستند بالشكل: <code class="i">Doc1: CT=5, TAT=5, WT=0</code>.</li>
+      <li>احفظ نفس السطور في ملف نصي اسمه <code class="i">print_report.txt</code> (سطر لكل مستند).</li>
+      <li>اقرأ الملف، واطبع <code class="i">Documents in file: N</code> و متوسط وقت الانتظار <code class="i">Average WT = x.xx</code>، وبعدين اقفل <b>بس</b> الـ Notepad اللي انت فتحته في الخطوة 1 واطبع <code class="i">Notepad closed.</code>.</li>
+    </ol>
+  </div>
+
+  <h3>حل الخطوة 1 — Processes</h3>
+  <p class="ar">الخطوة دي كلها سطر واحد. المهم إنك تمسك العملية في متغير، عشان تقدر تقفلها في الآخر.</p>
+  <details class="sol"><summary>اعرض الحل</summary><div class="body">
+<pre>Process mine = Process.Start(<span class="s">"notepad.exe"</span>);</pre>
+<p class="ar">الـ <code class="i">Process.Start</code> بيرجّع كائن الـ Process اللي فتحه — خزّنه. لو ماخزّنتهوش، هتضطر تدوّر على Notepad بالاسم في الآخر، وساعتها ممكن تقتل واحد تاني مفتوح عندك.</p>
+<p class="ar"><small>ملاحظة: في .NET 6+ الـ Start بيرجّع <code class="i">Process?</code>، فممكن تشوف تحذير nullable. مش error — الكود بيشتغل عادي.</small></p>
+  </div></details>
+
+  <h3>حل الخطوة 2 — FCFS</h3>
+  <p class="ar">عندك مصفوفتين متوازيتين (arrival و burst) واسم لكل واحد في مصفوفة تالتة. فمش محتاج كلاس Job هنا — الـ loop واحدة وخلاص.</p>
+  <details class="hint"><summary>تلميح قبل ما تشوف الحل</summary><div class="body">
+    <p class="ar">الـ CPU ساعة واحدة بتمشي مع الوقت. لكل مستند: لو الساعة لسه قبل وصوله، الساعة تستناه. بعد كده ST = الساعة، CT = ST + BT، TAT = CT − AT، WT = TAT − BT، وفي الآخر الساعة = CT.</p>
+  </div></details>
+  <details class="sol"><summary>اعرض الحل</summary><div class="body">
+<pre><span class="k">int</span> n = names.Length;
+<span class="k">int</span>[] ct  = <span class="k">new int</span>[n];
+<span class="k">int</span>[] tat = <span class="k">new int</span>[n];
+<span class="k">int</span>[] wt  = <span class="k">new int</span>[n];
+
+<span class="k">int</span> time = 0;
+<span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++)
+{
+    <span class="k">if</span> (time &lt; arrival[i]) time = arrival[i];   <span class="c">// الـ CPU بيقف idle لحد ما العملية توصل</span>
+
+    <span class="k">int</span> start = time;
+    ct[i]  = start + burst[i];
+    tat[i] = ct[i] - arrival[i];
+    wt[i]  = tat[i] - burst[i];
+    time   = ct[i];
+}</pre>
+    <table>
+      <thead><tr><th>Doc</th><th>AT</th><th>BT</th><th>ST</th><th>CT</th><th>TAT</th><th>WT</th></tr></thead>
+      <tbody>
+        <tr><td>Doc1</td><td>0</td><td>5</td><td>0</td><td>5</td><td>5</td><td>0</td></tr>
+        <tr><td>Doc2</td><td>2</td><td>3</td><td>5</td><td>8</td><td>6</td><td>3</td></tr>
+        <tr><td>Doc3</td><td>9</td><td>2</td><td>9</td><td>11</td><td>2</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p class="ar">شوف Doc3: الساعة كانت 8 بعد Doc2، و Doc3 بيوصل 9. فالـ CPU قعد من 8 لـ 9 فاضي، والـ ST بقى 9 مش 8. الغلطة دي لو حصلت، كل الأرقام بعدها بتطلع غلط.</p>
+  </div></details>
+
+  <h3>حل الخطوة 3 — طباعة + حفظ في ملف</h3>
+  <p class="ar">خد بالك: الخطوة بتقول اطبع <b>و</b> احفظ نفس السطور. فالأحسن تبني مصفوفة <code class="i">lines</code> مرة واحدة، تطبعها في loop، وتكتبها في الملف — كده الطباعة والملف مستحيل يختلفوا.</p>
+  <details class="sol"><summary>اعرض الحل</summary><div class="body">
+<pre>string[] lines = <span class="k">new string</span>[n];
+<span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++)
+{
+    lines[i] = $<span class="s">"{names[i]}: CT={ct[i]}, TAT={tat[i]}, WT={wt[i]}"</span>;
+    Console.WriteLine(lines[i]);
+}
+
+File.WriteAllLines(<span class="s">"print_report.txt"</span>, lines);</pre>
+    <p class="ar"><code class="i">File.WriteAllLines</code> بيعمل الملف لو مش موجود، وبيمسح اللي فيه ويكتب من الأول لو موجود — وده المطلوب هنا لأن دي أول كتابة.</p>
+  </div></details>
+
+  <h3>حل الخطوة 4 — قراءة الملف + المتوسط + Kill</h3>
+  <details class="sol"><summary>اعرض الحل</summary><div class="body">
+<pre>string[] read = File.ReadAllLines(<span class="s">"print_report.txt"</span>);
+Console.WriteLine(<span class="s">"Documents in file: "</span> + read.Length);
+Console.WriteLine($<span class="s">"Average WT = {wt.Average():F2}"</span>);
+
+mine.Kill();
+Console.WriteLine(<span class="s">"Notepad closed."</span>);</pre>
+    <p class="ar">عدد السطور = <code class="i">read.Length</code> (مش محتاج تعدّ بنفسك). والمتوسط <code class="i">wt.Average()</code> محتاج <code class="i">using System.Linq;</code> — لو مش عايز Linq، اعمله بمتغير:</p>
+<pre><span class="k">int</span> sum = 0;
+<span class="k">foreach</span> (<span class="k">int</span> w <span class="k">in</span> wt) sum += w;
+Console.WriteLine($<span class="s">"Average WT = {(<span class="k">double</span>)sum / n:F2}"</span>);</pre>
+  </div></details>
+
+  <h3>البرنامج كامل — انسخه واشتغل بيه</h3>
+  <details class="sol"><summary>اعرض الكود الكامل</summary><div class="body">
+<pre><span class="k">using</span> System;
+<span class="k">using</span> System.Diagnostics;
+<span class="k">using</span> System.IO;
+<span class="k">using</span> System.Linq;
+
+<span class="k">class</span> Program
+{
+    <span class="k">static void</span> Main(<span class="k">string</span>[] args)
+    {
+        string[] names   = { <span class="s">"Doc1"</span>, <span class="s">"Doc2"</span>, <span class="s">"Doc3"</span> };
+        <span class="k">int</span>[] arrival    = { 0, 2, 9 };
+        <span class="k">int</span>[] burst      = { 5, 3, 2 };
+        <span class="k">int</span> n = names.Length;
+
+        <span class="c">// 1) شغّل Notepad وامسك العملية</span>
+        Process mine = Process.Start(<span class="s">"notepad.exe"</span>);
+
+        <span class="c">// 2) FCFS</span>
+        <span class="k">int</span>[] ct  = <span class="k">new int</span>[n];
+        <span class="k">int</span>[] tat = <span class="k">new int</span>[n];
+        <span class="k">int</span>[] wt  = <span class="k">new int</span>[n];
+
+        <span class="k">int</span> time = 0;
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++)
+        {
+            <span class="k">if</span> (time &lt; arrival[i]) time = arrival[i];
+            <span class="k">int</span> start = time;
+            ct[i]  = start + burst[i];
+            tat[i] = ct[i] - arrival[i];
+            wt[i]  = tat[i] - burst[i];
+            time   = ct[i];
+        }
+
+        <span class="c">// 3) اطبع واحفظ نفس السطور</span>
+        string[] lines = <span class="k">new string</span>[n];
+        <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++)
+        {
+            lines[i] = $<span class="s">"{names[i]}: CT={ct[i]}, TAT={tat[i]}, WT={wt[i]}"</span>;
+            Console.WriteLine(lines[i]);
+        }
+        File.WriteAllLines(<span class="s">"print_report.txt"</span>, lines);
+
+        <span class="c">// 4) اقرأ الملف واطبع العدد والمتوسط</span>
+        string[] read = File.ReadAllLines(<span class="s">"print_report.txt"</span>);
+        Console.WriteLine(<span class="s">"Documents in file: "</span> + read.Length);
+        Console.WriteLine($<span class="s">"Average WT = {wt.Average():F2}"</span>);
+
+        <span class="c">// 5) اقفل بس اللي انت فتحته</span>
+        mine.Kill();
+        Console.WriteLine(<span class="s">"Notepad closed."</span>);
+    }
+}</pre>
+  </div></details>
+
+  <h3>الـ output المتوقع — طابق عليه</h3>
+  <div class="io">
+    <div class="box"><div class="h">OUTPUT</div><pre>Doc1: CT=5, TAT=5, WT=0
+Doc2: CT=8, TAT=6, WT=3
+Doc3: CT=11, TAT=2, WT=0
+Documents in file: 3
+Average WT = 1.00
+Notepad closed.</pre></div>
+    <div class="box"><div class="h">print_report.txt</div><pre>Doc1: CT=5, TAT=5, WT=0
+Doc2: CT=8, TAT=6, WT=3
+Doc3: CT=11, TAT=2, WT=0</pre></div>
+  </div>
+  <p class="ar"><small>ملحوظة: النموذج مش بيطبع سطر زي «Notepad started» — فلو ضفته، خليه بعد الـ output المطلوب أو علّق عليه، عشان المصحح يقارن بالشكل اللي في السؤال.</small></p>
+
+  <div class="card warn">
+    <h4>لو الملف مش لاقي نفسه</h4>
+    <p class="ar">المسار <code class="i">"print_report.txt"</code> نسبي، فبيتعمل في مجلد تشغيل البرنامج: <code class="i">bin\Debug\net8.0</code> جوه المشروع. لو عايزه جنب الـ .cs، اكتب مسار كامل أو استخدم <code class="i">Path.Combine</code>. في الامتحان، النسبي هو المطلوب.</p>
+  </div>
+
+  <div class="done" data-done="model"><input type="checkbox" id="d-model"><label for="d-model">حلّيت النموذج بإيدي</label></div>
+</section>
+<!-- ================= 3. LAB 02 ================= -->
+<section class="tab" id="lab02">
+  <h2>Lab 02 · Processes</h2>
+  <p class="lead">الـ process هو برنامج شغال دلوقتي. الويندوز بيعملها ويديرها، ويدّي كل واحدة رقم اسمه PID.</p>
+
+  <div class="card good">
+    <h4>امتى الموضوع ده في الامتحان؟</h4>
+    <p class="ar">أي خطوة فيها: «شغّل برنامج»، «افتح Notepad»، «اعرض البرامج الشغالة»، «اعرف الـ PID»، «اقفل البرنامج». في النموذج كانت الخطوة 1 والخطوة الأخيرة.</p>
+  </div>
+
+  <h3>الدوال والمتغيرات — C# بس</h3>
+  <table>
+    <thead><tr><th style="width:44%">الدالة / الخاصية</th><th>بتعمل إيه</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">Process.Start("notepad.exe")</td><td>بتطلب من الويندوز يشغّل البرنامج، وبترجّع كائن الـ Process</td></tr>
+      <tr><td class="ltr">ProcessStartInfo</td><td>بتخزّن اسم الملف والـ arguments وخيارات التشغيل قبل ما تشغّل</td></tr>
+      <tr><td class="ltr">Process.GetProcesses()</td><td>بترجّع مصفوفة بكل العمليات الشغالة دلوقتي</td></tr>
+      <tr><td class="ltr">Process.GetProcessesByName("notepad")</td><td>بتلاقي العمليات بالاسم — <b>من غير</b> <code class="i">.exe</code></td></tr>
+      <tr><td class="ltr">Process.GetCurrentProcess()</td><td>بترجّع العملية اللي شغالة برنامجك انت</td></tr>
+      <tr><td class="ltr">p.Id / p.ProcessName</td><td>رقم العملية واسمها</td></tr>
+      <tr><td class="ltr">p.WorkingSet64</td><td>الذاكرة الفيزيائية اللي العملية بتستخدمها، بالبايت</td></tr>
+      <tr><td class="ltr">p.TotalProcessorTime</td><td>وقت المعالج اللي العملية استهلكته لحد دلوقتي</td></tr>
+      <tr><td class="ltr">process.Kill()</td><td>بتطلب من الـ OS إنه ينهي العملية دي فورًا</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Code A — تشغيل عملية وطباعة بياناتها</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre><span class="k">using</span> System;
+<span class="k">using</span> System.Diagnostics;
+
+<span class="k">class</span> Program
+{
+    <span class="k">static void</span> Main()
+    {
+        Process process = Process.Start(<span class="s">"notepad.exe"</span>);
+
+        Console.WriteLine(<span class="s">"Process Started"</span>);
+        Console.WriteLine(<span class="s">"Name: "</span> + process.ProcessName);
+        Console.WriteLine(<span class="s">"PID: "</span> + process.Id);
+    }
+}</pre>
+    <p class="ar">الـ PID الويندوز هو اللي بيحدده، فقيمته بتختلف من جهاز للتاني ومن تشغيل للتاني — مش هتطلع نفس الرقم في الـ output بتاعي.</p>
+  </div></details>
+
+  <h3>Code B — تشغيل برنامج مع arguments</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre>ProcessStartInfo info = <span class="k">new</span> ProcessStartInfo
+{
+    FileName = <span class="s">"notepad.exe"</span>,
+    Arguments = <span class="s">@"C:\Temp\notes.txt"</span>,
+    UseShellExecute = <span class="k">true</span>
+};
+
+Process process = Process.Start(info);   <span class="c">// خزّنه لو هتقفله بعدين</span></pre>
+    <p class="ar">الـ <code class="i">@</code> قبل النص معناه إن الـ backslash مش escape، فالـ <code class="i">\</code> بتتكتب عادي.</p>
+    <p class="ar"><b>تصحيح مهم:</b> الملف الأصلي كان بيكتب <code class="i">Process.Start(info);</code> من غير ما يخزّن الناتج. لو ناوي تقفل العملية في الآخر، لازم تخزّنه في متغير — وده بالظبط اللي بيطلبه الامتحان.</p>
+  </div></details>
+
+  <h3>Code C — عرض كل العمليات الشغالة</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre>Process[] processes = Process.GetProcesses();
+
+<span class="k">foreach</span> (Process p <span class="k">in</span> processes)
+{
+    Console.WriteLine($<span class="s">"PID: {p.Id} | Name: {p.ProcessName}"</span>);
+}</pre>
+  </div></details>
+
+  <h3>Code D — معلومات عن العملية بتاعتك</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre>Process p = Process.GetCurrentProcess();
+
+Console.WriteLine(<span class="s">"Process: "</span> + p.ProcessName);
+Console.WriteLine(<span class="s">"PID: "</span> + p.Id);
+
+<span class="k">double</span> memoryMB = p.WorkingSet64 / (1024.0 * 1024.0);
+Console.WriteLine($<span class="s">"Memory: {memoryMB:F2} MB"</span>);
+
+Console.WriteLine(<span class="s">"CPU Time: "</span> + p.TotalProcessorTime);</pre>
+    <p class="ar">خد بالك من <code class="i">1024.0</code> مش <code class="i">1024</code>: لو قسمت int على int الناتج بيبقى int والكسور بتضيع.</p>
+  </div></details>
+
+  <h3>Code E — إنهاء عملية انت اللي شغلتها</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre>Process process = Process.Start(<span class="s">"notepad.exe"</span>);
+Console.WriteLine(<span class="s">"PID: "</span> + process.Id);
+Console.WriteLine(<span class="s">"Press ENTER to terminate Notepad..."</span>);
+Console.ReadLine();
+
+process.Kill();
+Console.WriteLine(<span class="s">"Process terminated."</span>);</pre>
+  </div></details>
+
+  <div class="card warn">
+    <h4>أهم نقطة في الـ lab ده</h4>
+    <p class="ar"><code class="i">Kill()</code> بتموّت العملية على طول، وأي بيانات مش محفوظة بتضيع. فاستخدمها <b>بس</b> مع عملية انت اللي شغلتها.</p>
+    <p class="ar">النموذج بيقول «terminates <b>only</b> the Notepad process that you started» — عشان كده الطريقة الصح <code class="i">mine.Kill()</code>، مش تدوّر على أي Notepad مفتوح وتقفله.</p>
+  </div>
+
+  <div class="done" data-done="lab02"><input type="checkbox" id="d-lab02"><label for="d-lab02">خلصت Processes</label></div>
+</section>
+
+<!-- ================= 4. LAB 03 ================= -->
+<section class="tab" id="lab03">
+  <h2>Lab 03 · Threads</h2>
+  <p class="lead">الـ thread وحدة تنفيذ جوه الـ process. أكتر من thread في نفس الـ process بيقدروا يعملوا مهام مختلفة في نفس الفترة الزمنية.</p>
+
+  <div class="card good">
+    <h4>امتى الموضوع ده في الامتحان؟</h4>
+    <p class="ar">أي خطوة فيها: «خلي حاجتين يحصلوا في نفس الوقت»، «شغّل thread»، «استنى لحد ما يخلص»، «اطبع من thread تاني».</p>
+  </div>
+
+  <h3>الدوال</h3>
+  <table>
+    <thead><tr><th style="width:44%">الدالة / الخاصية</th><th>بتعمل إيه</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">new Thread(Method)</td><td>بتعمل كائن thread. لسه مابيشتغلش.</td></tr>
+      <tr><td class="ltr">t.Start()</td><td>بتشغّل الـ thread وتطلب من الـ OS يجدوله</td></tr>
+      <tr><td class="ltr">Thread.Sleep(ms)</td><td>بتوقف الـ thread الحالي للمدة دي بالمللي ثانية</td></tr>
+      <tr><td class="ltr">t.Join()</td><td>بتخلّي الـ thread اللي بينادي يستنى لحد ما t تخلص</td></tr>
+      <tr><td class="ltr">Thread.CurrentThread</td><td>بترجّع الـ thread اللي بينفّذ الكود دلوقتي</td></tr>
+      <tr><td class="ltr">t.ManagedThreadId</td><td>رقم الـ thread</td></tr>
+      <tr><td class="ltr">t.Name</td><td>اسم بتديه للـ thread بنفسك</td></tr>
+      <tr><td class="ltr">t.ThreadState</td><td>حالة الـ thread دلوقتي</td></tr>
+      <tr><td class="ltr">t.IsBackground</td><td>هل الـ thread background؟</td></tr>
+      <tr><td class="ltr">t.Priority</td><td>أولوية الـ thread في الجدولة</td></tr>
+      <tr><td class="ltr">Process.GetCurrentProcess().Threads.Count</td><td>عدد الـ threads في العملية بتاعتك</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Code A — عمل thread وتشغيله</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre><span class="k">using</span> System;
+<span class="k">using</span> System.Threading;
+
+<span class="k">class</span> Program
+{
+    <span class="k">static void</span> PrintNumbers()
+    {
+        <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt;= 5; i++)
+        {
+            Console.WriteLine(<span class="s">"Worker: "</span> + i);
+            Thread.Sleep(500);
+        }
+    }
+
+    <span class="k">static void</span> Main()
+    {
+        Thread t = <span class="k">new</span> Thread(PrintNumbers);
+        t.Start();
+
+        Console.WriteLine(<span class="s">"Main thread continues..."</span>);
+    }
+}</pre>
+    <p class="ar">الـ Main thread والـ worker thread ممكن يشتغلوا بترتيب مختلف، وسطورهم ممكن تتخلّط في الـ output. ده طبيعي ومش غلط.</p>
+    <p class="ar"><b>تصحيح:</b> الملف الأصلي كان كاتب الدالتين <code class="i">static</code> برة أي كلاس، وده مش هيكومبايل. لازم يكونوا جوه <code class="i">class Program</code> زي فوق.</p>
+  </div></details>
+
+  <h3>Code B — استنى كذا thread بـ Join</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre><span class="k">using</span> System;
+<span class="k">using</span> System.Threading;
+
+<span class="k">class</span> Program
+{
+    <span class="k">static void</span> Worker()
+    {
+        Console.WriteLine(Thread.CurrentThread.Name + <span class="s">" is working"</span>);
+        Thread.Sleep(1000);
+        Console.WriteLine(Thread.CurrentThread.Name + <span class="s">" finished"</span>);
+    }
+
+    <span class="k">static void</span> Main()
+    {
+        Thread t1 = <span class="k">new</span> Thread(Worker);
+        Thread t2 = <span class="k">new</span> Thread(Worker);
+        Thread t3 = <span class="k">new</span> Thread(Worker);
+
+        t1.Name = <span class="s">"Worker-1"</span>;
+        t2.Name = <span class="s">"Worker-2"</span>;
+        t3.Name = <span class="s">"Worker-3"</span>;
+
+        t1.Start();
+        t2.Start();
+        t3.Start();
+
+        t1.Join();
+        t2.Join();
+        t3.Join();
+
+        Console.WriteLine(<span class="s">"All done"</span>);
+    }
+}</pre>
+    <p class="ar">شغّل كل الـ threads الأول (<code class="i">Start</code>) وبعدين استنى (<code class="i">Join</code>) — كده بيشتغلوا مع بعض. لو عملت Start وJoin ورا بعض لكل واحد، هيبقوا شغالين بالتتابع مش بالتوازي.</p>
+    <p class="ar">السطر اللي بعد كل الـ Join بيتطبع بعد ما كل الـ workers تخلص — يعني «All done» هي آخر سطر دايمًا.</p>
+  </div></details>
+
+  <div class="card warn">
+    <h4>Join لوحدها مش كفاية لو محتاج ترتيب</h4>
+    <p class="ar">الـ Join بتضمن إن الـ thread خلص، مش إنه اشتغل الأول. لو السؤال بيطلب ترتيب معين (مين يطبع قبل مين)، محتاج semaphore أو lock — وده الـ Lab 06.</p>
+  </div>
+
+  <div class="done" data-done="lab03"><input type="checkbox" id="d-lab03"><label for="d-lab03">خلصت Threads</label></div>
+</section>
+
+<!-- ================= 5. LAB 04 ================= -->
+<section class="tab" id="lab04">
+  <h2>Lab 04 · File Operations</h2>
+  <p class="lead">الـ <code class="i">System.IO</code> فيه دوال إنشاء وكتابة وإضافة وقراءة الملفات. <b>Write</b> بيمسح ويكتب من الأول، و<b>Append</b> بيضيف في الآخر.</p>
+
+  <div class="card good">
+    <h4>امتى الموضوع ده في الامتحان؟</h4>
+    <p class="ar">أي خطوة فيها «احفظ النتائج في ملف»، «ضيف على الملف»، «اقرأ الملف»، «اطبع عدد السطور». دي اللي الدكتور قال عليها بالنص: حفظ النتائج في ملف = File operations.</p>
+  </div>
+
+  <h3>الدوال</h3>
+  <table>
+    <thead><tr><th style="width:44%">الدالة</th><th>بتعمل إيه</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">File.WriteAllLines(path, array)</td><td>بيعمل الملف أو بيمسحه ويكتب كل عنصر في سطر</td></tr>
+      <tr><td class="ltr">File.AppendAllLines(path, array)</td><td>بيضيف العناصر كسطور جديدة في آخر الملف</td></tr>
+      <tr><td class="ltr">File.WriteAllText(path, text)</td><td>بيعمل الملف أو بيمسحه ويكتب نص واحد</td></tr>
+      <tr><td class="ltr">File.AppendAllText(path, text)</td><td>بيضيف نص بعد الموجود — <b>من غير</b> ما ينزّل سطر جديد لوحده</td></tr>
+      <tr><td class="ltr">File.ReadAllText(path)</td><td>بيقرأ الملف كله وبيرجّع نص واحد</td></tr>
+      <tr><td class="ltr">File.ReadAllLines(path)</td><td>بيقرأ الملف وبيرجّع مصفوفة، عنصر لكل سطر</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Code A — كتابة سطور وإضافة سطور</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre><span class="k">using</span> System;
+<span class="k">using</span> System.IO;
+
+<span class="k">class</span> Program
+{
+    <span class="k">static void</span> Main()
+    {
+        string path = <span class="s">"students.txt"</span>;
+        string[] students = { <span class="s">"Ali"</span>, <span class="s">"Mona"</span>, <span class="s">"Omar"</span>, <span class="s">"Sara"</span> };
+
+        File.WriteAllLines(path, students);
+
+        string[] new_students = { <span class="s">"Ahmed"</span>, <span class="s">"Aya"</span> };
+        File.AppendAllLines(path, new_students);
+    }
+}</pre>
+    <p class="ar">بعد التشغيل، الملف فيه 6 سطور: الأربعة الأولانيين وبعدهم الاتنين الجداد.</p>
+  </div></details>
+
+  <h3>Code B — كتابة نص وإضافة نص</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre>string path = <span class="s">"info.txt"</span>;
+string text = <span class="s">"Hello Students!\nThis is our programming class."</span>;
+
+File.WriteAllText(path, text);
+
+string new_text = <span class="s">"\nThat's section 1"</span>;
+File.AppendAllText(path, new_text);</pre>
+    <p class="ar"><code class="i">AppendAllText</code> مابتحطش سطر جديد لوحدها. لو عايز المحتوى الجديد يبدأ في سطر، اكتب <code class="i">\n</code> في أول النص بنفسك — زي ما عملنا في <code class="i">new_text</code>.</p>
+  </div></details>
+
+  <h3>Code C — قراءة الملف كله</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre>string path = <span class="s">"sec3.txt"</span>;
+string content = File.ReadAllText(path);
+Console.WriteLine(content);</pre>
+  </div></details>
+
+  <h3>Code D — قراءة الملف سطر بسطر</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre>string path = <span class="s">"sec3.txt"</span>;
+string[] lines = File.ReadAllLines(path);
+
+<span class="k">foreach</span> (string line <span class="k">in</span> lines)
+{
+    Console.WriteLine(line);
+}
+
+Console.WriteLine(<span class="s">"Number of lines: "</span> + lines.Length);   <span class="c">// عدد السطور</span></pre>
+    <p class="ar">سطر <code class="i">lines.Length</code> هو اللي بيحل «اطبع عدد السطور» في الامتحان — مش محتاج تعدّ بنفسك.</p>
+  </div></details>
+
+  <h3>StreamWriter / StreamReader — إضافة مش في الملف الأصلي</h3>
+  <div class="card warn">
+    <p class="ar">الملف الأصلي فيه دوال <code class="i">File.*</code> بس. الاتنين دول بيعملوا نفس الشغل بطريقة تانية، وساعات الدكتور بيفضّلهم. اعرفهم كاحتياطي، واستخدم <code class="i">File.*</code> كأساسي لأنه أقصر وأقل غلط.</p>
+  </div>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre><span class="c">// كتابة: true = ضيف على الملف، false = امسحه واكتب من الأول</span>
+<span class="k">using</span> (StreamWriter sw = <span class="k">new</span> StreamWriter(<span class="s">"report.txt"</span>, <span class="k">true</span>))
+{
+    sw.WriteLine(<span class="s">"Doc1: CT=5"</span>);
+    sw.WriteLine(<span class="s">"Doc2: CT=8"</span>);
+}
+
+<span class="c">// قراءة سطر بسطر</span>
+<span class="k">using</span> (StreamReader sr = <span class="k">new</span> StreamReader(<span class="s">"report.txt"</span>))
+{
+    string line;
+    <span class="k">while</span> ((line = sr.ReadLine()) != <span class="k">null</span>)
+    {
+        Console.WriteLine(line);
+    }
+}</pre>
+    <p class="ar">الـ <code class="i">using (...)</code> بتقفل الملف تلقائيًا لما البلوك يخلص، وده مهم — لو الملف فضل مفتوح، القراءة بعد الكتابة ممكن تفشل.</p>
+  </div></details>
+
+  <div class="card warn">
+    <h4>الملف لازم يكون موجود عند القراءة</h4>
+    <p class="ar">لو المسار نسبي زي <code class="i">students.txt</code>، الملف بيتعمل في مجلد تشغيل المشروع. لو حاولت تقرأ ملف مش موجود هتاخد exception — فالقراءة دايمًا بعد الكتابة.</p>
+  </div>
+
+  <div class="done" data-done="lab04"><input type="checkbox" id="d-lab04"><label for="d-lab04">خلصت Files</label></div>
+</section>
+
+<!-- ================= 6. LAB 05 ================= -->
+<section class="tab" id="lab05">
+  <h2>Lab 05 · CPU Scheduling — FCFS</h2>
+  <p class="lead">First-Come, First-Served: بينفّذ العمليات بترتيب وصولها. البرنامج بيرتّب الـ jobs، بيحرّك ساعة CPU وهمية، وبيحسب أوقات الجدولة.</p>
+
+  <div class="card good">
+    <h4>امتى الموضوع ده في الامتحان؟</h4>
+    <p class="ar">أي خطوة فيها: «احسب CT و TAT و WT»، «بالترتيب اللي وصلوا بيه»، «متوسط وقت الانتظار»، «نسبة استخدام الـ CPU». دي غالبًا أطول خطوة في الامتحان.</p>
+  </div>
+
+  <h3>المصطلحات</h3>
+  <table>
+    <thead><tr><th style="width:30%">المصطلح</th><th>المعنى</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">AT — Arrival Time</td><td>الوقت اللي العملية دخلت فيه الـ ready queue</td></tr>
+      <tr><td class="ltr">BT — Burst Time</td><td>وقت الـ CPU اللي العملية محتاجاه</td></tr>
+      <tr><td class="ltr">ST — Start Time</td><td>الوقت اللي العملية بدأت فيه التنفيذ</td></tr>
+      <tr><td class="ltr">CT — Completion Time</td><td>الوقت اللي العملية خلصت فيه</td></tr>
+      <tr><td class="ltr">TAT — Turnaround Time</td><td>CT − AT</td></tr>
+      <tr><td class="ltr">WT — Waiting Time</td><td>TAT − BT (وهي نفسها ST − AT)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>القوانين</h3>
+  <table>
+    <thead><tr><th style="width:34%">الحساب</th><th>القانون</th></tr></thead>
+    <tbody>
+      <tr><td>Start Time</td><td class="ltr">ST = max(Current Time, AT)</td></tr>
+      <tr><td>Completion Time</td><td class="ltr">CT = ST + BT</td></tr>
+      <tr><td>Turnaround Time</td><td class="ltr">TAT = CT − AT</td></tr>
+      <tr><td>Waiting Time</td><td class="ltr">WT = TAT − BT</td></tr>
+      <tr><td>CPU Utilization</td><td class="ltr">(Total Busy Time ÷ Total Time) × 100</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Code A — الكلاس والبيانات (شكل الـ lab)</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre><span class="k">class</span> Job
+{
+    <span class="k">public string</span> Name;
+    <span class="k">public int</span> Arrival, Burst;
+    <span class="k">public int</span> Start, Completion, Turnaround, Waiting;
+}
+
+Job[] jobs =
+{
+    <span class="k">new</span> Job { Name = <span class="s">"P1"</span>, Arrival = 0, Burst = 5 },
+    <span class="k">new</span> Job { Name = <span class="s">"P2"</span>, Arrival = 1, Burst = 3 },
+    <span class="k">new</span> Job { Name = <span class="s">"P3"</span>, Arrival = 2, Burst = 8 },
+    <span class="k">new</span> Job { Name = <span class="s">"P4"</span>, Arrival = 3, Burst = 6 }
+};</pre>
+  </div></details>
+
+  <h3>Code B — الترتيب حسب الوصول</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre>jobs = jobs.OrderBy(j =&gt; j.Arrival).ToArray();</pre>
+    <p class="ar"><b>تصحيح:</b> السطر ده محتاج <code class="i">using System.Linq;</code> — الملف الأصلي ماذكرهاش. لو السؤال قال «مرتّبة بالفعل» (زي النموذج)، مش محتاج السطر ده أصلًا.</p>
+  </div></details>
+
+  <h3>Code C — حساب الأوقات</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre><span class="k">int</span> time = 0;
+
+<span class="k">foreach</span> (Job j <span class="k">in</span> jobs)
+{
+    <span class="k">if</span> (time &lt; j.Arrival)
+        time = j.Arrival;      <span class="c">// الـ CPU فاضي لحد ما العملية توصل</span>
+
+    j.Start      = time;
+    j.Completion = time + j.Burst;
+    j.Turnaround = j.Completion - j.Arrival;
+    j.Waiting    = j.Turnaround - j.Burst;
+
+    time = j.Completion;
+}</pre>
+    <p class="ar">لو العملية الجاية لسه ماوصلتش وقت ما الـ CPU فضى، الـ CPU بيقف idle لحد ما توصل — والـ <code class="i">if</code> دي هي اللي بتحرّك الساعة الوهمية للوقت ده.</p>
+  </div></details>
+
+  <h3>Code D — الطباعة والمتوسطات</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre>Console.WriteLine(<span class="s">"PID | AT | BT | CT | TAT | WT"</span>);
+
+<span class="k">foreach</span> (Job j <span class="k">in</span> jobs)
+{
+    Console.WriteLine($<span class="s">"{j.Name,-3} | {j.Arrival,2} | {j.Burst,2} | "</span> +
+                      $<span class="s">"{j.Completion,2} | {j.Turnaround,3} | {j.Waiting,2}"</span>);
+}
+
+Console.WriteLine($<span class="s">"Average TAT = {jobs.Average(j =&gt; j.Turnaround):F2}"</span>);
+Console.WriteLine($<span class="s">"Average WT = {jobs.Average(j =&gt; j.Waiting):F2}"</span>);
+
+<span class="k">int</span> busy  = jobs.Sum(j =&gt; j.Burst);
+<span class="k">int</span> total = jobs.Max(j =&gt; j.Completion);
+Console.WriteLine($<span class="s">"CPU Utilization = {100.0 * busy / total:F2} %"</span>);</pre>
+    <p class="ar">الـ <code class="i">,2</code> و<code class="i">,-3</code> بيضبطوا عرض الأعمدة في الطباعة، مش جزء من الحساب.</p>
+  </div></details>
+
+  <div class="card warn">
+    <h4>ملاحظة على نسبة استخدام الـ CPU</h4>
+    <p class="ar">الكود بياخد <code class="i">total = Max(Completion)</code>، وده صح بس لو أول عملية بتوصل عند الزمن 0. لو أول AT أكبر من صفر، المدى الحقيقي هو <code class="i">Max(CT) − Min(AT)</code>. لو السؤال طلب النسبة وفي أول AT مش صفر، استخدم المدى الصح.</p>
+  </div>
+
+  <h3>النسخة اللي هتستخدمها في الامتحان — مصفوفات</h3>
+  <p class="ar">النموذج بيدّي مصفوفتين متوازيتين مش كلاس، فاستخدم النسخة دي. وهي نفسها اللي في تبويب «نموذج الامتحان محلول».</p>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre><span class="k">int</span> n = names.Length;
+<span class="k">int</span>[] ct = <span class="k">new int</span>[n], tat = <span class="k">new int</span>[n], wt = <span class="k">new int</span>[n];
+
+<span class="k">int</span> time = 0;
+<span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; n; i++)
+{
+    <span class="k">if</span> (time &lt; arrival[i]) time = arrival[i];
+    ct[i]  = time + burst[i];
+    tat[i] = ct[i] - arrival[i];
+    wt[i]  = tat[i] - burst[i];
+    time   = ct[i];
+}</pre>
+  </div></details>
+
+  <h3>جرّب بنفسك — آلة FCFS</h3>
+  <div class="calc">
+    <p class="ar" style="margin-top:0">اكتب AT و BT بالأرقام مفصولة بمسافة أو فاصلة، والبرنامج هيحسبلك كل حاجة. جرّب بيانات النموذج الأول وشوف الـ output بيطابق ولا لأ.</p>
+    <div class="row">
+      <label class="ar">Arrival:</label>
+      <input id="f-at" value="0, 2, 9">
+      <label class="ar">Burst:</label>
+      <input id="f-bt" value="5, 3, 2">
+    </div>
+    <div class="row">
+      <button class="acc" onclick="runFCFS()">احسب</button>
+      <button onclick="loadModel()">بيانات النموذج</button>
+      <button onclick="loadDrill()">بيانات التمرين</button>
+    </div>
+    <div class="out" id="f-out">—</div>
+  </div>
+
+  <div class="done" data-done="lab05"><input type="checkbox" id="d-lab05"><label for="d-lab05">خلصت FCFS</label></div>
+</section>
+<!-- ================= 7. LAB 06 ================= -->
+<section class="tab" id="lab06">
+  <h2>Lab 06 · Semaphore</h2>
+  <p class="lead">الـ semaphore أداة تزامن. <code class="i">Wait()</code> بتطلب الدخول على مورد مشترك، و<code class="i">Signal()</code> بتفرج عنه عشان thread تاني يكمّل.</p>
+
+  <div class="card good">
+    <h4>امتى الموضوع ده في الامتحان؟</h4>
+    <p class="ar">أي خطوة فيها: «امنع إن الاتنين يعدّلوا في نفس المتغير في نفس الوقت»، «خلي thread واحد بس يدخل»، «نظّم الترتيب بين threadين».</p>
+  </div>
+
+  <h3>الدوال</h3>
+  <table>
+    <thead><tr><th style="width:44%">الكود</th><th>بيعمل إيه</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">class MySemaphore</td><td>كلاس الـ semaphore البسيط اللي في الـ lab</td></tr>
+      <tr><td class="ltr">int s = 1;</td><td>بيبدأ متاح (1 = المورد فاضي)</td></tr>
+      <tr><td class="ltr">Wait()</td><td>بتستنى طول ما s = 0، وبعدين بتخلي s = 0</td></tr>
+      <tr><td class="ltr">Signal()</td><td>بترجّع s = 1 عشان تفرج عن المورد</td></tr>
+      <tr><td class="ltr">s1.Wait()</td><td>طلب الدخول قبل الـ critical section</td></tr>
+      <tr><td class="ltr">s1.Signal()</td><td>الخروج بعد تعديل المتغير المشترك</td></tr>
+      <tr><td class="ltr">Thread.Sleep(1000)</td><td>بتوقف الـ thread الحالي ثانية</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Code A — الكلاس والمتغير المشترك</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre><span class="k">using</span> System;
+<span class="k">using</span> System.Threading;
+
+<span class="k">class</span> MySemaphore
+{
+    <span class="k">int</span> s = 1;
+
+    <span class="k">public void</span> Wait()
+    {
+        <span class="k">while</span> (s == 0)
+            ;          <span class="c">// استنى لحد ما حد يعمل Signal</span>
+        s = 0;
+    }
+
+    <span class="k">public void</span> Signal()
+    {
+        s = 1;
+    }
+}</pre>
+    <p class="ar">الفكرة: <code class="i">s = 1</code> معناها «المورد فاضي، ادخل». أول thread بيدخل بيحطها 0، فاللي بعده بيلف في الـ <code class="i">while</code> لحد ما الأول يعمل <code class="i">Signal</code> ويرجّعها 1.</p>
+  </div></details>
+
+  <h3>Code B — thread بيزوّد x</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre><span class="k">static</span> MySemaphore s1 = <span class="k">new</span> MySemaphore();
+<span class="k">static int</span> x = 0;
+
+<span class="k">static void</span> Print1()
+{
+    <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 10; i++)
+    {
+        s1.Wait();
+        Console.WriteLine(<span class="s">"x"</span> + x + <span class="s">" "</span> + Thread.CurrentThread.Name);
+        x++;
+        s1.Signal();
+        Thread.Sleep(1000);
+    }
+}</pre>
+    <p class="ar">الـ <code class="i">Sleep</code> برة الـ critical section — ده مقصود: الـ thread بينام وهو <b>مش</b> ماسك الـ semaphore، عشان التاني يقدر يشتغل.</p>
+  </div></details>
+
+  <h3>Code C — thread بينقّص x</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre><span class="k">static void</span> Print2()
+{
+    <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 10; i++)
+    {
+        s1.Wait();
+        Console.WriteLine(<span class="s">"x"</span> + x + <span class="s">" "</span> + Thread.CurrentThread.Name);
+        x--;
+        s1.Signal();
+        Thread.Sleep(1000);
+    }
+}</pre>
+  </div></details>
+
+  <h3>Code D — تشغيل الاتنين</h3>
+  <details class="sol"><summary>اعرض الكود الكامل</summary><div class="body">
+<pre><span class="k">class</span> Program
+{
+    <span class="k">static</span> MySemaphore s1 = <span class="k">new</span> MySemaphore();
+    <span class="k">static int</span> x = 0;
+
+    <span class="k">static void</span> Print1() { <span class="c">/* زي فوق */</span> }
+    <span class="k">static void</span> Print2() { <span class="c">/* زي فوق */</span> }
+
+    <span class="k">static void</span> Main(<span class="k">string</span>[] args)
+    {
+        Console.WriteLine(<span class="s">"Main Thread Started"</span>);
+
+        Thread t1 = <span class="k">new</span> Thread(Print1) { Name = <span class="s">"Thread Print1..."</span> };
+        Thread t2 = <span class="k">new</span> Thread(Print2) { Name = <span class="s">"Thread Print2..."</span> };
+
+        t1.Start();
+        t2.Start();
+
+        Console.WriteLine(<span class="s">"Main Thread ended"</span>);
+    }
+}</pre>
+    <p class="ar">«Main Thread ended» بتتطبع بدري — لأن الـ Main مش بيستنى. لو عايزه يستنى، ضيف <code class="i">t1.Join(); t2.Join();</code> قبل السطر الأخير.</p>
+    <p class="ar"><b>تصحيح:</b> الملف الأصلي كان حاطط الدوال والـ fields برة أي كلاس. لازم يكونوا جوه <code class="i">class Program</code>، و<code class="i">static</code> عشان الـ threads تشوفهم.</p>
+  </div></details>
+
+  <div class="card warn">
+    <h4>MySemaphore دي نسخة تعليمية</h4>
+    <p class="ar">الكلاس ده بالشكل اللي في الـ lab: المتغير عادي والانتظار <code class="i">while</code> بتلف على الفاضي (busy-wait). ده مش implementation آمن فعليًا في برامج حقيقية، لأن <code class="i">while</code> والـ <code class="i">s = 0</code> مش atomic — ممكن الاتنين يعدّوا الـ check في نفس اللحظة. في الـ lab هو كده وخلاص، وده اللي بيتصحح.</p>
+  </div>
+
+  <h3>Counting Semaphore — الفكرة</h3>
+  <div class="card flat">
+    <p class="ar">الـ semaphore المعدود بيشيل رقم صحيح مش سالب. لو عندك 3 طابعات، <code class="i">S = 3</code> معناها تلاتة متاحين؛ <code class="i">S = 0</code> معناها كلهم مشغولين وأي طلب جديد لازم يستنى. كل <code class="i">Wait</code> بتنقّص 1، وكل <code class="i">Signal</code> بتزوّد 1.</p>
+  </div>
+
+  <div class="done" data-done="lab06"><input type="checkbox" id="d-lab06"><label for="d-lab06">خلصت Semaphore</label></div>
+</section>
+
+<!-- ================= 8. LAB 07 ================= -->
+<section class="tab" id="lab07">
+  <h2>Lab 07 · Paging</h2>
+  <p class="lead">الـ paging بيقسّم الذاكرة المنطقية لصفحات (pages) والذاكرة الفيزيائية لإطارات (frames). الـ page table بتربط كل رقم صفحة برقم إطار.</p>
+
+  <div class="card good">
+    <h4>امتى الموضوع ده في الامتحان؟</h4>
+    <p class="ar">أي خطوة فيها: «حوّل عنوان logical لـ physical»، «هات الـ page والـ offset»، «استخدم الـ page table».</p>
+  </div>
+
+  <h3>المتغيرات والقوانين</h3>
+  <table>
+    <thead><tr><th style="width:48%">المتغير / القانون</th><th>المعنى</th></tr></thead>
+    <tbody>
+      <tr><td class="ltr">pageSize = 100</td><td>كل صفحة فيها 100 بايت في المثال</td></tr>
+      <tr><td class="ltr">pageTable = { 2, 4, 5, 1 }</td><td>الـ index هو رقم الصفحة، والقيمة هي رقم الإطار</td></tr>
+      <tr><td class="ltr">pageNumber = logicalAddress / pageSize</td><td>قسمة صحيحة بتطلع رقم الصفحة</td></tr>
+      <tr><td class="ltr">offset = logicalAddress % pageSize</td><td>الباقي هو المكان جوه الصفحة</td></tr>
+      <tr><td class="ltr">frameNumber = pageTable[pageNumber]</td><td>بنشوف الصفحة دي في أي إطار</td></tr>
+      <tr><td class="ltr">physicalAddress = (frameNumber * pageSize) + offset</td><td>العنوان الفيزيائي</td></tr>
+    </tbody>
+  </table>
+
+  <h3>الكود الكامل — تحويل عنوان</h3>
+  <details class="sol"><summary>اعرض الكود</summary><div class="body">
+<pre><span class="k">using</span> System;
+
+<span class="k">class</span> Paging
+{
+    <span class="k">static int</span> pageSize = 100;
+    <span class="k">static int</span>[] pageTable = { 2, 4, 5, 1 };
+
+    <span class="k">static void</span> TranslateAddress(<span class="k">int</span> logicalAddress)
+    {
+        <span class="k">int</span> pageNumber = logicalAddress / pageSize;
+        <span class="k">int</span> offset     = logicalAddress % pageSize;
+
+        <span class="k">int</span> frameNumber     = pageTable[pageNumber];
+        <span class="k">int</span> physicalAddress = (frameNumber * pageSize) + offset;
+
+        Console.WriteLine(<span class="s">"Logical Address = "</span> + logicalAddress);
+        Console.WriteLine(<span class="s">"Page Number = "</span> + pageNumber);
+        Console.WriteLine(<span class="s">"Offset = "</span> + offset);
+        Console.WriteLine(<span class="s">"Frame Number = "</span> + frameNumber);
+        Console.WriteLine(<span class="s">"Physical Address = "</span> + physicalAddress);
+    }
+
+    <span class="k">static void</span> Main(<span class="k">string</span>[] args)
+    {
+        TranslateAddress(250);
+        Console.WriteLine(<span class="s">"---------------"</span>);
+        TranslateAddress(150);
+    }
+}</pre>
+  </div></details>
+
+  <h3>النتيجة</h3>
+  <table>
+    <thead><tr><th>Logical</th><th>Page</th><th>Offset</th><th>Frame</th><th>Physical</th></tr></thead>
+    <tbody>
+      <tr><td>250</td><td>2</td><td>50</td><td>5</td><td>550</td></tr>
+      <tr><td>150</td><td>1</td><td>50</td><td>4</td><td>450</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card warn">
+    <h4>البرنامج ده بيحاكي الحساب بس</h4>
+    <p class="ar">مش بيخصّص ولا بيدير RAM حقيقية. ورقم الصفحة لازم يكون index صحيح جوه <code class="i">pageTable</code> — لو العنوان أكبر من <code class="i">pageSize * pageTable.Length</code> هيحصل <code class="i">IndexOutOfRangeException</code>.</p>
+  </div>
+
+  <h3>جرّب بنفسك — محوّل العناوين</h3>
+  <div class="calc">
+    <div class="row">
+      <label class="ar">pageSize:</label>
+      <input id="p-size" value="100">
+      <label class="ar">pageTable:</label>
+      <input id="p-table" value="2, 4, 5, 1" style="width:160px">
+    </div>
+    <div class="row">
+      <label class="ar">Logical address:</label>
+      <input id="p-addr" value="250">
+      <button class="acc" onclick="runPaging()">حوّل</button>
+      <button onclick="loadPagingDrill()">مثال التمرين</button>
+    </div>
+    <div class="out" id="p-out">—</div>
+  </div>
+
+  <div class="done" data-done="lab07"><input type="checkbox" id="d-lab07"><label for="d-lab07">خلصت Paging</label></div>
+</section>
+
+<!-- ================= 9. DRILL ================= -->
+<section class="tab" id="drill">
+  <h2>تمرين — أسئلة زي الامتحان</h2>
+  <p class="lead">ستة طلبات صغيرة، كل واحد شكل خطوة من خطوات الامتحان. حاول تكتبهم بنفسك الأول، وبعدين افتح الحل.</p>
+
+  <div class="card">
+    <h4>1) Processes</h4>
+    <p class="ar">شغّل <code class="i">calc.exe</code>، اطبع الـ PID بتاعه، وبعدين اقفله واطبع رسالة إنه اتقفل.</p>
+    <details class="sol"><summary>اعرض الحل</summary><div class="body">
+<pre>Process p = Process.Start(<span class="s">"calc.exe"</span>);
+Console.WriteLine(<span class="s">"PID: "</span> + p.Id);
+
+p.Kill();
+Console.WriteLine(<span class="s">"Calculator closed."</span>);</pre>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <h4>2) Threads</h4>
+    <p class="ar">اعمل thread بيطبع من 1 لـ 5 كل نص ثانية، وthread تاني بيطبع من 5 لـ 1، واستنى الاتنين يخلصوا وبعدين اطبع «Done».</p>
+    <details class="sol"><summary>اعرض الحل</summary><div class="body">
+<pre><span class="k">static void</span> Up()
+{
+    <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt;= 5; i++) { Console.WriteLine(i); Thread.Sleep(500); }
+}
+
+<span class="k">static void</span> Down()
+{
+    <span class="k">for</span> (<span class="k">int</span> i = 5; i &gt;= 1; i--) { Console.WriteLine(i); Thread.Sleep(500); }
+}
+
+<span class="k">static void</span> Main()
+{
+    Thread t1 = <span class="k">new</span> Thread(Up);
+    Thread t2 = <span class="k">new</span> Thread(Down);
+
+    t1.Start();
+    t2.Start();
+
+    t1.Join();
+    t2.Join();
+
+    Console.WriteLine(<span class="s">"Done"</span>);
+}</pre>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <h4>3) Files</h4>
+    <p class="ar">اكتب 3 سطور في ملف <code class="i">log.txt</code>، وبعدين ضيف سطر رابع، وبعدين اقرأ الملف واطبع عدد السطور.</p>
+    <details class="sol"><summary>اعرض الحل</summary><div class="body">
+<pre>string path = <span class="s">"log.txt"</span>;
+
+File.WriteAllLines(path, <span class="k">new</span> string[] { <span class="s">"Line 1"</span>, <span class="s">"Line 2"</span>, <span class="s">"Line 3"</span> });
+File.AppendAllLines(path, <span class="k">new</span> string[] { <span class="s">"Line 4"</span> });
+
+string[] lines = File.ReadAllLines(path);
+Console.WriteLine(<span class="s">"Number of lines: "</span> + lines.Length);   <span class="c">// 4</span></pre>
+    <p class="ar">لو استخدمت <code class="i">WriteAllLines</code> تاني بدل <code class="i">AppendAllLines</code>، السطر الرابع هيمسح التلاتة اللي قبله والنتيجة تبقى 1.</p>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <h4>4) FCFS</h4>
+    <p class="ar">البيانات: <code class="i">P1 (AT=0, BT=4)</code> · <code class="i">P2 (AT=1, BT=2)</code> · <code class="i">P3 (AT=2, BT=6)</code>. احسب CT و TAT و WT لكل واحد، والمتوسطات، ونسبة استخدام الـ CPU.</p>
+    <details class="sol"><summary>اعرض الحل</summary><div class="body">
+    <table>
+      <thead><tr><th>Process</th><th>AT</th><th>BT</th><th>ST</th><th>CT</th><th>TAT</th><th>WT</th></tr></thead>
+      <tbody>
+        <tr><td>P1</td><td>0</td><td>4</td><td>0</td><td>4</td><td>4</td><td>0</td></tr>
+        <tr><td>P2</td><td>1</td><td>2</td><td>4</td><td>6</td><td>5</td><td>3</td></tr>
+        <tr><td>P3</td><td>2</td><td>6</td><td>6</td><td>12</td><td>10</td><td>4</td></tr>
+      </tbody>
+    </table>
+    <p class="ar"><code class="i">Average TAT = 6.33</code> · <code class="i">Average WT = 2.33</code> · <code class="i">CPU Utilization = 100%</code> — الـ CPU شغال من 0 لـ 12 بلا توقف، لأن كل عملية بتوصل قبل ما اللي قبلها تخلص.</p>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <h4>5) Semaphore</h4>
+    <p class="ar">عندك متغير <code class="i">total</code> بيتزوّد من threadين. استخدم <code class="i">MySemaphore</code> عشان تعديله ما يتداخلش.</p>
+    <details class="sol"><summary>اعرض الحل</summary><div class="body">
+<pre><span class="k">static</span> MySemaphore s1 = <span class="k">new</span> MySemaphore();
+<span class="k">static int</span> total = 0;
+
+<span class="k">static void</span> Add()
+{
+    <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; 10; i++)
+    {
+        s1.Wait();
+        total = total + 1;      <span class="c">// الـ critical section</span>
+        s1.Signal();
+        Thread.Sleep(200);
+    }
+}</pre>
+    <p class="ar">القاعدة: الـ <code class="i">Wait</code> قبل أول لمسة للمتغير المشترك، والـ <code class="i">Signal</code> بعد آخر لمسة ليه. وأي حاجة مش محتاجة الحماية (زي الطباعة أو الـ Sleep) تسيبها برة.</p>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <h4>6) Paging</h4>
+    <p class="ar"><code class="i">pageSize = 200</code> و <code class="i">pageTable = { 3, 0, 2 }</code>. هات الـ physical address للعناوين: 450 و 20 و 390.</p>
+    <details class="sol"><summary>اعرض الحل</summary><div class="body">
+    <table>
+      <thead><tr><th>Logical</th><th>Page</th><th>Offset</th><th>Frame</th><th>Physical</th></tr></thead>
+      <tbody>
+        <tr><td>450</td><td>2</td><td>50</td><td>2</td><td>450</td></tr>
+        <tr><td>20</td><td>0</td><td>20</td><td>3</td><td>620</td></tr>
+        <tr><td>390</td><td>1</td><td>190</td><td>0</td><td>190</td></tr>
+      </tbody>
+    </table>
+    <p class="ar">450: القسمة 2 والباقي 50، و<code class="i">pageTable[2] = 2</code>، فـ <code class="i">2*200 + 50 = 450</code>. لاحظ إن العنوان الفيزيائي طلع نفس الرقم صدفة — مش قاعدة.</p>
+    </div></details>
+  </div>
+
+  <h2>اختبار سريع</h2>
+  <p class="ar">دوس على الإجابة اللي تختارها، وهتلاقي السبب تحتها على طول.</p>
+
+  <div class="quiz" data-answer="1">
+    <div class="q">1) عايز تحفظ نتائج في ملف. أنهي <code class="i">using</code> لازم؟</div>
+    <div class="opt">System.Diagnostics</div>
+    <div class="opt">System.IO</div>
+    <div class="opt">System.Threading</div>
+    <div class="why">System.IO فيه كلاس File. System.Diagnostics للـ Process، و System.Threading للـ Thread.</div>
+  </div>
+
+  <div class="quiz" data-answer="2">
+    <div class="q">2) السؤال قال «ضيف تقرير جديد على نفس الملف من غير ما تمسح اللي فيه». تكتب إيه؟</div>
+    <div class="opt">File.WriteAllLines</div>
+    <div class="opt">File.WriteAllText</div>
+    <div class="opt">File.AppendAllLines</div>
+    <div class="why">WriteAllLines بيمسح الملف ويكتب من الأول. AppendAllLines بيضيف في الآخر، وده المطلوب.</div>
+  </div>
+
+  <div class="quiz" data-answer="0">
+    <div class="q">3) السؤال قال «اقفل بس الـ Notepad اللي انت فتحته». الصح إيه؟</div>
+    <div class="opt">mine.Kill()</div>
+    <div class="opt">Process.GetProcessesByName("notepad")[0].Kill()</div>
+    <div class="opt">Process.GetCurrentProcess().Kill()</div>
+    <div class="why">mine هو الـ Process اللي Process.Start رجّعته، فبتقفل اللي انت فتحته بالظبط. التاني ممكن يقفل Notepad تاني مفتوح، والتالت بيقفل برنامجك انت.</div>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <div class="q">4) عملية <code class="i">AT = 5</code> و <code class="i">BT = 3</code>، والـ CPU فاضي من الزمن 0. الـ CT كام؟</div>
+    <div class="opt">3</div>
+    <div class="opt">8</div>
+    <div class="opt">5</div>
+    <div class="why">الـ CPU بيقف idle لحد ما العملية توصل عند 5، فالـ <code class="i">ST = 5</code>، والـ <code class="i">CT = 5 + 3 = 8</code>. لو تجاهلت الانتظار هتطلع 3 وده الغلط.</div>
+  </div>
+
+  <div class="quiz" data-answer="2">
+    <div class="q">5) <code class="i">CT = 11</code> و <code class="i">AT = 9</code> و <code class="i">BT = 2</code>. الـ WT كام؟</div>
+    <div class="opt">2</div>
+    <div class="opt">9</div>
+    <div class="opt">0</div>
+    <div class="why"><code class="i">TAT = CT − AT = 2</code>، و <code class="i">WT = TAT − BT = 2 − 2 = 0</code>. العملية وصلت والـ CPU فاضي فخدمها على طول.</div>
+  </div>
+
+  <div class="quiz" data-answer="0">
+    <div class="q">6) <code class="i">t.Join()</code> بتعمل إيه؟</div>
+    <div class="opt">بتخلّي الـ thread اللي بينادي يستنى لحد ما t تخلص</div>
+    <div class="opt">بتشغّل t</div>
+    <div class="opt">بتوقف t مؤقتًا</div>
+    <div class="why">Start بتشغّل، Sleep بتوقف الحالي، Join بتستنى. والسطر اللي بعد الـ Join بيتنفّذ بعد ما t تخلص.</div>
+  </div>
+
+  <div class="quiz" data-answer="1">
+    <div class="q">7) في MySemaphore، <code class="i">Signal()</code> بتعمل إيه؟</div>
+    <div class="opt">بتستنى لحد ما المورد يفضى</div>
+    <div class="opt">بترجّع s = 1 عشان thread تاني يدخل</div>
+    <div class="opt">بتزوّد s بواحد كل مرة</div>
+    <div class="why">في النسخة البسيطة دي <code class="i">Signal</code> بتحط <code class="i">s = 1</code> مباشرة (مش بتزوّد). ده اللي بيفرّقها عن الـ counting semaphore اللي بتزوّد 1 كل مرة.</div>
+  </div>
+
+  <div class="quiz" data-answer="2">
+    <div class="q">8) <code class="i">pageSize = 100</code> و <code class="i">pageTable = { 2, 4, 5, 1 }</code> والعنوان المنطقي 250. العنوان الفيزيائي كام؟</div>
+    <div class="opt">250</div>
+    <div class="opt">205</div>
+    <div class="opt">550</div>
+    <div class="why"><code class="i">page = 250/100 = 2</code>، و <code class="i">offset = 50</code>، و <code class="i">frame = pageTable[2] = 5</code>، فـ <code class="i">physical = 5*100 + 50 = 550</code>.</div>
+  </div>
+
+  <div class="done" data-done="drill"><input type="checkbox" id="d-drill"><label for="d-drill">حلّيت التمرين والاختبار</label></div>
+</section>
+
+<!-- ================= 10. NOTES ================= -->
+<section class="tab" id="notes">
+  <h2>إيه اللي اتغيّر عن ملف الـ PDF الأصلي</h2>
+  <p class="lead">الملف ده مبني على <b>OS_Labs_Functions_and_Codes</b> اللي انت بعته، ومصحّح عليه. دي كل التغييرات عشان تعرف بالظبط إيه اللي اتشال وإيه اللي اتضاف.</p>
+
+  <div class="card bad">
+    <h3>اتشال</h3>
+    <ul>
+      <li><b>أوامر PowerShell خالص</b> — <code class="i">Get-ComputerInfo</code> و<code class="i">Get-Process</code> و<code class="i">Select-Object</code>. الدكتور قال مفيش أوامر PowerShell في الامتحان، فمش هتضيّع وقتك فيهم. اللي بيعمل نفس الشغل في C# هو <code class="i">Process.GetProcesses()</code>.</li>
+      <li><b>جدول «Quick contents» وجدول «Final quick reference»</b> — اتحوّلوا لجدول واحد في أول الملف: «لو السؤال قال كذا → الموضوع ده → الكود ده». لأن ده اللي بتحتاجه فعليًا وقت الامتحان.</li>
+    </ul>
+  </div>
+
+  <div class="card good">
+    <h3>اتصلّح</h3>
+    <ul>
+      <li><b>الـ snippets مابتهكومبايلش لوحدها:</b> أكواد الـ Threads والـ Semaphore كانت دوال <code class="i">static</code> برة أي كلاس. اتلفّت جوه <code class="i">class Program</code>.</li>
+      <li><b>using ناقص:</b> <code class="i">OrderBy</code> و<code class="i">Average</code> و<code class="i">Sum</code> و<code class="i">Max</code> محتاجة <code class="i">using System.Linq;</code>، والملف الأصلي ماذكرهاش.</li>
+      <li><b>Process.Start(info) من غير تخزين:</b> في Code B الكود كان بيرمي الناتج. لو هتقفل العملية بعدين، لازم تخزّنه في متغير — وده بالظبط اللي بيطلبه النموذج.</li>
+      <li><b>نسبة استخدام الـ CPU:</b> الملف الأصلي بياخد <code class="i">Max(Completion)</code> كإجمالي وقت، وده صح بس لو أول AT = 0. اتضافت ملاحظة بالصح.</li>
+    </ul>
+  </div>
+
+  <div class="card flat">
+    <h3>اتضاف</h3>
+    <ul>
+      <li><b>نموذج الامتحان محلول بالكامل</b> (Print Queue Manager) — من ملف <b>Sample Model</b> اللي الدكتور باعته، مش موجود في الملف الأصلي.</li>
+      <li><b>StreamWriter / StreamReader</b> — مش في الملف الأصلي، مضافين كاحتياطي ومعلّمين بوضوح.</li>
+      <li><b>النسخة اللي بالمصفوفات</b> من الـ FCFS، لأن النموذج بيدّي <code class="i">arrival</code> و<code class="i">burst</code> مصفوفتين مش كلاس <code class="i">Job</code>.</li>
+      <li><b>آلة FCFS ومحوّل العناوين</b> — تحسب وتتأكد من أرقامك قبل ما تكتبها في الامتحان.</li>
+      <li><b>التمرين والاختبار السريع</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>ملاحظة على الأرقام</h3>
+    <p class="ar">كل أرقام النموذج (CT / TAT / WT للثلاث مستندات + المتوسط 1.00) اتحسبت وطابقت الـ output اللي في ورقة الدكتور سطر بسطر. وأرقام التمرين اتحسبت بنفس الطريقة.</p>
+  </div>
+
+  <div class="card warn">
+    <h3>حاجة برة الملف ده</h3>
+    <p class="ar">الشفوي على المحاضرات 4 و5 و6 بس: <b>Threads</b> و<b>CPU Scheduling</b> و<b>Process Synchronization</b>. ده ملف العملي، فلو محتاج مراجعة نظري للشفوي دي حاجة تانية — بس خد بالك إن تبويب Threads وFCFS وSemaphore هنا فيهم نفس المفاهيم، فمفيدين للشفوي كمان.</p>
+  </div>
+</section>
+
+<footer>
+  OS Practical — دليل العملي · مبني على OS Labs Functions &amp; Codes (Labs 02–07) + نموذج الدكتور · C# فقط، بدون PowerShell
+</footer>
+</div>
+
+<script>
+// ---------- tabs ----------
+var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabbtn'));
+tabs.forEach(function (b) {
+  b.addEventListener('click', function () {
+    tabs.forEach(function (x) { x.classList.remove('on'); });
+    document.querySelectorAll('.tab').forEach(function (s) { s.classList.remove('on'); });
+    b.classList.add('on');
+    var el = document.getElementById(b.dataset.tab);
+    if (el) el.classList.add('on');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// ---------- done checkboxes ----------
+document.querySelectorAll('.done input').forEach(function (cb) {
+  var key = 'oslab-done-' + cb.id;
+  try { if (localStorage.getItem(key) === '1') { cb.checked = true; cb.closest('.done').classList.add('checked'); } } catch (e) {}
+  cb.addEventListener('change', function () {
+    try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {}
+    cb.closest('.done').classList.toggle('checked', cb.checked);
+  });
+});
+
+// ---------- FCFS calculator ----------
+function parseNums(s) {
+  return s.split(/[\s,;]+/).filter(function (x) { return x !== ''; }).map(Number);
+}
+function loadModel() {
+  document.getElementById('f-at').value = '0, 2, 9';
+  document.getElementById('f-bt').value = '5, 3, 2';
+  runFCFS();
+}
+function loadDrill() {
+  document.getElementById('f-at').value = '0, 1, 2';
+  document.getElementById('f-bt').value = '4, 2, 6';
+  runFCFS();
+}
+function pad(s, n) { s = String(s); while (s.length < n) s = ' ' + s; return s; }
+function padR(s, n) { s = String(s); while (s.length < n) s = s + ' '; return s; }
+function runFCFS() {
+  var out = document.getElementById('f-out');
+  var at = parseNums(document.getElementById('f-at').value);
+  var bt = parseNums(document.getElementById('f-bt').value);
+  if (!at.length || at.length !== bt.length || at.some(isNaN) || bt.some(isNaN)) {
+    out.textContent = 'البيانات مش مظبوطة: لازم عدد الأرقام في الاتنين يكون نفسه وكلهم أرقام.';
+    return;
+  }
+  var n = at.length, time = 0, rows = [], sumT = 0, sumW = 0, busy = 0;
+  for (var i = 0; i < n; i++) {
+    if (time < at[i]) time = at[i];
+    var st = time, ct = st + bt[i], tat = ct - at[i], wt = tat - bt[i];
+    rows.push({ name: 'P' + (i + 1), at: at[i], bt: bt[i], st: st, ct: ct, tat: tat, wt: wt });
+    sumT += tat; sumW += wt; busy += bt[i];
+    time = ct;
+  }
+  var maxCT = rows.reduce(function (a, r) { return Math.max(a, r.ct); }, 0);
+  var minAT = rows.reduce(function (a, r) { return Math.min(a, r.at); }, rows[0].at);
+  var span = maxCT - minAT;
+  var util = span > 0 ? (100 * busy / span) : 0;
+  var lines = [];
+  lines.push(padR('Job', 6) + pad('AT', 4) + pad('BT', 4) + pad('ST', 4) + pad('CT', 4) + pad('TAT', 5) + pad('WT', 4));
+  lines.push('------------------------------------------');
+  rows.forEach(function (r) {
+    lines.push(padR(r.name, 6) + pad(r.at, 4) + pad(r.bt, 4) + pad(r.st, 4) + pad(r.ct, 4) + pad(r.tat, 5) + pad(r.wt, 4));
+  });
+  lines.push('');
+  lines.push('Average TAT = ' + (sumT / n).toFixed(2));
+  lines.push('Average WT  = ' + (sumW / n).toFixed(2));
+  lines.push('CPU Utilization = ' + util.toFixed(2) + ' %   (busy ' + busy + ' / span ' + span + ')');
+  lines.push('');
+  lines.push('Same lines as the exam:');
+  rows.forEach(function (r) {
+    lines.push('  ' + r.name + ': CT=' + r.ct + ', TAT=' + r.tat + ', WT=' + r.wt);
+  });
+  out.textContent = lines.join('\n');
+}
+
+// ---------- paging calculator ----------
+function loadPagingDrill() {
+  document.getElementById('p-size').value = '200';
+  document.getElementById('p-table').value = '3, 0, 2';
+  document.getElementById('p-addr').value = '450';
+  runPaging();
+}
+function runPaging() {
+  var out = document.getElementById('p-out');
+  var ps = Number(document.getElementById('p-size').value);
+  var tbl = parseNums(document.getElementById('p-table').value);
+  var a = Number(document.getElementById('p-addr').value);
+  if (!ps || ps <= 0 || isNaN(a) || !tbl.length || tbl.some(isNaN)) {
+    out.textContent = 'راجع pageSize والـ pageTable والعنوان.';
+    return;
+  }
+  var page = Math.floor(a / ps), off = a % ps;
+  if (page < 0 || page >= tbl.length) {
+    out.textContent = 'Logical address = ' + a + '\nPage = ' + page + '\nالـ page دي برة الـ pageTable (عدد الصفحات = ' + tbl.length + ') — في الامتحان ده يبقى عنوان غير صحيح.';
+    return;
+  }
+  var frame = tbl[page], phys = frame * ps + off;
+  out.textContent =
+    'Logical Address = ' + a + '\n' +
+    'Page Number     = ' + page + '   (' + a + ' / ' + ps + ')\n' +
+    'Offset          = ' + off + '   (' + a + ' % ' + ps + ')\n' +
+    'Frame Number    = ' + frame + '   (pageTable[' + page + '])\n' +
+    'Physical Address = ' + phys + '   (' + frame + ' * ' + ps + ' + ' + off + ')';
+}
+
+// ---------- quiz ----------
+document.querySelectorAll('.quiz').forEach(function (q) {
+  var ans = Number(q.dataset.answer);
+  var opts = Array.prototype.slice.call(q.querySelectorAll('.opt'));
+  var why = q.querySelector('.why');
+  opts.forEach(function (o, i) {
+    o.addEventListener('click', function () {
+      opts.forEach(function (x) { x.classList.remove('right', 'wrong'); });
+      if (i === ans) { o.classList.add('right'); }
+      else { o.classList.add('wrong'); opts[ans].classList.add('right'); }
+      if (why) why.classList.add('show');
+    });
+  });
+});
+
+// first render
+runFCFS();
+runPaging();
+</script>
+</body>
+</html>
