@@ -332,6 +332,58 @@ Console.WriteLine(physical);        <span class="c">// 750</span></pre>
     </div>
   </details>
 
+  <h3>المخرج المتوقع</h3>
+  <p class="ar">البرنامج بيطبع تلات سطور في الكونسول — نفس أرقام الهيكل اللي فوق:</p>
+  <pre>Page = 2
+Offset = 50
+Physical Address = 750</pre>
+  <p class="ar">ولو شغّلت نسخة التمرين اللي بتطبع سطر واحد (<code class="i">Console.WriteLine(physical)</code>)، المخرج سطر واحد بس: <code class="i">750</code>.</p>
+
+  <h3>الشكل</h3>
+  <div class="card flat">
+    <svg viewBox="0 0 360 344" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" role="img" aria-label="Paging: logical address 250 splits into page 2 and offset 50, page table row 2 gives frame 7, physical address 750">
+      <rect x="0.5" y="0.5" width="359" height="343" rx="12" fill="#0b1119" stroke="#1a2532"/>
+      <defs>
+        <marker id="pgA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#4d6274"/>
+        </marker>
+      </defs>
+
+      <rect x="90" y="16" width="180" height="48" rx="9" fill="#131b25" stroke="#38d9a9"/>
+      <text x="180" y="37" text-anchor="middle" fill="#8ea2b7" font-size="12" font-family="Segoe UI,Tahoma,Arial,sans-serif">العنوان المنطقي</text>
+      <text x="180" y="55" text-anchor="middle" fill="#dce7f3" font-size="12.5" font-family="Consolas,monospace">logical = 250</text>
+
+      <path d="M180 64 V74 H94 V90" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#pgA)"/>
+      <path d="M180 74 H266 V90" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#pgA)"/>
+
+      <rect x="14" y="92" width="160" height="48" rx="9" fill="#131b25" stroke="#6cb6ff"/>
+      <text x="94" y="112" text-anchor="middle" fill="#8ea2b7" font-size="11.5" font-family="Segoe UI,Tahoma,Arial,sans-serif">الأوفست</text>
+      <text x="94" y="130" text-anchor="middle" fill="#cfe3f7" font-size="11.5" font-family="Consolas,monospace">250 % 100 = 50</text>
+
+      <rect x="186" y="92" width="160" height="48" rx="9" fill="#131b25" stroke="#6cb6ff"/>
+      <text x="266" y="112" text-anchor="middle" fill="#8ea2b7" font-size="11.5" font-family="Segoe UI,Tahoma,Arial,sans-serif">رقم الصفحة</text>
+      <text x="266" y="130" text-anchor="middle" fill="#cfe3f7" font-size="11.5" font-family="Consolas,monospace">250 / 100 = 2</text>
+
+      <path d="M266 140 V162" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#pgA)"/>
+
+      <rect x="186" y="164" width="160" height="86" rx="8" fill="#0d141c" stroke="#22303f"/>
+      <rect x="186" y="164" width="160" height="20" rx="8" fill="#101a24"/>
+      <text x="266" y="178" text-anchor="middle" fill="#cfdded" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">page table</text>
+      <text x="266" y="201" text-anchor="middle" fill="#9fb3c6" font-size="11.5" font-family="Consolas,monospace">0 → 5</text>
+      <text x="266" y="223" text-anchor="middle" fill="#9fb3c6" font-size="11.5" font-family="Consolas,monospace">1 → 2</text>
+      <rect x="188" y="228" width="156" height="20" fill="#191308"/>
+      <text x="266" y="243" text-anchor="middle" fill="#ffc861" font-size="11.5" font-family="Consolas,monospace">2 → 7</text>
+
+      <path d="M266 250 V270" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#pgA)"/>
+      <path d="M94 140 V270" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#pgA)"/>
+
+      <rect x="90" y="272" width="180" height="58" rx="9" fill="#0e1c19" stroke="#38d9a9"/>
+      <text x="180" y="292" text-anchor="middle" fill="#8ea2b7" font-size="11.5" font-family="Segoe UI,Tahoma,Arial,sans-serif">العنوان الفيزيائي</text>
+      <text x="180" y="314" text-anchor="middle" fill="#38d9a9" font-size="12.5" font-family="Consolas,monospace">7 × 100 + 50 = 750</text>
+    </svg>
+    <p class="ar" style="margin:10px 0 0;text-align:center;font-size:13px">الأوفست بينزل زي ما هو، والجدول بيغيّر رقم الصفحة بس.</p>
+  </div>
+
   <div class="done" data-done="paging"><input type="checkbox" id="d-paging"><label for="d-paging">خلصت الشكل ده</label></div>
 </section>
 
@@ -424,6 +476,57 @@ Console.WriteLine(<span class="s">"Total = "</span> + all.Length);</pre>
       <p class="ar">الشرط <code class="i">i &lt; 10</code> هو اللي بيوقف اللوب بعد 10. من غير الجزء ده هيلف على كل البرامج وده بياخد وقت على جهاز فيه عمليات كتير.</p>
     </div>
   </details>
+
+  <h3>المخرج المتوقع</h3>
+  <p class="ar">الهيكل اللي فوق بيطبع الـ Id لوحده في سطر، وبعده الاسم، وبعده رسالة القفل:</p>
+  <pre>10744
+notepad
+Notepad closed</pre>
+  <p class="ar">ونفس الشكل في التمرين بعد ما غيّرنا البرنامج والرسالة:</p>
+  <pre>Process Id = 14872
+Process Name = Calculator
+Calculator closed</pre>
+  <p class="ar">رقم الـ Id بيتغيّر كل مرة تشغّل — ده الطبيعي، مش غلط. اللي ثابت: الاسم <code class="i">Calculator</code> (مش <code class="i">calc</code>)، والسطر الأخير بعد الـ <code class="i">Kill</code>.</p>
+
+  <h3>الشكل</h3>
+  <div class="card flat">
+    <svg viewBox="0 0 360 224" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" role="img" aria-label="Processes: the program starts a child process, the object points at it, then Kill closes it">
+      <rect x="0.5" y="0.5" width="359" height="223" rx="12" fill="#0b1119" stroke="#1a2532"/>
+      <defs>
+        <marker id="prA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#4d6274"/>
+        </marker>
+        <marker id="prD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#ffc861"/>
+        </marker>
+      </defs>
+
+      <rect x="110" y="12" width="140" height="44" rx="9" fill="#131b25" stroke="#38d9a9"/>
+      <text x="180" y="32" text-anchor="middle" fill="#8ea2b7" font-size="11.5" font-family="Segoe UI,Tahoma,Arial,sans-serif">برنامجك</text>
+      <text x="180" y="48" text-anchor="middle" fill="#dce7f3" font-size="12" font-family="Consolas,monospace">Main</text>
+
+      <path d="M180 56 V80" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#prA)"/>
+      <text x="188" y="72" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">Process.Start</text>
+
+      <rect x="120" y="82" width="210" height="56" rx="9" fill="#131b25" stroke="#6cb6ff"/>
+      <text x="225" y="101" text-anchor="middle" fill="#8ea2b7" font-size="11.5" font-family="Segoe UI,Tahoma,Arial,sans-serif">العملية الابن</text>
+      <text x="225" y="119" text-anchor="middle" fill="#dce7f3" font-size="12" font-family="Consolas,monospace">Calculator</text>
+      <text x="225" y="134" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">PID = 14872</text>
+
+      <rect x="4" y="88" width="98" height="44" rx="9" fill="#191308" stroke="#ffc861"/>
+      <text x="53" y="106" text-anchor="middle" fill="#ffc861" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">المتغير</text>
+      <text x="53" y="124" text-anchor="middle" fill="#ffc861" font-size="11.5" font-family="Consolas,monospace">calc</text>
+      <path d="M102 110 H118" fill="none" stroke="#ffc861" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#prD)"/>
+
+      <path d="M225 138 V164" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#prA)"/>
+      <text x="233" y="156" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">calc.Kill()</text>
+
+      <rect x="120" y="166" width="210" height="42" rx="9" fill="#1a1012" stroke="#ff7b72"/>
+      <text x="225" y="184" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">رسالة التأكيد في الكونسول</text>
+      <text x="225" y="200" text-anchor="middle" fill="#ffb3ad" font-size="11.5" font-family="Consolas,monospace">Calculator closed</text>
+    </svg>
+    <p class="ar" style="margin:10px 0 0;text-align:center;font-size:13px">الـ object هو اللي بيقفل العملية اللي انت فتحتها، مش أي Calculator تاني.</p>
+  </div>
 
   <div class="done" data-done="proc"><input type="checkbox" id="d-proc"><label for="d-proc">خلصت الشكل ده</label></div>
 </section>
@@ -529,6 +632,62 @@ File.WriteAllLines(<span class="s">"grades.txt"</span>, header);
     </div>
   </details>
 
+  <h3>المخرج المتوقع</h3>
+  <p class="ar">التمرين بيطبع السطور الأربعة بعد الكتابة والـ Append، وبعدهم العدد:</p>
+  <pre>Ali
+Mona
+Omar
+Sara
+Count = 4</pre>
+  <p class="ar">والهيكل اللي فوق بيطبع العدد بس، لأن آخر سطر عنده <code class="i">Console.WriteLine(read.Length)</code>: <code class="i">3</code> (سطرين بالـ Write وسطر بالـ Append).</p>
+
+  <h3>الشكل</h3>
+  <div class="card flat">
+    <svg viewBox="0 0 360 250" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" role="img" aria-label="Files: write two lines, append one line, read the file back and count four">
+      <rect x="0.5" y="0.5" width="359" height="249" rx="12" fill="#0b1119" stroke="#1a2532"/>
+      <defs>
+        <marker id="flA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#38d9a9"/>
+        </marker>
+        <marker id="flB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#ffc861"/>
+        </marker>
+        <marker id="flC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#4d6274"/>
+        </marker>
+      </defs>
+
+      <rect x="110" y="16" width="224" height="152" rx="9" fill="#0d141c" stroke="#22303f"/>
+      <rect x="110" y="16" width="224" height="30" rx="9" fill="#101a24"/>
+      <text x="222" y="36" text-anchor="middle" fill="#6cb6ff" font-size="12" font-family="Consolas,monospace">students.txt</text>
+      <line x1="110" y1="46" x2="334" y2="46" stroke="#22303f"/>
+      <text x="124" y="68" fill="#c8dbf0" font-size="12" font-family="Consolas,monospace">Ali</text>
+      <text x="124" y="95" fill="#c8dbf0" font-size="12" font-family="Consolas,monospace">Mona</text>
+      <text x="124" y="122" fill="#c8dbf0" font-size="12" font-family="Consolas,monospace">Omar</text>
+      <rect x="112" y="128" width="220" height="24" fill="#191308"/>
+      <text x="124" y="145" fill="#ffc861" font-size="12" font-family="Consolas,monospace">Sara</text>
+      <line x1="112" y1="76" x2="332" y2="76" stroke="#16212d"/>
+      <line x1="112" y1="103" x2="332" y2="103" stroke="#16212d"/>
+      <line x1="112" y1="128" x2="332" y2="128" stroke="#16212d"/>
+
+      <path d="M6 68 H104" fill="none" stroke="#38d9a9" stroke-width="1.6" marker-end="url(#flA)"/>
+      <text x="8" y="60" fill="#38d9a9" font-size="11" font-family="Consolas,monospace">Write</text>
+      <text x="8" y="86" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">2 lines</text>
+
+      <path d="M6 142 H104" fill="none" stroke="#ffc861" stroke-width="1.6" marker-end="url(#flB)"/>
+      <text x="8" y="134" fill="#ffc861" font-size="11" font-family="Consolas,monospace">Append</text>
+      <text x="8" y="160" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">1 line</text>
+
+      <path d="M222 168 V190" fill="none" stroke="#4d6274" stroke-width="1.6" marker-end="url(#flC)"/>
+      <text x="230" y="184" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">Read</text>
+
+      <rect x="130" y="192" width="184" height="46" rx="9" fill="#0e1c19" stroke="#38d9a9"/>
+      <text x="222" y="210" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">عدد السطور</text>
+      <text x="222" y="229" text-anchor="middle" fill="#38d9a9" font-size="12.5" font-family="Consolas,monospace">Count = 4</text>
+    </svg>
+    <p class="ar" style="margin:10px 0 0;text-align:center;font-size:13px">Write بيمسح ويكتب من الأول، Append بيزوّد سطر في الآخر.</p>
+  </div>
+
   <div class="done" data-done="files"><input type="checkbox" id="d-files"><label for="d-files">خلصت الشكل ده</label></div>
 </section>
 
@@ -632,6 +791,71 @@ Console.WriteLine(<span class="s">"Done"</span>);                   <span class=
       <p class="ar">زوّد <code class="i">Thread.Sleep(1000);</code> جوّه الدالة قبل الطباعة. لو الـ Join موجود، رسالة «Done» هتستنى ثانية. لو شيلت الـ Join، هتلاقي «Done» طلعت الأول — وده بالظبط اللي السؤال بيقيسه.</p>
     </div>
   </details>
+
+  <h3>المخرج المتوقع</h3>
+  <p class="ar">التمرين بيطبع 6 سطور (3 × A و3 × B) وبعدهم <code class="i">Finished</code>. الترتيب بين A وB مش مضمون، فالتلات تشغيلات دي كلها صح:</p>
+  <h4>تشغيل 1</h4>
+  <pre>A is running
+A is running
+A is running
+B is running
+B is running
+B is running
+Finished</pre>
+  <h4>تشغيل 2</h4>
+  <pre>A is running
+B is running
+A is running
+B is running
+A is running
+B is running
+Finished</pre>
+  <h4>تشغيل 3</h4>
+  <pre>B is running
+B is running
+B is running
+A is running
+A is running
+A is running
+Finished</pre>
+  <p class="ar">ليه الترتيب بيتغيّر: نظام التشغيل هو اللي بيقرر مين ياخد الـ CPU وإمتى، فالـ threads بتتبادل. اللي <b>مضمون</b> حاجة واحدة بس: <code class="i">Finished</code> آخر سطر، لأن الـ <code class="i">Join</code> بيخلّي الـ Main يستنى الاتنين.</p>
+
+  <h3>الشكل</h3>
+  <div class="card flat">
+    <svg viewBox="0 0 360 186" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" role="img" aria-label="Threads: two lanes running at the same time between Start and Join, then Done">
+      <rect x="0.5" y="0.5" width="359" height="185" rx="12" fill="#0b1119" stroke="#1a2532"/>
+      <defs>
+        <marker id="thA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#4d6274"/>
+        </marker>
+      </defs>
+
+      <rect x="64" y="30" width="138" height="76" fill="#12241e"/>
+      <line x1="64" y1="22" x2="64" y2="150" stroke="#38d9a9" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="64" y="16" text-anchor="middle" fill="#38d9a9" font-size="11" font-family="Consolas,monospace">Start</text>
+      <line x1="246" y1="22" x2="246" y2="150" stroke="#ffc861" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="240" y="16" text-anchor="end" fill="#ffc861" font-size="11" font-family="Consolas,monospace">Join</text>
+
+      <text x="58" y="48" text-anchor="end" fill="#8ea2b7" font-size="11.5" font-family="Consolas,monospace">t1</text>
+      <rect x="64" y="32" width="182" height="24" rx="4" fill="#1f4e46" stroke="#38d9a9"/>
+      <text x="155" y="48" text-anchor="middle" fill="#dce7f3" font-size="11.5" font-family="Consolas,monospace">PrintA × 3</text>
+
+      <text x="133" y="72" text-anchor="middle" fill="#38d9a9" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">نفس الوقت</text>
+
+      <text x="58" y="98" text-anchor="end" fill="#8ea2b7" font-size="11.5" font-family="Consolas,monospace">t2</text>
+      <rect x="64" y="82" width="138" height="24" rx="4" fill="#1f4e46" stroke="#38d9a9"/>
+      <text x="133" y="98" text-anchor="middle" fill="#dce7f3" font-size="11.5" font-family="Consolas,monospace">PrintB × 3</text>
+
+      <text x="58" y="136" text-anchor="end" fill="#8ea2b7" font-size="11.5" font-family="Consolas,monospace">Main</text>
+      <rect x="64" y="120" width="182" height="24" rx="4" fill="#131b25" stroke="#4d6274" stroke-dasharray="4 3"/>
+      <text x="155" y="136" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">Join</text>
+      <rect x="250" y="120" width="100" height="24" rx="12" fill="#0e1c19" stroke="#38d9a9"/>
+      <text x="300" y="136" text-anchor="middle" fill="#38d9a9" font-size="11.5" font-family="Consolas,monospace">Done</text>
+
+      <line x1="64" y1="166" x2="344" y2="166" stroke="#3a4c60" stroke-width="1.4" marker-end="url(#thA)"/>
+    </svg>
+    <p class="ar" style="margin:10px 0 0;text-align:center;font-size:13px">t1 و t2 شغالين في نفس الوقت، والـ Main واقف مستني لحد آخر Join.</p>
+  </div>
 
   <div class="done" data-done="threads"><input type="checkbox" id="d-threads"><label for="d-threads">خلصت الشكل ده</label></div>
 </section>
@@ -753,6 +977,53 @@ P3: وصلت 3، الساعة 7  →  CT = 7+4 = 11   TAT = 11-3 = 8   WT = 8-4 
     </div>
   </details>
 
+  <h3>المخرج المتوقع</h3>
+  <p class="ar">كود التمرين بيطبع سطر لكل عملية بالأرقام اللي حسبناها فوق، وبعدهم المتوسطين بـ <code class="i">F2</code> (رقمين عشريين):</p>
+  <pre>P1: CT=5 TAT=5 WT=0
+P2: CT=7 TAT=6 WT=4
+P3: CT=11 TAT=8 WT=4
+Average TAT = 6.33
+Average WT  = 2.67</pre>
+  <p class="ar">التحقق السريع: مجموع الـ TAT = 5+6+8 = 19، ÷ 3 = 6.33. ومجموع الـ WT = 0+4+4 = 8، ÷ 3 = 2.67. لو الأرقام دي مش طالعة معاك، الغلط في سطر الـ <code class="i">if</code> أو في <code class="i">time = ct[i]</code>.</p>
+
+  <h3>الشكل</h3>
+  <div class="card flat">
+    <svg viewBox="0 0 360 172" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" role="img" aria-label="FCFS Gantt: P1 from 0 to 5, P2 from 5 to 7, P3 from 7 to 11, with CT, TAT and WT under each">
+      <rect x="0.5" y="0.5" width="359" height="171" rx="12" fill="#0b1119" stroke="#1a2532"/>
+
+      <rect x="44" y="36" width="136.4" height="32" rx="3" fill="#1f4e46" stroke="#38d9a9"/>
+      <text x="112" y="57" text-anchor="middle" fill="#dce7f3" font-size="12" font-family="Consolas,monospace">P1</text>
+      <rect x="180.4" y="36" width="54.5" height="32" fill="#1b3a5a" stroke="#6cb6ff"/>
+      <text x="207" y="57" text-anchor="middle" fill="#dce7f3" font-size="12" font-family="Consolas,monospace">P2</text>
+      <rect x="234.9" y="36" width="109.1" height="32" rx="3" fill="#2a2140" stroke="#b197fc"/>
+      <text x="289" y="57" text-anchor="middle" fill="#dce7f3" font-size="12" font-family="Consolas,monospace">P3</text>
+
+      <line x1="44" y1="68" x2="44" y2="75" stroke="#4d6274"/>
+      <line x1="180.4" y1="68" x2="180.4" y2="75" stroke="#4d6274"/>
+      <line x1="234.9" y1="68" x2="234.9" y2="75" stroke="#4d6274"/>
+      <line x1="344" y1="68" x2="344" y2="75" stroke="#4d6274"/>
+      <text x="46" y="88" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">0</text>
+      <text x="180.4" y="88" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">5</text>
+      <text x="234.9" y="88" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">7</text>
+      <text x="342" y="88" text-anchor="end" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">11</text>
+
+      <text x="112" y="108" text-anchor="middle" fill="#38d9a9" font-size="11" font-family="Consolas,monospace">CT=5</text>
+      <text x="112" y="122" text-anchor="middle" fill="#9fb3c6" font-size="11" font-family="Consolas,monospace">TAT=5</text>
+      <text x="112" y="136" text-anchor="middle" fill="#9fb3c6" font-size="11" font-family="Consolas,monospace">WT=0</text>
+
+      <text x="207" y="108" text-anchor="middle" fill="#38d9a9" font-size="11" font-family="Consolas,monospace">CT=7</text>
+      <text x="207" y="122" text-anchor="middle" fill="#9fb3c6" font-size="11" font-family="Consolas,monospace">TAT=6</text>
+      <text x="207" y="136" text-anchor="middle" fill="#9fb3c6" font-size="11" font-family="Consolas,monospace">WT=4</text>
+
+      <text x="289" y="108" text-anchor="middle" fill="#38d9a9" font-size="11" font-family="Consolas,monospace">CT=11</text>
+      <text x="289" y="122" text-anchor="middle" fill="#9fb3c6" font-size="11" font-family="Consolas,monospace">TAT=8</text>
+      <text x="289" y="136" text-anchor="middle" fill="#9fb3c6" font-size="11" font-family="Consolas,monospace">WT=4</text>
+
+      <text x="194" y="160" text-anchor="middle" fill="#ffc861" font-size="11" font-family="Consolas,monospace">Avg TAT = 6.33   Avg WT = 2.67</text>
+    </svg>
+    <p class="ar" style="margin:10px 0 0;text-align:center;font-size:13px">كل عملية بتبدأ من ساعة اللي قبلها، والساعة بتمشي لآخر CT.</p>
+  </div>
+
   <div class="done" data-done="fcfs"><input type="checkbox" id="d-fcfs"><label for="d-fcfs">خلصت الشكل ده</label></div>
 </section>
 
@@ -873,6 +1144,58 @@ P3: وصلت 3، الساعة 7  →  CT = 7+4 = 11   TAT = 11-3 = 8   WT = 8-4 
     </div>
   </details>
 
+  <h3>المخرج المتوقع</h3>
+  <p class="ar">مع الحماية (<code class="i">Wait</code> قبل التغيير و<code class="i">Signal</code> بعده) الناتج ثابت كل مرة:</p>
+  <pre>shared = 10</pre>
+  <p class="ar">ولو شلت الـ <code class="i">Wait</code> والـ <code class="i">Signal</code>، الناتج بيبقى أقل ومتغيّر — تلات تشغيلات مثلًا:</p>
+  <pre>shared = 8</pre>
+  <pre>shared = 9</pre>
+  <pre>shared = 7</pre>
+  <p class="ar">ليه بيتغيّر: <code class="i">shared = shared + 1</code> مش خطوة واحدة، هي قراءة ثم جمع ثم كتابة. من غير البوابة، الاتنين ممكن يقرأوا نفس القيمة القديمة فيكتبوا فوق بعض ويضيع تغيير — وده اللي اسمه race condition. بالبوابة، تغيير واحد بس بيدخل في المرة، فالناتج <span class="m">2 × 5 × 1 = 10</span> مضمون.</p>
+
+  <h3>الشكل</h3>
+  <div class="card flat">
+    <svg viewBox="0 0 360 212" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" role="img" aria-label="Semaphore: two threads pass through one Wait/Signal gate to change the shared counter from 0 to 10">
+      <rect x="0.5" y="0.5" width="359" height="211" rx="12" fill="#0b1119" stroke="#1a2532"/>
+      <defs>
+        <marker id="smA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#4d6274"/>
+        </marker>
+        <marker id="smB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0 0 L10 5 L0 10 z" fill="#ffc861"/>
+        </marker>
+      </defs>
+
+      <rect x="206" y="14" width="144" height="38" rx="9" fill="#131b25" stroke="#6cb6ff"/>
+      <text x="278" y="39" text-anchor="middle" fill="#dce7f3" font-size="13" font-family="Consolas,monospace">t1</text>
+      <rect x="10" y="14" width="144" height="38" rx="9" fill="#131b25" stroke="#6cb6ff"/>
+      <text x="82" y="39" text-anchor="middle" fill="#dce7f3" font-size="13" font-family="Consolas,monospace">t2</text>
+
+      <path d="M278 52 V72" fill="none" stroke="#3a4c60" stroke-width="1.6"/>
+      <path d="M82 52 V72" fill="none" stroke="#3a4c60" stroke-width="1.6"/>
+      <path d="M82 72 H278" fill="none" stroke="#3a4c60" stroke-width="1.6"/>
+      <path d="M278 72 V86" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#smA)"/>
+
+      <rect x="216" y="88" width="124" height="42" rx="9" fill="#191308" stroke="#ffc861"/>
+      <text x="278" y="105" text-anchor="middle" fill="#ffc861" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">البوابة</text>
+      <text x="278" y="122" text-anchor="middle" fill="#ffc861" font-size="11.5" font-family="Consolas,monospace">Wait / Signal</text>
+
+      <path d="M278 130 V146" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#smA)"/>
+
+      <rect x="210" y="148" width="136" height="56" rx="9" fill="#131b25" stroke="#22303f"/>
+      <text x="278" y="167" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">قبل</text>
+      <text x="278" y="190" text-anchor="middle" fill="#cfe3f7" font-size="12" font-family="Consolas,monospace">shared = 0</text>
+
+      <rect x="14" y="148" width="136" height="56" rx="9" fill="#0e1c19" stroke="#38d9a9"/>
+      <text x="82" y="167" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">بعد</text>
+      <text x="82" y="190" text-anchor="middle" fill="#38d9a9" font-size="12" font-family="Consolas,monospace">shared = 10</text>
+
+      <path d="M210 184 H156" fill="none" stroke="#ffc861" stroke-width="1.6" marker-end="url(#smB)"/>
+      <text x="183" y="176" text-anchor="middle" fill="#ffc861" font-size="11" font-family="Consolas,monospace">2 × 5</text>
+    </svg>
+    <p class="ar" style="margin:10px 0 0;text-align:center;font-size:13px">thread واحد بس بيعدّي من البوابة في المرة، فالتغيير ما بيتلغيش.</p>
+  </div>
+
   <div class="done" data-done="sem"><input type="checkbox" id="d-sem"><label for="d-sem">خلصت الشكل ده</label></div>
 </section>
 
@@ -925,4 +1248,3 @@ document.querySelectorAll('.done input').forEach(function (cb) {
 </script>
 </body>
 </html>
-
