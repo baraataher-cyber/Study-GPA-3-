@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>Lecture 8: CSS Grid Layout · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110;--ok:#22c55e;--bad:#f87171}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.06rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+code{direction:ltr;unicode-bidi:isolate;font-size:.9em;background:#0e1730;border-radius:5px;padding:1px 4px;overflow-wrap:break-word}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.88rem;line-height:1.5;overflow-wrap:break-word}
+.demo{background:#0e1730;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0 4px}
+.demo .lbl{font-size:.78rem;color:var(--dim);margin:0 0 8px}
+.gallery-demo{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.gallery-demo div{background:linear-gradient(180deg,#2a3f7a,#1d2b57);border:1px solid #3b5bb5;border-radius:8px;height:48px;display:flex;align-items:center;justify-content:center;color:#cfe0ff;font-size:.78rem}
+.skel-demo{display:grid;grid-template-columns:64px 1fr;grid-template-areas:"head head" "nav nav" "side main" "foot foot";gap:6px;font-size:.72rem;text-align:center}
+.skel-demo>div{padding:7px 3px;border-radius:6px;background:#1d2b57;border:1px solid #3b5bb5;color:#cfe0ff}
+.skel-demo .hd{grid-area:head}.skel-demo .nv{grid-area:nav}.skel-demo .sd{grid-area:side}.skel-demo .mn{grid-area:main}.skel-demo .ft{grid-area:foot}
+table.rules{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0 0}
+table.rules th,table.rules td{border-bottom:1px solid #1b2850;padding:9px 6px;text-align:left;vertical-align:top}
+table.rules th{color:var(--dim);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+table.rules td code{font-size:.85rem;background:#0e1730;border-radius:6px;padding:1px 5px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.box h3{font-size:.95rem;margin:0 0 8px;color:#fff}
+ol.steps{padding:0 22px 0 0;margin:0;direction:rtl;text-align:right}
+ol.steps li{margin:8px 0;font-size:.94rem}
+ul.mem{list-style:none;padding:0;margin:0}
+ul.mem li{padding:8px 0 8px 24px;position:relative;border-bottom:1px solid #1b2850;font-size:.93rem}
+ul.mem li:last-child{border-bottom:0}
+ul.mem li::before{content:"\2605";position:absolute;left:2px;top:8px;color:var(--gold);font-size:.8rem}
+ul.err{list-style:none;padding:0;margin:0}
+ul.err li{padding:8px 0 8px 24px;position:relative;border-bottom:1px solid #1b2850;font-size:.93rem}
+ul.err li:last-child{border-bottom:0}
+ul.err li::before{content:"\2717";position:absolute;left:4px;top:8px;color:var(--bad);font-weight:700}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"\2610";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.go{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub">Programming 2 (Web) · برمجة 2 (ويب)</p>
+<h1>Lecture 8: CSS Grid Layout<small>المحاضرة 8: تخطيط الـ Grid</small></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en">Grid is two-dimensional: you draw the columns and rows on the container, then place each item by line number or by name. n columns always have n+1 lines, and 1fr means a share of the free space.</p>
+<p class="ar">الجريد بيشتغل في اتجاهين مع بعض: بترسم الأعمدة والصفوف على الكونتينر، وبعدين تحط كل عنصر بمكانه برقم الخط أو بالاسم. عدد الخطوط = عدد الأعمدة + 1، و fr معناه "نصيب من المساحة الفاضية".</p>
+</section>
+
+<h2>أهم النقاط · key points</h2>
+<ol class="pts">
+<li><b>Grid is 2-D, Flexbox is 1-D</b>
+<p class="en">Flexbox arranges items along one direction (a row or a column). Grid places them in rows and columns at the same time, so it builds a whole page layout. Turn it on with <code>display: grid</code> on the container; every direct child becomes a grid item automatically.</p>
+<p class="ar">الفليكس اتجاه واحد، والجريد صفوف وأعمدة مع بعض — عشان كده الجريد هو اللي بيبني هيكل صفحة كامل. بتحطه على الكونتينر بـ <span dir="ltr">display: grid</span>، وكل عنصر جواه بيبقى grid item أوتوماتيك.</p></li>
+<li><b>Tracks, units and gap</b>
+<p class="en">A track is one column or one row. Its size can be <code>px</code> (fixed), <code>%</code> (of the container, and it ignores the gaps), <code>auto</code> (as big as its content), or <code>fr</code> (a share of the free space left after the fixed sizes). <code>repeat(3, 1fr)</code> writes three equal columns. <code>gap</code> puts space between cells, so you never need margins on the items.</p>
+<p class="ar">التراك = عمود أو صف واحد. مقاسه <span dir="ltr">px</span> (ثابت) أو <span dir="ltr">%</span> (من الكونتينر ومش حاسب الـ gap) أو <span dir="ltr">auto</span> (على قد المحتوى) أو <span dir="ltr">fr</span> (نصيب من الفاضي بعد الثابت). و<span dir="ltr">repeat(3, 1fr)</span> = تلات أعمدة متساوية. والـ gap بيعمل المسافات بدل الـ margin.</p></li>
+<li><b>minmax and auto-fill: the responsive line</b>
+<p class="en"><code>minmax(150px, 1fr)</code> sets a range: never narrower than 150px, never wider than its equal share. <code>auto-fill</code> makes as many columns as fit in the width. Together they give the one line that makes a gallery responsive with no media queries (example 1 below).</p>
+<p class="ar"><span dir="ltr">minmax(150px, 1fr)</span> معناه: مش أقل من <span dir="ltr">150px</span> ومش أكبر من نصيبه المتساوي. و <span dir="ltr">auto-fill</span> بيعمل أكبر عدد أعمدة يستحمله العرض. السطر ده لوحده بيخلي الجاليري يتظبط مع أي شاشة من غير media queries.</p></li>
+<li><b>Placing by lines</b>
+<p class="en">The lines are the fences between columns, and they are numbered starting at 1. <code>grid-column: 1 / 3</code> means start at line 1 and stop at line 3, which covers 2 columns. So 3 columns span <code>1 / 4</code> and 4 columns span <code>1 / 5</code>; <code>1 / -1</code> always means "to the last line". <code>grid-row: span 2</code> covers two rows.</p>
+<p class="ar">الخطوط هي الأسوار بين الأعمدة، ورقمها بيبدأ من 1. <span dir="ltr">grid-column: 1 / 3</span> يعني ابدأ من خط 1 واقف عند خط 3 = عمودين. فتلات أعمدة العرض الكامل = <span dir="ltr">1 / 4</span>، وأربعة أعمدة = <span dir="ltr">1 / 5</span>، و <span dir="ltr">1 / -1</span> معناها "لآخر خط" وبتشتغل في الحالتين. و <span dir="ltr">span 2</span> = امتد لصفين.</p></li>
+<li><b>grid-template-areas: draw the page with names</b>
+<p class="en">You write the layout as a picture of strings: every row is one string, and every row must have the same number of names. A dot <code>.</code> is an empty cell. Each element then takes <code>grid-area: header;</code> and the name must match the map exactly, letter for letter.</p>
+<p class="ar">بترسم التخطيط بالكلمات: كل سطر في الخريطة = صف، وكل الصفوف لازم يكون فيها نفس عدد الأسماء. النقطة . = خلية فاضية. وكل عنصر بياخد grid-area بنفس الاسم بالحرف.</p></li>
+<li><b>justify-content needs free space</b>
+<p class="en"><code>justify-content: center</code> centers the whole track group inside the container, so it does nothing when the columns are <code>1fr</code>, because they already fill the width. To center fixed columns, use px sizes with <code>justify-content: center</code>, or <code>justify-items</code> / <code>place-items</code> to center the items inside their cells.</p>
+<p class="ar">justify-content بيوسّط مجموعة الأعمدة جوه الكونتينر، فمش بيعمل حاجة لو الأعمدة 1fr لأنها أصلاً مالية العرض. لو عايز توسّط أعمدة ثابتة استخدم <span dir="ltr">px</span> مع <span dir="ltr">justify-content: center</span>، أو <span dir="ltr">justify-items / place-items</span> لتوسيط العناصر جوه خلاياها.</p></li>
+</ol>
+
+<h2>مثال 1 · responsive gallery (live)</h2>
+<div class="demo">
+<p class="lbl">👁 المعاينة — صغّر وكبّر الشاشة وشوف الأعمدة بتتغير لوحدها</p>
+<div class="gallery-demo"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div></div>
+</div>
+<div class="ex"><p class="q">gallery.css</p><p class="a">.gallery {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.gallery img { width: 100%; display: block; }</p></div>
+<p class="ar" style="font-size:.92rem">بالعربي: أكبر عدد أعمدة يستحملها العرض، وكل عمود عرضه بين 150px ونصيبه المتساوي. عند <span dir="ltr">500px</span> هيبقوا 3 أعمدة، وعند <span dir="ltr">900px</span> يبقوا 5 — من غير أي <span dir="ltr">media query</span>.</p>
+
+<h2>مثال 2 · page skeleton with names (live)</h2>
+<div class="demo">
+<p class="lbl">👁 المعاينة</p>
+<div class="skel-demo"><div class="hd">header</div><div class="nv">nav</div><div class="sd">aside</div><div class="mn">main</div><div class="ft">footer</div></div>
+</div>
+<div class="ex"><p class="q">layout.css</p><p class="a">.page {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-areas:
+    "header header"
+    "nav    nav"
+    "side   main"
+    "footer footer";
+  gap: 10px;
+}
+header { grid-area: header; }
+nav    { grid-area: nav; }
+aside  { grid-area: side; }
+main   { grid-area: main; }
+footer { grid-area: footer; }
+/* a dot would leave a cell empty: "side ." */</p></div>
+<p class="ar" style="font-size:.92rem">نفس الهيكل ينفع بالأرقام كمان: header و nav و footer بياخدوا grid-column: 1 / 3 (عمودين = 3 خطوط)، و aside في العمود 1 و main في العمود 2. الأسماء أسهل في القراءة، والأرقام أسرع في الكتابة.</p>
+
+<h2>أسئلة زي الامتحان · exam-style check</h2>
+<div class="ex" dir="rtl"><p class="q">1) شبكة فيها 4 أعمدة — كام خط عمودي؟</p><p><b>5</b> (n + 1)، وآخر خط تقدر تكتبه 5 أو <code>-1</code>.</p></div>
+<div class="ex" dir="rtl"><p class="q">2) إيه اللي بيدي 3 أعمدة متساوية بالظبط في أي عرض؟</p><p><code>repeat(3, 1fr)</code> — مش <span dir="ltr">33% 33% 33%</span> لأن النسب مش حاسبة الـ gap، ومش <span dir="ltr">133px</span> لأن البكسل مش بيتبع عرض الكونتينر.</p></div>
+<div class="ex" dir="rtl"><p class="q">3) اكتشف الغلط: عمودين، و <code>.header { grid-column: 1 / 3; }</code> — الكومنت بيقول full width</p><p>الغلط في عمودين؟ لأ، ده صح: عمودين = 3 خطوط، فـ <span dir="ltr">1 / 3</span> هو العرض الكامل. الغلط الحقيقي بيظهر لما يبقوا 3 أعمدة وتكتب <span dir="ltr">1 / 3</span> — ساعتها لازم <span dir="ltr">1 / 4</span>.</p></div>
+
+<h2>إزاي تذاكرها وتفتكرها · how to study and remember</h2>
+<div class="box">
+<h3>خطة 25 دقيقة</h3>
+<ol class="steps">
+<li><b>5 دقايق قراية:</b> اقرا النقط الست فوق مرة واحدة بس. متحفظش دلوقتي، افهم بس.</li>
+<li><b>10 دقايق كتابة من الدماغ:</b> من غير ما تبص، اكتب على ورقة أو في نوت الموبايل: (1) سطر الجاليري، (2) هيكل الصفحة بالمنطقتين — بالأسماء وبالأرقام، (3) كارت مميز بياخد صفين. اللي هتنساه هو اللي تذاكره تاني، مش اللي فاكره.</li>
+<li><b>5 دقايق تطبيق:</b> افتح صفحة المراجعة وحل 5 أسئلة L8 من غير ما تشوف الإجابة، وبعدين بص على سبب الإجابة.</li>
+<li><b>5 دقايق تسميع:</b> اقفل الصفحة واشرح للي جنبك (أو لنفسك بصوت عالي): إيه الفرق بين الأرقام والأسماء، وليه 3 أعمدة = 1 / 4؟</li>
+</ol>
+</div>
+<div class="box">
+<h3>حاجات تتحفظ صم · memorize verbatim</h3>
+<ul class="mem">
+<li><code>display: grid;</code> — على الكونتينر، مش على العنصر</li>
+<li><code>grid-template-columns: repeat(3, 1fr);</code> — تلات متساويين</li>
+<li><code>repeat(auto-fill, minmax(150px, 1fr));</code> — السطر السحري</li>
+<li><code>gap: 16px;</code> — المسافات</li>
+<li><code>grid-column: 1 / 4;</code> أو <code>1 / -1</code> — عرض كامل لتلات أعمدة</li>
+<li><code>grid-area: header;</code> مع <code>grid-template-areas</code></li>
+</ul>
+</div>
+<div class="box">
+<h3>روابط للفهم · memory hooks</h3>
+<ul class="mem">
+<li><b>الأعمدة والأسوار:</b> 3 أعمدة = 4 أسوار. عدّ الأسوار مش الأراضي.</li>
+<li><b>fr = نصيب:</b> الكيكة اتقسمت بعد ما الثابت خد حقه. عشان كده fr مش هيوسّط حاجة (مفيش فاضي).</li>
+<li><b>auto-fill = املا المكان:</b> زي ما ترص كراسي في أوضة على قد مساحتها.</li>
+<li><b>النقطة = كرسي فاضي:</b> في الخريطة، النقطة معناها الخلية دي فاضية.</li>
+<li><b>الأسماء = خريطة:</b> كل سطر صف، وكل صف نفس عدد الأسماء، والاسم لازم يطابق بالحرف.</li>
+</ul>
+</div>
+<div class="box">
+<h3>أخطاء بتتكرر · common mistakes</h3>
+<ul class="err">
+<li>تكتب <code>grid-column: 1 / 3</code> لتلات أعمدة (الصح 1 / 4 أو 1 / -1)</li>
+<li>صف في grid-template-areas فيه أسماء أقل أو أكتر من اللي فوقه</li>
+<li>اسم في grid-area مش مطابق للخريطة (حرف غلط = العنصر مش هيتحط)</li>
+<li>توسيط بـ justify-content مع أعمدة 1fr (مفيش فراغ يتوسّط)</li>
+<li>نسيان <code>display: grid</code> والاستغراب إن مفيش حاجة بتشتغل</li>
+<li>حساب النسب % مع الـ gap (الـ 100% + المسافات = سكرول أفقي)</li>
+</ul>
+</div>
+
+<h2>قبل الامتحان · before the exam</h2>
+<ul class="chk">
+<li>أكتب سطر الجاليري المتجاوب من الذاكرة</li>
+<li>أبني هيكل صفحة بالمنطقتين (أرقام + أسماء) في 5 دقايق</li>
+<li>أعرف أقول: 4 أعمدة = 5 خطوط، وتلات أعمدة عرض كامل = 1 / 4</li>
+<li>أشرح الفرق بين Grid و Flexbox في جملة واحدة</li>
+<li>أميّز بين justify-content و justify-items</li>
+</ul>
+<footer>
+<a class="go" href="2-pl2-practical-prep.html">صفحة المراجعة الكاملة (L1–L9)</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+</body>
+</html>
