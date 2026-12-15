@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>Lecture 9: JavaScript · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110;--ok:#22c55e;--bad:#f87171;--info:#3b5bb5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.06rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+.scope{background:#131c38;border:1px solid var(--info);border-radius:14px;padding:14px;margin:16px 0 0}
+.scope b{display:block;font-size:.9rem;color:#dbe6ff;margin-bottom:4px}
+.scope .ar{margin-top:4px;font-size:.92rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+code{direction:ltr;unicode-bidi:isolate;font-size:.9em;background:#0e1730;border-radius:5px;padding:1px 4px;overflow-wrap:break-word}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.88rem;line-height:1.5;overflow-wrap:break-word}
+.demo{background:#0e1730;border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0 4px}
+.demo .lbl{font-size:.78rem;color:var(--dim);margin:0 0 8px}
+.demo iframe{width:100%;border:0;border-radius:8px;background:#fff;display:block}
+table.rules{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0 0}
+table.rules th,table.rules td{border-bottom:1px solid #1b2850;padding:9px 6px;text-align:left;vertical-align:top}
+table.rules th{color:var(--dim);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+table.rules td code{font-size:.85rem;background:#0e1730;border-radius:6px;padding:1px 5px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.box h3{font-size:.95rem;margin:0 0 8px;color:#fff}
+ol.steps{padding:0 22px 0 0;margin:0;direction:rtl;text-align:right}
+ol.steps li{margin:8px 0;font-size:.94rem}
+ul.mem{list-style:none;padding:0;margin:0}
+ul.mem li{padding:8px 0 8px 24px;position:relative;border-bottom:1px solid #1b2850;font-size:.93rem}
+ul.mem li:last-child{border-bottom:0}
+ul.mem li::before{content:"\2605";position:absolute;left:2px;top:8px;color:var(--gold);font-size:.8rem}
+ul.err{list-style:none;padding:0;margin:0}
+ul.err li{padding:8px 0 8px 24px;position:relative;border-bottom:1px solid #1b2850;font-size:.93rem}
+ul.err li:last-child{border-bottom:0}
+ul.err li::before{content:"\2717";position:absolute;left:4px;top:8px;color:var(--bad);font-weight:700}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"\2610";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.go{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html">← Study Hub</a>
+<p class="sub">Programming 2 (Web) · برمجة 2 (ويب)</p>
+<h1>Lecture 9: JavaScript<small>المحاضرة 9: جافاسكريبت — تخلي الصفحة تتفاعل</small></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en">Every interaction is the same three steps: find the element, listen for an event, then change it. And the script goes at the end of &lt;body&gt;, so the elements exist before the code looks for them.</p>
+<p class="ar">أي تفاعل هو نفس التلات خطوات: لاقي العنصر، اسمع للحدث، وبعدين غيّره. والسكريبت بيتحط آخر الـ body عشان العناصر تكون موجودة قبل ما الكود يدوّر عليها.</p>
+</section>
+
+<div class="scope">
+<b>مدى المنهج · scope</b>
+<p style="margin:0;font-size:.92rem">المحاضرة 9 موجودة في المحاضرات اللي بعتها وفي ملف المراجعة. اللي مش مؤكد: هل الـ JavaScript داخل في العملي ولا لأ. كويز الدكتورة اللي عندنا 80 سؤال على المحاضرات <span dir="ltr">1–8</span>، وأسئلة الـ JS هنا تدريب مش من الكويز. ذاكرها بعد ما تخلص <span dir="ltr">1–8</span>.</p>
+<p class="ar">الخلاصة: المحاضرة نفسها مادة حقيقية، لكن أسئلة الكويز الرسمي اللي عندنا مش فيها JS — فالجزء ده مراجعة إضافية.</p>
+</div>
+
+<h2>أهم النقاط · key points</h2>
+<ol class="pts">
+<li><b>Three layers, three jobs</b>
+<p class="en">HTML is the skeleton (structure), CSS is the clothes (style), JavaScript is the muscles (behavior). A page with HTML and CSS can look finished and still be dead: it cannot react to anything.</p>
+<p class="ar">HTML الهيكل، CSS الشكل، JavaScript الحركة والتفاعل. صفحة بـ HTML و CSS بس ممكن تبقى حلوة وميتة: مش بتتفاعل مع أي حاجة.</p></li>
+<li><b>Where the code goes</b>
+<p class="en">Three ways: inline <code>onclick</code> (avoid), internal <code>&lt;script&gt;…&lt;/script&gt;</code>, or external <code>&lt;script src="app.js"&gt;&lt;/script&gt;</code> — use the external one, placed at the end of <code>&lt;body&gt;</code>. JS runs top to bottom, so in <code>&lt;head&gt;</code> the elements do not exist yet: <code>querySelector</code> returns null and the console says "Cannot read properties of null".</p>
+<p class="ar">التلات طرق: inline (بلاش)، جوه script، أو ملف خارجي — والأخير هو الصح، وآخر الـ body. الكود بيشتغل من فوق لتحت، فلو في الـ head العناصر لسه مش موجودة و querySelector بيرجّع null.</p></li>
+<li><b>Variables: const by default</b>
+<p class="en">A variable is a labeled box: <code>let name = "Ada";</code> (string), <code>let age = 36;</code> (number), <code>let isOn = true;</code> (boolean). <code>const</code> cannot be reassigned, so use it by default; <code>let</code> only when the value changes; <code>var</code> is old code, don't use it. Template literal: <code>`Hello ${name}`</code> with backticks.</p>
+<p class="ar">المتغير صندوق ليه اسم. const للقيمة اللي مش هتتغير (ده الأساس)، و let لما القيمة بتتغير، و var قديم بلاش. والـ template literal بالباك تيك بيحط المتغير جوه النص.</p></li>
+<li><b>Functions and decisions</b>
+<p class="en"><code>function greet(name) { … }</code> groups actions, then <code>greet("Adam")</code> runs them. The arrow form <code>const greet2 = (name) =&gt; …</code> is the same thing. <code>if / else</code> decides, comparing with <code>===</code>, <code>!==</code>, <code>&gt;</code>, <code>&lt;</code>. Use <code>===</code> (three equals): <code>==</code> converts types and surprises you, and <code>=</code> assigns, it does not compare.</p>
+<p class="ar">الدالة بتجمع أكشنات وتستخدمها باسمها. الـ arrow نفس الحاجة بشكل أقصر. والـ if بياخد قرار بـ <span dir="ltr">===</span> — مش <span dir="ltr">==</span> (بيحوّل النوع) ومش <span dir="ltr">=</span> (ده إسناد).</p></li>
+<li><b>The DOM and querySelector</b>
+<p class="en">The DOM is the tree the browser builds from your HTML, and JS can reach into it. <code>document.querySelector()</code> takes the same selectors as CSS: <code>"h1"</code> by tag, <code>"#btn"</code> by id, <code>".card"</code> by class. It returns the first match.</p>
+<p class="ar">الـ DOM هو الشجرة اللي المتصفح بيعملها من الـ HTML. querySelector بياخد نفس محددات CSS: <span dir="ltr">#</span> للـ id، والنقطة <span dir="ltr">.</span> للكلاس، والاسم لوحده للوسم، وبيرجّع أول عنصر لاقاه.</p></li>
+<li><b>textContent, .value, classList</b>
+<p class="en"><code>textContent</code> reads or sets the text inside an element; <code>.value</code> is for form inputs only. You <i>can</i> set styles from JS but don't: change a class with <code>classList.add / remove / toggle</code> and let CSS own the look.</p>
+<p class="ar">textContent للنص جوه العنصر، و .value للـ inputs بس. تقدر تغيّر الستايل من JS بس متعملش كده: غيّر الكلاس بـ classList وسيب الشكل لـ CSS.</p></li>
+<li><b>Events: find, listen, act</b>
+<p class="en">You bind an event to a function with <code>addEventListener</code>: the element, the event name as a string, then the function to run when it happens. The four events you need: <code>"click"</code>, <code>"input"</code> (every keystroke), <code>"submit"</code> (form sent), <code>"mouseover"</code>. This is how a page stops being a picture and starts reacting.</p>
+<p class="ar">addEventListener بيربط حدث بدالة. الأربع اللي محتاجهم: click، input (مع كل حرف)، submit (الفورم اتبعت)، mouseover. ده اللي بيحوّل الصفحة من صورة لحاجة بتتفاعل.</p></li>
+</ol>
+
+<h2>مثال 1 · find it and change it (live)</h2>
+<div class="demo">
+<p class="lbl">👁 المعاينة — دوس الزرار</p>
+<iframe title="click demo" sandbox="allow-scripts" height="96" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:#222}button{font:inherit;padding:8px 14px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;button id=&quot;btn&quot;&gt;Click me&lt;/button&gt;
+&lt;script&gt;
+const btn = document.querySelector(&quot;#btn&quot;);
+btn.addEventListener(&quot;click&quot;, function () {
+  btn.textContent = &quot;You clicked me!&quot;;
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+<div class="ex"><p class="q">app.js — find → listen → act</p><p class="a">const btn = document.querySelector("#btn");
+
+btn.addEventListener("click", function () {
+  btn.textContent = "You clicked me!";
+});</p></div>
+
+<h2>مثال 2 · live typing: .value in, textContent out (live)</h2>
+<div class="demo">
+<p class="lbl">👁 المعاينة — اكتب اسمك</p>
+<iframe title="typing demo" sandbox="allow-scripts" height="118" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:#222}input{font:inherit;padding:6px 8px;width:70%}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;input id=&quot;nameInput&quot; placeholder=&quot;Type your name&quot;&gt;
+&lt;p id=&quot;output&quot;&gt;&lt;/p&gt;
+&lt;script&gt;
+const input = document.querySelector(&quot;#nameInput&quot;);
+const out = document.querySelector(&quot;#output&quot;);
+input.addEventListener(&quot;input&quot;, function () {
+  out.textContent = &quot;Hello, &quot; + input.value;
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+<div class="ex"><p class="q">app.js</p><p class="a">const input = document.querySelector("#nameInput");
+const out   = document.querySelector("#output");
+
+input.addEventListener("input", function () {
+  out.textContent = "Hello, " + input.value;
+});</p></div>
+<p class="ar" style="font-size:.92rem">حدث input بيشتغل مع كل حرف. لو عكستهم — value على h1 أو textContent على input — مفيش حاجة هتظهر.</p>
+
+<h2>مثال 3 · show and hide with one class (live)</h2>
+<div class="demo">
+<p class="lbl">👁 المعاينة — دوس للتبديل</p>
+<iframe title="toggle demo" sandbox="allow-scripts" height="130" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:#222}button{font:inherit;padding:8px 14px}.hidden{display:none}.panel{background:#f0f0f0;padding:10px;border-radius:6px;margin-top:10px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;button id=&quot;toggle&quot;&gt;Show / hide&lt;/button&gt;
+&lt;div class=&quot;panel&quot;&gt;This panel is hidden by one class.&lt;/div&gt;
+&lt;script&gt;
+const btn = document.querySelector(&quot;#toggle&quot;);
+const panel = document.querySelector(&quot;.panel&quot;);
+btn.addEventListener(&quot;click&quot;, function () {
+  panel.classList.toggle(&quot;hidden&quot;);
+});
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+<div class="ex"><p class="q">style.css + app.js</p><p class="a">.hidden { display: none; }
+
+const btn = document.querySelector("#toggle");
+const panel = document.querySelector(".panel");
+
+btn.addEventListener("click", function () {
+  panel.classList.toggle("hidden");
+});</p></div>
+<p class="ar" style="font-size:.92rem">الـ JS مقالش إزاي يخفي — قال بس "بدّل الكلاس"، والـ CSS هو اللي عارف display: none. نفس الفكرة في الدارك مود: <code>document.body.classList.toggle("dark")</code>.</p>
+
+<h2>أسئلة زي الامتحان · exam-style check</h2>
+<div class="ex" dir="rtl"><p class="q">1) إيه اللي بيحصل لو حطيت <code>&lt;script src="app.js"&gt;</code> جوه <code>&lt;head&gt;</code>؟</p><p>الكود بيشتغل قبل ما الزر يتعمل، فـ querySelector بيرجّع null والكونسول بيقول <span dir="ltr">"Cannot read properties of null"</span>. الحل: السكريبت آخر الـ body.</p></div>
+<div class="ex" dir="rtl"><p class="q">2) <code>const score = 0;</code> بعدها <code>score = score + 10;</code> — إيه الغلط؟</p><p>const مينفعش يتغير بعد التعريف. لو القيمة هتتغير استخدم let.</p></div>
+<div class="ex" dir="rtl"><p class="q">3) إزاي تختار الـ <span dir="ltr">#btn</span>؟</p><p><code>document.querySelector("#btn")</code> — الـ <span dir="ltr">#</span> للـ id، والنقطة للكلاس، والاسم لوحده للوسم.</p></div>
+<div class="ex" dir="rtl"><p class="q">4) إيه الفرق بين <code>textContent</code> و <code>.value</code>؟</p><p><code>textContent</code> للنص جوه أي عنصر (زي <code>h1</code>)، و <code>.value</code> للـ inputs — اللي المستخدم كتبه في الخانة.</p></div>
+
+<h2>إزاي تذاكرها وتفتكرها · how to study and remember</h2>
+<div class="box">
+<h3>خطة 30 دقيقة</h3>
+<ol class="steps">
+<li><b>5 دقايق قراية:</b> النقط السبعة مرة واحدة، وافهم التلات خطوات: لاقي، اسمع، غيّر.</li>
+<li><b>10 دقايق كتابة من الدماغ:</b> اكتب من غير ما تبص: (1) سطر script الصح ومكانه، (2) سطر querySelector لـ id وكلاس، (3) مثال كامل: زرار بيغيّر النص بتاعه، (4) مثال input بيعرض اللي بيتكتب، (5) toggle لكلاس. لو عرفت تكتبهم، خلاص.</li>
+<li><b>10 دقايق تجربة حقيقية:</b> افتح أي صفحة عندك، F12، واكتب في الكونسول: <code>document.body.classList.toggle("x")</code> وشوف الصفحة بتترعش. جرّب <code>document.querySelector("h1").textContent</code> الأول، وبعدها غيّره.</li>
+<li><b>5 دقايق أسئلة:</b> حل أسئلة JS العشرة في صفحة المراجعة، وبعدين اقرا سبب كل إجابة.</li>
+</ol>
+</div>
+<div class="box">
+<h3>حاجات تتحفظ صم · memorize verbatim</h3>
+<ul class="mem">
+<li><code>&lt;script src="app.js"&gt;&lt;/script&gt;</code> — آخر الـ body</li>
+<li><code>const el = document.querySelector("#btn");</code></li>
+<li><code>el.addEventListener("click", function () { … });</code></li>
+<li><code>el.textContent = "…";</code> — و <code>input.value</code> للـ inputs</li>
+<li><code>el.classList.toggle("dark");</code></li>
+<li><code>const</code> للثابت، <code>let</code> للمتغير، و <code>===</code> للمقارنة</li>
+</ul>
+</div>
+<div class="box">
+<h3>روابط للفهم · memory hooks</h3>
+<ul class="mem">
+<li><b>لاقي، اسمع، غيّر:</b> نفس التلات خطوات في كل مثال. أي كود JS تفاعلي = الجملة دي.</li>
+<li><b># = id و . = class:</b> نفس اللي في CSS بالظبط. لو عرفت تكتب selector في CSS، عرفت في JS.</li>
+<li><b>textContent = اللي جوه العنصر، value = اللي مكتوب في الخانة:</b> العنصر مالوش خانة، والخانة مالهاش "جوه".</li>
+<li><b>const = مقفول، let = بيتغير:</b> السؤال اللي في دماغك: هل القيمة دي هتتغير بعدين؟ لو أيوه let.</li>
+<li><b>JS يقلب المفتاح، CSS ماسك الشكل:</b> إحنا بنضيف كلاس مش بنحط لون.</li>
+<li><b>آخر الـ body = الصفحة اتبنت:</b> الكود بيشتغل بعد ما العناصر تبقى موجودة.</li>
+</ul>
+</div>
+<div class="box">
+<h3>أخطاء بتتكرر · common mistakes</h3>
+<ul class="err">
+<li>السكريبت في الـ head → "Cannot read properties of null"</li>
+<li>إعادة إسناد قيمة لـ const</li>
+<li>استخدام == بدل ===</li>
+<li>querySelector("btn") من غير # — مش هيلاقي حاجة</li>
+<li>.value على h1 أو textContent على input</li>
+<li>تغيير الستايل مباشرة بدل تبديل كلاس</li>
+<li>نسيان إن الدالة بتتنفذ وقت الحدث، مش وقت التحميل</li>
+</ul>
+</div>
+
+<h2>قبل الامتحان · before the exam</h2>
+<ul class="chk">
+<li>أكتب من الذاكرة مثال الزرار كامل (find → listen → act)</li>
+<li>أعرف أشرح ليه السكريبت آخر الـ body</li>
+<li>أفرّق بين const و let في جملة</li>
+<li>أكتب selector بالـ id وبالكلاس من غير ما أفكر</li>
+<li>أقول الفرق بين textContent و .value</li>
+<li>أعرف الأربع أحداث: click, input, submit, mouseover</li>
+</ul>
+<footer>
+<a class="go" href="2-pl2-practical-prep.html">صفحة المراجعة الكاملة (L1–L9)</a>
+<a class="hub" href="../../index.html">كل المواد</a>
+</footer>
+</div>
+</body>
+</html>
