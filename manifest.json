@@ -1,7 +1,7 @@
 {
  "title": "Study Hub",
  "owner": "Baraa",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "subjects": [
   {
    "id": "oop",
@@ -244,6 +244,28 @@
      "n": 7,
      "title": "Lecture 7",
      "html": [],
+     "pdf": []
+    },
+    {
+     "n": 8,
+     "title": "Lecture 8: CSS Grid Layout",
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/web/lec8-summary.html"
+      }
+     ],
+     "pdf": []
+    },
+    {
+     "n": 9,
+     "title": "Lecture 9: JavaScript",
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/web/lec9-summary.html"
+      }
+     ],
      "pdf": []
     }
    ],
