@@ -281,6 +281,34 @@
    ],
    "extras": [
     {
+     "title": "Practical exam model 8: Team page (Flexbox)",
+     "html": [],
+     "pdf": [
+      {
+       "label": "DOCX",
+       "url": "files/web/Web-Practical-Exam-Model-8-Team-Flexbox.docx"
+      },
+      {
+       "label": "PDF",
+       "url": "files/web/Web-Practical-Exam-Model-8-Team-Flexbox.pdf"
+      }
+     ]
+    },
+    {
+     "title": "Practical exam model 9: Services page (CSS Grid)",
+     "html": [],
+     "pdf": [
+      {
+       "label": "DOCX",
+       "url": "files/web/Web-Practical-Exam-Model-9-Services-Grid.docx"
+      },
+      {
+       "label": "PDF",
+       "url": "files/web/Web-Practical-Exam-Model-9-Services-Grid.pdf"
+      }
+     ]
+    },
+    {
      "title": "Interactive summary (all lectures, with quizzes)",
      "html": [
       {
