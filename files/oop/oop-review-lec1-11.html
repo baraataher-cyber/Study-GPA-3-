@@ -1,0 +1,2935 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة OOP في C++: من الـ Structs للـ Polymorphism</title>
+<style>
+:root{
+  --bg:#f6f1e7; --card:#fffdf8; --ink:#1f2328; --muted:#5d6570; --line:#e3d9c6;
+  --gold:#b8860b; --gold-bg:#fdf3d7; --blue:#1f5f8b; --blue-bg:#eaf3fa;
+  --green:#1f7a4d; --green-bg:#e9f7ef; --red:#a8322d; --red-bg:#fdecea;
+  --code-bg:#1d2129; --code-ink:#e6edf3; --out-bg:#f2f5f7; --out-ink:#243040;
+  --chip:#efe6d4;
+}
+html[data-theme="dark"]{
+  --bg:#12151b; --card:#191d25; --ink:#e8ecf1; --muted:#9aa4b2; --line:#2b3240;
+  --gold:#e0b34a; --gold-bg:#2b2416; --blue:#7cc0ea; --blue-bg:#16222e;
+  --green:#7fd6a6; --green-bg:#14261c; --red:#f0a6a1; --red-bg:#2a1717;
+  --code-bg:#0e1116; --code-ink:#e6edf3; --out-bg:#11161d; --out-ink:#cfd8e3;
+  --chip:#232a35;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  line-height:1.85; font-size:17px;
+}
+header.top{
+  padding:22px 18px 14px; background:linear-gradient(180deg,var(--card),transparent);
+  border-bottom:1px solid var(--line);
+}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:1.5rem;margin:0 0 6px;line-height:1.5}
+.sub{color:var(--muted);font-size:.95rem;margin:0}
+.topline{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.themeBtn{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:999px;padding:6px 14px;font-size:.85rem;cursor:pointer;font-family:inherit;
+}
+nav.tabs{
+  position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
+  padding:8px 10px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;
+}
+nav.tabs button{
+  border:1px solid transparent;background:transparent;color:var(--muted);
+  font-family:inherit;font-size:.9rem;padding:7px 12px;border-radius:10px;cursor:pointer;
+}
+nav.tabs button.on{background:var(--card);border-color:var(--line);color:var(--ink);font-weight:600}
+main{padding:18px 16px 80px}
+section.pane{display:none}
+section.pane.on{display:block}
+h2{font-size:1.25rem;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.08rem;margin:20px 0 8px}
+h4{font-size:1rem;margin:16px 0 6px}
+p{margin:9px 0}
+ul,ol{margin:8px 0 8px;padding-inline-start:22px}
+li{margin:5px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.gold{background:var(--gold-bg);border:1px solid var(--gold);border-radius:14px;padding:12px 16px;margin:14px 0}
+.gold b{color:var(--gold)}
+.blue{background:var(--blue-bg);border:1px solid var(--blue);border-radius:14px;padding:12px 16px;margin:14px 0}
+.green{background:var(--green-bg);border:1px solid var(--green);border-radius:14px;padding:12px 16px;margin:14px 0}
+.red{background:var(--red-bg);border:1px solid var(--red);border-radius:14px;padding:12px 16px;margin:14px 0}
+.tag{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--muted);margin-inline-start:6px}
+.tag.mine{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue)}
+.tag.course{background:var(--green-bg);color:var(--green);border:1px solid var(--green)}
+pre{
+  direction:ltr;text-align:left;background:var(--code-bg);color:var(--code-ink);
+  padding:12px 14px;border-radius:12px;overflow-x:auto;font-size:.86rem;line-height:1.55;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;margin:10px 0;
+}
+pre.out{background:var(--out-bg);color:var(--out-ink);border:1px dashed var(--line)}
+pre.small{font-size:.8rem}
+.codeLabel{font-size:.78rem;color:var(--muted);margin:10px 0 -4px;direction:ltr;text-align:left}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:right;vertical-align:top}
+th{background:var(--chip);font-weight:600}
+.scroll{overflow-x:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--card)}
+.q .opts label{display:block;padding:7px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.q .opts input{margin-inline-end:8px}
+.q .opts label.correct{border-color:var(--green);background:var(--green-bg)}
+.q .opts label.wrong{border-color:var(--red);background:var(--red-bg)}
+.fb{font-size:.92rem;margin-top:6px;min-height:1.2em}
+.btn{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;
+  padding:7px 14px;font-family:inherit;font-size:.9rem;cursor:pointer;margin:6px 4px 6px 0;
+}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.score{font-weight:700;color:var(--blue)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.92rem}
+.mono{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Menlo,Consolas,monospace}
+code{unicode-bidi:isolate}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.eq{direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--chip);border-radius:10px;padding:9px 12px;margin:9px 0;font-size:.86rem;line-height:1.7;white-space:pre-wrap;overflow-x:auto}
+.small{font-size:.88rem;color:var(--muted)}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
+.chk input{margin-top:6px}
+.pill{display:inline-block;background:var(--chip);border-radius:8px;padding:1px 8px;font-size:.85rem;margin:2px}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px 12px 40px}
+@media(max-width:640px){
+  body{font-size:16px}
+  h1{font-size:1.22rem}
+  main{padding:14px 11px 70px}
+  pre{font-size:.74rem;line-height:1.5}
+  .codeLabel{font-size:.72rem}
+  .card,.gold,.blue,.green,.red{padding:11px 12px}
+  table{font-size:.86rem}
+}
+</style>
+</head>
+<body>
+<div style="padding:10px 18px 0"><a href="../../" style="display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)"><span dir="ltr">&#8592; Study Hub</span></a></div>
+<header class="top"><div class="wrap">
+  <div class="topline">
+    <div>
+      <h1><span class="ltr">OOP</span> في <span class="ltr">C++</span>: من الـ <span class="ltr">Structs</span> لحد الـ <span class="ltr">Polymorphism</span></h1>
+      <p class="sub">مراجعة واحدة مبنية على محاضراتك من 1 لـ 11 وبرامج السكشن من 1 لـ 22. الشرح بالمصري، والكود إنجليزي، وكل كود هنا متجمّع وشغّال فعلاً والناتج اللي تحته هو ناتج التشغيل الحقيقي.</p>
+    </div>
+    <button class="themeBtn" id="themeBtn" type="button">الوضع الليلي</button>
+  </div>
+</div></header>
+<nav class="tabs" id="nav">
+  <button class="on" data-t="p1" type="button">1. الخريطة</button>
+  <button data-t="p2" type="button">2. <span class="ltr">struct</span> و <span class="ltr">class</span></button>
+  <button data-t="p3" type="button">3. <span class="ltr">Constructor</span> و <span class="ltr">Destructor</span></button>
+  <button data-t="p4" type="button">4. الـ <span class="ltr">Arrays</span></button>
+  <button data-t="p5" type="button">5. الـ <span class="ltr">Pointers</span></button>
+  <button data-t="p6" type="button">6. الوراثة</button>
+  <button data-t="p7" type="button">7. <span class="ltr">Overriding</span></button>
+  <button data-t="p8" type="button">8. <span class="ltr">Polymorphism</span></button>
+  <button data-t="p9" type="button">9. توقّع الناتج</button>
+  <button data-t="p10" type="button">10. امتحن نفسك</button>
+  <button data-t="p11" type="button">11. أخطاء شائعة</button>
+</nav>
+<main class="wrap">
+<section class="pane on" id="p1">
+<h2>الخريطة: إنت واقف فين وامتحانك في إيه</h2>
+
+<p>كلامك كان: «خلصنا polymorphism وقبله inheritance». ده معناه إن المطلوب منك دلوقتي المحاضرات من 1 لحد 11. الخريطة دي هي ترتيب الدكتور بالظبط، وكل سطر جنبه اللي المفروض تعرف تعمله في الامتحان.</p>
+
+<div class="scroll">
+<table>
+<tr><th>المحاضرة</th><th>الموضوع</th><th>اللي المفروض تعرفه</th></tr>
+<tr><td>Lec 1</td><td>Structures</td><td>تعريف struct، أعضاؤها، إنشاء متغير منها، والوصول بـ <span class="mono">.</span></td></tr>
+<tr><td>Lec 2</td><td>OOP Intro</td><td>مشاكل البرمجة الإجرائية، الكائن = data + behaviour، ومصطلحات class / object</td></tr>
+<tr><td>Lec 3–4</td><td>Classes &amp; Objects + <span class="mono">::</span></td><td>class، private/public، دوال جوه الكلاس وتعريفها بره بـ <span class="mono">::</span>، الوصول للأعضاء</td></tr>
+<tr><td>Lec 5</td><td>Constructors + Destructor</td><td>default / parameterized / copy، الـ overloading، والديسرتاكتور <span class="mono">~</span></td></tr>
+<tr><td>Lec 6</td><td>Array of Objects</td><td>مصفوفة كائنات، وتهيئتها بالكونستراكتور</td></tr>
+<tr><td>Lec 7–8</td><td>Inheritance (intro)</td><td>base / derived، public–protected–private، وأنواع الوراثة</td></tr>
+<tr><td>Lec 9</td><td>Multiple + Multilevel + Hybrid</td><td>الوراثة من أكتر من كلاس، وسلسلة الوراثة، وترتيب الكونستراكتور</td></tr>
+<tr><td>Lec 10</td><td>Function Overriding</td><td>إعادة تعريف دالة موجودة في الـ base، والوصول ليها بـ <span class="mono">::</span></td></tr>
+<tr><td>Lec 11</td><td>Constructors/Destructors in Inheritance · Files · Pointers · Polymorphism</td><td>ترتيب البناء والهدم، الـ pointers من الصفر، وتعريف البوليمورفيزم</td></tr>
+</table>
+</div>
+
+<p class="small">الترقيم ده على ترتيب فولدر المحاضرات اللي عندك على الـ Drive، ومجمّع المحاضرات اللي بتغطي نفس الموضوع في سطر واحد. لو الترقيم عندك مختلف، اسم الموضوع هو المرجع مش الرقم.</p>
+
+<div class="gold">
+<b>أهم حاجة في الملف كله:</b> إنت قلت إنك ضعيف في الـ arrays والـ pointers. دول مش موضوعين منفصلين عن الـ OOP، دول الأداة اللي كل حاجة بعديهم مبنية عليها: مصفوفة كائنات (Lec 6)، الـ <span class="mono">new / delete</span> في برامج السكشن، والمؤشر اللي بيشاور على base وهو شايل derived (وده بالظبط الـ polymorphism). عشان كده القسمين 4 و5 أطول قسمين هنا، وفيهم جداول تتبع خطوة بخطوة.
+</div>
+
+<h3>إزاي تستخدم الملف</h3>
+<ul>
+  <li>التابات فوق بالترتيب. لو مستعجل على الامتحان: اقرأ 4 و5 و8 بالترتيب ده.</li>
+  <li>كل مثال كود جنبه <span class="tag course">من مادتك</span> لو أصله من سلايدات الدكتور أو من <span class="mono">OOP Programs.pdf</span> بتاع السكشن، أو <span class="tag mine">إضافة مني</span> لو أنا كاتبه عشان أكمّل نقطة مش موجودة في سلايداتك.</li>
+  <li>الكود اللي في سلايداتك فيه أخطاء حقيقية (زي <span class="mono">Using namespace std</span> و<span class="mono">void main</span> و<span class="mono">iostream.h</span>). أنا سايب الكود شغّال ومصحّح، وبكتب تحت كل مثال إيه اللي كان غلط في السلايد، عشان متحفظش الغلط.</li>
+  <li>تاب <b>توقّع الناتج</b> هو أقرب حاجة لطريقة أسئلة الامتحان: كود صغير، إنت توقّع الناتج، وبعدين تكشف.</li>
+  <li>تاب <b>امتحن نفسك</b> بيحسبلك الدرجة، وبيحفظ إجاباتك لو قفلت الملف وفتحته تاني.</li>
+</ul>
+
+<div class="blue">
+<b>عن المصادر:</b> المحاضرات 1–5 كانت على الـ Study Hub، لكن 6 لحد 11 كانوا في فولدر <span class="mono">OOP / Lectures</span> على الـ Drive بس ومش مرفوعين على الهب. الملف ده مبني على المحاضرات 1–11 كلهم، وعلى ملف برامج السكشن وملف الإجابات بتاعكم.
+</div>
+</section>
+<section class="pane" id="p2">
+<h2>من الـ struct للـ class</h2>
+
+<p>سلايد الـ Structures بتبدأ بالـ <span class="mono">struct</span>: إنك تجمّع متغيرات من أنواع مختلفة تحت اسم واحد. المحاضرة 2 بتقول إن المشكلة في البرمجة الإجرائية إن الداتا والدوال حاجتين منفصلين، والحل إنك تحط الاتنين جوه كيان واحد = <b>class</b>. يعني الكلاس = struct + دوال بتشتغل على داتاها + تحكم في مين يقدر يوصل لإيه.</p>
+
+<div class="gold">
+<b>أهم فرق بين struct و class في C++:</b> الـ <span class="mono">struct</span> أعضاؤها <b>public</b> افتراضيًا، والـ <span class="mono">class</span> أعضاؤها <b>private</b> افتراضيًا. أي حاجة تانية زي ما هي. عشان كده أي struct بتعملها بـ class من غير <span class="mono">public:</span> مش هتوصل لأعضائها من <span class="mono">main</span>.
+</div>
+
+<h3>1) struct: تجميع بيانات</h3>
+<p class="codeLabel">مثال من سلايد الـ Structures (متصلّح وشغّال) <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+struct book
+{
+    char title[45];
+    char author[30];
+    char publisher[25];
+    float price;
+    int year;
+} MyBook;
+
+int main()
+{
+    book b1 = {"C++ How to Program", "Deitel", "Pearson", 250.5, 2020};
+    cout &lt;&lt; b1.title &lt;&lt; " | " &lt;&lt; b1.author &lt;&lt; " | " &lt;&lt; b1.price &lt;&lt; endl;
+    MyBook.price = 100;
+    cout &lt;&lt; "MyBook price = " &lt;&lt; MyBook.price &lt;&lt; endl;
+    return 0;
+}</pre>
+<pre class="out">C++ How to Program | Deitel | 250.5
+MyBook price = 100</pre>
+<p class="small">في السلايد كان مكتوب <span class="mono">Using namespace std;</span> بحرف U كبير، و<span class="mono">Struct struct_Name</span>. C++ حساسة لحالة الحروف: <span class="mono">Using</span> مش <span class="mono">using</span>، و<span class="mono">Struct</span> مش <span class="mono">struct</span>. لو الكومبايلر قالك <span class="mono">'Using' does not name a type</span> اعرف إن السبب هو ده.</p>
+
+<h3>2) class: نفس الفكرة + حماية + دوال</h3>
+<p class="codeLabel">مثال سلايد الـ Classes <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class part
+{
+private:
+    int modelnumber;
+    int partnumber;
+    float cost;
+public:
+    void setpart(int mn, int pn, float c)
+    {
+        modelnumber = mn;
+        partnumber = pn;
+        cost = c;
+    }
+    void showpart()
+    {
+        cout &lt;&lt; "Model: " &lt;&lt; modelnumber &lt;&lt; endl;
+        cout &lt;&lt; "Part: " &lt;&lt; partnumber &lt;&lt; endl;
+        cout &lt;&lt; "Cost: " &lt;&lt; cost &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    part part1;
+    part1.setpart(6244, 329, 55);
+    part1.showpart();
+    return 0;
+}</pre>
+<pre class="out">Model: 6244
+Part: 329
+Cost: 55</pre>
+
+<p>خد بالك من تلات حاجات في المثال ده:</p>
+<ul>
+  <li>الداتا (<span class="mono">modelnumber, partnumber, cost</span>) في الـ <span class="mono">private</span>، والدوال في الـ <span class="mono">public</span>. المستخدم بتاع الكلاس بيشوف الدوال بس، مش قادر يكتب <span class="mono">part1.cost = -5</span> من بره.</li>
+  <li>الدوال معرّفة <b>جوه</b> الكلاس. لو عايز تعرّفها بره، بتكتب التصريح جوه والتنفيذ بره بـ <span class="mono">::</span> (زي <span class="mono">void Employee::getdata()</span> في مثال 10 في تاب الـ Arrays).</li>
+  <li>اسم الكلاس بيبدأ بحرف صغير هنا (<span class="mono">part</span>) زي السلايد. مش غلط، بس في باقي المحاضرات الدكتور بيستخدم حروف كبيرة.</li>
+</ul>
+
+<h3>الـ access specifiers في سطر واحد</h3>
+<div class="scroll">
+<table>
+<tr><th>المكان</th><th>public</th><th>protected</th><th>private</th></tr>
+<tr><td>جوه الكلاس نفسه</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>كلاس وارث (derived)</td><td>✔</td><td>✔</td><td>✘</td></tr>
+<tr><td>من <span class="mono">main</span> أو أي كود بره</td><td>✔</td><td>✘</td><td>✘</td></tr>
+</table>
+</div>
+<p>السطر اللي بيفرق معاك في الامتحان هو التاني: <b>الابن مش شايف الـ private بتاع الأب</b>، وشايف الـ protected. في تاب الوراثة هتشوف مثال بيفشل في الكومبايل بسبب النقطة دي بالظبط.</p>
+
+<div class="gold">
+<b>خلاصة القسم:</b> struct = داتا مجمّعة. class = داتا + دوال + صلاحيات. أي حاجة تعملها بـ struct تعملها بـ class، بس العكس مش صح من غير <span class="mono">public:</span>.
+</div>
+</section>
+<section class="pane" id="p3">
+<h2>الـ Constructor والـ Destructor</h2>
+
+<p>من سلايدات الـ Constructors والـ Destructors. الفكرة ببساطة: الكائن لما بيتولد محتاج قيم ابتدائية، ولما بيموت محتاج ينضّف وراه. الدالتين دول بيتنادوا <b>لوحدهم</b>، إنت مش بتناديهم.</p>
+
+<div class="scroll">
+<table>
+<tr><th></th><th>Constructor</th><th>Destructor</th></tr>
+<tr><td>الاسم</td><td>نفس اسم الكلاس</td><td>نفس الاسم بس قبله <span class="mono">~</span></td></tr>
+<tr><td>باراميترز</td><td>ممكن ياخد، وممكن يبقى فيه أكتر من واحد (overloading)</td><td>مفيش ولا باراميتر</td></tr>
+<tr><td>قيمة راجعة</td><td>مفيش (ولا حتى void)</td><td>مفيش</td></tr>
+<tr><td>بيتنادى إمتى</td><td>لحظة إنشاء الكائن</td><td>لحظة خروج الكائن من النطاق أو <span class="mono">delete</span></td></tr>
+<tr><td>الغرض</td><td>تهيئة</td><td>تحرير (خصوصًا <span class="mono">delete[]</span> للميموري الديناميك)</td></tr>
+</table>
+</div>
+
+<h3>1) overloading الكونستراكتور: الكومبايلر بيختار على حسب الأرجومنتس</h3>
+<p class="codeLabel">مثال سلايد الـ Constructor (متصلّح) <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class counter
+{
+private:
+    int i;
+    double d;
+    char c;
+public:
+    counter(int a)
+    {
+        i = a;
+        cout &lt;&lt; "i=" &lt;&lt; ++i &lt;&lt; endl;
+    }
+    counter(double e)
+    {
+        d = e;
+        cout &lt;&lt; "d=" &lt;&lt; ++d &lt;&lt; endl;
+    }
+    counter(char h)
+    {
+        c = h;
+        cout &lt;&lt; "c=" &lt;&lt; ++c &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    counter ob1(5);
+    counter ob2(6.4);
+    counter ob3('a');
+    return 0;
+}</pre>
+<pre class="out">i=6
+d=7.4
+c=b</pre>
+<p>تلات كائنات، تلات كونستراكتورات مختلفة، والكومبايلر عرف يختار من نوع الأرجومنت: <span class="mono">5</span> int، <span class="mono">6.4</span> double، <span class="mono">'a'</span> char. و<span class="mono">++c</span> على char بتروح للحرف اللي بعده في جدول ASCII، فـ <span class="mono">'a'</span> بقت <span class="mono">'b'</span>. ده سؤال امتحان كلاسيكي.</p>
+
+<h3>2) تلات كونستراكتورات في كلاس واحد: default / واحد / اتنين</h3>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Rectangle
+{
+public:
+    int length;
+    int width;
+
+    Rectangle()
+    {
+        length = 1;
+        width = 1;
+        cout &lt;&lt; "Default constructor called." &lt;&lt; endl;
+    }
+    Rectangle(int side)
+    {
+        length = side;
+        width = side;
+        cout &lt;&lt; "Single-parameter constructor called (square)." &lt;&lt; endl;
+    }
+    Rectangle(int l, int w)
+    {
+        length = l;
+        width = w;
+        cout &lt;&lt; "Two-parameter constructor called (rectangle)." &lt;&lt; endl;
+    }
+    void displayArea()
+    {
+        cout &lt;&lt; "Area: " &lt;&lt; length * width &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Rectangle rect1;
+    Rectangle rect2(5);
+    Rectangle rect3(5, 3);
+    rect1.displayArea();
+    rect2.displayArea();
+    rect3.displayArea();
+    return 0;
+}</pre>
+<pre class="out">Default constructor called.
+Single-parameter constructor called (square).
+Two-parameter constructor called (rectangle).
+Area: 1
+Area: 25
+Area: 15</pre>
+<div class="red">
+<b>الفخ:</b> أول ما تكتب أي كونستراكتور بنفسك، الكومبايلر بيبطّل يولّد الـ default constructor. في المثال فوق الـ <span class="mono">Rectangle rect1;</span> اشتغل لأنك كاتب <span class="mono">Rectangle()</span> بنفسك. لو شيلتها، السطر ده هيفشل في الكومبايل.
+</div>
+
+<h3>3) كونستراكتور + ديسرتاكتور: تحويل سم لقدم/بوصة</h3>
+<p class="codeLabel">مسألة سلايد الـ Destructor <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Distance
+{
+private:
+    double feet, inch;
+public:
+    Distance(float x)
+    {
+        inch = x;
+        feet = 0;
+    }
+    void dis()
+    {
+        while (inch &gt;= 12)
+        {
+            inch -= 12;
+            feet += 1;
+        }
+        cout &lt;&lt; "feet=" &lt;&lt; feet &lt;&lt; "\t" &lt;&lt; "inch=" &lt;&lt; inch &lt;&lt; endl;
+    }
+    ~Distance()
+    {
+        cout &lt;&lt; "Destructor" &lt;&lt; "\t" &lt;&lt; "inch=" &lt;&lt; inch &lt;&lt; "\t" &lt;&lt; "feet=" &lt;&lt; feet &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    int n1;
+    cin &gt;&gt; n1;
+    Distance ob1(n1);
+    ob1.dis();
+    return 0;
+}</pre>
+<pre class="out">feet=12	inch=6
+Destructor	inch=6	feet=12</pre>
+<p>المدخلات كانت <span class="mono">150</span>. السطر <span class="mono">feet=12 inch=6</span> معناه 150 سم = 12 قدم و6 بوصة. وبعدين الديسرتاكتور اتنادى لوحده عند خروج <span class="mono">ob1</span> من <span class="mono">main</span>.</p>
+<div class="red">
+<b>خطأ حقيقي في السلايد:</b> سطر الطباعة كان مكتوب بشكل مش صالح في C++ (علامات تنصيص غلط و12 ملزوقة في النص)، والكلاس اسمه <span class="mono">distance</span> وده بيتخانق مع <span class="mono">std::distance</span> الموجودة جوه <span class="mono">iostream</span> لما تكتب <span class="mono">using namespace std</span>:
+<pre class="small">error: reference to 'distance' is ambiguous</pre>
+عشان كده سميته <span class="mono">Distance</span>. لو الدكتور بيسميه <span class="mono">distance</span> في الامتحان ده بيشتغل عنده لأنه مش بيعمل <span class="mono">using namespace std</span>. في Visual Studio عندك: سميه <span class="mono">Distance</span> وهتسلم.
+</div>
+
+<h3>4) مساحة المثلث: كونستراكتور بيحسب، وديسرتاكتور بيطبع</h3>
+<p class="codeLabel">مسألة سلايد الـ Destructor <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+class triangle
+{
+private:
+    float a, b, c;
+    double s, area;
+public:
+    triangle(float x, float y, float z)
+    {
+        a = x; b = y; c = z;
+        s = (a + b + c) / 2;
+    }
+    void calc_area()
+    {
+        area = sqrt(s * (s - a) * (s - b) * (s - c));
+        cout &lt;&lt; "area=" &lt;&lt; area &lt;&lt; endl;
+    }
+    ~triangle()
+    {
+        cout &lt;&lt; "Destructor " &lt;&lt; "a=" &lt;&lt; a &lt;&lt; "\t" &lt;&lt; "b=" &lt;&lt; b &lt;&lt; "\t" &lt;&lt; "c=" &lt;&lt; c &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    float n1, n2, n3;
+    cin &gt;&gt; n1 &gt;&gt; n2 &gt;&gt; n3;
+    triangle ob1(n1, n2, n3);
+    ob1.calc_area();
+    return 0;
+}</pre>
+<pre class="out">area=43.3013
+Destructor a=10	b=10	c=10</pre>
+<p class="small">المدخلات <span class="mono">10 10 10</span>. في السلايد كان <span class="mono">#include &lt;math&gt;</span> (الصح <span class="mono">#include &lt;cmath&gt;</span>) و<span class="mono">#include &lt;iostream.h&gt;</span> (الصح <span class="mono">#include &lt;iostream&gt;</span>).</p>
+
+<div class="gold">
+<b>اللي بيتسأل في الامتحان:</b> «اكتب كلاس فيه كونستراكتور وديسرتاكتور» — أول حاجة تتأكد منها إن الكونستراكتور مالوش نوع رجوع، وإن الديسرتاكتور مالوش باراميترز. وتاني حاجة: ترتيب التنفيذ. الكائن بيتبنى من فوق لتحت، وبيتهد من تحت لفوق (هتشوفه بالتفصيل في تاب الوراثة).
+</div>
+</section>
+<section class="pane" id="p4">
+<h2>الـ Arrays: من أول وجديد لحد مصفوفة الكائنات</h2>
+
+<p>خلّينا نبدأ من الحقيقة الواحدة اللي لو فهمتها هيفهم معاك كل حاجة بعدها: <b>المصفوفة بلوك واحد متصل في الميموري، واسم المصفوفة هو عنوان أول عنصر فيها.</b> الفهرس بيبدأ من <span class="mono">0</span>، فمصفوفة فيها 5 عناصر آخرها <span class="mono">[4]</span>.</p>
+
+<div class="scroll">
+<table>
+<tr><th>لو كتبت</th><th>معناها</th></tr>
+<tr><td class="mono">int a[5];</td><td>5 أرقام int متصلين، <span class="mono">a[0]</span> لحد <span class="mono">a[4]</span></td></tr>
+<tr><td class="mono">a[0]</td><td>أول عنصر (مش <span class="mono">a[1]</span> — ده أشهر خطأ)</td></tr>
+<tr><td class="mono">a[5]</td><td>خارج الحدود. الكومبايلر مش بيوقفك، والبرنامج بيعمل حاجات غريبة</td></tr>
+<tr><td class="mono">sizeof(a)</td><td>حجم المصفوفة كلها بالبايت، وفي حالتنا 20</td></tr>
+</table>
+</div>
+
+<div class="eq">sizeof(a) = 5 x 4 = 20 bytes</div>
+<p class="small">الرقم ده على الكومبايلر اللي شغّلنا عليه (g++ 64-bit): <span class="mono">int</span> = 4 بايت. المعيار مش بيضمن إن <span class="mono">int</span> دايمًا 4، فلو الكومبايلر مختلف الرقم ممكن يتغير، والحساب اللي بيفضل صح في كل الحالات هو <span class="mono">sizeof(a) / sizeof(a[0])</span>.</p>
+
+<div class="blue">
+<b>دقة لازم تعرفها:</b> اسم المصفوفة في <b>معظم</b> السياقات بيتحوّل تلقائيًا لمؤشر على أول عنصر (اسمها array-to-pointer decay)، وده اللي بيخلّي <span class="mono">a[i]</span> و<span class="mono">*(a+i)</span> نفس الحاجة، واللي بيخلّي المصفوفة تفقد حجمها لما تتبعت لدالة. بس مش في كل السياقات: جوه <span class="mono">sizeof</span>، وجنب <span class="mono">&amp;</span>، ووقت التهيئة بسلسلة نصية، اسم المصفوفة بيفضل بيمثل المصفوفة كلها مش عنوان أول عنصر. عشان كده <span class="mono">sizeof(a)</span> بيرجّع حجم المصفوفة، بينما جوه دالة بيرجّع حجم المؤشر.
+</div>
+
+<h3>1) إزاي تتبع لوب على مصفوفة (الطريقة اللي تمنعك من الغلط)</h3>
+<p>ده الكود اللي هنجمّع ونطلع أكبر رقم، بس مع طباعة كل خطوة. الطباعة دي هي «جدول التتبع» بتاعك:</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int a[5] = {4, 9, 2, 7, 5};
+    int sum = 0;
+    int mx = a[0];
+
+    for (int i = 0; i &lt; 5; i++)
+    {
+        sum += a[i];
+        if (a[i] &gt; mx)
+            mx = a[i];
+        cout &lt;&lt; "i=" &lt;&lt; i &lt;&lt; "  a[i]=" &lt;&lt; a[i]
+             &lt;&lt; "  sum=" &lt;&lt; sum &lt;&lt; "  max=" &lt;&lt; mx &lt;&lt; endl;
+    }
+
+    cout &lt;&lt; "total=" &lt;&lt; sum &lt;&lt; "  average=" &lt;&lt; (double)sum / 5 &lt;&lt; endl;
+    return 0;
+}</pre>
+<pre class="out">i=0  a[i]=4  sum=4  max=4
+i=1  a[i]=9  sum=13  max=9
+i=2  a[i]=2  sum=15  max=9
+i=3  a[i]=7  sum=22  max=9
+i=4  a[i]=5  sum=27  max=9
+total=27  average=5.4</pre>
+
+<p>لو حولت الناتج لجدول، ده اللي بيحصل في دماغك وإنت بتحل في الامتحان:</p>
+<div class="scroll">
+<table>
+<tr><th>i</th><th>a[i]</th><th>sum قبل</th><th>sum بعد</th><th>max بعد</th></tr>
+<tr><td>0</td><td>4</td><td>0</td><td>4</td><td>4</td></tr>
+<tr><td>1</td><td>9</td><td>4</td><td>13</td><td>9 (لأن 9 &gt; 4)</td></tr>
+<tr><td>2</td><td>2</td><td>13</td><td>15</td><td>9 (2 مش أكبر)</td></tr>
+<tr><td>3</td><td>7</td><td>15</td><td>22</td><td>9</td></tr>
+<tr><td>4</td><td>5</td><td>22</td><td>27</td><td>9</td></tr>
+</table>
+</div>
+<div class="gold">
+<b>القاعدة:</b> أي سؤال «إيه الناتج» على مصفوفة، اعملك جدول فيه عمود للفهرس، وعمود للقيمة، وأعمدة للمتغيرات اللي بتتغير. متحاولش تحلها في دماغك — الجداول دي هي الفرق بين 8 و10.
+</div>
+
+<h3>2) مصفوفة كائنات: كل عنصر فيه داتا ودوال</h3>
+<p>من سلايد الـ Array of Objects. لو الكلاس فيه داتا، فمصفوفة منه معناها n كائنات كاملين، كل واحد ليه نسخته من الداتا. الوصول للدالة: <span class="mono">obs[i].setX(5)</span>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class MyClass
+{
+private:
+    int x;
+public:
+    void setX(int i) { x = i; }
+    int getX() { return x; }
+};
+
+int main()
+{
+    MyClass obs[4];
+    int i;
+    for (i = 0; i &lt; 4; i++)
+        obs[i].setX(i);
+    for (i = 0; i &lt; 4; i++)
+        cout &lt;&lt; "obs[" &lt;&lt; i &lt;&lt; "].getX(): " &lt;&lt; obs[i].getX() &lt;&lt; "\n";
+    return 0;
+}</pre>
+<pre class="out">obs[0].getX(): 0
+obs[1].getX(): 1
+obs[2].getX(): 2
+obs[3].getX(): 3</pre>
+<p>هنا الكلاس مالوش كونستراكتور، فالعناصر اتولدت بقيم عشوائية، وبعدين الـ loop ظبطتها بـ <span class="mono">setX</span>.</p>
+
+<h3>3) تهيئة مصفوفة كائنات وقت التعريف</h3>
+<p>لو الكلاس عنده كونستراكتور بياخد باراميتر واحد، ينفع تكتب القيم في قوسين. الكومبايلر بيعمل تحويل ضمني: <span class="mono">-1</span> بقت <span class="mono">MyClass(-1)</span>.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class MyClass
+{
+private:
+    int x;
+public:
+    MyClass(int i) { x = i; }
+    int getX() { return x; }
+};
+
+int main()
+{
+    MyClass obs[4] = { -1, -2, -3, -4 };
+    int i;
+    for (i = 0; i &lt; 4; i++)
+        cout &lt;&lt; "obs[" &lt;&lt; i &lt;&lt; "].getX(): " &lt;&lt; obs[i].getX() &lt;&lt; "\n";
+    return 0;
+}</pre>
+<pre class="out">obs[0].getX(): -1
+obs[1].getX(): -2
+obs[2].getX(): -3
+obs[3].getX(): -4</pre>
+<p>ونفس الحاجة بشكل صريح، وده أوضح للقارئ:</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class MyClass
+{
+private:
+    int x;
+public:
+    MyClass(int i) { x = i; }
+    int getX() { return x; }
+};
+
+int main()
+{
+    MyClass obs[4] = { MyClass(-1), MyClass(-2), MyClass(-3), MyClass(-4) };
+    for (int i = 0; i &lt; 4; i++)
+        cout &lt;&lt; "obs[" &lt;&lt; i &lt;&lt; "].getX(): " &lt;&lt; obs[i].getX() &lt;&lt; "\n";
+    return 0;
+}</pre>
+<pre class="out">obs[0].getX(): -1
+obs[1].getX(): -2
+obs[2].getX(): -3
+obs[3].getX(): -4</pre>
+<div class="red">
+<b>مهم:</b> التهيئة دي شغالة مع كونستراكتور <b>باراميتر واحد</b>. لو الكونستراكتور بياخد اتنين، لازم تكتب <span class="mono">MyClass(-1,-2)</span> لكل عنصر جوه الأقواس.
+</div>
+
+<h3>4) المصفوفة كعضو جوه الكلاس + قراءة من المستخدم</h3>
+<p class="codeLabel">مثال سلايد الـ Array of Objects <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Employee
+{
+private:
+    int id;
+    char name[30];
+public:
+    void getdata();
+    void putdata();
+};
+
+void Employee::getdata()
+{
+    cout &lt;&lt; "Enter Id : ";
+    cin &gt;&gt; id;
+    cout &lt;&lt; "Enter Name : ";
+    cin &gt;&gt; name;
+}
+void Employee::putdata()
+{
+    cout &lt;&lt; id &lt;&lt; " " &lt;&lt; name &lt;&lt; endl;
+}
+
+int main()
+{
+    Employee emp[30];
+    int n, i;
+    cout &lt;&lt; "Enter Number of Employees - ";
+    cin &gt;&gt; n;
+    for (i = 0; i &lt; n; i++)
+        emp[i].getdata();
+    cout &lt;&lt; "Employee Data - " &lt;&lt; endl;
+    for (i = 0; i &lt; n; i++)
+        emp[i].putdata();
+    return 0;
+}</pre>
+<pre class="out">Enter Number of Employees - 2
+Enter Id : 101
+Enter Name : Ali
+Enter Id : 102
+Enter Name : Sara
+Employee Data - 
+101 Ali
+102 Sara</pre>
+<p class="small">الجلسة دي بمُدخلات: العدد <span class="mono">2</span>، وبعدين <span class="mono">101 Ali</span> و<span class="mono">102 Sara</span>. لاحظ إن الدوال معرّفة بره الكلاس بـ <span class="mono">Employee::</span> — وده اللي كان مطلوب في تمرين السكشن.</p>
+
+<h3>5) مصفوفة جوه الكلاس: الدرجات</h3>
+<p class="codeLabel">برنامج السكشن 11 <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+const int STUDENT_SIZE = 3;
+
+class Student {
+private:
+    string name;
+    int grades[STUDENT_SIZE];
+
+public:
+    Student(string name) {
+        this-&gt;name = name;
+        for (int i = 0; i &lt; 3; i++)
+            grades[i] = 0;
+    }
+
+    ~Student() {
+        cout &lt;&lt; "Student object destroyed!" &lt;&lt; endl;
+    }
+
+    void setGrade(int index, int grade) {
+        if (index &gt;= 0 &amp;&amp; index &lt; STUDENT_SIZE)
+            grades[index] = grade;
+        else
+            cout &lt;&lt; "Invalid index!" &lt;&lt; endl;
+    }
+
+    void showGrades() {
+        cout &lt;&lt; "Student: " &lt;&lt; name &lt;&lt; "\nGrades: ";
+        for (int i = 0; i &lt; STUDENT_SIZE; i++)
+            cout &lt;&lt; grades[i] &lt;&lt; " ";
+        cout &lt;&lt; "\n------------------------\n";
+    }
+};
+
+int main() {
+    Student stds[STUDENT_SIZE] = {
+        Student("Ali"), 
+        Student("Sara"), 
+        Student("Omar") 
+    };
+
+    int index, grade;
+
+    for (int i = 0; i &lt; STUDENT_SIZE; i++)
+    {
+        cin &gt;&gt; index &gt;&gt; grade;
+        stds[i].setGrade(index, grade);
+    }
+
+    for (int i = 0; i &lt; 3; i++)
+        stds[i].showGrades();
+
+}</pre>
+<pre class="out">Student: Ali
+Grades: 80 0 0 
+------------------------
+Student: Sara
+Grades: 0 90 0 
+------------------------
+Student: Omar
+Grades: 0 0 70 
+------------------------
+Student object destroyed!
+Student object destroyed!
+Student object destroyed!</pre>
+<p>تلات حاجات تستحق الوقوف:</p>
+<ul>
+  <li>الكونستراكتور بيمسح المصفوفة كلها أصفار. لو مش عملت كده، الدرجات هتطلع قيم عشوائية — وده أشهر خطأ في البرامج دي.</li>
+  <li><span class="mono">setGrade</span> بتتحقق من الفهرس قبل ما تكتب. الحماية دي مش رفاهية: <span class="mono">grades[7]</span> في مصفوفة 3 عناصر بتكتب في ميموري مش بتاعتك.</li>
+  <li>الديسرتاكتور اتنادى <b>3 مرات</b> في الآخر، مرة لكل كائن، وبترتيب عكسي (Omar ثم Sara ثم Ali) — بس الطباعة متطابقة فمش باين.</li>
+</ul>
+
+<h3>6) المصفوفة الديناميكية: <span class="mono">new</span> و <span class="mono">delete[]</span></h3>
+<p>لما الحجم ميتعرفش غير وقت التشغيل (المستخدم هو اللي بيقول كام عنصر)، بتستخدم <span class="mono">new</span>. وده معناه إنك <b>مسؤول</b> ترجّع الميموري بـ <span class="mono">delete[]</span>.</p>
+<p class="codeLabel">برنامج السكشن 12 <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Item {
+private:
+    string name;
+    int quantity;
+
+public:
+    Item() {
+        name = "Unknown";
+        quantity = 0;
+    }
+
+    ~Item() {
+        cout &lt;&lt; "Item deleted!" &lt;&lt; endl;
+    }
+
+    void setItem(string n, int q) {
+        name = n;
+        quantity = q;
+    }
+
+    void showItem() {
+        cout &lt;&lt; "Item Name: " &lt;&lt; name 
+            &lt;&lt; ", Quantity: " &lt;&lt; quantity &lt;&lt; endl;
+    }
+};
+
+int main() {
+    int size;
+    cout &lt;&lt; "Enter number of items to manage: ";
+    cin &gt;&gt; size;
+
+    Item* inventory = new Item[size];
+
+    for (int i = 0; i &lt; size; i++) {
+        string n;
+        int q;
+        cout &lt;&lt; "\nEnter name for item " &lt;&lt; i + 1 &lt;&lt; ": ";
+        cin &gt;&gt; n;
+        cout &lt;&lt; "Enter quantity for item " &lt;&lt; i + 1 &lt;&lt; ": ";
+        cin &gt;&gt; q;
+
+        inventory[i].setItem(n, q);
+    }
+
+    cout &lt;&lt; "\n--- Inventory List ---\n";
+    for (int i = 0; i &lt; size; i++) {
+        inventory[i].showItem();
+    }
+
+    delete[] inventory;
+
+}</pre>
+<pre class="out">Enter number of items to manage: 2
+
+Enter name for item 1: Pen
+Enter quantity for item 1: 5
+
+Enter name for item 2: Book
+Enter quantity for item 2: 3
+
+--- Inventory List ---
+Item Name: Pen, Quantity: 5
+Item Name: Book, Quantity: 3
+Item deleted!
+Item deleted!</pre>
+<p>نقطتين مهمين جدًا:</p>
+<ul>
+  <li><span class="mono">new Item[size]</span> بينادي الـ <b>default constructor</b> لكل عنصر. عشان كده لازم الكلاس يكون عنده default constructor.</li>
+  <li><span class="mono">delete[] inventory</span> بينادي الديسرتاكتور لكل عنصر وبعدين يرجّع البلوك. لاحظ <span class="mono">Item deleted!</span> مطبوعة مرتين للعنصرين.</li>
+</ul>
+<p class="codeLabel">برنامج السكشن 14 <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Player {
+private:
+    string name;
+    int score;
+
+public:
+    Player() {
+        name = "Unknown";
+        score = 0;
+    }
+
+    ~Player() {
+        cout &lt;&lt; "Player removed!" &lt;&lt; endl;
+    }
+
+    void setPlayer(string n, int s) {
+        name = n;
+        score = s;
+    }
+
+    void showPlayer() {
+        cout &lt;&lt; "Player: " &lt;&lt; name &lt;&lt; ", Score: " &lt;&lt; score &lt;&lt; endl;
+    }
+};
+
+int main() {
+    int numPlayers;
+    cout &lt;&lt; "Enter number of players: ";
+    cin &gt;&gt; numPlayers;
+
+    Player* leaderboard = new Player[numPlayers];
+
+    for (int i = 0; i &lt; numPlayers; i++) {
+        string playerName;
+        cout &lt;&lt; "Enter name for player " &lt;&lt; i + 1 &lt;&lt; ": ";
+        cin &gt;&gt; playerName;
+
+        cout &lt;&lt; "Enter score for player " &lt;&lt; i + 1 &lt;&lt; ": ";
+        int randomScore;
+        cin &gt;&gt; randomScore;
+        leaderboard[i].setPlayer(playerName, randomScore);
+    }
+
+    cout &lt;&lt; "\n--- Game Leaderboard ---\n";
+    for (int i = 0; i &lt; numPlayers; i++) {
+        leaderboard[i].showPlayer();
+    }
+
+    delete[] leaderboard;
+
+}</pre>
+<pre class="out">Enter number of players: 2
+Enter name for player 1: Ali
+Enter score for player 1: 90
+Enter name for player 2: Sara
+Enter score for player 2: 80
+
+--- Game Leaderboard ---
+Player: Ali, Score: 90
+Player: Sara, Score: 80
+Player removed!
+Player removed!</pre>
+
+<div class="red">
+<b>تلات أخطاء بتخصم درجات:</b>
+<ul>
+  <li><span class="mono">delete inventory;</span> بدل <span class="mono">delete[] inventory;</span> — بتحرّر أول عنصر بس، والباقي بيفضل في الميموري (memory leak).</li>
+  <li>نسيان <span class="mono">delete[]</span> خالص.</li>
+  <li>استخدام المصفوفة بعد ما عملتلها <span class="mono">delete[]</span>.</li>
+</ul>
+</div>
+
+<h3>7) فخ <span class="mono">sizeof</span> لما تبعت مصفوفة لدالة</h3>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+void show(int arr[])
+{
+    cout &lt;&lt; "sizeof inside the function = " &lt;&lt; sizeof(arr) &lt;&lt; " bytes" &lt;&lt; endl;
+}
+
+int main()
+{
+    int a[5] = {1, 2, 3, 4, 5};
+    cout &lt;&lt; "sizeof in main = " &lt;&lt; sizeof(a) &lt;&lt; " bytes" &lt;&lt; endl;
+    show(a);
+    return 0;
+}</pre>
+<pre class="out">sizeof in main = 20 bytes
+sizeof inside the function = 8 bytes</pre>
+<p>جوه <span class="mono">main</span> المصفوفة حجمها 20 بايت (5 × 4). جوه الدالة بقت 8 بايت — لأن المصفوفة بتتحول لمؤشر لأول عنصر، والـ <span class="mono">sizeof</span> بقى بيسأل عن حجم المؤشر مش المصفوفة. عشان كده أي دالة بتاخد مصفوفة لازم تاخد <b>حجمها كباراميتر تاني</b>:</p>
+<pre class="small">void show(int arr[], int n)   // الصح</pre>
+
+<div class="gold">
+<b>خلاصة الـ arrays:</b> الفهرس من 0 لـ n−1 · الجدول قبل الكود · كلاس جوه مصفوفة = كائنات مستقلة · <span class="mono">new[]</span> معاها <span class="mono">delete[]</span> · المصفوفة بتتحول لمؤشر لما تتبعت لدالة فالحجم بيضيع.
+</div>
+</section>
+<section class="pane" id="p5">
+<h2>الـ Pointers: من الصفر، وبالراحة</h2>
+
+<p>سلايد الـ Pointers فيها الـ pointers، وبعدها على طول البوليمورفيزم. ده مش ترتيب عشوائي: البوليمورفيزم كله مبني على مؤشر من نوع base بيشاور على كائن derived. فالجزء ده هو نص الطريق.</p>
+
+<div class="gold">
+<b>الصورة اللي في دماغك:</b> كل متغير = <b>صندوق</b>. الصندوق ليه <b>مكان</b> في الميموري (عنوان) وليه <b>حاجة جواه</b> (قيمة). المتغير العادي بيشيل قيمة. المؤشر صندوق جواه <b>عنوان صندوق تاني</b>.
+<ul>
+  <li><span class="mono">&amp;x</span> = «فين مكان الصندوق x؟» → بترجع عنوان.</li>
+  <li><span class="mono">*p</span> = «روح للعنوان اللي جوه p وهات اللي فيه» → بترجع القيمة.</li>
+  <li><span class="mono">int *p;</span> = صندوق بيشيل عنوان متغير من نوع int.</li>
+</ul>
+</div>
+
+<h3>1) عنوان المتغير وحجمه</h3>
+<p class="codeLabel">Program 1 — سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int x = 25;
+    cout &lt;&lt; "The address of x is " &lt;&lt; &amp;x &lt;&lt; endl;
+    cout &lt;&lt; "The size of x is " &lt;&lt; sizeof(x) &lt;&lt; " bytes\n";
+    cout &lt;&lt; "The value in x is " &lt;&lt; x &lt;&lt; endl;
+    return 0;
+}</pre>
+<pre class="out">The address of x is 0x7fff3800d044
+The size of x is 4 bytes
+The value in x is 25</pre>
+<p class="small">العنوان <span class="mono">0x7fff...</span> بيتغير كل مرة تشغّل، ومش مطلوب منك تحفظه. اللي يهمك: <span class="mono">&amp;</span> بترجع عنوان. و<span class="mono">sizeof(int)</span> طلع 4 بايت على الكومبايلر اللي شغّلنا عليه (g++ 64-bit)؛ الحجم ده مش مضمون في المعيار، فمتعتبرهوش رقم ثابت.</p>
+
+<h3>2) مؤشر بيشيل عنوان</h3>
+<p class="codeLabel">Program 2 — سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int x = 25;
+    int *ptr;
+
+    ptr = &amp;x;
+    cout &lt;&lt; "The value in x is " &lt;&lt; x &lt;&lt; endl;
+    cout &lt;&lt; "The address of x is " &lt;&lt; ptr &lt;&lt; endl;
+    cout &lt;&lt; "ptr itself lives at " &lt;&lt; &amp;ptr &lt;&lt; endl;
+    return 0;
+}</pre>
+<pre class="out">The value in x is 25
+The address of x is 0x7ffee83255cc
+ptr itself lives at 0x7ffee83255d0</pre>
+<p>بص على آخر سطرين: <span class="mono">ptr</span> فيه عنوان <span class="mono">x</span>، و<span class="mono">&amp;ptr</span> عنوان <b>المؤشر نفسه</b> — مكان تاني خالص. المؤشر متغير زي أي متغير، ليه عنوان وقيمة، وقيمته عنوان غيره.</p>
+
+<h3>3) أهم سطر في الـ pointers: <span class="mono">*ptr = 100;</span></h3>
+<p class="codeLabel">Program 3 — سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int x = 25;
+    int *ptr;
+
+    ptr = &amp;x;
+    cout &lt;&lt; "Here is the value in x, printed twice:\n";
+    cout &lt;&lt; x &lt;&lt; " " &lt;&lt; *ptr &lt;&lt; endl;
+    *ptr = 100;
+    cout &lt;&lt; "Once again, here is the value in x:\n";
+    cout &lt;&lt; x &lt;&lt; " " &lt;&lt; *ptr &lt;&lt; endl;
+    return 0;
+}</pre>
+<pre class="out">Here is the value in x, printed twice:
+25 25
+Once again, here is the value in x:
+100 100</pre>
+<p>الخطوة اللي بتحصل بالظبط:</p>
+<div class="scroll">
+<table>
+<tr><th>السطر</th><th>x</th><th>ptr</th><th>*ptr</th><th>اللي حصل</th></tr>
+<tr><td class="mono">int x = 25;</td><td>25</td><td>—</td><td>—</td><td>x اتعمل</td></tr>
+<tr><td class="mono">ptr = &amp;x;</td><td>25</td><td>عنوان x</td><td>25</td><td>ptr بقى بيشاور على x</td></tr>
+<tr><td class="mono">*ptr = 100;</td><td>100</td><td>عنوان x</td><td>100</td><td>كتبنا في المكان اللي ptr بيشاور عليه = كتبنا في x</td></tr>
+</table>
+</div>
+<div class="red">
+<b>الفرق اللي بيتلخبط:</b> <span class="mono">ptr = 100;</span> معناها «خلي المؤشر يشاور على العنوان 100» (وغالبًا هيكراش). <span class="mono">*ptr = 100;</span> معناها «غيّر القيمة اللي في العنوان اللي ptr شايله». النجمة هي الفرق بين إنك تلعب في المؤشر نفسه أو في اللي هو بيشاور عليه.
+</div>
+
+<h3>4) مؤشر واحد بيتنقل بين متغيرات</h3>
+<p class="codeLabel">Program 4 — سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int x = 25, y = 50, z = 75;
+    int *ptr;
+    cout &lt;&lt; "Here are the values of x, y, and z:\n";
+    cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; " " &lt;&lt; z &lt;&lt; endl;
+    ptr = &amp;x;
+    *ptr *= 2;
+    ptr = &amp;y;
+    *ptr *= 2;
+    ptr = &amp;z;
+    *ptr *= 2;
+    cout &lt;&lt; "Once again, here are the values of x, y, and z:\n";
+    cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; " " &lt;&lt; z &lt;&lt; endl;
+    return 0;
+}</pre>
+<pre class="out">Here are the values of x, y, and z:
+25 50 75
+Once again, here are the values of x, y, and z:
+50 100 150</pre>
+<p>المؤشر نفسه واحد، بس كل مرة بيشاور على متغير مختلف. عشان كده القيم كلها اتضاعفت: 25→50، 50→100، 75→150.</p>
+
+<h3>5) المصفوفة والمؤشر: نفس الحاجة</h3>
+<p>اسم المصفوفة = عنوان أول عنصر. ومعناها إن <span class="mono">t</span> و<span class="mono">&amp;t[0]</span> حاجة واحدة، و<span class="mono">*(t+i)</span> هي <span class="mono">t[i]</span> بالظبط.</p>
+<div class="scroll">
+<table>
+<tr><th>الكتابة</th><th>معناها</th><th>مثال</th></tr>
+<tr><td class="mono">t</td><td>عنوان أول عنصر</td><td class="mono">&amp;t[0]</td></tr>
+<tr><td class="mono">t+i</td><td>عنوان العنصر رقم i</td><td class="mono">&amp;t[i]</td></tr>
+<tr><td class="mono">*(t+i)</td><td>قيمة العنصر رقم i</td><td class="mono">t[i]</td></tr>
+<tr><td class="mono">*t</td><td>قيمة أول عنصر</td><td class="mono">t[0]</td></tr>
+</table>
+</div>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int t[5] = {7, 10, 3, 20, 25};
+
+    for (int i = 0; i &lt; 5; i++)
+        cout &lt;&lt; "*(t+" &lt;&lt; i &lt;&lt; ") = " &lt;&lt; *(t + i) &lt;&lt; endl;
+
+    cout &lt;&lt; "sizeof(t) = " &lt;&lt; sizeof(t) &lt;&lt; " bytes" &lt;&lt; endl;
+    cout &lt;&lt; "sizeof(t[0]) = " &lt;&lt; sizeof(t[0]) &lt;&lt; " bytes" &lt;&lt; endl;
+    cout &lt;&lt; "number of elements = " &lt;&lt; sizeof(t) / sizeof(t[0]) &lt;&lt; endl;
+    return 0;
+}</pre>
+<pre class="out">*(t+0) = 7
+*(t+1) = 10
+*(t+2) = 3
+*(t+3) = 20
+*(t+4) = 25
+sizeof(t) = 20 bytes
+sizeof(t[0]) = 4 bytes
+number of elements = 5</pre>
+<p>لاحظ <span class="mono">sizeof(t)/sizeof(t[0])</span> = عدد العناصر. الحيلة دي تنفع جوه نفس النطاق بس.</p>
+
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    short numbers[] = {10, 20, 30, 40, 50};
+
+    cout &lt;&lt; "The first element of the array is ";
+    cout &lt;&lt; *numbers &lt;&lt; endl;
+    cout &lt;&lt; "The third element is " &lt;&lt; *(numbers + 2) &lt;&lt; endl;
+    return 0;
+}</pre>
+<pre class="out">The first element of the array is 10
+The third element is 30</pre>
+
+<h3>6) المؤشر بيتحرك بحجم النوع، مش بخطوة واحدة</h3>
+<p>ده اللي بيلخبط الناس: <span class="mono">p++</span> مش بيزود 1 على العنوان، بيزود <span class="mono">sizeof(int)</span> = 4 بايت. لو كان <span class="mono">char*</span> كان زاد 1 بايت.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int t[4] = {10, 20, 30, 40};
+    int *p = t;          // p points at t[0]
+
+    for (int i = 0; i &lt; 4; i++)
+    {
+        cout &lt;&lt; "p = " &lt;&lt; p &lt;&lt; "   *p = " &lt;&lt; *p &lt;&lt; endl;
+        p++;             // moves forward by sizeof(int) bytes
+    }
+    cout &lt;&lt; "p - t = " &lt;&lt; (p - t) &lt;&lt; " elements" &lt;&lt; endl;
+    return 0;
+}</pre>
+<pre class="out">p = 0x7ffdb802ebe0   *p = 10
+p = 0x7ffdb802ebe4   *p = 20
+p = 0x7ffdb802ebe8   *p = 30
+p = 0x7ffdb802ebec   *p = 40
+p - t = 4 elements</pre>
+<p>بص على الأربع عناوين: كل واحد بعد اللي قبله بـ <span class="mono">4</span> بالظبط. و<span class="mono">p - t</span> بترجع <b>عدد العناصر</b> (4) مش عدد البايتات، لأن الطرح بين مؤشرين من نفس النوع بيقسم على حجم النوع.</p>
+
+<h3>7) قراءة مصفوفة بكتابة المؤشر</h3>
+<p class="codeLabel">Program 6 — سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int numbers[5];
+
+    cout &lt;&lt; "Enter five numbers: ";
+    for (int count = 0; count &lt; 5; count++)
+        cin &gt;&gt; numbers[count];
+
+    cout &lt;&lt; "Here are the numbers you entered:\n";
+    for (int count = 0; count &lt; 5; count++)
+        cout &lt;&lt; *(numbers + count) &lt;&lt; " ";
+    cout &lt;&lt; endl;
+    return 0;
+}</pre>
+<pre class="out">Enter five numbers: 5 10 15 20 25
+Here are the numbers you entered:
+5 10 15 20 25 </pre>
+<p class="small">المدخلات <span class="mono">5 10 15 20 25</span>. أول لوب بيقرأ بـ <span class="mono">numbers[count]</span>، وتاني لوب بيطبع بـ <span class="mono">*(numbers + count)</span> — والنتيجة واحدة. الاتنين صح، وده اللي بيوري إن <span class="mono">a[i]</span> و<span class="mono">*(a+i)</span> نفس الحاجة.</p>
+
+<h3>8) أصغر عنصر ومكانه بالمؤشرات</h3>
+<p class="codeLabel">مسألة سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int t[5] = {5, 7, 20, 2, 4};
+    int i, min, pos;
+
+    min = *t;
+    pos = 0;
+    for (i = 1; i &lt; 5; i++)
+        if (*(t + i) &lt; min)
+        {
+            min = *(t + i);
+            pos = i;
+        }
+
+    cout &lt;&lt; "========" &lt;&lt; endl;
+    cout &lt;&lt; "The minimum value = " &lt;&lt; min &lt;&lt; "\t" &lt;&lt; "the position = " &lt;&lt; pos &lt;&lt; endl;
+    return 0;
+}</pre>
+<pre class="out">========
+The minimum value = 2	the position = 3</pre>
+<p>الفكرة: <span class="mono">min = *t</span> يعني «ابدأ بأول عنصر»، وبعدين قارن <span class="mono">*(t+i)</span> بيه. لو لقيت أصغر، خزّن القيمة وخزّن الفهرس <span class="mono">i</span> في <span class="mono">pos</span>. الناتج 2 في المكان 3 (الفهرس بيبدأ من 0، فده العنصر الرابع).</p>
+
+<h3>9) الترتيب التصاعدي بالمؤشرات</h3>
+<p class="codeLabel">مسألة سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int t[5];
+    int i, j, temp;
+
+    for (i = 0; i &lt; 5; i++)
+        cin &gt;&gt; t[i];
+
+    for (i = 0; i &lt; 4; i++)
+        for (j = i + 1; j &lt; 5; j++)
+            if (*(t + i) &gt; *(t + j))
+            {
+                temp = *(t + i);
+                *(t + i) = *(t + j);
+                *(t + j) = temp;
+            }
+
+    for (i = 0; i &lt; 5; i++)
+        cout &lt;&lt; *(t + i) &lt;&lt; endl;
+    return 0;
+}</pre>
+<pre class="out">1
+3
+5
+7
+9</pre>
+<p class="small">المدخلات <span class="mono">5 3 9 1 7</span>. ده نفس فكرة الـ selection sort اللي في برنامج Reorder بتاعك، بس بدل <span class="mono">t[i]</span> بنكتب <span class="mono">*(t+i)</span>. التبديل محتاج متغير مؤقت <span class="mono">temp</span> — من غيره هتضيّع قيمة.</p>
+
+<h3>10) مؤشر على كائن، و<span class="mono">new</span>، و<span class="mono">-&gt;</span></h3>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Point
+{
+public:
+    int x, y;
+    Point(int a, int b)
+    {
+        x = a;
+        y = b;
+    }
+    void show()
+    {
+        cout &lt;&lt; "(" &lt;&lt; x &lt;&lt; "," &lt;&lt; y &lt;&lt; ")" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Point *p = new Point(3, 4);
+    p-&gt;show();
+    cout &lt;&lt; "p-&gt;x + p-&gt;y = " &lt;&lt; p-&gt;x + p-&gt;y &lt;&lt; endl;
+
+    int *arr = new int[3];
+    for (int i = 0; i &lt; 3; i++)
+        arr[i] = (i + 1) * 10;
+    cout &lt;&lt; "arr: " &lt;&lt; arr[0] &lt;&lt; " " &lt;&lt; *(arr + 1) &lt;&lt; " " &lt;&lt; arr[2] &lt;&lt; endl;
+
+    delete p;
+    delete[] arr;
+    return 0;
+}</pre>
+<pre class="out">(3,4)
+p-&gt;x + p-&gt;y = 7
+arr: 10 20 30</pre>
+<div class="scroll">
+<table>
+<tr><th>لو p مؤشر على كائن</th><th>الكتابة</th></tr>
+<tr><td>نداء دالة</td><td class="mono">p-&gt;show()</td></tr>
+<tr><td>نفس الحاجة بالطريقة الطويلة</td><td class="mono">(*p).show()</td></tr>
+<tr><td>عضو داتا</td><td class="mono">p-&gt;x</td></tr>
+<tr><td>تحرير كائن واحد</td><td class="mono">delete p;</td></tr>
+<tr><td>تحرير مصفوفة</td><td class="mono">delete[] arr;</td></tr>
+</table>
+</div>
+
+<h3>11) <span class="mono">this</span>: مؤشر جاهز بيشاور على الكائن نفسه</h3>
+<p>لما تلاقي في إجابات السكشن <span class="mono">this-&gt;name = name;</span> — ده لأن اسم الباراميتر نفس اسم العضو. <span class="mono">this</span> مؤشر بيشاور على الكائن اللي الدالة اتنادت عليه.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Box
+{
+private:
+    int w;
+public:
+    Box(int w)
+    {
+        this-&gt;w = w;     // this-&gt;w = member, w = parameter
+    }
+    void show()
+    {
+        cout &lt;&lt; "w = " &lt;&lt; this-&gt;w &lt;&lt; endl;
+        cout &lt;&lt; "address of this object = " &lt;&lt; this &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Box b(7);
+    b.show();
+    return 0;
+}</pre>
+<pre class="out">w = 7
+address of this object = 0x7ffed5030d54</pre>
+
+<h3>12) مؤشر من نوع base على كائن derived (الجسر للبوليمورفيزم)</h3>
+<p>السلايد بتاعتك بتقول بالحرف: «a pointer declared to a base class could access the object of a derived class. However, a pointer to a derived class cannot access the object of a base class». يعني:</p>
+<pre class="small">Dog d;
+Animal *p = &amp;d;    // صح: base pointer على derived object
+Dog *q = &amp;a;       // غلط: derived pointer على base object</pre>
+<p>الكود ده متجمّع وشغّال في تاب الـ Polymorphism (مثال 39 و40)، وهتشوف بعينك إن <span class="mono">p-&gt;sound()</span> بتنادي مين.</p>
+
+<h3>13) أخطاء المؤشرات اللي بتضيّع درجات</h3>
+<div class="red">
+<ul>
+  <li><b>مؤشر مش مهيّأ:</b> <span class="mono">int *p; *p = 5;</span> — p مش بيشاور على حاجة، ده undefined behavior. لازم <span class="mono">p = &amp;x;</span> أو <span class="mono">p = new int;</span> الأول.</li>
+  <li><b>dangling pointer:</b> مؤشر على متغير local خرج من نطاقه، أو على ميموري عملتلها <span class="mono">delete</span>. بعد <span class="mono">delete p</span> خلّي <span class="mono">p = nullptr</span>.</li>
+  <li><b>delete مرتين</b> لنفس المؤشر = crash.</li>
+  <li><b>خلط:</b> <span class="mono">new[]</span> معاه <span class="mono">delete[]</span>، و<span class="mono">new</span> المفرد معاه <span class="mono">delete</span>.</li>
+  <li><b>الخروج عن الحدود:</b> <span class="mono">*(t+5)</span> في مصفوفة 5 عناصر. الكومبايلر مبيسوقش، والنتيجة رقم عشوائي.</li>
+</ul>
+</div>
+
+<div class="gold">
+<b>خلاصة الـ pointers:</b> <span class="mono">&amp;</span> بتجيب العنوان، <span class="mono">*</span> بتفك العنوان · المؤشر متغير ليه عنوان وقيمة · <span class="mono">t[i]</span> = <span class="mono">*(t+i)</span> · <span class="mono">p++</span> بتتحرك بحجم النوع · <span class="mono">new</span> معاها <span class="mono">delete</span> و<span class="mono">new[]</span> معاها <span class="mono">delete[]</span> · و<span class="mono">this</span> مؤشر على الكائن الحالي.
+</div>
+</section>
+<section class="pane" id="p6">
+<h2>الوراثة: من سلايد الـ Inheritance لحد الـ Polymorphism</h2>
+
+<p>الوراثة = تعمل كلاس جديد (<b>derived</b>) بياخد داتا ودوال كلاس موجود (<b>base</b>)، ويزوّد عليه أو يعدّل. علاقة «<b>is-a</b>»: الطالب <b>هو</b> شخص، السيارة <b>هي</b> مركبة. لو العلاقة مش «هو»، الوراثة غلط.</p>
+
+<div class="scroll">
+<table>
+<tr><th>مصطلح</th><th>المعنى</th></tr>
+<tr><td>Base / Super / Parent</td><td>الكلاس الأصلي</td></tr>
+<tr><td>Derived / Sub / Child</td><td>الكلاس الوارث</td></tr>
+<tr><td class="mono">class Student : public Person</td><td>Student وارث Person وراثة عامة</td></tr>
+</table>
+</div>
+
+<h3>1) الـ private مش بيتورّث للوصول</h3>
+<p>ده أهم سطر في المحاضرة: «Inheritance does not mean inheriting access to another class' private members». جرّب الكود ده:</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class base
+{
+private:
+    int i, j;
+public:
+    void set_data(int a, int b)
+    {
+        i = a;
+        j = b;
+    }
+    void show_data()
+    {
+        cout &lt;&lt; i &lt;&lt; "\t" &lt;&lt; j &lt;&lt; endl;
+    }
+};
+
+class derived : public base
+{
+private:
+    int k;
+public:
+    derived(int x) { k = x; }
+    void calc_k()
+    {
+        k = i * j;   // ERROR
+    }
+    void show_k()
+    {
+        cout &lt;&lt; "k=" &lt;&lt; k &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    derived obj(7);
+    obj.set_data(5, 10);
+    obj.show_data();
+    obj.show_k();
+    return 0;
+}</pre>
+<p>الكود ده <b>مش بيتجمّع</b>، والكومبايلر بيقول بالحرف:</p>
+<pre class="out small">error: 'int base::i' is private within this context
+note: declared private here</pre>
+<p>الحل مش إنك تخلّي كل حاجة public. الحل هو <span class="mono">protected</span>: شغّال جوه الكلاس وجوه الوارث، ومقفول على الكود اللي بره.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class base
+{
+protected:
+    int i, j;
+public:
+    void set_data(int a, int b)
+    {
+        i = a;
+        j = b;
+    }
+    void show_data()
+    {
+        cout &lt;&lt; i &lt;&lt; "\t" &lt;&lt; j &lt;&lt; endl;
+    }
+};
+
+class derived : public base
+{
+private:
+    int k;
+public:
+    void calc_k()
+    {
+        k = i * j;
+    }
+    void show_k()
+    {
+        cout &lt;&lt; "k=" &lt;&lt; k &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    derived obj;
+    int n1, n2;
+    cin &gt;&gt; n1 &gt;&gt; n2;
+    obj.set_data(n1, n2);
+    obj.show_data();
+    obj.calc_k();
+    obj.show_k();
+    return 0;
+}</pre>
+<pre class="out">5	10
+k=50</pre>
+
+<h3>2) مثال الوراثة الأول: دايرة ومحيطها</h3>
+<p class="codeLabel">سلايد الـ Inheritance <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class circle
+{
+protected:
+    float r;
+    double area, circum;
+public:
+    void calc_area(float x)
+    {
+        r = x;
+        area = 3.14 * r * r;
+        cout &lt;&lt; "area=" &lt;&lt; area &lt;&lt; endl;
+    }
+};
+
+class circle1 : public circle
+{
+public:
+    void calc_circum()
+    {
+        circum = 2 * 3.14 * r;
+        cout &lt;&lt; "circum=" &lt;&lt; circum &lt;&lt; "\n";
+    }
+};
+
+int main()
+{
+    circle1 ob1;
+    ob1.calc_area(5);
+    ob1.calc_circum();
+    return 0;
+}</pre>
+<pre class="out">area=78.5
+circum=31.4</pre>
+<p>الابن <span class="mono">circle1</span> استخدم <span class="mono">r</span> اللي في الأب من غير ما يعرّفه تاني، لأنها <span class="mono">protected</span>.</p>
+
+<h3>3) أنواع الوراثة — كل نوع بمثال شغّال</h3>
+
+<h4>أ) Hierarchical: أب واحد وكلاسين وارثين منه</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Vehicle
+{
+public:
+    Vehicle()
+    {
+        cout &lt;&lt; "This is a Vehicle" &lt;&lt; endl;
+    }
+};
+
+class Car : public Vehicle
+{
+public:
+    Car()
+    {
+        cout &lt;&lt; "This Vehicle is Car" &lt;&lt; endl;
+    }
+};
+
+class Bus : public Vehicle
+{
+public:
+    Bus()
+    {
+        cout &lt;&lt; "This Vehicle is Bus" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Car obj1;
+    Bus obj2;
+    return 0;
+}</pre>
+<pre class="out">This is a Vehicle
+This Vehicle is Car
+This is a Vehicle
+This Vehicle is Bus</pre>
+<p>لاحظ الترتيب: كونستراكتور الأب الأول، وبعده كونستراكتور الابن. وده بيحصل مع كل كائن لوحده.</p>
+
+<h4>ب) Multiple: كلاس وارث من أبين</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Father
+{
+public:
+    Father()
+    {
+        cout &lt;&lt; "Father's constructor called" &lt;&lt; endl;
+    }
+};
+
+class Mother
+{
+public:
+    Mother()
+    {
+        cout &lt;&lt; "Mother's constructor called" &lt;&lt; endl;
+    }
+};
+
+class Child : public Father, public Mother
+{
+public:
+    Child()
+    {
+        cout &lt;&lt; "Child's constructor called" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Child c;
+    return 0;
+}</pre>
+<pre class="out">Father's constructor called
+Mother's constructor called
+Child's constructor called</pre>
+<p>الترتيب = ترتيب كتابة الأب في سطر الوراثة: <span class="mono">public Father, public Mother</span>، يعني Father الأول. لو عكستهم، الترتيب بيتعكس.</p>
+
+<h4>ج) Multilevel (Sequence): أب ← ابن ← حفيد</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Vehicle
+{
+public:
+    Vehicle()
+    {
+        cout &lt;&lt; "This is a Vehicle" &lt;&lt; endl;
+    }
+};
+
+class FourWheeler : public Vehicle
+{
+public:
+    FourWheeler()
+    {
+        cout &lt;&lt; "4 Wheeler Vehicles" &lt;&lt; endl;
+    }
+};
+
+class Car : public FourWheeler
+{
+public:
+    Car()
+    {
+        cout &lt;&lt; "This 4 Wheeler Vehicle is a Car" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Car obj;
+    return 0;
+}</pre>
+<pre class="out">This is a Vehicle
+4 Wheeler Vehicles
+This 4 Wheeler Vehicle is a Car</pre>
+
+<h4>د) Hybrid: خليط من أكتر من نوع</h4>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Vehicle
+{
+public:
+    Vehicle()
+    {
+        cout &lt;&lt; "This is a Vehicle" &lt;&lt; endl;
+    }
+};
+
+class Car : public Vehicle
+{
+public:
+    Car()
+    {
+        cout &lt;&lt; "This is a Car" &lt;&lt; endl;
+    }
+};
+
+class Sports
+{
+public:
+    Sports()
+    {
+        cout &lt;&lt; "This is a Sports category" &lt;&lt; endl;
+    }
+};
+
+class SportsCar : public Car, public Sports
+{
+public:
+    SportsCar()
+    {
+        cout &lt;&lt; "This is a SportsCar" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    SportsCar myObj;
+    return 0;
+}</pre>
+<pre class="out">This is a Vehicle
+This is a Car
+This is a Sports category
+This is a SportsCar</pre>
+
+<h3>4) ترتيب الكونستراكتور والديسرتاكتور في الوراثة</h3>
+<p>سلايد الـ Constructors in Inheritance بتقول: البناء من فوق لتحت (base الأول)، والهدم من تحت لفوق (derived الأول). وده مش حفظ — ده منطقي: الابن بيستخدم داتا الأب، فالأب لازم يكون جاهز قبل الابن، والابن لازم يتهد قبل الأب.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class base1
+{
+public:
+    base1()  { cout &lt;&lt; "base1 constructor" &lt;&lt; endl; }
+    ~base1() { cout &lt;&lt; "base1 destructor" &lt;&lt; endl; }
+};
+
+class base2
+{
+public:
+    base2()  { cout &lt;&lt; "base2 constructor" &lt;&lt; endl; }
+    ~base2() { cout &lt;&lt; "base2 destructor" &lt;&lt; endl; }
+};
+
+class derived : public base1, public base2
+{
+public:
+    derived()  { cout &lt;&lt; "derived constructor" &lt;&lt; endl; }
+    ~derived() { cout &lt;&lt; "derived destructor" &lt;&lt; endl; }
+};
+
+int main()
+{
+    derived obj;
+    cout &lt;&lt; "--- end of main ---" &lt;&lt; endl;
+    return 0;
+}</pre>
+<pre class="out">base1 constructor
+base2 constructor
+derived constructor
+--- end of main ---
+derived destructor
+base2 destructor
+base1 destructor</pre>
+<div class="gold">
+<b>قاعدة تحفظها للامتحان:</b> constructors → الأب الأول ثم الابن. destructors → الابن الأول ثم الأب. وفي الوراثة المتعددة: الأب الأول هو اللي مكتوب الأول في سطر الوراثة.
+</div>
+
+<h3>5) برامج السكشن: Person / Employee / Engine</h3>
+<p class="codeLabel">برنامج السكشن 15 <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Person
+{
+protected:
+	string name;
+	int age;
+
+public:
+	Person(string name, int age)
+	{
+		this-&gt;name = name;
+		this-&gt;age = age;
+	}
+
+	void displayPersonInfo()
+	{
+		cout &lt;&lt; name &lt;&lt; endl &lt;&lt; age &lt;&lt; endl;
+	}
+};
+
+class Student : public Person
+{
+private:
+	int studentID;
+	double gpa;
+
+public:
+	Student(string nm, int ag, int studentID, double gpa): Person(nm, ag)
+	{
+		this-&gt;studentID = studentID;
+		this-&gt;gpa = gpa;
+	}
+
+	void displayStudentInfo()
+	{
+		displayPersonInfo();
+		//cout &lt;&lt; name &lt;&lt; endl &lt;&lt; age &lt;&lt; endl;
+		cout &lt;&lt; studentID &lt;&lt; endl &lt;&lt; gpa &lt;&lt; endl;
+	}
+
+	void study()
+	{
+		cout &lt;&lt; "Student is studying ... \n";
+	}
+};
+
+int main()
+{
+	Student st("ahmed", 20, 123, 2.9);
+	st.displayStudentInfo();
+	st.study();
+	//st.displayPersonInfo();
+
+}</pre>
+<pre class="out">ahmed
+20
+123
+2.9
+Student is studying ... </pre>
+<p>خد بالك من <span class="mono">Student(string nm, int ag, int studentID, double gpa) : Person(nm, ag)</span>. الجزء اللي بعد النقطتين ده هو اللي بيمرّر القيم لكونستراكتور الأب. من غيره، الأب مش هيتعمل صح.</p>
+
+<p class="codeLabel">برنامج السكشن 16 <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Employee
+{
+protected:
+	int empID;
+	double salary;
+
+public:
+	Employee(int empID, double salary)
+	{
+		this-&gt;empID = empID;
+		this-&gt;salary = salary;
+	}
+
+	void showEmployeeDetails()
+	{
+		cout &lt;&lt; empID &lt;&lt; endl &lt;&lt; salary &lt;&lt; endl;
+	}
+};
+
+class Manager : public Employee
+{
+private:
+	string department;
+
+public:
+	Manager(int empID, double salary, string department) : Employee(empID, salary)
+	{
+		this-&gt;department = department;
+	}
+
+	void showManagerDetails()
+	{
+		showEmployeeDetails();
+		cout &lt;&lt; department &lt;&lt; endl;
+	}
+
+	void assignTask()
+	{
+		cout &lt;&lt; "Manager is assigning tasks ...\n";
+	}
+};
+
+class Director : public Manager
+{
+private:
+	string companyName;
+
+public:
+	Director(int empID, double salary, string department, string companyName) : Manager(empID, salary, department)
+	{
+		this-&gt;companyName = companyName;
+	}
+
+	void showDirectorDetails()
+	{
+		showManagerDetails();
+		cout &lt;&lt; companyName &lt;&lt; endl;
+	}
+
+	void makeStrategicDecision()
+	{
+		cout &lt;&lt; "Director is making strategic decisions ...\n";
+	}
+};
+
+int main()
+{
+	Director d(1, 15551.55, "AI", "CS");
+	d.showDirectorDetails();
+	d.assignTask();
+	d.makeStrategicDecision();
+
+}</pre>
+<pre class="out">1
+15551.5
+AI
+CS
+Manager is assigning tasks ...
+Director is making strategic decisions ...</pre>
+<p class="small">تلات مستويات: Employee ← Manager ← Director. كل واحد بيمرّر للأب اللي فوقه. و<span class="mono">showDirectorDetails</span> بتنادي <span class="mono">showManagerDetails</span> اللي بتنادي <span class="mono">showEmployeeDetails</span> — سلسلة.</p>
+
+<p class="codeLabel">برنامج السكشن 17 (وراثة متعددة) <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Engine
+{
+protected:
+	int horsePower;
+
+public:
+	Engine(int horsePower)
+	{
+		this-&gt;horsePower = horsePower;
+	}
+
+	void startEngine()
+	{
+		cout &lt;&lt; "Engine started with " &lt;&lt; horsePower &lt;&lt; " HP." &lt;&lt; endl;
+	}
+};
+
+class Wheels
+{
+private:
+	int numWheels;
+
+public:
+	Wheels(int numWheels)
+	{
+		this-&gt;numWheels = numWheels;
+	}
+
+	void rotateWheels()
+	{
+		cout &lt;&lt; "Wheels rotating: " &lt;&lt; numWheels &lt;&lt; " wheels." &lt;&lt; endl;
+	}
+
+	int getNumWheels()
+	{
+		return numWheels;
+	}
+};
+
+class Car : public Engine, public Wheels
+{
+private:
+	string brand;
+
+public:
+	Car(int horsePower, int numWheels, string brand) : 
+		Engine(horsePower), Wheels(numWheels)
+	{
+		this-&gt;brand = brand;
+	}
+
+	void displayCarDetails()
+	{
+		cout &lt;&lt; horsePower &lt;&lt; endl &lt;&lt; getNumWheels() &lt;&lt; endl &lt;&lt; brand &lt;&lt; endl;
+	}
+
+	void drive()
+	{
+		startEngine();
+		rotateWheels();
+		cout &lt;&lt; "Car is driving ...\n";
+	}
+};
+
+int main()
+{
+	Car c(1650, 4, "BMW");
+	c.displayCarDetails();
+	c.drive();
+
+}</pre>
+<pre class="out">1650
+4
+BMW
+Engine started with 1650 HP.
+Wheels rotating: 4 wheels.
+Car is driving ...</pre>
+
+<div class="gold">
+<b>سؤال امتحان متكرر:</b> «اكتب base class فيه كذا وderived class بيزوّد كذا، واستدعي الدوال». الهيكل اللي تكتبه: كونستراكتور الأب → كونستراكتور الابن بيمرّر بـ <span class="mono">: Base(...)</span> → دوال الابن بتنادي دوال الأب → في <span class="mono">main</span> كائن من الابن بينادي كل حاجة.
+</div>
+</section>
+<section class="pane" id="p7">
+<h2>Function Overriding: نفس الاسم، تنفيذ جديد</h2>
+
+<p>محاضرة الـ Overriding. الـ overriding إن الكلاس الوارث يعيد تعريف دالة <b>موجودة بنفس الاسم ونفس الباراميترز</b> في الأب. مش نسخة جديدة — نفس التوقيع، تنفيذ مختلف. وده اللي السلايد بتسميه «runtime polymorphism / dynamic binding».</p>
+
+<div class="scroll">
+<table>
+<tr><th></th><th>Overloading</th><th>Overriding</th></tr>
+<tr><td>فين؟</td><td>نفس الكلاس (أو نفس النطاق)</td><td>كلاس وارث وكلاس أب</td></tr>
+<tr><td>الفرق بين الدالتين</td><td>عدد أو نوع الباراميترز</td><td>نفس التوقيع بالظبط</td></tr>
+<tr><td>مين يختار؟</td><td>الكومبايلر وقت الكومبايل</td><td>وقت التشغيل (لو الدالة virtual)</td></tr>
+<tr><td>محتاج وراثة؟</td><td>لأ</td><td>أيوه</td></tr>
+</table>
+</div>
+
+<h3>1) الابن بيغطّي دالة الأب، وإنت تقدر تنادي نسخة الأب بـ <span class="mono">::</span></h3>
+<p class="codeLabel">سلايد الـ Overriding <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class parent_class
+{
+public:
+    void display_message()
+    {
+        cout &lt;&lt; "I am the base class function." &lt;&lt; endl;
+    }
+};
+
+class derived_class : public parent_class
+{
+public:
+    void display_message()
+    {
+        cout &lt;&lt; "I am the derived class function." &lt;&lt; endl;
+        parent_class::display_message();
+    }
+};
+
+int main()
+{
+    derived_class obj1, obj2;
+
+    obj1.display_message();
+    obj2.parent_class::display_message();
+    return 0;
+}</pre>
+<pre class="out">I am the derived class function.
+I am the base class function.
+I am the base class function.</pre>
+<p>التلات سطور في الناتج بالترتيب:</p>
+<ol>
+  <li><span class="mono">obj1.display_message()</span> → نسخة الابن، وبعدها جوه الابن نادينا نسخة الأب بـ <span class="mono">parent_class::display_message()</span>.</li>
+  <li><span class="mono">obj2.parent_class::display_message()</span> → نسخة الأب على طول.</li>
+  <li>لو ناديت <span class="mono">obj2.display_message()</span> كانت هتطبع نسخة الابن.</li>
+</ol>
+
+<h3>2) مثال الـ stack: overriding بيضيف حماية</h3>
+<p class="codeLabel">سلايد الـ Overriding <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+#define max 100
+
+class stack
+{
+protected:
+    int st[max];
+    int top;
+public:
+    stack()
+    {
+        top = 0;
+    }
+    void push(int a)
+    {
+        st[top++] = a;
+    }
+    int pop()
+    {
+        return st[--top];
+    }
+};
+
+class stack2 : public stack
+{
+public:
+    void push(int a)
+    {
+        if (top &lt; max)
+            stack::push(a);
+        else
+            cout &lt;&lt; "error:stack is full" &lt;&lt; endl;
+    }
+    int pop()
+    {
+        if (top &gt; 0)
+            return stack::pop();
+        else
+        {
+            cout &lt;&lt; "error:stack is empty" &lt;&lt; endl;
+            return -1;
+        }
+    }
+};
+
+int main()
+{
+    stack2 s1;
+    s1.push(11);
+    s1.push(22);
+    s1.push(33);
+    cout &lt;&lt; s1.pop() &lt;&lt; endl;
+    cout &lt;&lt; s1.pop() &lt;&lt; endl;
+    cout &lt;&lt; s1.pop() &lt;&lt; endl;
+    cout &lt;&lt; s1.pop() &lt;&lt; endl;
+    return 0;
+}</pre>
+<pre class="out">33
+22
+11
+error:stack is empty
+-1</pre>
+<p>الفكرة: <span class="mono">stack2</span> بياخد كل حاجة من <span class="mono">stack</span>، بس بيعيد تعريف <span class="mono">push</span> و<span class="mono">pop</span> عشان يمنع الامتلاء والفراغ، وبعدين بينادي النسخة الأصلية بـ <span class="mono">stack::push(a)</span>.</p>
+<div class="red">
+<b>خطأين في كود السلايد:</b>
+<ul>
+  <li><span class="mono">st[++top] = a;</span> — بيزود top الأول، فبيبدأ من <span class="mono">st[1]</span> ويسيب <span class="mono">st[0]</span> فاضي، وفي الآخر بيخرج عن الحدود. الصح <span class="mono">st[top++] = a;</span>.</li>
+  <li><span class="mono">pop()</span> في حالة الفراغ مش بترجّع أي قيمة مع إن نوعها <span class="mono">int</span>. لازم <span class="mono">return</span> (رجّعت <span class="mono">-1</span> هنا كمثال).</li>
+</ul>
+</div>
+
+<h3>3) برنامج السكشن 18: Circle و Cylinder ووراثة private</h3>
+<p class="codeLabel">برنامج السكشن 18 <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Circle
+{
+private:
+	int x, y;
+	double r;
+
+public:
+	Circle(int x, int y, double r)
+	{
+		this-&gt;x = x;
+		this-&gt;y = y;
+		this-&gt;r = r;
+	}
+
+	void showData()
+	{
+		cout &lt;&lt; "\nX = " &lt;&lt; x &lt;&lt; endl 
+			&lt;&lt; "Y = " &lt;&lt; y &lt;&lt; endl 
+			&lt;&lt; "R = " &lt;&lt; r &lt;&lt; endl;
+	}
+
+	void getAreaCircle()
+	{
+		double area = 3.14 * r * r;
+		cout &lt;&lt; "\nThe Area of Circle = " &lt;&lt; area &lt;&lt; endl;
+	}
+
+	double getR()
+	{
+		return r;
+	}
+};
+
+class Cylinder : private Circle
+{
+private:
+	double h;
+
+public:
+	Cylinder(int x, int y, double r, double h) : Circle(x, y, r)
+	{
+		this-&gt;h = h;
+	}
+
+	void showData()
+	{
+		Circle::showData();
+		cout &lt;&lt; "H = " &lt;&lt; h &lt;&lt; endl;
+	}
+
+	void getAreaCylinder()
+	{
+		double area = (2 * 3.14 * getR() * getR()) + (2 * 3.14 * getR() * h);
+		cout &lt;&lt; "\nThe Area of Cylinder = " &lt;&lt; area &lt;&lt; endl;
+	}
+};
+
+int main()
+{
+	cout &lt;&lt; "Enter N = ";
+	int N;
+	cin &gt;&gt; N;
+
+	for (int i = 1; i &lt;= N; i++)
+	{
+		cout &lt;&lt; "\nEnter Choice: circle OR cylinder = ";
+		string choice;
+		cin &gt;&gt; choice;
+
+		int x, y;
+		double r, h;
+		cout &lt;&lt; "Enter X = ";
+		cin &gt;&gt; x;
+		cout &lt;&lt; "Enter Y = ";
+		cin &gt;&gt; y;
+		cout &lt;&lt; "Enter R = ";
+		cin &gt;&gt; r;
+
+		if (choice == "circle")
+		{
+			Circle cr(x, y, r);
+			cr.showData();
+			cr.getAreaCircle();
+		}
+		else if (choice == "cylinder")
+		{
+			cout &lt;&lt; "Enter H = ";
+			cin &gt;&gt; h;
+			Cylinder cy(x, y, r, h);
+			cy.showData();
+			cy.getAreaCylinder();
+		}
+		else
+		{
+			cout &lt;&lt; "Error!\n";
+		}
+
+	}
+
+}</pre>
+<pre class="out">Enter N = 2
+
+Enter Choice: circle OR cylinder = circle
+Enter X = 1
+Enter Y = 2
+Enter R = 5
+
+X = 1
+Y = 2
+R = 5
+
+The Area of Circle = 78.5
+
+Enter Choice: circle OR cylinder = cylinder
+Enter X = 1
+Enter Y = 2
+Enter R = 5
+Enter H = 10
+
+X = 1
+Y = 2
+R = 5
+H = 10
+
+The Area of Cylinder = 471</pre>
+<p>تلات حاجات في البرنامج ده:</p>
+<ul>
+  <li><span class="mono">class Cylinder : private Circle</span> — وراثة خاصة: كل أعضاء Circle بتبقى private جوه Cylinder. عشان كده الكود بره مش قادر ينادي <span class="mono">getAreaCircle</span> على كائن Cylinder.</li>
+  <li><span class="mono">Cylinder::showData()</span> بيعيد تعريف <span class="mono">showData</span> وينادي نسخة الأب بـ <span class="mono">Circle::showData()</span>.</li>
+  <li>الـ loop بتسأل المستخدم نوع الشكل وتعمل الكائن المناسب — نفس فكرة «الشكل» اللي البوليمورفيزم بيعملها أحسن في التاب الجاي.</li>
+</ul>
+
+<div class="gold">
+<b>الفرق في جملة:</b> overloading = نفس الاسم وتوقيع مختلف في نفس الكلاس، الكومبايلر بيقرر. overriding = نفس الاسم ونفس التوقيع في كلاس وارث، والابن بيغطّي الأب — بس مين اللي بيتنفّذ فعلاً؟ ده اللي التاب الجاي بيجاوب عليه.
+</div>
+</section>
+<section class="pane" id="p8">
+<h2>Polymorphism: نفس النداء، سلوك مختلف</h2>
+
+<p>السلايد بتاعتك بتقول إن البوليمورفيزم معناه «أشكال كتير»، وإن اسم دالة واحد يقدر يشتغل بطرق مختلفة. النص الأصلي:</p>
+<blockquote class="ltr" style="margin:8px 0;padding:10px 14px;border-inline-start:4px solid var(--blue);background:var(--blue-bg);border-radius:10px;text-align:left">polymorphism means having many forms. A single function name can work differently in different situations.</blockquote>
+<p>وده نوعين، والفرق بينهم هو أهم حاجة في التاب ده:</p>
+
+<div class="scroll">
+<table>
+<tr><th>النوع</th><th>إزاي</th><th>مين بيقرر</th><th>مثال من مادتك</th></tr>
+<tr><td>Compile-time (static binding)</td><td>overloading: نفس الاسم بتوقيع مختلف</td><td>الكومبايلر</td><td><span class="mono">add(int,int)</span> و <span class="mono">add(double,double)</span></td></tr>
+<tr><td>Runtime (dynamic binding)</td><td>overriding لدالة <b>virtual</b> عبر مؤشر/مرجع للأب</td><td>وقت التشغيل، على حسب الكائن الحقيقي</td><td>مثال 40 تحت</td></tr>
+</table>
+</div>
+
+<h3>1) الـ <span class="ltr">overloading</span> (وقت الكومبايل)</h3>
+<p class="codeLabel">سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class mclass
+{
+public:
+    void add(int a, int b)
+    {
+        cout &lt;&lt; "Integer Sum = " &lt;&lt; a + b &lt;&lt; endl;
+    }
+    void add(double a, double b)
+    {
+        cout &lt;&lt; "Float Sum = " &lt;&lt; a + b &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    mclass obj;
+    obj.add(10, 2);
+    obj.add(5.3, 6.2);
+    return 0;
+}</pre>
+<pre class="out">Integer Sum = 12
+Float Sum = 11.5</pre>
+<p>دالتين بنفس الاسم، والكومبايلر اختار على حسب نوع الأرجومنتس. ده polymorphism بمعنى «الاسم الواحد بيشتغل بأكتر من طريقة»، بس القرار كله وقت الكومبايل.</p>
+
+<h3>2) المشكلة: مؤشر الأب بينادي دالة الأب</h3>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Animal
+{
+public:
+    void sound()
+    {
+        cout &lt;&lt; "Animal makes a sound" &lt;&lt; endl;
+    }
+};
+
+class Dog : public Animal
+{
+public:
+    void sound()
+    {
+        cout &lt;&lt; "Dog barks" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Dog d;
+    Animal *p = &amp;d;
+
+    d.sound();
+    p-&gt;sound();
+    return 0;
+}</pre>
+<pre class="out">Dog barks
+Animal makes a sound</pre>
+<div class="red">
+<b>بص على الناتج:</b> <span class="mono">d.sound()</span> طبعت «Dog barks»، لكن <span class="mono">p-&gt;sound()</span> طبعت «Animal makes a sound» مع إن <span class="mono">p</span> شايل عنوان كائن Dog!
+<br>السبب: من غير <span class="mono">virtual</span>، الكومبايلر بيبص على <b>نوع المؤشر</b> (<span class="mono">Animal*</span>) مش على نوع الكائن اللي جواه. ده اسمه static binding، والنتيجة دي بتفاجئ أي حد أول مرة.
+</div>
+
+<h3>3) الحل: <span class="mono">virtual</span></h3>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Animal
+{
+public:
+    virtual void sound()
+    {
+        cout &lt;&lt; "Animal makes a sound" &lt;&lt; endl;
+    }
+};
+
+class Dog : public Animal
+{
+public:
+    void sound()
+    {
+        cout &lt;&lt; "Dog barks" &lt;&lt; endl;
+    }
+};
+
+class Cat : public Animal
+{
+public:
+    void sound()
+    {
+        cout &lt;&lt; "Cat meows" &lt;&lt; endl;
+    }
+};
+
+int main()
+{
+    Dog d;
+    Cat c;
+
+    Animal *list[2];
+    list[0] = &amp;d;
+    list[1] = &amp;c;
+
+    for (int i = 0; i &lt; 2; i++)
+        list[i]-&gt;sound();
+    return 0;
+}</pre>
+<pre class="out">Dog barks
+Cat meows</pre>
+<p>دلوقتي <span class="mono">list[i]-&gt;sound()</span> نادت الدالة الصح لكل كائن. ده هو الـ runtime polymorphism: <b>نداء واحد</b> في الكود، و<b>سلوك مختلف</b> على حسب الكائن الحقيقي.</p>
+
+<div class="gold">
+<b>اللي بيحصل في سطر:</b> <span class="mono">virtual</span> في الأب معناها «شوف الكائن الحقيقي وقت التشغيل واختار دالته». الشرط الوحيد إنك تنادي من <b>مؤشر أو مرجع</b> من نوع الأب. لو كتبت <span class="mono">Animal a = d;</span> (نسخ بكائن مش بمؤشر) هتاخد نسخة Animal وكل اللي في Dog يضيع — ده اسمه <b>object slicing</b>.
+</div>
+
+<h3>4) جدول المقارنة اللي بيتسأل في الامتحان</h3>
+<div class="scroll">
+<table>
+<tr><th></th><th>بدون virtual</th><th>مع virtual</th></tr>
+<tr><td>مين بيتنفّذ</td><td>دالة نوع المؤشر (الأب)</td><td>دالة نوع الكائن الحقيقي</td></tr>
+<tr><td>وقت القرار</td><td>كومبايل</td><td>تشغيل</td></tr>
+<tr><td>الاسم</td><td>static / early binding</td><td>dynamic / late binding</td></tr>
+<tr><td>الأداء</td><td>أسرع شوية</td><td>أبطأ شوية (جدول دوال)</td></tr>
+</table>
+</div>
+
+<h3>5) الديسرتاكتور لازم يكون virtual كمان</h3>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Base
+{
+public:
+    Base() { cout &lt;&lt; "Base constructor" &lt;&lt; endl; }
+    ~Base() { cout &lt;&lt; "Base destructor" &lt;&lt; endl; }
+};
+
+class Derived : public Base
+{
+public:
+    Derived() { cout &lt;&lt; "Derived constructor" &lt;&lt; endl; }
+    ~Derived() { cout &lt;&lt; "Derived destructor" &lt;&lt; endl; }
+};
+
+int main()
+{
+    Base *p = new Derived();
+    delete p;
+    return 0;
+}</pre>
+<pre class="out">Base constructor
+Derived constructor
+Base destructor</pre>
+<div class="red">
+<b>شوف الناقص:</b> الناتج فيه «Derived constructor» لكن <b>مفيش «Derived destructor»</b>. يعني <span class="mono">delete p</span> نادى ديسرتاكتور الأب بس، والابن مات من غير تنضيف. لو الابن شايل ميموري بـ <span class="mono">new</span>، دي memory leak.
+</div>
+<p>الحل سطر واحد:</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Base
+{
+public:
+    Base() { cout &lt;&lt; "Base constructor" &lt;&lt; endl; }
+    virtual ~Base() { cout &lt;&lt; "Base destructor" &lt;&lt; endl; }
+};
+
+class Derived : public Base
+{
+public:
+    Derived() { cout &lt;&lt; "Derived constructor" &lt;&lt; endl; }
+    ~Derived() { cout &lt;&lt; "Derived destructor" &lt;&lt; endl; }
+};
+
+int main()
+{
+    Base *p = new Derived();
+    delete p;
+    return 0;
+}</pre>
+<pre class="out">Base constructor
+Derived constructor
+Derived destructor
+Base destructor</pre>
+<p>دلوقتي الترتيب كامل: بناء من فوق لتحت، وهدم من تحت لفوق.</p>
+
+<h3>6) Abstract class: كلاس مش بيتعمله كائن</h3>
+<p>لو الدالة في الأب مالهاش معنى إلا في الأبناء، بتكتب <span class="mono">= 0</span> بعدها (pure virtual)، والكلاس بيبقى abstract: مينفعش <span class="mono">Shape s;</span>، بس ينفع مؤشر عليه.</p>
+<pre>#include &lt;iostream&gt;
+using namespace std;
+
+class Shape
+{
+public:
+    virtual void show() = 0;
+    virtual double area() = 0;
+    virtual ~Shape() {}
+};
+
+class Rect : public Shape
+{
+    double w, h;
+public:
+    Rect(double a, double b) { w = a; h = b; }
+    void show() { cout &lt;&lt; "Rectangle " &lt;&lt; w &lt;&lt; "x" &lt;&lt; h &lt;&lt; endl; }
+    double area() { return w * h; }
+};
+
+class Circle : public Shape
+{
+    double r;
+public:
+    Circle(double x) { r = x; }
+    void show() { cout &lt;&lt; "Circle r=" &lt;&lt; r &lt;&lt; endl; }
+    double area() { return 3.14 * r * r; }
+};
+
+int main()
+{
+    Shape *figs[3];
+    figs[0] = new Rect(4, 5);
+    figs[1] = new Circle(3);
+    figs[2] = new Rect(2, 2);
+
+    for (int i = 0; i &lt; 3; i++)
+    {
+        figs[i]-&gt;show();
+        cout &lt;&lt; "area = " &lt;&lt; figs[i]-&gt;area() &lt;&lt; endl;
+    }
+
+    for (int i = 0; i &lt; 3; i++)
+        delete figs[i];
+    return 0;
+}</pre>
+<pre class="out">Rectangle 4x5
+area = 20
+Circle r=3
+area = 28.26
+Rectangle 2x2
+area = 4</pre>
+<p>ده الشكل اللي بيجي في الامتحانات: مصفوفة مؤشرات من نوع الأب، وكل عنصر بيشاور على شكل مختلف، ولوب واحد بينادي نفس الدالة والنتيجة مختلفة لكل شكل.</p>
+
+<div class="blue">
+<b>أمانة في النقل:</b> سلايداتك (الـ Overriding والـ Polymorphism) بتعرّف الـ overriding والـ polymorphism بالكلام، وبتحط مثال الـ overloading، لكن <b>مفيش سلايد بتشرح <span class="mono">virtual</span> ولا abstract classes</b>. الجزء ده كله (أمثلة 40 و41 و43 و42) <span class="tag mine">إضافة مني</span> — كود C++ قياسي متجمّع وشغّال، وحطه عشان لو الدكتور سأل عن الـ runtime polymorphism يبقى عندك الجواب كامل. لو عندك محاضرة 12 أو سلايد في السكشن عن الـ virtual functions، ابعتها وأنا أظبط الجزء ده على كلامه.
+</div>
+
+<h3>7) أخطاء البوليمورفيزم</h3>
+<div class="red">
+<ul>
+  <li><b>نسيان virtual في الأب:</b> أخطر واحدة. كل حاجة بتشتغل، بس بتنادي دالة الأب، وإنت مش فاهم ليه.</li>
+  <li><b>virtual + delete على مؤشر أب:</b> لازم ديسرتاكتور virtual، وإلا الابن مش بيتهد.</li>
+  <li><b>object slicing:</b> <span class="mono">Animal a = d;</span> بتحوّل كائن Dog لكائن Animal وتضيّع الزيادة.</li>
+  <li><b>نداء virtual جوه الكونستراكتور:</b> وقتها لسه نوع الابن مش مكتمل، فبيتنفّذ نسخة الأب.</li>
+</ul>
+</div>
+
+<div class="gold">
+<b>خلاصة القسم:</b> overloading = قرار كومبايل (نفس الاسم، توقيع مختلف). overriding + virtual + مؤشر أب = قرار تشغيل. وكل ده مبني على اللي في تاب الـ pointers: مؤشر الأب اللي بيشاور على كائن الابن.
+</div>
+</section>
+<section class="pane" id="p9">
+<h2>توقّع الناتج: عشرة كودات صغيرة</h2>
+
+<p>التمرين ده هو أقرب حاجة لسؤال الامتحان. اقرأ الكود، اكتب الناتج على ورقة، وبعدين افتح الجواب. كل الأكواد دي متجمّعة وشغّالة، والناتج اللي في الجواب هو الناتج الحقيقي — مش تقديري.</p>
+
+<div class="q">
+<h4>1) مؤشر بيتنقل</h4>
+<pre>int a = 5, b = 9;
+int *p = &amp;a;
+*p = *p + 1;
+p = &amp;b;
+*p = *p * 2;
+cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;</pre>
+<details><summary>اكشف الناتج</summary>
+<pre class="out">6 18</pre>
+<div class="eq">*p = *p + 1   ->  a = 6
+p  = &amp;b       ->  *p = 9
+*p = *p * 2   ->  b = 18</div>
+<p>أول سطر زوّد <span class="mono">a</span> واحد. تاني سطر نقل المؤشر من <span class="mono">a</span> لـ <span class="mono">b</span>. تالت سطر ضاعف اللي المؤشر بيشاور عليه، يعني <span class="mono">b</span>. و<b>ملاحظة:</b> <span class="mono">a</span> فضل 6 لأن المؤشر سابه ومش بيشاور عليه خلاص.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>2) حساب العناوين</h4>
+<pre>int t[4] = {2, 4, 6, 8};
+int *p = t + 1;
+cout &lt;&lt; *p &lt;&lt; " " &lt;&lt; *(p + 2) &lt;&lt; " " &lt;&lt; (p - t) &lt;&lt; endl;</pre>
+<details><summary>اكشف الناتج</summary>
+<pre class="out">4 8 1</pre>
+<div class="eq">p      = t + 1   ->  *p = 4
+p + 2  = &amp;t[3]   ->  *(p+2) = 8
+p - t  = 1       (elements)</div>
+<p>أول سطر: المؤشر على العنصر التاني، فالنجمة بتجيب قيمته 4. تاني سطر: المؤشر زاد خطوتين فبقى على العنصر الرابع اللي قيمته 8. تالت سطر: الطرح بين مؤشرين من نفس النوع بيعدّ العناصر مش البايتات، فالناتج 1.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>3) لوب مع شرط</h4>
+<pre>int a[5] = {1, 2, 3, 4, 5};
+int s = 0;
+for (int i = 0; i &lt; 5; i++)
+    if (a[i] % 2 != 0)
+        s += a[i];
+cout &lt;&lt; s &lt;&lt; endl;</pre>
+<details><summary>اكشف الناتج</summary>
+<pre class="out">9</pre>
+<div class="eq">1 + 3 + 5 = 9</div>
+<p>بيجمع الأرقام الفردية بس. اعمل جدول صغير ولو مرة واحدة، هتلاقي نفسك بتحلها في ثواني بعد كده.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>4) مصفوفة كائنات بكونستراكتور</h4>
+<pre>class C
+{
+public:
+    int x;
+    C(int v = 0) { x = v; }
+};
+
+int main()
+{
+    C arr[3];
+    arr[2].x = 7;
+    cout &lt;&lt; arr[1].x &lt;&lt; " " &lt;&lt; arr[2].x &lt;&lt; endl;
+    return 0;
+}</pre>
+<details><summary>اكشف الناتج</summary>
+<pre class="out">0 7</pre>
+<div class="eq">C(int v = 0)   ->  arr[0].x = 0, arr[1].x = 0, arr[2].x = 0
+arr[2].x = 7   ->  arr[1].x = 0, arr[2].x = 7</div>
+<p>الـ default parameter خلّى الكومبايلر يعرف يعمل الكائنات التلاتة من غير أرجومنتس، فكلهم بدأوا من الصفر. وبعدين غيّرنا التالت بس.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>5) ترتيب البناء والهدم</h4>
+<pre>class A
+{
+public:
+    A()  { cout &lt;&lt; "A() "; }
+    ~A() { cout &lt;&lt; "~A() "; }
+};
+
+class B : public A
+{
+public:
+    B()  { cout &lt;&lt; "B() "; }
+    ~B() { cout &lt;&lt; "~B() "; }
+};
+
+int main()
+{
+    B obj;
+    cout &lt;&lt; "| ";
+    return 0;
+}</pre>
+<details><summary>اكشف الناتج</summary>
+<pre class="out">A() B() | ~B() ~A() </pre>
+<div class="eq">constructors:  A()  then  B()
+destructors:   ~B() then  ~A()</div>
+<p>البناء من الأب للابن، والهدم بالعكس. والهدم كله بيحصل بعد ما <span class="mono">main</span> تخلص.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>6) مؤشر أب من غير virtual</h4>
+<pre>class A
+{
+public:
+    void f() { cout &lt;&lt; "A"; }
+};
+
+class B : public A
+{
+public:
+    void f() { cout &lt;&lt; "B"; }
+};
+
+int main()
+{
+    B b;
+    A *p = &amp;b;
+    p-&gt;f();
+    b.f();
+    cout &lt;&lt; endl;
+    return 0;
+}</pre>
+<details><summary>اكشف الناتج</summary>
+<pre class="out">AB</pre>
+<div class="eq">A *p = &amp;b;   p-&gt;f()  prints  A
+b.f()        prints  B
+output: AB</div>
+<p>المؤشر نوعه <span class="mono">A*</span>، فبينادي دالة <span class="mono">A</span>. والكائن <span class="mono">b</span> نفسه بينادي دالة <span class="mono">B</span>. عشان كده الناتج مختلف في نفس السطرين.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>7) نفس الكود بس <span class="mono">virtual</span></h4>
+<pre>class A
+{
+public:
+    virtual void f() { cout &lt;&lt; "A"; }
+};
+
+class B : public A
+{
+public:
+    void f() { cout &lt;&lt; "B"; }
+};
+
+int main()
+{
+    B b;
+    A *p = &amp;b;
+    p-&gt;f();
+    b.f();
+    cout &lt;&lt; endl;
+    return 0;
+}</pre>
+<details><summary>اكشف الناتج</summary>
+<pre class="out">BB</pre>
+<div class="eq">virtual void f();   p-&gt;f()  prints  B
+b.f()               prints  B
+output: BB</div>
+<p>الاتنين طبعوا <span class="mono">B</span>، لأن <span class="mono">virtual</span> خلّت النداء يتبع الكائن الحقيقي مش نوع المؤشر. قارن السؤال ده بـ 6 كويس، الفرق بينهم سؤال امتحان شبه مضمون.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>8) <span class="mono">delete</span> على مؤشر أب من غير virtual destructor</h4>
+<pre>class Base
+{
+public:
+    Base()  { cout &lt;&lt; "Base() "; }
+    ~Base() { cout &lt;&lt; "~Base() "; }
+};
+
+class Derived : public Base
+{
+public:
+    Derived()  { cout &lt;&lt; "Derived() "; }
+    ~Derived() { cout &lt;&lt; "~Derived() "; }
+};
+
+int main()
+{
+    Base *p = new Derived();
+    delete p;
+    cout &lt;&lt; endl;
+    return 0;
+}</pre>
+<details><summary>اكشف الناتج</summary>
+<pre class="out">Base() Derived() ~Base() </pre>
+<div class="eq">delete p;   prints:  Base()  Derived()  ~Base()
+missing:             ~Derived()</div>
+<p>الابن اتبني لكن ديسرتاكتوره مش اتنادى خالص. الحل سطر واحد في الأب: <span class="mono">virtual ~Base()</span>.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>9) <span class="mono">sizeof</span> مصفوفة مقابل مؤشر</h4>
+<pre>int a[5];
+int *p = a;
+cout &lt;&lt; sizeof(a) &lt;&lt; " " &lt;&lt; sizeof(p) &lt;&lt; endl;</pre>
+<details><summary>اكشف الناتج</summary>
+<pre class="out">20 8</pre>
+<div class="eq">sizeof(a) = 20 bytes   (5 ints x 4 bytes on this build)
+sizeof(p) = 8 bytes    (pointer on a 64-bit build)</div>
+<p><span class="mono">a</span> مصفوفة كاملة، فحجمها حجم العناصر كلها. و<span class="mono">p</span> مؤشر، فحجمه حجم العنوان نفسه ومش بيهمّه حجم اللي بيشاور عليه. الأرقام دي على الكومبايلر اللي شغّلنا عليه (g++ 64-bit)؛ على 32-bit المؤشر هيبقى 4، وحجم <span class="mono">int</span> نفسه مش مضمون 4 في كل كومبايلر.</p>
+</details>
+</div>
+
+<div class="q">
+<h4>10) مؤشر بيعدّل عنصر جوه مصفوفة</h4>
+<pre>int t[3] = {10, 20, 30};
+int *p = t;
+p++;
+*p += 5;
+cout &lt;&lt; t[0] &lt;&lt; " " &lt;&lt; t[1] &lt;&lt; " " &lt;&lt; *(t + 2) &lt;&lt; endl;</pre>
+<details><summary>اكشف الناتج</summary>
+<pre class="out">10 25 30</pre>
+<div class="eq">p++        ->  p points at t[1]
+*p += 5    ->  t[1] = 20 + 5 = 25
+result:    t[0]=10, t[1]=25, t[2]=30</div>
+<p>المؤشر اتحرك خطوة واحدة، والخطوة دي بحجم النوع (<span class="mono">int</span>)، فالكتابة وقعت على <span class="mono">t[1]</span> بس. الأول والتالت ما اتغيروش.</p>
+</details>
+</div>
+
+<div class="gold">
+<b>لو غلطت في 6 أو 8:</b> ارجع لتاب الـ Polymorphism. لو غلطت في 1 أو 2 أو 10: ارجع لتاب الـ Pointers واعمل جداول التتبع. دول بالظبط النقطتين اللي إنت قلت إنك ضعيف فيهم.
+</div>
+</section>
+<section class="pane" id="p10">
+<h2>امتحن نفسك</h2>
+<p>15 سؤال على المنهج من الـ <span class="ltr">Structs</span> للـ <span class="ltr">Polymorphism</span>. اختار إجابة، وهتلاقي التصحيح والسبب على طول. الدرجة بتتحفظ، فلو قفلت الملف وفتحته تاني هتلاقي إجاباتك زي ما هي.</p>
+<div class="card" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+  <div>النتيجة: <span class="score" id="scoreTxt">0 / 15</span></div>
+  <div>
+    <button class="btn" id="resetQuiz" type="button">امسح إجاباتي</button>
+    <button class="btn primary" id="checkQuiz" type="button">صحّح الكل</button>
+  </div>
+</div>
+<div id="quiz"></div>
+</section>
+<section class="pane" id="p11">
+<h2>أخطاء شائعة — بعضها من كودك إنت</h2>
+
+<p>الأخطاء دي كلها حصلت فعلاً في كود اتكتب قبل كده، سواء في سلايدات الدكتور أو في كود كتبته إنت في السكشن. لو حفظت أشكالها، هتوقف تكررها في الامتحان.</p>
+
+<div class="scroll">
+<table>
+<tr><th>الخطأ</th><th>اللي بيحصل</th><th>الصح</th></tr>
+<tr><td><span class="mono">Using namespace std;</span></td><td>الكومبايلر مش فاهم السطر</td><td><span class="mono">using namespace std;</span></td></tr>
+<tr><td><span class="mono">void main()</span></td><td>مقبول في Visual Studio القديم، مرفوض في المعايير</td><td><span class="mono">int main() { ... return 0; }</span></td></tr>
+<tr><td><span class="mono">#include &lt;iostream.h&gt;</span></td><td>الهيدر ده قديم ومش موجود في معظم الكومبايلرات</td><td><span class="mono">#include &lt;iostream&gt;</span></td></tr>
+<tr><td><span class="mono">}n1;</span></td><td>بقايا كتابة بعد قوس الكلاس، خطأ syntax</td><td><span class="mono">};</span></td></tr>
+<tr><td><span class="mono">int</span> للفاكتوريار</td><td>مش شايل <span class="ltr">13!</span> وهو <span class="ltr">6,227,020,800</span></td><td><span class="mono">long long</span></td></tr>
+<tr><td><span class="mono">st[++top] = a;</span></td><td>بيسيب أول خانة وبيخرج عن الحدود</td><td><span class="mono">st[top++] = a;</span></td></tr>
+<tr><td>دالة <span class="mono">int</span> من غير <span class="mono">return</span></td><td>قيمة عشوائية أو تحذير من الكومبايلر</td><td>رجّع قيمة في كل المسارات</td></tr>
+<tr><td><span class="mono">delete p;</span> لمصفوفة</td><td>لمصفوفة معمولة بـ <span class="mono">new[]</span> يعني leak</td><td><span class="mono">delete[] p;</span></td></tr>
+<tr><td><span class="mono">Animal *p = &amp;dog;</span></td><td>لو مفيش <span class="mono">virtual</span>، بتنادي دالة الأب</td><td><span class="mono">virtual</span> في الأب + <span class="mono">virtual ~</span></td></tr>
+<tr><td>نسيان <span class="mono">public:</span></td><td>كل الأعضاء private والوصول بيفشل</td><td>اكتب <span class="mono">public:</span> قبل الدوال</td></tr>
+</table>
+</div>
+
+<h3>خلاصة قبل الامتحان في صفحة واحدة</h3>
+<div class="gold">
+<ol>
+  <li>الفرق بين <span class="mono">struct</span> و <span class="mono">class</span>: الافتراضي <span class="mono">public</span> في الأول و<span class="mono">private</span> في التاني.</li>
+  <li>الـ <span class="mono">Constructor</span>: نفس اسم الكلاس، مفيش نوع رجوع، بيتنادى لوحده، ينفع يتعمل له <span class="mono">overloading</span>.</li>
+  <li>الـ <span class="mono">Destructor</span>: <span class="mono">~</span>، مفيش باراميترز، واحد بس، بيتنادى عند الخروج أو <span class="mono">delete</span>.</li>
+  <li>الوراثة: <span class="mono">class D : public B</span> · الابن مش شايف <span class="mono">private</span> الأب · و<span class="mono">protected</span> شغالة للابن.</li>
+  <li>الترتيب: بناء من الأب للابن · وهدم من الابن للأب · وفي الوراثة المتعددة ترتيب الكتابة.</li>
+  <li>المصفوفة: من <span class="ltr">0</span> لـ <span class="ltr">n-1</span> · و<span class="mono">sizeof(a)/sizeof(a[0])</span> = عدد العناصر جوه نفس النطاق بس.</li>
+  <li>المؤشر: <span class="mono">&amp;</span> عنوان، <span class="mono">*</span> قيمة · <span class="mono">t[i] = *(t+i)</span> · <span class="mono">p++</span> بحجم النوع · <span class="mono">p-&gt;x = (*p).x</span>.</li>
+  <li>الميموري: <span class="mono">new</span> معاها <span class="mono">delete</span> · و<span class="mono">new[]</span> معاها <span class="mono">delete[]</span>.</li>
+  <li>الـ <span class="mono">Overriding</span>: نفس الاسم والتوقيع في كلاس وارث · و<span class="mono">Base::f()</span> بتنادي نسخة الأب.</li>
+  <li>الـ <span class="mono">Polymorphism</span>: <span class="mono">overloading</span> قراره كومبايل · <span class="mono">virtual</span> + مؤشر أب قراره تشغيل · والديسرتاكتور لازم يكون <span class="mono">virtual</span>.</li>
+</ol>
+</div>
+
+<h3>خطة مراجعة سريعة (علّم عليها وإنت بتخلص)</h3>
+<div class="card" id="plan">
+  <label class="chk"><input type="checkbox" data-k="p1"><span>أقرأ تاب الـ Arrays وأعمل جدول تتبع بيدي لكود 44</span></label>
+  <label class="chk"><input type="checkbox" data-k="p2"><span>أكتب برنامج صغير فيه مصفوفة كائنات بكونستراكتور (زي مثال 08)</span></label>
+  <label class="chk"><input type="checkbox" data-k="p3"><span>أحل الـ 10 كودات بتوع «توقّع الناتج» من غير ما أكشف الجواب</span></label>
+  <label class="chk"><input type="checkbox" data-k="p4"><span>أكتب كلاس Person وStudent من الصفر (برنامج السكشن 15)</span></label>
+  <label class="chk"><input type="checkbox" data-k="p5"><span>أكتب مثال virtual + مؤشر أب + delete من دماغي (مثال 40 و43)</span></label>
+  <label class="chk"><input type="checkbox" data-k="p6"><span>أعدّي على «خلاصة قبل الامتحان» وأنا مغطّي النص</span></label>
+  <label class="chk"><input type="checkbox" data-k="p7"><span>أجيب 12/15 على الأقل في «امتحن نفسك»</span></label>
+</div>
+</section>
+</main>
+<footer>
+  اتبنى من محاضراتك (الـ <span class="ltr">Structures</span> لحد الـ <span class="ltr">Polymorphism</span>، د. عبد المجيد أمين) وبرامج السكشن 1–22. كل الأكواد متجمّعة بـ <span class="ltr">g++</span> والناتج حقيقي.<br>
+  لو عندك محاضرة بعد كده أو سلايد عن <span class="ltr">virtual functions</span>، ابعتها وأنا أضيفها.
+</footer>
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  var panes = document.querySelectorAll('section.pane');
+  var btns = nav.querySelectorAll('button');
+
+  function show(id){
+    panes.forEach(function(p){ p.classList.toggle('on', p.id === id); });
+    btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-t') === id); });
+    window.scrollTo(0,0);
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ show(b.getAttribute('data-t')); });
+  });
+  var m = /[?&]tab=(p[0-9]+)/.exec(location.search);
+  if (m && document.getElementById(m[1])) { show(m[1]); }
+
+  var themeBtn = document.getElementById('themeBtn');
+  var savedTheme = localStorage.getItem('oopTheme');
+  if (savedTheme === 'dark') {
+    document.documentElement.setAttribute('data-theme','dark');
+    themeBtn.textContent = 'الوضع النهاري';
+  }
+  themeBtn.addEventListener('click', function(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (dark) {
+      document.documentElement.removeAttribute('data-theme');
+      themeBtn.textContent = 'الوضع الليلي';
+      localStorage.setItem('oopTheme','light');
+    } else {
+      document.documentElement.setAttribute('data-theme','dark');
+      themeBtn.textContent = 'الوضع النهاري';
+      localStorage.setItem('oopTheme','dark');
+    }
+  });
+
+  /* ---------- quiz ---------- */
+  var QS = [
+    {q:'في class من غير أي access specifier، أعضاؤها تكون:', o:['public','private','protected','مفيش افتراضي'], a:1,
+     w:'في class الافتراضي private. في struct الافتراضي public. عشان كده لو نسيت public: مش هتوصل لأي عضو من main.'},
+    {q:'عندك مصفوفة كائنات معمولة بـ new Item[n]. إمتى بيتنادى الديسرتاكتور؟', o:['مرة واحدة بس','n مرات عند delete[]','مش بيتنادى خالص','n مرات عند نهاية البرنامج من غير delete[]'], a:1,
+     w:'delete[] بيهد كل عنصر (بينادي الديسرتاكتور) وبعدين يرجّع الميموري. من غير delete[] مفيش هدم أصلاً.'},
+    {q:'int a[5]; آخر عنصر صحيح فيها:', o:['a[5]','a[4]','a[0]','a[1]'], a:1,
+     w:'الفهرس من 0 لـ n−1. مصفوفة 5 عناصر آخرها a[4]، و a[5] خارج الحدود.'},
+    {q:'int x = 10; int *p = &x; *p = *p + 5; قيمة x بقت:', o:['10','5','15','عنوان جديد'], a:2,
+     w:'*p معناها القيمة اللي في العنوان اللي p شايله، يعني x نفسها. فالزيادة بتحصل على x.'},
+    {q:'لو t مصفوفة، فإن *(t + 2) تساوي:', o:['t[2]','عنوان t[2]','t[3]','t[1]'], a:0,
+     w:'t + 2 = عنوان العنصر الثالث، والنجمة بتجيب قيمته. يعني t[2].'},
+    {q:'على جهاز 64-bit: sizeof لمصفوفة int فيها 10 عناصر =', o:['10','40','80','4'], a:1,
+     w:'10 × 4 بايت = 40. ولو سألت عن sizeof مؤشر عليها هيبقى 8.'},
+    {q:'مؤشر Animal* بيشاور على كائن Dog، والدالة sound مش virtual. p->sound() بتنفّذ:', o:['دالة Dog','دالة Animal','الاتنين','خطأ كومبايل'], a:1,
+     w:'من غير virtual القرار على نوع المؤشر (Animal)، فبتنفّذ دالة الأب. ده static binding.'},
+    {q:'نفس السؤال بس sound معمولها virtual:', o:['دالة Dog','دالة Animal','الاتنين','خطأ كومبايل'], a:0,
+     w:'virtual بتحوّل القرار لوقت التشغيل، فبيشوف الكائن الحقيقي (Dog) وينفّذ دالته.'},
+    {q:'ليه بنكتب virtual ~Base()؟', o:['عشان الكود يبقى أسرع','عشان ديسرتاكتور الابن يتنفّذ عند delete على مؤشر أب','عشان نمنع الوراثة','مش لازم أصلاً'], a:1,
+     w:'من غيرها delete على مؤشر أب بينادي ~Base بس، وديسرتاكتور الابن مش بيتنفّذ = memory leak لو الابن شايل ميموري.'},
+    {q:'دالة virtual = 0 جوه كلاس معناها:', o:['الدالة بترجع صفر','الكلاس abstract ومينفعش كائن منه','الدالة مش موجودة','الدالة private'], a:1,
+     w:'دي pure virtual function. الكلاس بيبقى abstract، ينفع مؤشر عليه بس مش كائن منه، والأبناء لازم ينفّذوها.'},
+    {q:'ترتيب الكونستراكتورات في Vehicle ← FourWheeler ← Car:', o:['Car ثم FourWheeler ثم Vehicle','Vehicle ثم FourWheeler ثم Car','أي ترتيب','Vehicle ثم Car ثم FourWheeler'], a:1,
+     w:'البناء دايماً من أعلى أب لأسفل ابن. والهدم بالعكس.'},
+    {q:'ترتيب الديسرتاكتورات في نفس السلسلة:', o:['Vehicle ثم FourWheeler ثم Car','Car ثم FourWheeler ثم Vehicle','Car ثم Vehicle ثم FourWheeler','عشوائي'], a:1,
+     w:'الهدم من الابن للأب، عكس البناء بالظبط.'},
+    {q:'كلاس وارث بيحاول يستخدم عضو private من الأب. النتيجة:', o:['بيشتغل عادي','خطأ كومبايل','بيشتغل بس بقيمة 0','بيشتغل مع تحذير'], a:1,
+     w:'الـ private مقفول حتى على الوارث. لو عايزه متاح للابن استخدم protected.'},
+    {q:'الفرق الأساسي بين overloading و overriding:', o:['مفيش فرق','overloading نفس الاسم بتوقيع مختلف في نفس الكلاس، overriding نفس التوقيع في كلاس وارث','overriding أسرع دايماً','overloading محتاج وراثة'], a:1,
+     w:'overloading قراره وقت الكومبايل وجوه نفس الكلاس. overriding محتاج وراثة وتوقيع مطابق، وقراره وقت التشغيل لو الدالة virtual.'},
+    {q:'class Cylinder : private Circle معناها:', o:['أعضاء Circle العامة بتبقى private جوه Cylinder','مفيش وراثة','Circle بيورث Cylinder','الأعضاء كلها بتبقى public'], a:0,
+     w:'الوراثة الخاصة بتقلّل الوصول: كل أعضاء الأب بتبقى private جوه الابن، فالكود اللي بره مش قادر يناديها على كائن Cylinder.'}
+  ];
+
+  function esc(t){
+    return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function iso(t){
+    return esc(t).replace(/([A-Za-z0-9_\[\](){}*&:+\-<>!.,\/=]+(?:[ \t]+[A-Za-z0-9_\[\](){}*&:+\-<>!.,\/=]+)*)/g, function(m){
+      if (!/[A-Za-z0-9]/.test(m)) return m;
+      return '<span class="ltr">' + m + '</span>';
+    });
+  }
+
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem('oopQuiz') || '{}'); } catch(e) { store = {}; }
+  var quizEl = document.getElementById('quiz');
+  var scoreTxt = document.getElementById('scoreTxt');
+  var answered = {};
+
+  QS.forEach(function(item, qi){
+    var box = document.createElement('div');
+    box.className = 'q';
+    var html = '<h4>' + (qi+1) + ') ' + iso(item.q) + '</h4><div class="opts">';
+    item.o.forEach(function(opt, oi){
+      html += '<label data-q="'+qi+'" data-o="'+oi+'"><input type="radio" name="q'+qi+'" value="'+oi+'">' + iso(opt) + '</label>';
+    });
+    html += '</div><div class="fb" id="fb'+qi+'"></div>';
+    box.innerHTML = html;
+    quizEl.appendChild(box);
+  });
+
+  function updateScore(){
+    var right = 0, total = 0;
+    Object.keys(answered).forEach(function(k){
+      total++;
+      if (answered[k] === QS[k].a) right++;
+    });
+    scoreTxt.innerHTML = '<span class="ltr">' + right + ' / ' + QS.length + '</span>';
+  }
+
+  function mark(qi, oi, persist){
+    var labels = quizEl.querySelectorAll('label[data-q="'+qi+'"]');
+    labels.forEach(function(l){
+      l.classList.remove('correct','wrong');
+      var idx = parseInt(l.getAttribute('data-o'), 10);
+      if (idx === QS[qi].a) l.classList.add('correct');
+      else if (idx === oi) l.classList.add('wrong');
+    });
+    var fb = document.getElementById('fb'+qi);
+    var ok = (oi === QS[qi].a);
+    fb.innerHTML = (ok ? '✅ صح. ' : '❌ غلط. ') + iso(QS[qi].w);
+    fb.style.color = ok ? 'var(--green)' : 'var(--red)';
+    answered[qi] = oi;
+    if (persist !== false) {
+      store[qi] = oi;
+      try { localStorage.setItem('oopQuiz', JSON.stringify(store)); } catch(e) {}
+    }
+    updateScore();
+  }
+
+  quizEl.addEventListener('change', function(e){
+    var input = e.target;
+    if (input && input.type === 'radio') {
+      var label = input.closest('label');
+      mark(parseInt(label.getAttribute('data-q'),10), parseInt(label.getAttribute('data-o'),10), true);
+    }
+  });
+
+  Object.keys(store).forEach(function(k){
+    var qi = parseInt(k,10), oi = store[k];
+    var input = quizEl.querySelector('input[name="q'+qi+'"][value="'+oi+'"]');
+    if (input) { input.checked = true; mark(qi, oi, false); }
+  });
+  updateScore();
+
+  document.getElementById('resetQuiz').addEventListener('click', function(){
+    answered = {}; store = {};
+    try { localStorage.removeItem('oopQuiz'); } catch(e) {}
+    quizEl.querySelectorAll('input[type=radio]').forEach(function(i){ i.checked = false; });
+    quizEl.querySelectorAll('label').forEach(function(l){ l.classList.remove('correct','wrong'); });
+    quizEl.querySelectorAll('.fb').forEach(function(f){ f.innerHTML = ''; });
+    updateScore();
+  });
+
+  document.getElementById('checkQuiz').addEventListener('click', function(){
+    Object.keys(answered).forEach(function(k){ mark(parseInt(k,10), answered[k], false); });
+  });
+
+  /* ---------- plan checkboxes ---------- */
+  var planStore = {};
+  try { planStore = JSON.parse(localStorage.getItem('oopPlan') || '{}'); } catch(e) { planStore = {}; }
+  document.querySelectorAll('#plan input[type=checkbox]').forEach(function(cb){
+    var k = cb.getAttribute('data-k');
+    if (planStore[k]) cb.checked = true;
+    cb.addEventListener('change', function(){
+      planStore[k] = cb.checked;
+      try { localStorage.setItem('oopPlan', JSON.stringify(planStore)); } catch(e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
