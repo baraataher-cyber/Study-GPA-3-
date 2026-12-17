@@ -1,0 +1,676 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Web Programming Final Review Quiz · Answers and Previews</title><style>
+:root{color-scheme:dark;--bg:#0a0f1e;--panel:#131c38;--edge:#2b3a64;--txt:#ecf2ff;--dim:#b4c2e0;--blue:#93bbff;--gold:#ffda78}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:1rem/1.6 system-ui,"Segoe UI",Tahoma,sans-serif}main{width:min(100% - 28px,850px);margin:auto;padding:18px 0 64px}a{color:var(--blue)}a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:4px}h1{font-size:clamp(1.85rem,5vw,2.8rem);line-height:1.11;margin:6px 0 12px}h2{font-size:1.4rem;margin:0 0 8px}h2 span,.dim{color:var(--dim);font-size:.9rem}p{margin:8px 0}.sub{color:var(--blue);font-weight:650;margin:18px 0 4px}.intro{padding:12px 15px;margin:16px 0;background:#292213;border:1px solid #a77930;border-radius:12px}.intro p{color:#fff1cf}nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{min-height:42px;display:inline-flex;align-items:center;text-decoration:none;padding:6px 12px;border:1px solid var(--edge);border-radius:10px;background:var(--panel);color:var(--txt);font-size:.9rem}.chip.pdf{background:#21417d;border-color:#526ca2}.panel{margin-top:24px;scroll-margin-top:10px}.panel p.dim{margin-top:0}.exercise{margin:8px 0;background:var(--panel);border:1px solid var(--edge);border-radius:12px}.exercise>summary{padding:11px 13px;cursor:pointer;font-weight:560;overflow-wrap:anywhere}.exercise[open]>summary{border-bottom:1px solid var(--edge)}.num{color:var(--gold);font:700 .85rem ui-monospace,monospace;margin-right:7px}.inside{padding:10px 13px 14px}.inside ol{padding-inline-start:24px}.inside ol li{padding-inline-start:4px;margin:4px 0}.answer{background:#0d172d;border:1px solid #294875;border-radius:10px;padding:10px 12px;margin-top:11px}.answer summary{cursor:pointer;color:var(--blue);font-weight:700}.answer .ar{color:var(--txt)}.label{color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:.03em}.label.filename{color:var(--dim)}pre{white-space:pre;overflow:auto;tab-size:2;font:14px/1.5 ui-monospace,monospace;padding:10px;border-radius:8px;background:#060d1c;border:1px solid #253658;margin:8px 0 12px}iframe{display:block;width:100%;border:1px solid #6c7da1;background:white;border-radius:8px;margin-top:8px}footer{border-top:1px solid var(--edge);margin-top:26px;padding-top:12px;color:var(--dim)}.notice{color:#ffe2a4}
+</style></head><body><main id="top"><a href="../../#web">← Study Hub</a><p class="sub">Programming 2 · Lectures 1–8</p><h1>Final Review Quiz</h1><div class="intro"><p lang="ar" dir="rtl">جرّب تحل السؤال الأول، وبعدها افتح الحل عشان تشوف ليه الإجابة صح. لكل سؤال كود هتلاقي معاينة لوحده. الأسئلة الأصلية فيها إجابات مختصرة، وهنا ضفنا شرح ومعاينات، ووضّحنا كام نقطة في الإجابات بتاعة السلايدز.</p></div><nav aria-label="Page links"><a class="chip pdf" href="Web%20Programming%20revision.pdf">Original quiz PDF ↗</a><a class="chip" href="#mcq">40 MCQ</a><a class="chip" href="#err">16 Find the Error</a><a class="chip" href="#out">16 Output</a><a class="chip" href="#fill">8 Complete the Program</a></nav>
+<section class="panel" id="mcq"><h2>Multiple Choice <span lang="ar">· اختيار من متعدد</span></h2>
+<details class="exercise" id="m1"><summary><span class="num">01</span>What does DNS do?</summary><div class="inside"><ol type="A"><li>Encrypts data sent over the Internet</li><li>Translates domain names into IP addresses</li><li>Renders HTML on the screen</li><li>Stores the files of a website</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>B. Translates domain names into IP addresses</b></p><p>DNS is the translator: you type a name, it returns the server&#x27;s IP address. Rendering is the browser&#x27;s job; storing files is the server&#x27;s.</p><p class="ar" lang="ar" dir="rtl">الـ DNS بياخد اسم الموقع ويرجّع رقم الـ IP بتاع السيرفر.</p></details></div></details>
+<details class="exercise" id="m2"><summary><span class="num">02</span>In the URL https://www.example.com/products/shoes.html, the part /products/shoes.html is the:</summary><div class="inside"><ol type="A"><li>Protocol</li><li>Domain name</li><li>Path</li><li>IP address</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>C. Path</b></p><p>Protocol = https, domain = www.example.com, and everything after it is the path to the file on the server.</p><p class="ar" lang="ar" dir="rtl">اللي بعد الدومين هو المسار (path) للملف على السيرفر.</p></details></div></details>
+<details class="exercise" id="m3"><summary><span class="num">03</span>Which HTTP status code means the server broke on its end, usually because of bad code?</summary><div class="inside"><ol type="A"><li>200</li><li>404</li><li>500</li><li>301</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>C. 500</b></p><p>200 = OK, 404 = page not found, 301 = moved permanently, 500 = internal server error.</p><p class="ar" lang="ar" dir="rtl">200 تمام، 404 مش موجود، 301 اتنقل، 500 خطأ في السيرفر نفسه.</p></details></div></details>
+<details class="exercise" id="m4"><summary><span class="num">04</span>Which element holds the page&#x27;s metadata (title, character set) and is not shown inside the page?</summary><div class="inside"><ol type="A"><li>&lt;head&gt;</li><li>&lt;body&gt;</li><li>&lt;h1&gt;</li><li>&lt;p&gt;</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>A. &lt;head&gt;</b></p><p>&lt;head&gt; carries the invisible info (title, meta charset, linked files). &lt;body&gt; is what the user sees.</p><p class="ar" lang="ar" dir="rtl">الـ head فيه معلومات مش بتظهر، والـ body هو اللي المستخدم بيشوفه.</p></details></div></details>
+<details class="exercise" id="m5"><summary><span class="num">05</span>Which statement about the id attribute is true?</summary><div class="inside"><ol type="A"><li>Many elements can share the same id</li><li>It can only be used inside &lt;head&gt;</li><li>It is written without quotes</li><li>It must be unique on the page</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>D. It must be unique on the page</b></p><p>id is unique: one element only. The shared one is class. Attribute values always go in quotes.</p><p class="ar" lang="ar" dir="rtl">الـ id لازم يكون فريد مرة واحدة في الصفحة، والـ class هو اللي بيتشارك.</p></details></div></details>
+<details class="exercise" id="m6"><summary><span class="num">06</span>Which attribute tells the browser where a link goes?</summary><div class="inside"><ol type="A"><li>href</li><li>src</li><li>alt</li><li>link</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>A. href</b></p><p>Links use href. src is for images and scripts, alt is the image&#x27;s text description.</p><p class="ar" lang="ar" dir="rtl">اللينك بياخد href، والصورة بتاخد src.</p></details></div></details>
+<details class="exercise" id="m7"><summary><span class="num">07</span>You are editing pages/contact.html and want to link to index.html in the parent folder. Which href is correct?</summary><div class="inside"><ol type="A"><li>index.html</li><li>pages/index.html</li><li>../index.html</li><li>./pages/index.html</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>C. ../index.html</b></p><p>You are inside the pages folder, so ../ climbs one level up first, then index.html.</p><p class="ar" lang="ar" dir="rtl">انت جوه فولدر pages، فـ ../ بيطلعك مستوى لفوق وبعدين index.html.</p></details></div></details>
+<details class="exercise" id="m8"><summary><span class="num">08</span>Which attribute opens a link in a new browser tab?</summary><div class="inside"><ol type="A"><li>target=&quot;_self&quot;</li><li>target=&quot;_blank&quot;</li><li>target=&quot;_new&quot;</li><li>newtab=&quot;yes&quot;</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>B. target=&quot;_blank&quot;</b></p><p>target=&quot;_blank&quot; is the new tab (_self is the same tab). Add rel=&quot;noopener&quot; with it.</p><p class="ar" lang="ar" dir="rtl">target=&quot;_blank&quot; بيفتح تاب جديدة، ومعاه rel=&quot;noopener&quot;.</p></details></div></details>
+<details class="exercise" id="m9"><summary><span class="num">09</span>Which is the best alt text for a picture of the Minia University logo?</summary><div class="inside"><ol type="A"><li>alt=&quot;image&quot;</li><li>alt=&quot;logo.png&quot;</li><li>alt=&quot;Minia University logo&quot;</li><li>alt=&quot;&quot;</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>C. alt=&quot;Minia University logo&quot;</b></p><p>alt describes what the picture shows. A file name or the word image tells a screen-reader user nothing.</p><p class="ar" lang="ar" dir="rtl">الـ alt بيوصف الصورة نفسها، مش اسم الملف ولا كلمة image.</p></details></div></details>
+<details class="exercise" id="m10"><summary><span class="num">10</span>Which list should you use for the steps of a recipe?</summary><div class="inside"><ol type="A"><li>&lt;ul&gt;</li><li>&lt;li&gt;</li><li>&lt;dl&gt;</li><li>&lt;ol&gt;</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>D. &lt;ol&gt;</b></p><p>Steps have an order, so ordered list &lt;ol&gt;. &lt;li&gt; is the item tag, not the list.</p><p class="ar" lang="ar" dir="rtl">خطوات الوصفة ليها ترتيب، فبتاخد ol مش ul.</p></details></div></details>
+<details class="exercise" id="m11"><summary><span class="num">11</span>Which tag creates a new row in a table?</summary><div class="inside"><ol type="A"><li>&lt;tr&gt;</li><li>&lt;td&gt;</li><li>&lt;th&gt;</li><li>&lt;tbody&gt;</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>A. &lt;tr&gt;</b></p><p>&lt;tr&gt; = table row. &lt;td&gt; is a data cell and &lt;th&gt; a heading cell inside the row.</p><p class="ar" lang="ar" dir="rtl">الصف هو tr، وجواه td أو th.</p></details></div></details>
+<details class="exercise" id="m12"><summary><span class="num">12</span>A cell should stretch across three columns. Which attribute do you use?</summary><div class="inside"><ol type="A"><li>rowspan=&quot;3&quot;</li><li>colspan=&quot;3&quot;</li><li>width=&quot;3&quot;</li><li>span=&quot;3&quot;</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>B. colspan=&quot;3&quot;</b></p><p>colspan stretches across columns (width), rowspan across rows (height).</p><p class="ar" lang="ar" dir="rtl">colspan بيمد الخلية بالعرض على أعمدة، وrowspan بالطول على صفوف.</p></details></div></details>
+<details class="exercise" id="m13"><summary><span class="num">13</span>Three radio buttons should act as one group, so only one can be selected. What must they share?</summary><div class="inside"><ol type="A"><li>The same id</li><li>The same value</li><li>The same name</li><li>The same label</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>C. The same name</b></p><p>Radios with the same name form one group. ids must stay unique, and value is the data that gets sent.</p><p class="ar" lang="ar" dir="rtl">الراديو بيتجمع بالـ name. الـ id لازم يفضل فريد.</p></details></div></details>
+<details class="exercise" id="m14"><summary><span class="num">14</span>How is a &lt;label&gt; linked to its input?</summary><div class="inside"><ol type="A"><li>Label&#x27;s name = input&#x27;s name</li><li>Label&#x27;s id = input&#x27;s for</li><li>Writing them next to each other</li><li>Label&#x27;s for = input&#x27;s id</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>D. Label&#x27;s for = input&#x27;s id</b></p><p>for on the label must match the id on the input exactly. Then clicking the word focuses the box.</p><p class="ar" lang="ar" dir="rtl">for بتاع الـ label = id بتاع الـ input بالحرف.</p></details></div></details>
+<details class="exercise" id="m15"><summary><span class="num">15</span>Which method should a login form use?</summary><div class="inside"><ol type="A"><li>get</li><li>post</li><li>send</li><li>link</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>B. post</b></p><p>POST sends the data in the request body rather than the URL. Use HTTPS too: POST itself does not encrypt the password.</p><p class="ar" lang="ar" dir="rtl">POST بيحط البيانات في جسم الطلب بدل اللينك. وللتشفير، لازم HTTPS.</p></details></div></details>
+<details class="exercise" id="m16"><summary><span class="num">16</span>In the rule p { color: blue; }, what is color?</summary><div class="inside"><ol type="A"><li>A selector</li><li>A property</li><li>A value</li><li>A declaration block</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>B. A property</b></p><p>p is the selector, color is the property, blue is the value, and the braces hold the declaration block.</p><p class="ar" lang="ar" dir="rtl">p محدد، color خاصية، blue قيمة.</p></details></div></details>
+<details class="exercise" id="m17"><summary><span class="num">17</span>Which way of adding CSS is the best practice for styling a whole website?</summary><div class="inside"><ol type="A"><li>Inline CSS</li><li>Internal CSS</li><li>External CSS</li><li>!important on every rule</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>C. External CSS</b></p><p>One external file styles every page and can be cached. Inline repeats the same rules in every element.</p><p class="ar" lang="ar" dir="rtl">ملف خارجي واحد لكل الصفحات، بدل ما تكرر نفس الكلام في كل عنصر.</p></details></div></details>
+<details class="exercise" id="m18"><summary><span class="num">18</span>A class selector starts with which character?</summary><div class="inside"><ol type="A"><li>.</li><li>#</li><li>*</li><li>@</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>A. .</b></p><p>.card is a class, #main-title is an id, * is everything.</p><p class="ar" lang="ar" dir="rtl">الكلاس بنقطة، والـ id بشباك.</p></details></div></details>
+<details class="exercise" id="m19"><summary><span class="num">19</span>Which is the correct order of precedence in the cascade, from lowest to highest?</summary><div class="inside"><ol type="A"><li>Inline, stylesheets, browser default, !important</li><li>Browser default, stylesheets, inline, !important</li><li>!important, inline, stylesheets, browser default</li><li>Stylesheets, browser default, !important, inline</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>B. Browser default, stylesheets, inline, !important</b></p><p>Browser default is weakest, then your stylesheets, then inline style, and !important beats all of them.</p><p class="ar" lang="ar" dir="rtl">الأضعف: المتصفح، وبعده الستايل شيت، وبعده inline، والأقوى !important.</p></details></div></details>
+<details class="exercise" id="m20"><summary><span class="num">20</span>In what order should link pseudo-classes be written?</summary><div class="inside"><ol type="A"><li>:hover :link :visited :active</li><li>:active :hover :visited :link</li><li>:visited :link :active :hover</li><li>:link :visited :hover :active</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>D. :link :visited :hover :active</b></p><p>LVHA: :link, :visited, :hover, :active. Writing them in another order makes some states never show.</p><p class="ar" lang="ar" dir="rtl">الترتيب LVHA: link ثم visited ثم hover ثم active.</p></details></div></details>
+<details class="exercise" id="m21"><summary><span class="num">21</span>What is the order of the box model layers, from the inside out?</summary><div class="inside"><ol type="A"><li>Content, margin, border, padding</li><li>Content, padding, border, margin</li><li>Padding, content, border, margin</li><li>Margin, border, padding, content</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>B. Content, padding, border, margin</b></p><p>Content, then padding, then border, then margin on the outside.</p><p class="ar" lang="ar" dir="rtl">من جوه لبره: المحتوى، padding، الحدود، margin.</p></details></div></details>
+<details class="exercise" id="m22"><summary><span class="num">22</span>Which layer takes the element&#x27;s background color?</summary><div class="inside"><ol type="A"><li>Margin</li><li>Padding</li><li>Both margin and padding</li><li>Neither</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>B. Padding</b></p><p>The background paints the content and the padding. The margin is always transparent.</p><p class="ar" lang="ar" dir="rtl">اللون بيمتد على المحتوى والـ padding، والـ margin شفاف دايماً.</p></details></div></details>
+<details class="exercise" id="m23"><summary><span class="num">23</span>A blog post that would still make sense if shared on its own belongs in which tag?</summary><div class="inside"><ol type="A"><li>&lt;div&gt;</li><li>&lt;section&gt;</li><li>&lt;article&gt;</li><li>&lt;span&gt;</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>C. &lt;article&gt;</b></p><p>&lt;article&gt; is a self-contained piece. &lt;section&gt; groups related content inside the page, &lt;div&gt; has no meaning, &lt;span&gt; is inline.</p><p class="ar" lang="ar" dir="rtl">article للحتة المستقلة اللي تنفع لوحدها، section لمجموعة جوه الصفحة.</p></details></div></details>
+<details class="exercise" id="m24"><summary><span class="num">24</span>You want three cards side by side, each exactly 200px wide. Which display value do you use?</summary><div class="inside"><ol type="A"><li>block</li><li>inline</li><li>inline-block</li><li>none</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>C. inline-block</b></p><p>inline-block sits elements on one line and still accepts width and height. Plain inline ignores width; block takes a whole line.</p><p class="ar" lang="ar" dir="rtl">inline-block بيقعدهم جنب بعض وبيسمع للعرض والطول. الـ inline بيهمل العرض.</p></details></div></details>
+<details class="exercise" id="m25"><summary><span class="num">25</span>Given html { font-size: 16px; } and .card { font-size: 20px; padding: 2em; }, what is the padding of .card?</summary><div class="inside"><ol type="A"><li>16px</li><li>20px</li><li>32px</li><li>40px</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>D. 40px</b></p><p>em inside a property uses the element&#x27;s own font-size: 2 x 20px = 40px. rem would use the root 16px.</p><p class="ar" lang="ar" dir="rtl">الـ em بياخد من فونت العنصر نفسه: 2 × 20 = 40px. الـ rem هو اللي بياخد من الـ html.</p></details></div></details>
+<details class="exercise" id="m26"><summary><span class="num">26</span>Which element stays in the same place on screen even when the page is scrolled?</summary><div class="inside"><ol type="A"><li>position: static</li><li>position: relative</li><li>position: absolute</li><li>position: fixed</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>D. position: fixed</b></p><p>fixed is positioned against the viewport, so it does not move with the scroll.</p><p class="ar" lang="ar" dir="rtl">fixed بيتثبت بالنسبة للشاشة، فمش بيتحرك مع السكرول.</p></details></div></details>
+<details class="exercise" id="m27"><summary><span class="num">27</span>An element with position: absolute is positioned relative to:</summary><div class="inside"><ol type="A"><li>Its normal position</li><li>The nearest positioned ancestor</li><li>Always the viewport</li><li>The element before it</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>B. The nearest positioned ancestor</b></p><p>absolute looks for the nearest ancestor that is not static. If there is none, it falls back to the page.</p><p class="ar" lang="ar" dir="rtl">absolute بيتمسك بأقرب أب عنده position مش static.</p></details></div></details>
+<details class="exercise" id="m28"><summary><span class="num">28</span>What is the default value of the position property?</summary><div class="inside"><ol type="A"><li>static</li><li>relative</li><li>absolute</li><li>fixed</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>A. static</b></p><p>static is the default, and that is why left/top/z-index do nothing until you set a position.</p><p class="ar" lang="ar" dir="rtl">الافتراضي static، وعشان كده left وtop وz-index مش بيشتغلوا غير لما تغيّره.</p></details></div></details>
+<details class="exercise" id="m29"><summary><span class="num">29</span>A table shows double lines between its cells. Which property merges them into single lines?</summary><div class="inside"><ol type="A"><li>border: none</li><li>border-collapse: collapse</li><li>caption-side: bottom</li><li>border-spacing: double</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>B. border-collapse: collapse</b></p><p>border-collapse: collapse merges the cell borders into one line.</p><p class="ar" lang="ar" dir="rtl">border-collapse: collapse بيخلي حدود الخلايا خط واحد.</p></details></div></details>
+<details class="exercise" id="m30"><summary><span class="num">30</span>Which selector colors every second row of a table?</summary><div class="inside"><ol type="A"><li>tr:hover</li><li>th:first</li><li>tr:active</li><li>tr:nth-child(even)</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>D. tr:nth-child(even)</b></p><p>nth-child(even) picks the even rows (2, 4, 6...). :hover only while the mouse is over.</p><p class="ar" lang="ar" dir="rtl">nth-child(even) بياخد الصفوف الزوجية (زبرا سترايبس).</p></details></div></details>
+<details class="exercise" id="m31"><summary><span class="num">31</span>What is the default value of flex-direction?</summary><div class="inside"><ol type="A"><li>column</li><li>row</li><li>row-reverse</li><li>column-reverse</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>B. row</b></p><p>row is the default: items line up horizontally, and the main axis is horizontal.</p><p class="ar" lang="ar" dir="rtl">الافتراضي row، فالعناصر بتتصف أفقي.</p></details></div></details>
+<details class="exercise" id="m32"><summary><span class="num">32</span>justify-content aligns flex items along which axis?</summary><div class="inside"><ol type="A"><li>Always the x-axis</li><li>Always the y-axis</li><li>The main axis</li><li>The cross axis</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>C. The main axis</b></p><p>justify-content = main axis, align-items = cross axis. In a column the main axis becomes vertical.</p><p class="ar" lang="ar" dir="rtl">justify-content على المحور الرئيسي، وalign-items على المحور التاني.</p></details></div></details>
+<details class="exercise" id="m33"><summary><span class="num">33</span>Which value makes the flex container only as wide as its items?</summary><div class="inside"><ol type="A"><li>display: flex</li><li>display: inline-flex</li><li>display: block</li><li>display: inline-block</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>B. display: inline-flex</b></p><p>inline-flex keeps the flex layout but shrinks the container to fit its items.</p><p class="ar" lang="ar" dir="rtl">inline-flex بيفضل فليكس بس بيصغّر الأب على قد عياله.</p></details></div></details>
+<details class="exercise" id="m34"><summary><span class="num">34</span>You wrote align-content: center; and nothing happened. What is the most likely reason?</summary><div class="inside"><ol type="A"><li>Items are not wrapping onto 2+ lines</li><li>The parent has display: flex</li><li>The direction is row</li><li>The parent has a gap</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>A. Items are not wrapping onto 2+ lines</b></p><p>align-content spaces the lines of a multi-line flex container. With one line it has nothing to space; you need flex-wrap.</p><p class="ar" lang="ar" dir="rtl">align-content بيشتغل بس لما يكون فيه أكتر من سطر، يعني محتاج flex-wrap.</p></details></div></details>
+<details class="exercise" id="m35"><summary><span class="num">35</span>All items have order: 0. You give item 3 order: -1. Where does it appear?</summary><div class="inside"><ol type="A"><li>First</li><li>Last</li><li>It stays third</li><li>It is hidden</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>A. First</b></p><p>order sorts items ascending, so -1 comes before 0.</p><p class="ar" lang="ar" dir="rtl">الـ order بيترتب تصاعدي، فـ -1 بيبقى الأول.</p></details></div></details>
+<details class="exercise" id="m36"><summary><span class="num">36</span>What is the main difference between Flexbox and Grid?</summary><div class="inside"><ol type="A"><li>Grid is 2-D (rows and columns); Flexbox is 1-D</li><li>Grid is 1-D; Flexbox is 2-D</li><li>Grid is only for HTML tables</li><li>Flexbox cannot make columns</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>A. Grid is 2-D (rows and columns); Flexbox is 1-D</b></p><p>Grid places items in rows and columns at the same time. Flexbox arranges them along one direction.</p><p class="ar" lang="ar" dir="rtl">الجريد بيظبط صفوف وأعمدة مع بعض، والفليكس اتجاه واحد بس.</p></details></div></details>
+<details class="exercise" id="m37"><summary><span class="num">37</span>How many column lines does a grid with 4 columns have?</summary><div class="inside"><ol type="A"><li>3</li><li>4</li><li>5</li><li>8</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>C. 5</b></p><p>n columns always have n+1 lines, so 4 columns = 5 lines and the last one is 5 or -1.</p><p class="ar" lang="ar" dir="rtl">كل n عمود ليهم n+1 خط، فـ 4 أعمدة = 5 خطوط.</p></details></div></details>
+<details class="exercise" id="m38"><summary><span class="num">38</span>Which value always gives three exactly equal columns, at any container width?</summary><div class="inside"><ol type="A"><li>33% 33% 33%</li><li>133px 133px 133px</li><li>repeat(3, 1fr)</li><li>auto 1fr auto</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>C. repeat(3, 1fr)</b></p><p>1fr splits the free space equally. Percentages ignore the gaps, and pixels do not follow the container.</p><p class="ar" lang="ar" dir="rtl">1fr بيقسم المساحة الفاضية بالتساوي، والنسبة المئوية بتتوه مع الـ gap.</p></details></div></details>
+<details class="exercise" id="m39"><summary><span class="num">39</span>How wide can a column defined as minmax(100px, 200px) get?</summary><div class="inside"><ol type="A"><li>Exactly 150px</li><li>Anything from 100px to 200px</li><li>At least 200px</li><li>At most 100px</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>B. Anything from 100px to 200px</b></p><p>minmax(min, max) means the column never goes below 100px and never above 200px.</p><p class="ar" lang="ar" dir="rtl">minmax من 100 لـ 200: مش أقل من الأول ولا أكبر من التاني.</p></details></div></details>
+<details class="exercise" id="m40"><summary><span class="num">40</span>In grid-template-areas, what does a dot ( . ) mean?</summary><div class="inside"><ol type="A"><li>An empty cell</li><li>Repeat the previous name</li><li>The end of the row</li><li>A comment</li></ol><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>A. An empty cell</b></p><p>A dot leaves that cell empty, which is how you skip a position in the map.</p><p class="ar" lang="ar" dir="rtl">النقطة معناها خلية فاضية، بتسيب مكان من غير عنصر.</p></details></div></details>
+</section>
+<section class="panel" id="err"><h2>Find the Error <span lang="ar">· صلّح الغلط</span></h2>
+<details class="exercise" id="e41"><summary><span class="num">01</span>The word HTML should appear bold and italic. Find the error and correct it.</summary><div class="inside"><span class="label filename">index.html</span><pre dir="ltr"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;Welcome to &lt;strong&gt;&lt;em&gt;HTML&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>Wrong nesting: the tag opened last must close first.</p><p lang="ar" dir="rtl">الوسوم بتتقفل بالعكس: em اللي اتفتح آخر واحد هو اللي يتقفل الأول، وبعده strong.</p><span class="label">Fix</span><pre dir="ltr"><code>&lt;p&gt;Welcome to &lt;strong&gt;&lt;em&gt;HTML&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;</code></pre><span class="label">Preview · المعاينة</span><iframe title="Find the Error 1 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}&lt;/style&gt;&lt;p&gt;Welcome to &lt;strong&gt;&lt;em&gt;HTML&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;"></iframe></details></div></details>
+<details class="exercise" id="e42"><summary><span class="num">02</span>This code has two errors. Find both and correct them.</summary><div class="inside"><span class="label filename">contact.html</span><pre dir="ltr"><code>&lt;body&gt;
+  &lt;h1&gt;Contact&lt;/h1&gt;
+  &lt;p class=info&gt;Address:&lt;br&gt;12 Nile Street&lt;br&gt;Cairo&lt;/br&gt;&lt;/p&gt;
+&lt;/body&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>Remove &lt;/br&gt;: &lt;br&gt; is a void element, with no closing tag. Write class=&quot;info&quot; for consistency; class=info is also valid HTML because info contains no characters that require quotes.</p><p lang="ar" dir="rtl">المشكلة الفعلية هي قفلة br. الوسم ده من غير قفلة. كتابة class=&quot;info&quot; أوضح، لكن class=info صحيحة هنا، لأن القيمة كلمة واحدة من غير حروف ممنوعة في القيمة غير المقتبسة.</p><p class="notice" lang="ar" dir="rtl">ملاحظة: الشرح هنا أدق من الإجابة المختصرة في السلايد.</p><span class="label">Fix</span><pre dir="ltr"><code>&lt;p class=&quot;info&quot;&gt;Address:&lt;br&gt;12 Nile Street&lt;br&gt;Cairo&lt;/p&gt;</code></pre><span class="label">Preview · المعاينة</span><iframe title="Find the Error 2 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}&lt;/style&gt;&lt;h2&gt;Contact&lt;/h2&gt;&lt;p class=&quot;info&quot;&gt;Address:&lt;br&gt;12 Nile Street&lt;br&gt;Cairo&lt;/p&gt;"></iframe></details></div></details>
+<details class="exercise" id="e43"><summary><span class="num">03</span>The link should go to the About page and the image should show a cat. Find the two errors and correct them.</summary><div class="inside"><span class="label filename">index.html</span><pre dir="ltr"><code>&lt;a src=&quot;about.html&quot;&gt;About us&lt;/a&gt;
+&lt;img href=&quot;images/cat.jpg&quot; alt=&quot;A sleeping cat&quot;&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>The two attributes are swapped.</p><p lang="ar" dir="rtl">اللينك بياخد href والصورة بتاخد src — الاتنين متعكوسين.</p><span class="label">Fix</span><pre dir="ltr"><code>&lt;a href=&quot;about.html&quot;&gt;About us&lt;/a&gt;
+&lt;img src=&quot;images/cat.jpg&quot; alt=&quot;A sleeping cat&quot;&gt;</code></pre><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">هنا حاطط صورة بديلة عشان ملف cat.jpg الأصلي مش مع الكويز.</p><iframe title="Find the Error 3 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}&lt;/style&gt;&lt;a href=&quot;#&quot;&gt;About us&lt;/a&gt;&lt;br&gt;&lt;img src=&quot;data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2276%22%20height=%2255%22%3E%3Crect%20width=%2276%22%20height=%2255%22%20rx=%227%22%20fill=%22%23e8efff%22/%3E%3Ctext%20x=%2218%22%20y=%2238%22%20font-size=%2230%22%3E%F0%9F%90%88%3C/text%3E%3C/svg%3E&quot; alt=&quot;A sleeping cat&quot;&gt;"></iframe></details></div></details>
+<details class="exercise" id="e44"><summary><span class="num">04</span>Coffee and Tea should appear as a sub-list under Hot drinks. Find the error and correct it.</summary><div class="inside"><span class="label filename">menu.html</span><pre dir="ltr"><code>&lt;ul&gt;
+  &lt;li&gt;Hot drinks&lt;/li&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Coffee&lt;/li&gt;
+    &lt;li&gt;Tea&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;li&gt;Cold drinks&lt;/li&gt;
+&lt;/ul&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>The inner &lt;ul&gt; must go inside the Hot drinks &lt;li&gt;, before its closing tag.</p><p lang="ar" dir="rtl">القايمة المتداخلة مكانها جوه الـ li بتاع Hot drinks قبل ما يتقفل.</p><span class="label">Fix</span><pre dir="ltr"><code>&lt;li&gt;Hot drinks
+  &lt;ul&gt;
+    &lt;li&gt;Coffee&lt;/li&gt;
+    &lt;li&gt;Tea&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/li&gt;</code></pre><span class="label">Preview · المعاينة</span><iframe title="Find the Error 4 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}&lt;/style&gt;&lt;ul&gt;&lt;li&gt;Hot drinks
+  &lt;ul&gt;
+    &lt;li&gt;Coffee&lt;/li&gt;
+    &lt;li&gt;Tea&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/li&gt;&lt;li&gt;Cold drinks&lt;/li&gt;&lt;/ul&gt;"></iframe></details></div></details>
+<details class="exercise" id="e45"><summary><span class="num">05</span>Sunday&#x27;s cell should span two rows, but an extra cell sticks out on the right. Find the error and correct it.</summary><div class="inside"><span class="label filename">table.html</span><pre dir="ltr"><code>&lt;table border=&quot;1&quot;&gt;
+  &lt;tr&gt;
+    &lt;th rowspan=&quot;2&quot;&gt;Sunday&lt;/th&gt;
+    &lt;td&gt;9:00 HTML&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Sunday&lt;/td&gt;
+    &lt;td&gt;11:00 CSS&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>Sunday already spans down into row 2, so row 2 must skip that position.</p><p lang="ar" dir="rtl">الخلية اللي عليها rowspan بتاكل مكانها في الصف اللي بعدها، فالصف التاني يبدأ بالخلية التانية.</p><span class="label">Fix</span><pre dir="ltr"><code>&lt;tr&gt;
+  &lt;td&gt;11:00 CSS&lt;/td&gt;
+&lt;/tr&gt;</code></pre><span class="label">Preview · المعاينة</span><iframe title="Find the Error 5 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}&lt;/style&gt;&lt;table border=&quot;1&quot;&gt;
+  &lt;tr&gt;
+    &lt;th rowspan=&quot;2&quot;&gt;Sunday&lt;/th&gt;
+    &lt;td&gt;9:00 HTML&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;11:00 CSS&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;"></iframe></details></div></details>
+<details class="exercise" id="e46"><summary><span class="num">06</span>Clicking the word Email does not focus the box, and the user can select Male and Female at the same time. Find both errors.</summary><div class="inside"><span class="label filename">register.html</span><pre dir="ltr"><code>&lt;form action=&quot;/register&quot; method=&quot;post&quot;&gt;
+  &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+  &lt;input type=&quot;email&quot; id=&quot;mail&quot; name=&quot;email&quot;&gt;
+  &lt;input type=&quot;radio&quot; id=&quot;m&quot; name=&quot;gender1&quot; value=&quot;male&quot;&gt;
+  &lt;label for=&quot;m&quot;&gt;Male&lt;/label&gt;
+  &lt;input type=&quot;radio&quot; id=&quot;f&quot; name=&quot;gender2&quot; value=&quot;female&quot;&gt;
+  &lt;label for=&quot;f&quot;&gt;Female&lt;/label&gt;
+&lt;/form&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) for must match the input&#x27;s id. (2) Radios in one group share a name.</p><p lang="ar" dir="rtl">for = id بالحرف، والراديو بيتجمع بـ name واحد.</p><span class="label">Fix</span><pre dir="ltr"><code>&lt;form action=&quot;/register&quot; method=&quot;post&quot;&gt;
+  &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+  &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot;&gt;
+  &lt;input type=&quot;radio&quot; id=&quot;m&quot; name=&quot;gender&quot; value=&quot;male&quot;&gt;
+  &lt;label for=&quot;m&quot;&gt;Male&lt;/label&gt;
+  &lt;input type=&quot;radio&quot; id=&quot;f&quot; name=&quot;gender&quot; value=&quot;female&quot;&gt;
+  &lt;label for=&quot;f&quot;&gt;Female&lt;/label&gt;
+&lt;/form&gt;</code></pre><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">اضغط Email أو جرّب تختار الاتنين. المفروض اختيار واحد بس.</p><iframe title="Find the Error 6 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}&lt;/style&gt;&lt;form action=&quot;/register&quot; method=&quot;post&quot;&gt;
+  &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+  &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot;&gt;
+  &lt;br&gt;&lt;input type=&quot;radio&quot; id=&quot;m&quot; name=&quot;gender&quot; value=&quot;male&quot;&gt;
+  &lt;label for=&quot;m&quot;&gt;Male&lt;/label&gt;
+  &lt;input type=&quot;radio&quot; id=&quot;f&quot; name=&quot;gender&quot; value=&quot;female&quot;&gt;
+  &lt;label for=&quot;f&quot;&gt;Female&lt;/label&gt;
+&lt;/form&gt;"></iframe></details></div></details>
+<details class="exercise" id="e47"><summary><span class="num">07</span>styles.css is in the same folder and its path is correct, but no styles are applied. Find the error and correct it.</summary><div class="inside"><span class="label filename">index.html</span><pre dir="ltr"><code>&lt;head&gt;
+  &lt;link href=&quot;styles.css&quot;&gt;
+&lt;/head&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>The rel attribute is missing, so the browser does not know it is a stylesheet.</p><p lang="ar" dir="rtl">من غير rel=&quot;stylesheet&quot; المتصفح مش عارف إن الملف ستايل.</p><span class="label">Fix</span><pre dir="ltr"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;</code></pre><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">ستايل تجريبي داخل المعاينة. في المشروع الحقيقي rules دي تبقى جوّه styles.css.</p><iframe title="Find the Error 7 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.demo{color:navy;font-weight:bold}&lt;/style&gt;&lt;p class=&quot;demo&quot;&gt;External CSS applied&lt;/p&gt;"></iframe></details></div></details>
+<details class="exercise" id="e48"><summary><span class="num">08</span>The heading should be navy and the paragraph should have a yellow background. Find the two errors and correct them.</summary><div class="inside"><span class="label filename">index.html + styles.css</span><pre dir="ltr"><code>&lt;h1&gt;Welcome&lt;/h1&gt;
+&lt;p class=&quot;intro&quot;&gt;Hello students&lt;/p&gt;
+
+h1 {
+  color = navy;
+  font-size: 32px;
+}
+#intro {
+  background-color: yellow;
+}</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) A declaration uses a colon, not an equals sign. (2) The paragraph has a class, not an id.</p><p lang="ar" dir="rtl">التصريح بنقطتين مش بـ =، والكلاس بنقطة مش بشباك.</p><span class="label">Fix</span><pre dir="ltr"><code>h1 { color: navy; font-size: 32px; }
+.intro { background-color: yellow; }</code></pre><span class="label">Preview · المعاينة</span><iframe title="Find the Error 8 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}h1 { color: navy; font-size: 32px; }
+.intro { background-color: yellow; }&lt;/style&gt;&lt;h1&gt;Welcome&lt;/h1&gt;
+&lt;p class=&quot;intro&quot;&gt;Hello students&lt;/p&gt;"></iframe></details></div></details>
+<details class="exercise" id="e49"><summary><span class="num">09</span>The box should have a visible navy border and should be centered inside its parent. Find the two errors and correct them.</summary><div class="inside"><span class="label filename">style.css</span><pre dir="ltr"><code>.box {
+  width: 300px;
+  border: 2px navy;
+  text-align: center;   /* center the box itself */
+}</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) The border style is missing. (2) text-align centers the content, not the box.</p><p lang="ar" dir="rtl">الحدود محتاجة النوع (solid) وكمان العرض واللون. وتوسيط البوكس نفسه بـ margin: 0 auto مش text-align.</p><span class="label">Fix</span><pre dir="ltr"><code>.box {
+  width: 300px;
+  border: 2px solid navy;
+  margin: 0 auto;
+}</code></pre><span class="label">Preview · المعاينة</span><iframe title="Find the Error 9 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.box {
+  width: 300px;
+  border: 2px solid navy;
+  margin: 0 auto;
+}.box{max-width:100%}&lt;/style&gt;&lt;div class=&quot;box&quot;&gt;The box is centered&lt;/div&gt;"></iframe></details></div></details>
+<details class="exercise" id="e50"><summary><span class="num">10</span>The badge is a &lt;span&gt; that should be 120px wide and 40px tall. Find the two errors and correct them.</summary><div class="inside"><span class="label filename">style.css</span><pre dir="ltr"><code>span.badge {
+  width: 120px;
+  height: 40px;
+  padding: -10px;
+}</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) A span is inline, so width and height are ignored. (2) Padding cannot be negative.</p><p lang="ar" dir="rtl">الـ span inline فبيتجاهل العرض والطول، والـ padding مينفعش يكون سالب. لو المطلوب إن المقاس النهائي يبقى 120 × 40 بالظبط مع الـ padding، خلّي box-sizing: border-box.</p><p class="notice" lang="ar" dir="rtl">ملاحظة: الشرح هنا أدق من الإجابة المختصرة في السلايد.</p><span class="label">Fix</span><pre dir="ltr"><code>span.badge {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 120px;
+  height: 40px;
+  padding: 10px;
+}</code></pre><span class="label">Preview · المعاينة</span><iframe title="Find the Error 10 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}span.badge {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 120px;
+  height: 40px;
+  padding: 10px;
+}span.badge{background:#e2ecff;outline:1px solid #86a9e8}&lt;/style&gt;&lt;span class=&quot;badge&quot;&gt;Badge&lt;/span&gt;"></iframe></details></div></details>
+<details class="exercise" id="e51"><summary><span class="num">11</span>The box should move 30px right and 10px down from its normal position, but it does not move at all. Find the error.</summary><div class="inside"><span class="label filename">style.css</span><pre dir="ltr"><code>.box {
+  left: 30px;
+  top: 10px;
+}</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>Offsets do nothing on a static element, which is the default.</p><p lang="ar" dir="rtl">left وtop مش بيشتغلوا على static. محتاج position: relative.</p><span class="label">Fix</span><pre dir="ltr"><code>.box {
+  position: relative;
+  left: 30px;
+  top: 10px;
+}</code></pre><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">الإطار المتقطّع بيورّيك مكان العنصر قبل التحريك.</p><iframe title="Find the Error 11 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.box {
+  position: relative;
+  left: 30px;
+  top: 10px;
+}.guide{border:1px dashed #777;width:180px;height:60px}.box{width:180px;height:60px;background:#d4e4ff}&lt;/style&gt;&lt;div class=&quot;guide&quot;&gt;&lt;div class=&quot;box&quot;&gt;Box&lt;/div&gt;&lt;/div&gt;"></iframe></details></div></details>
+<details class="exercise" id="e52"><summary><span class="num">12</span>The nav should stick to the top while scrolling, and the SALE badge should sit in the card&#x27;s top-right corner. Find the two errors.</summary><div class="inside"><span class="label filename">index.html + style.css</span><pre dir="ltr"><code>&lt;nav&gt;Home | Shop | Contact&lt;/nav&gt;
+&lt;div class=&quot;card&quot;&gt;
+  &lt;span class=&quot;badge&quot;&gt;SALE&lt;/span&gt;
+  &lt;p&gt;Wireless Headphones&lt;/p&gt;
+&lt;/div&gt;
+
+nav {
+  position: sticky;
+}
+.card {
+  border: 1px solid #ccc;
+}
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+}</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) Sticky needs an offset. (2) The badge has no positioned ancestor.</p><p lang="ar" dir="rtl">sticky محتاج top، والبادج absolute محتاج الأب يكون position: relative.</p><span class="label">Fix</span><pre dir="ltr"><code>nav { position: sticky; top: 0; }
+.card { position: relative; border: 1px solid #ccc; }</code></pre><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">اعمل scroll جوه المعاينة عشان تشوف الـ Navbar ثابت فوق والـ badge ثابت في الكارت.</p><iframe title="Find the Error 12 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}nav { position: sticky; top: 0; }
+.card { position: relative; border: 1px solid #ccc; }.badge{position:absolute;top:0;right:0;background:#ffde7c}nav{background:white;z-index:1}.card{margin-top:12px;padding:8px}&lt;/style&gt;&lt;nav&gt;Home | Shop | Contact&lt;/nav&gt;&lt;div class=&quot;card&quot;&gt;&lt;span class=&quot;badge&quot;&gt;SALE&lt;/span&gt;&lt;p&gt;Wireless Headphones&lt;/p&gt;&lt;/div&gt;&lt;p style=&quot;height:170px&quot;&gt;Scroll inside the preview.&lt;/p&gt;"></iframe></details></div></details>
+<details class="exercise" id="e53"><summary><span class="num">13</span>The two items should be centered horizontally inside the parent, but nothing changes. Find the error and correct it.</summary><div class="inside"><span class="label filename">index.html + style.css</span><pre dir="ltr"><code>&lt;div class=&quot;parent&quot;&gt;
+  &lt;div class=&quot;item&quot;&gt;1&lt;/div&gt;
+  &lt;div class=&quot;item&quot;&gt;2&lt;/div&gt;
+&lt;/div&gt;
+
+.item {
+  display: flex;
+  justify-content: center;
+}</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>Flex properties belong on the parent, not the children.</p><p lang="ar" dir="rtl">الفليكس بيتكتب على الأب، مش على العيال.</p><span class="label">Fix</span><pre dir="ltr"><code>.parent {
+  display: flex;
+  justify-content: center;
+}</code></pre><span class="label">Preview · المعاينة</span><iframe title="Find the Error 13 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.parent {
+  display: flex;
+  justify-content: center;
+}.parent{border:1px dashed #5e75aa}.item{background:#e2ecff;outline:1px solid #86a9e8;padding:6px;text-align:center}&lt;/style&gt;&lt;div class=&quot;parent&quot;&gt;
+  &lt;div class=&quot;item&quot;&gt;1&lt;/div&gt;
+  &lt;div class=&quot;item&quot;&gt;2&lt;/div&gt;
+&lt;/div&gt;"></iframe></details></div></details>
+<details class="exercise" id="e54"><summary><span class="num">14</span>Each rule has one error that stops it from reaching the goal in its comment. Find both and correct them.</summary><div class="inside"><span class="label filename">style.css</span><pre dir="ltr"><code>.parent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* goal: center items vertically on a 400px-tall area */
+}
+.products {
+  display: flex;
+  align-content: space-between;
+  /* goal: spread the rows apart */
+}</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) A column needs free space to center in. (2) align-content needs wrapping lines.</p><p lang="ar" dir="rtl">في العمود لازم height عشان يبقى فيه مساحة يتوسط فيها، وalign-content محتاج wrap. لازم العناصر فعلاً تلفّ على أكتر من صف وفيه مساحة رأسية فاضية عشان align-content يفرّق.</p><span class="label">Fix</span><pre dir="ltr"><code>.parent { display: flex; flex-direction: column; height: 400px; justify-content: center; }
+.products { display: flex; flex-wrap: wrap; align-content: space-between; }</code></pre><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">سكرول جوه المعاينة بعد البوكس الأول عشان تشوف صفوف المنتجات المتباعدة.</p><iframe title="Find the Error 14 demo" sandbox loading="lazy" height="285" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.parent { display: flex; flex-direction: column; height: 400px; justify-content: center; }
+.products { display: flex; flex-wrap: wrap; align-content: space-between; }.parent{border:1px dashed #7b93c0}.parent div,.products div{background:#e2ecff;outline:1px solid #86a9e8;padding:6px;text-align:center}.products{width:250px;height:110px;border:1px dashed #7b93c0}.products div{flex:0 0 65px}&lt;/style&gt;&lt;div class=&quot;parent&quot;&gt;&lt;div&gt;Middle&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;products&quot;&gt;&lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;&lt;div&gt;4&lt;/div&gt;&lt;div&gt;5&lt;/div&gt;&lt;div&gt;6&lt;/div&gt;&lt;div&gt;7&lt;/div&gt;&lt;/div&gt;"></iframe></details></div></details>
+<details class="exercise" id="e55"><summary><span class="num">15</span>The header should span all three columns, and the columns should be centered in the container. Find the two errors.</summary><div class="inside"><span class="label filename">style.css</span><pre dir="ltr"><code>.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-content: center; /* center the columns */
+}
+.header {
+  grid-column: 1 / 3;      /* full width */
+}</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) 1fr columns fill the width, so there is no free space to center. (2) 3 columns have 4 lines, so full width is 1 / 4 (or 1 / -1).</p><p lang="ar" dir="rtl">1fr بيملى العرض فمفيش فراغ يتوسط، و3 أعمدة = 4 خطوط فالعرض الكامل 1 / 4.</p><span class="label">Fix</span><pre dir="ltr"><code>.container { grid-template-columns: 100px 100px 100px; justify-content: center; }
+.header { grid-column: 1 / 4; }</code></pre><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">المعاينة بتستخدم أعمدة 80px عشان الفرق يبان على الموبايل؛ نفس فكرة الأعمدة الثابتة في الحل.</p><iframe title="Find the Error 15 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.container{display:grid;grid-template-columns:repeat(3,80px);justify-content:center;border:1px dashed #7b93c0}.container&gt;*{background:#e2ecff;outline:1px solid #86a9e8;padding:6px;text-align:center}.header{grid-column:1/-1}&lt;/style&gt;&lt;div class=&quot;container&quot;&gt;&lt;header class=&quot;header&quot;&gt;Full-width header&lt;/header&gt;&lt;div&gt;A&lt;/div&gt;&lt;div&gt;B&lt;/div&gt;&lt;div&gt;C&lt;/div&gt;&lt;/div&gt;"></iframe></details></div></details>
+<details class="exercise" id="e56"><summary><span class="num">16</span>The browser ignores this layout, and the footer is not placed. Find the two errors and correct them.</summary><div class="inside"><span class="label filename">style.css</span><pre dir="ltr"><code>.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas:
+    &quot;head head head&quot;
+    &quot;nav main&quot;
+    &quot;foot foot foot&quot;;
+}
+.header { grid-area: head; }
+.nav    { grid-area: nav; }
+.main   { grid-area: main; }
+.footer { grid-area: footer; }</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) Every row needs three names. (2) The name must match the map.</p><p lang="ar" dir="rtl">كل سطر لازم 3 أسماء، والاسم في grid-area لازم يطابق اللي في الخريطة.</p><span class="label">Fix</span><pre dir="ltr"><code>.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas:
+    &quot;head head head&quot;
+    &quot;nav main main&quot;
+    &quot;foot foot foot&quot;;
+}
+.header { grid-area: head; }
+.nav { grid-area: nav; }
+.main { grid-area: main; }
+.footer { grid-area: foot; }</code></pre><span class="label">Preview · المعاينة</span><iframe title="Find the Error 16 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas:
+    &quot;head head head&quot;
+    &quot;nav main main&quot;
+    &quot;foot foot foot&quot;;
+}
+.header { grid-area: head; }
+.nav { grid-area: nav; }
+.main { grid-area: main; }
+.footer { grid-area: foot; }.container&gt;*{background:#e2ecff;outline:1px solid #86a9e8;padding:6px;text-align:center}&lt;/style&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;header&quot;&gt;Header&lt;/div&gt;&lt;div class=&quot;nav&quot;&gt;Nav&lt;/div&gt;&lt;div class=&quot;main&quot;&gt;Main&lt;/div&gt;&lt;div class=&quot;footer&quot;&gt;Footer&lt;/div&gt;&lt;/div&gt;"></iframe></details></div></details>
+</section>
+<section class="panel" id="out"><h2>What Is the Output? <span lang="ar">· توقّع النتيجة</span></h2>
+<details class="exercise" id="o57"><summary><span class="num">01</span>How does the browser display this paragraph? Explain why.</summary><div class="inside"><span class="label filename">index.html</span><pre dir="ltr"><code>&lt;p&gt;Line one
+   Line two
+   Line three&lt;/p&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>On one line: Line one Line two Line three</p><p class="dim">The browser collapses line breaks and extra spaces into a single space. You need &lt;br&gt; for a real line break.</p><p lang="ar" dir="rtl">المتصفح بيلغي السطور والمسافات الزيادة ويخليهم مسافة واحدة، عشان كده لازم br.</p><span class="label">Preview · المعاينة</span><iframe title="What Is the Output? 1 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}&lt;/style&gt;&lt;p&gt;Line one
+   Line two
+   Line three&lt;/p&gt;"></iframe></details></div></details>
+<details class="exercise" id="o58"><summary><span class="num">02</span>Describe what appears in the browser tab and on the page.</summary><div class="inside"><span class="label filename">index.html</span><pre dir="ltr"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;title&gt;Shop&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Sale&lt;/h1&gt;
+  &lt;hr&gt;
+  &lt;p&gt;Up to&lt;br&gt;50% off&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>Tab: Shop. Page: the heading Sale, a horizontal line, then Up to and 50% off on two separate lines.</p><p class="dim">The title fills the tab, &lt;hr&gt; draws the line, &lt;br&gt; breaks the line inside the same paragraph.</p><p lang="ar" dir="rtl">التاب بياخد العنوان من title، وhr خط أفقي، وbr ينزل سطر جوه نفس الفقرة.</p><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">عنوان التاب في المثال الأصلي: Shop.</p><iframe title="What Is the Output? 2 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}&lt;/style&gt;
+  &lt;h1&gt;Sale&lt;/h1&gt;
+  &lt;hr&gt;
+  &lt;p&gt;Up to&lt;br&gt;50% off&lt;/p&gt;
+"></iframe></details></div></details>
+<details class="exercise" id="o59"><summary><span class="num">03</span>Write exactly what the browser displays.</summary><div class="inside"><span class="label filename">index.html</span><pre dir="ltr"><code>&lt;ol start=&quot;3&quot;&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ol&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>3. HTML<br>4. CSS<br>5. JavaScript</p><p class="dim">start=&quot;3&quot; makes the list begin at 3 and count up from there.</p><p lang="ar" dir="rtl">start=3 بيخلي الترقيم يبدأ من 3 ويكمل.</p><span class="label">Preview · المعاينة</span><iframe title="What Is the Output? 3 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}&lt;/style&gt;&lt;ol start=&quot;3&quot;&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ol&gt;"></iframe></details></div></details>
+<details class="exercise" id="o60"><summary><span class="num">04</span>The file missing.jpg does not exist. Describe what the browser shows.</summary><div class="inside"><span class="label filename">index.html</span><pre dir="ltr"><code>&lt;p&gt;Visible text&lt;/p&gt;
+&lt;!-- &lt;p&gt;Hidden note&lt;/p&gt; --&gt;
+&lt;img src=&quot;missing.jpg&quot; alt=&quot;Team photo&quot;&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>Visible text is shown; the comment is ignored. A broken-image icon with the alt text Team photo.</p><p class="dim">Comments are never rendered, and a failed image shows its alt text in its place.</p><p lang="ar" dir="rtl">الكومنت مش بيظهر، والصورة اللي مش موجودة بتظهر مكانها أيقونة مكسورة ونص الـ alt.</p><span class="label">Preview · المعاينة</span><iframe title="What Is the Output? 4 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}&lt;/style&gt;&lt;p&gt;Visible text&lt;/p&gt;
+&lt;!-- &lt;p&gt;Hidden note&lt;/p&gt; --&gt;
+&lt;img src=&quot;missing.jpg&quot; alt=&quot;Team photo&quot;&gt;"></iframe></details></div></details>
+<details class="exercise" id="o61"><summary><span class="num">05</span>Describe the table: how many columns and rows, and what each row contains.</summary><div class="inside"><span class="label filename">table.html</span><pre dir="ltr"><code>&lt;table border=&quot;1&quot;&gt;
+  &lt;tr&gt;&lt;th colspan=&quot;2&quot;&gt;Contact&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Phone&lt;/td&gt;&lt;td&gt;Email&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>2 columns, 2 rows.<br>Row 1: one bold, centered cell Contact spanning both columns.<br>Row 2: Phone | Email</p><p class="dim">colspan=&quot;2&quot; makes one heading cell take both columns, so the row below keeps two normal cells.</p><p lang="ar" dir="rtl">colspan=2 خلى خلية العنوان تاخد العمودين، فالصف اللي تحته عادي خليتين.</p><span class="label">Preview · المعاينة</span><iframe title="What Is the Output? 5 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}&lt;/style&gt;&lt;table border=&quot;1&quot;&gt;
+  &lt;tr&gt;&lt;th colspan=&quot;2&quot;&gt;Contact&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Phone&lt;/td&gt;&lt;td&gt;Email&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;"></iframe></details></div></details>
+<details class="exercise" id="o62"><summary><span class="num">06</span>The user clicks Save without changing anything. What data is sent, and where does it appear?</summary><div class="inside"><span class="label filename">form.html</span><pre dir="ltr"><code>&lt;form action=&quot;/save&quot; method=&quot;get&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; name=&quot;hobbies&quot; value=&quot;reading&quot; checked&gt;
+  &lt;input type=&quot;checkbox&quot; name=&quot;hobbies&quot; value=&quot;sports&quot;&gt;
+  &lt;input type=&quot;checkbox&quot; name=&quot;hobbies&quot; value=&quot;music&quot; checked&gt;
+  &lt;input type=&quot;submit&quot; value=&quot;Save&quot;&gt;
+&lt;/form&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>hobbies=reading&amp;hobbies=music<br>(sports is unticked, so it is not sent.)<br>With GET it appears in the URL: /save?hobbies=reading&amp;hobbies=music</p><p class="dim">Only checked boxes are sent, and each keeps its own value. GET puts the data in the URL.</p><p lang="ar" dir="rtl">اللي متشيّك بس هو اللي بيتبعت، وGET بيحطهم في اللينك.</p><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">دي معاينة تعليمية للبيانات الأصلية، مفيش إرسال لأي مكان.</p><iframe title="What Is the Output? 6 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}&lt;/style&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; checked&gt;reading&lt;/label&gt; &lt;label&gt;&lt;input type=&quot;checkbox&quot;&gt;sports&lt;/label&gt; &lt;label&gt;&lt;input type=&quot;checkbox&quot; checked&gt;music&lt;/label&gt;&lt;p&gt;GET URL for the original selections:&lt;/p&gt;&lt;code&gt;/save?hobbies=reading&amp;amp;hobbies=music&lt;/code&gt;"></iframe></details></div></details>
+<details class="exercise" id="o63"><summary><span class="num">07</span>What color is the text? Explain why.</summary><div class="inside"><span class="label filename">index.html + styles.css</span><pre dir="ltr"><code>&lt;p class=&quot;note alert&quot;&gt;Read me&lt;/p&gt;
+
+.note { color: green; }
+p      { color: blue; }
+.alert { color: red; }
+.note { color: purple; }</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>Purple.</p><p class="dim">.note and .alert have the same specificity (one class), so the rule written last wins.</p><p lang="ar" dir="rtl">الكلاسين نفس القوة، فالأخير في الكتابة هو اللي بيكسب.</p><span class="label">Preview · المعاينة</span><iframe title="What Is the Output? 7 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.note { color: green; }
+p      { color: blue; }
+.alert { color: red; }
+.note { color: purple; }&lt;/style&gt;&lt;p class=&quot;note alert&quot;&gt;Read me&lt;/p&gt;"></iframe></details></div></details>
+<details class="exercise" id="o64"><summary><span class="num">08</span>What color is each paragraph? Explain why.</summary><div class="inside"><span class="label filename">index.html + styles.css</span><pre dir="ltr"><code>&lt;section class=&quot;shop&quot;&gt;
+  &lt;p id=&quot;price&quot; class=&quot;tag&quot;&gt;100 EGP&lt;/p&gt;
+  &lt;p class=&quot;tag&quot;&gt;Free shipping&lt;/p&gt;
+&lt;/section&gt;
+
+#price     { color: red; }
+.shop .tag { color: green; }
+section p { color: black; }</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>100 EGP is red: #price (1,0,0) beats .shop .tag (0,2,0).<br>Free shipping is green: .shop .tag (0,2,0) beats section p (0,0,2).</p><p class="dim">Count ids first, then classes, then tags: one id beats any number of classes.</p><p lang="ar" dir="rtl">الـ id أقوى من أي عدد كلاسات، وبعدها الكلاسات، وبعدها الوسوم.</p><span class="label">Preview · المعاينة</span><iframe title="What Is the Output? 8 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}#price     { color: red; }
+.shop .tag { color: green; }
+section p { color: black; }&lt;/style&gt;&lt;section class=&quot;shop&quot;&gt;
+  &lt;p id=&quot;price&quot; class=&quot;tag&quot;&gt;100 EGP&lt;/p&gt;
+  &lt;p class=&quot;tag&quot;&gt;Free shipping&lt;/p&gt;
+&lt;/section&gt;"></iframe></details></div></details>
+<details class="exercise" id="o65"><summary><span class="num">09</span>How wide is the box from border edge to border edge? (a) With the default box-sizing. (b) After adding * { box-sizing: border-box; }</summary><div class="inside"><span class="label filename">style.css</span><pre dir="ltr"><code>.box {
+  width: 200px;
+  padding: 10px;
+  border: 5px solid black;
+  margin: 20px;
+}</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>(a) 200 + 10 + 10 + 5 + 5 = 230px<br>(b) 200px (the content shrinks to 170px). Margin is outside in both cases.</p><p class="dim">By default width is the content only. border-box makes width include padding and border.</p><p lang="ar" dir="rtl">افتراضياً العرض للمحتوى بس. border-box بيخلي العرض شامل الـ padding والحدود.</p><span class="label">Preview · المعاينة</span><iframe title="What Is the Output? 9 demo" sandbox loading="lazy" height="200" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.box {
+  width: 200px;
+  padding: 10px;
+  border: 5px solid black;
+  margin: 20px;
+}.bb{box-sizing:border-box}&lt;/style&gt;&lt;div class=&quot;box&quot;&gt;Content-box: 230px&lt;/div&gt;&lt;div class=&quot;box bb&quot;&gt;Border-box: 200px&lt;/div&gt;"></iframe></details></div></details>
+<details class="exercise" id="o66"><summary><span class="num">10</span>Which paragraphs are visible, and how big is the gap below First?</summary><div class="inside"><span class="label filename">index.html + style.css</span><pre dir="ltr"><code>&lt;p class=&quot;a&quot;&gt;First&lt;/p&gt;
+&lt;p class=&quot;b&quot;&gt;Second&lt;/p&gt;
+&lt;p class=&quot;c&quot;&gt;Third&lt;/p&gt;
+&lt;p&gt;Fourth&lt;/p&gt;
+
+.a { margin-bottom: 20px; }
+.b { margin-top: 30px; visibility: hidden; }
+.c { display: none; }</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>Visible: First and Fourth. The collapsed margin from the First box to the invisible Second box is 30px. The visible gap to Fourth also includes the space occupied by Second and its following margin.</p><p class="dim">Vertical margins collapse to the larger one. visibility: hidden hides but keeps the space; display: none removes it.</p><p lang="ar" dir="rtl">الهامشين 20 و30 بين الأول والتاني بيندمجوا فالأكبر يكسب. التاني مخفي لكن مكانه موجود، فالمسافة لحد الرابع مش 30px بس. التالت display: none فمش واخد مكان أصلاً.</p><p class="notice" lang="ar" dir="rtl">ملاحظة: الشرح هنا أدق من الإجابة المختصرة في السلايد.</p><span class="label">Preview · المعاينة</span><iframe title="What Is the Output? 10 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.a { margin-bottom: 20px; }
+.b { margin-top: 30px; visibility: hidden; }
+.c { display: none; }&lt;/style&gt;&lt;p class=&quot;a&quot;&gt;First&lt;/p&gt;
+&lt;p class=&quot;b&quot;&gt;Second&lt;/p&gt;
+&lt;p class=&quot;c&quot;&gt;Third&lt;/p&gt;
+&lt;p&gt;Fourth&lt;/p&gt;"></iframe></details></div></details>
+<details class="exercise" id="o67"><summary><span class="num">11</span>The three boxes sit in the same spot. List them from front to back. Whose text can you see?</summary><div class="inside"><span class="label filename">index.html + style.css</span><pre dir="ltr"><code>&lt;div class=&quot;one&quot;&gt;One&lt;/div&gt;
+&lt;div class=&quot;two&quot;&gt;Two&lt;/div&gt;
+&lt;div class=&quot;three&quot;&gt;Three&lt;/div&gt;
+
+div {
+  position: absolute; top: 0; left: 0;
+  width: 100px; height: 100px;
+  background: white;
+}
+.one   { z-index: 3; }
+.two   { z-index: 1; }
+.three { }</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>Front to back: One (3), Two (1), Three (auto). Only One is visible.</p><p class="dim">The boxes share a stacking context. For these three, a larger positive z-index places a box above the others; the unspecified value is auto.</p><p lang="ar" dir="rtl">التلاتة راكبين فوق بعض وفي نفس الـ stacking context. z-index الأكبر قدّام، والأبيض في One بيغطي الباقي.</p><span class="label">Preview · المعاينة</span><iframe title="What Is the Output? 11 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}div {
+  position: absolute; top: 0; left: 0;
+  width: 100px; height: 100px;
+  background: white;
+}
+.one   { z-index: 3; }
+.two   { z-index: 1; }
+.three { }&lt;/style&gt;&lt;div class=&quot;one&quot;&gt;One&lt;/div&gt;
+&lt;div class=&quot;two&quot;&gt;Two&lt;/div&gt;
+&lt;div class=&quot;three&quot;&gt;Three&lt;/div&gt;"></iframe></details></div></details>
+<details class="exercise" id="o68"><summary><span class="num">12</span>Describe the borders, the header alignment, and where the caption appears.</summary><div class="inside"><span class="label filename">table.html + style.css</span><pre dir="ltr"><code>&lt;table&gt;
+  &lt;caption&gt;Savings&lt;/caption&gt;
+  &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Amount&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Tamer&lt;/td&gt;&lt;td&gt;$100&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+
+table          { border-collapse: collapse; }
+table, th, td  { border: 1px solid black; }
+caption        { caption-side: bottom; }</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>Single-line borders around the table and every cell.<br>Name and Amount are bold and centered.<br>The caption Savings appears below the table.</p><p class="dim">collapse merges the borders, th is bold and centered by default, and caption-side moves the caption.</p><p lang="ar" dir="rtl">الحدود بقت خط واحد، والـ th عريض ومتوسط افتراضياً، والكابشن نزل تحت.</p><span class="label">Preview · المعاينة</span><iframe title="What Is the Output? 12 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}table          { border-collapse: collapse; }
+table, th, td  { border: 1px solid black; }
+caption        { caption-side: bottom; }&lt;/style&gt;&lt;table&gt;
+  &lt;caption&gt;Savings&lt;/caption&gt;
+  &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Amount&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Tamer&lt;/td&gt;&lt;td&gt;$100&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;"></iframe></details></div></details>
+<details class="exercise" id="o69"><summary><span class="num">13</span>Write the order of the items on screen, from left to right.</summary><div class="inside"><span class="label filename">index.html + style.css</span><pre dir="ltr"><code>&lt;div class=&quot;parent&quot;&gt;
+  &lt;div&gt;A&lt;/div&gt;
+  &lt;div class=&quot;b&quot;&gt;B&lt;/div&gt;
+  &lt;div&gt;C&lt;/div&gt;
+  &lt;div&gt;D&lt;/div&gt;
+&lt;/div&gt;
+
+.parent { display: flex; flex-direction: row-reverse; }
+.b      { order: 1; }</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>B D C A</p><p class="dim">order sorts them A, C, D, B; row-reverse then lays them out right to left.</p><p lang="ar" dir="rtl">الـ order رتبهم A, C, D, B وبعدين row-reverse قلبهم من اليمين للشمال.</p><span class="label">Preview · المعاينة</span><iframe title="What Is the Output? 13 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.parent { display: flex; flex-direction: row-reverse; }
+.b      { order: 1; }.parent div{background:#e2ecff;outline:1px solid #86a9e8;padding:6px;text-align:center}&lt;/style&gt;&lt;div class=&quot;parent&quot;&gt;
+  &lt;div&gt;A&lt;/div&gt;
+  &lt;div class=&quot;b&quot;&gt;B&lt;/div&gt;
+  &lt;div&gt;C&lt;/div&gt;
+  &lt;div&gt;D&lt;/div&gt;
+&lt;/div&gt;"></iframe></details></div></details>
+<details class="exercise" id="o70"><summary><span class="num">14</span>The parent is 500px wide. What is the final width of each item?</summary><div class="inside"><span class="label filename">index.html + style.css</span><pre dir="ltr"><code>&lt;div class=&quot;parent&quot;&gt;
+  &lt;div class=&quot;a&quot;&gt;A&lt;/div&gt;
+  &lt;div class=&quot;b&quot;&gt;B&lt;/div&gt;
+  &lt;div class=&quot;c&quot;&gt;C&lt;/div&gt;
+&lt;/div&gt;
+
+.parent     { display: flex; width: 500px; }
+.parent div { width: 100px; }
+.a          { flex-grow: 1; }
+.b          { flex-grow: 3; }
+.c          { flex-grow: 0; }</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>Free space = 500 - 300 = 200px, shared 1 : 3.<br>A = 150px, B = 250px, C = 100px</p><p class="dim">flex-grow shares only the free space, added to each item&#x27;s base width.</p><p lang="ar" dir="rtl">flex-grow بيقسم المساحة الفاضية بس، وبيتضاف على العرض الأساسي.</p><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">العرض في المثال 500px؛ مرّر جوه المعاينة لو الشاشة أصغر.</p><iframe title="What Is the Output? 14 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.parent     { display: flex; width: 500px; }
+.parent div { width: 100px; }
+.a          { flex-grow: 1; }
+.b          { flex-grow: 3; }
+.c          { flex-grow: 0; }.parent div{background:#dbe8ff;outline:1px solid #819acc}&lt;/style&gt;&lt;div class=&quot;parent&quot;&gt;
+  &lt;div class=&quot;a&quot;&gt;A&lt;/div&gt;
+  &lt;div class=&quot;b&quot;&gt;B&lt;/div&gt;
+  &lt;div class=&quot;c&quot;&gt;C&lt;/div&gt;
+&lt;/div&gt;"></iframe></details></div></details>
+<details class="exercise" id="o71"><summary><span class="num">15</span>The container holds 7 items. (a) How wide is each column? (b) How many rows are created?</summary><div class="inside"><span class="label filename">style.css</span><pre dir="ltr"><code>.container {
+  display: grid;
+  width: 500px;
+  grid-template-columns: 100px 2fr 1fr;
+}</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>(a) 100px, then 400px shared 2 : 1 = 266.7px and 133.3px<br>(b) 7 items in 3 columns = 3 rows</p><p class="dim">fr shares the space left after the fixed column; items fill row by row.</p><p lang="ar" dir="rtl">الـ fr بيقسم الباقي بعد العمود الثابت، والعناصر بتتملى صف صف.</p><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">الـ Grid هنا عرضه 500px زي السؤال؛ مرّر جوه المعاينة لو الشاشة أصغر.</p><iframe title="What Is the Output? 15 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.container {
+  display: grid;
+  width: 500px;
+  grid-template-columns: 100px 2fr 1fr;
+}.container div{background:#e2ecff;outline:1px solid #86a9e8;padding:6px;text-align:center}&lt;/style&gt;&lt;div class=&quot;container&quot;&gt;&lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;&lt;div&gt;4&lt;/div&gt;&lt;div&gt;5&lt;/div&gt;&lt;div&gt;6&lt;/div&gt;&lt;div&gt;7&lt;/div&gt;&lt;/div&gt;"></iframe></details></div></details>
+<details class="exercise" id="o72"><summary><span class="num">16</span>Which cells does F cover, and where do A, B, C, D and E land?</summary><div class="inside"><span class="label filename">index.html + style.css</span><pre dir="ltr"><code>&lt;div class=&quot;container&quot;&gt;
+  &lt;div class=&quot;featured&quot;&gt;F&lt;/div&gt;
+  &lt;div&gt;A&lt;/div&gt; &lt;div&gt;B&lt;/div&gt; &lt;div&gt;C&lt;/div&gt;
+  &lt;div&gt;D&lt;/div&gt; &lt;div&gt;E&lt;/div&gt;
+&lt;/div&gt;
+
+.container { display: grid;
+  grid-template-columns: repeat(4, 1fr); }
+.featured { grid-column: 1 / 3;
+            grid-row: 1 / 3; }</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p><b>Expected result</b></p><p>F: columns 1-2, rows 1-2 (a 2 x 2 block)<br>Row 1: A (col 3), B (col 4)<br>Row 2: C (col 3), D (col 4)<br>Row 3: E (col 1)</p><p class="dim">grid-column 1 / 3 means start at line 1 and stop at line 3 (two columns). Auto-placement fills around it.</p><p lang="ar" dir="rtl">من خط 1 لخط 3 يعني عمودين، والباقي بيتملى أوتوماتيك حواليه.</p><span class="label">Preview · المعاينة</span><iframe title="What Is the Output? 16 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.container { display: grid;
+  grid-template-columns: repeat(4, 1fr); }
+.featured { grid-column: 1 / 3;
+            grid-row: 1 / 3; }.container div{background:#e2ecff;outline:1px solid #86a9e8;padding:6px;text-align:center}&lt;/style&gt;&lt;div class=&quot;container&quot;&gt;
+  &lt;div class=&quot;featured&quot;&gt;F&lt;/div&gt;
+  &lt;div&gt;A&lt;/div&gt; &lt;div&gt;B&lt;/div&gt; &lt;div&gt;C&lt;/div&gt;
+  &lt;div&gt;D&lt;/div&gt; &lt;div&gt;E&lt;/div&gt;
+&lt;/div&gt;"></iframe></details></div></details>
+</section>
+<section class="panel" id="fill"><h2>Complete the Program <span lang="ar">· كمّل الكود</span></h2>
+<details class="exercise" id="f73"><summary><span class="num">01</span>Fill in the blanks so that: (1) the page is declared as HTML5, (2) special characters such as e-acute display correctly, (3) the publisher&#x27;s name starts on a new line in the same paragraph.</summary><div class="inside"><span class="label filename">book.html</span><pre dir="ltr"><code>___(1)___
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta ___(2)___&gt;
+  &lt;title&gt;My Favorite Book&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;The Alchemist&lt;/h1&gt;
+  &lt;p&gt;Published by: ___(3)___ HarperCollins&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) &lt;!DOCTYPE html&gt;<br>(2) charset=&quot;UTF-8&quot;<br>(3) &lt;br&gt;</p><p lang="ar" dir="rtl">DOCTYPE أول سطر، وcharset في meta، وbr ينزل سطر جوه نفس الفقرة.</p><span class="label">Completed code</span><pre dir="ltr"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;My Favorite Book&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;The Alchemist&lt;/h1&gt;
+  &lt;p&gt;Published by: &lt;br&gt; HarperCollins&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">عنوان التاب في المثال الأصلي: My Favorite Book.</p><iframe title="Complete the Program 1 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}&lt;/style&gt;
+  &lt;h1&gt;The Alchemist&lt;/h1&gt;
+  &lt;p&gt;Published by: &lt;br&gt; HarperCollins&lt;/p&gt;
+"></iframe></details></div></details>
+<details class="exercise" id="f74"><summary><span class="num">02</span>Fill in the blanks so that: (1) clicking the logo opens pages/contact.html, (2) the logo comes from the images folder (images/logo.png), (3) the Wikipedia link opens in a new tab.</summary><div class="inside"><span class="label filename">index.html</span><pre dir="ltr"><code>&lt;a ___(1)___&gt;
+  &lt;img ___(2)___ alt=&quot;Site logo&quot;&gt;
+&lt;/a&gt;
+&lt;a href=&quot;https://www.wikipedia.org&quot; ___(3)___&gt;
+  Wikipedia
+&lt;/a&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) href=&quot;pages/contact.html&quot;<br>(2) src=&quot;images/logo.png&quot;<br>(3) target=&quot;_blank&quot;</p><p lang="ar" dir="rtl">اللينك href، والصورة src بمسار الفولدر، والتاب الجديدة target=_blank.</p><span class="label">Completed code</span><pre dir="ltr"><code>&lt;a href=&quot;pages/contact.html&quot;&gt;
+  &lt;img src=&quot;images/logo.png&quot; alt=&quot;Site logo&quot;&gt;
+&lt;/a&gt;
+&lt;a href=&quot;https://www.wikipedia.org&quot; target=&quot;_blank&quot;&gt;
+  Wikipedia
+&lt;/a&gt;</code></pre><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">صورة بديلة بدل ملف logo.png. اللينكات متوقفة جوه المعاينة.</p><iframe title="Complete the Program 2 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}&lt;/style&gt;&lt;a href=&quot;#&quot;&gt;&lt;img src=&quot;data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2276%22%20height=%2234%22%3E%3Crect%20width=%2276%22%20height=%2234%22%20rx=%225%22%20fill=%22%23204793%22/%3E%3Ctext%20x=%2210%22%20y=%2222%22%20font-size=%2214%22%20fill=%22white%22%3ELOGO%3C/text%3E%3C/svg%3E&quot; alt=&quot;Site logo&quot;&gt;&lt;/a&gt;&lt;br&gt;&lt;a href=&quot;#&quot;&gt;Wikipedia&lt;/a&gt;"></iframe></details></div></details>
+<details class="exercise" id="f75"><summary><span class="num">03</span>Fill in the blanks so that: (1) the data is sent hidden inside the request body, (2) a dropdown menu tag (same tag in both blanks 2), (3) the button sends the form.</summary><div class="inside"><span class="label filename">feedback.html</span><pre dir="ltr"><code>&lt;form action=&quot;/feedback&quot; ___(1)___&gt;
+  &lt;label for=&quot;country&quot;&gt;Country&lt;/label&gt;
+  &lt;___(2)___ id=&quot;country&quot; name=&quot;country&quot;&gt;
+    &lt;option value=&quot;eg&quot;&gt;Egypt&lt;/option&gt;
+    &lt;option value=&quot;jo&quot;&gt;Jordan&lt;/option&gt;
+  &lt;/___(2)___&gt;
+
+  &lt;label for=&quot;msg&quot;&gt;Comments&lt;/label&gt;
+  &lt;textarea id=&quot;msg&quot; name=&quot;msg&quot;&gt;&lt;/textarea&gt;
+
+  &lt;input ___(3)___ value=&quot;Send&quot;&gt;
+&lt;/form&gt;</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) method=&quot;post&quot;<br>(2) select<br>(3) type=&quot;submit&quot;</p><p lang="ar" dir="rtl">POST بيحط البيانات في جسم الطلب بدل عنوان الصفحة، مش معناه تشفير، وده دور HTTPS. select قايمة الاختيارات، وtype=&quot;submit&quot; بيبعت الفورم.</p><span class="label">Completed code</span><pre dir="ltr"><code>&lt;form action=&quot;/feedback&quot; method=&quot;post&quot;&gt;
+  &lt;label for=&quot;country&quot;&gt;Country&lt;/label&gt;
+  &lt;select id=&quot;country&quot; name=&quot;country&quot;&gt;
+    &lt;option value=&quot;eg&quot;&gt;Egypt&lt;/option&gt;
+    &lt;option value=&quot;jo&quot;&gt;Jordan&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label for=&quot;msg&quot;&gt;Comments&lt;/label&gt;
+  &lt;textarea id=&quot;msg&quot; name=&quot;msg&quot;&gt;&lt;/textarea&gt;
+
+  &lt;input type=&quot;submit&quot; value=&quot;Send&quot;&gt;
+&lt;/form&gt;</code></pre><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">تقدر تجرب الاختيارات والكتابة، لكن زرار الإرسال مش بيبعت حاجة جوه المعاينة.</p><iframe title="Complete the Program 3 demo" sandbox loading="lazy" height="170" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}&lt;/style&gt;&lt;form action=&quot;/feedback&quot; method=&quot;post&quot;&gt;
+  &lt;label for=&quot;country&quot;&gt;Country&lt;/label&gt;
+  &lt;select id=&quot;country&quot; name=&quot;country&quot;&gt;
+    &lt;option value=&quot;eg&quot;&gt;Egypt&lt;/option&gt;
+    &lt;option value=&quot;jo&quot;&gt;Jordan&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label for=&quot;msg&quot;&gt;Comments&lt;/label&gt;
+  &lt;textarea id=&quot;msg&quot; name=&quot;msg&quot;&gt;&lt;/textarea&gt;
+
+  &lt;input type=&quot;submit&quot; value=&quot;Send&quot;&gt;
+&lt;/form&gt;"></iframe></details></div></details>
+<details class="exercise" id="f76"><summary><span class="num">04</span>Fill in the blanks so that: (1) styles.css loads as a stylesheet, (2) only the heading with id main-title turns navy, (3) the link turns red while the mouse is over it.</summary><div class="inside"><span class="label filename">index.html + styles.css</span><pre dir="ltr"><code>&lt;head&gt;
+  &lt;link ___(1)___ href=&quot;styles.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 id=&quot;main-title&quot;&gt;My Shop&lt;/h1&gt;
+  &lt;p class=&quot;highlight&quot;&gt;New arrivals&lt;/p&gt;
+  &lt;a href=&quot;#&quot;&gt;Shop now&lt;/a&gt;
+&lt;/body&gt;
+
+___(2)___ { color: navy; }
+.highlight { background-color: yellow; }
+a___(3)___ { color: red; }</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) rel=&quot;stylesheet&quot;<br>(2) #main-title<br>(3) :hover</p><p lang="ar" dir="rtl">rel للربط، والـ id بالشباك، والهوفر :hover.</p><span class="label">Completed code</span><pre dir="ltr"><code>&lt;head&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1 id=&quot;main-title&quot;&gt;My Shop&lt;/h1&gt;
+  &lt;p class=&quot;highlight&quot;&gt;New arrivals&lt;/p&gt;
+  &lt;a href=&quot;#&quot;&gt;Shop now&lt;/a&gt;
+&lt;/body&gt;
+
+#main-title { color: navy; }
+.highlight { background-color: yellow; }
+a:hover { color: red; }</code></pre><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">حرّك الماوس على اللينك عشان تشوف hover.</p><iframe title="Complete the Program 4 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}
+
+#main-title { color: navy; }
+.highlight { background-color: yellow; }
+a:hover { color: red; }&lt;/style&gt;&lt;h1 id=&quot;main-title&quot;&gt;My Shop&lt;/h1&gt;&lt;p class=&quot;highlight&quot;&gt;New arrivals&lt;/p&gt;&lt;a href=&quot;#&quot;&gt;Shop now&lt;/a&gt;"></iframe></details></div></details>
+<details class="exercise" id="f77"><summary><span class="num">05</span>Fill in the blanks so that: (1) box-sizing applies to every element, (2) the container is centered horizontally, (3) the image fills the whole box and crops the overflow.</summary><div class="inside"><span class="label filename">style.css</span><pre dir="ltr"><code>___(1)___ {
+  box-sizing: border-box;
+}
+.container {
+  max-width: 960px;
+  margin: ___(2)___;
+}
+.hero {
+  background-image: url(&quot;images/bg.jpg&quot;);
+  background-size: ___(3)___;
+  background-repeat: no-repeat;
+}</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) *<br>(2) 0 auto<br>(3) cover</p><p lang="ar" dir="rtl">النجمة لكل العناصر، و0 auto للتوسيط الأفقي، وcover بيملى ويقص.</p><span class="label">Completed code</span><pre dir="ltr"><code>* {
+  box-sizing: border-box;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.hero {
+  background-image: url(&quot;images/bg.jpg&quot;);
+  background-size: cover;
+  background-repeat: no-repeat;
+}</code></pre><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">خلفية بديلة بدل bg.jpg. لو حطيت صورتك، cover بيكبّرها لحد ما تملأ المساحة حتى لو اضطر يقص منها.</p><iframe title="Complete the Program 5 demo" sandbox loading="lazy" height="145" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}* {
+  box-sizing: border-box;
+}
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.hero {
+  background-image: url(&quot;data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22100%22%20height=%22180%22%3E%3Cpath%20fill=%22%237aa9e4%22%20d=%22M0%200h100v180H0z%22/%3E%3Ccircle%20cx=%2250%22%20cy=%2290%22%20r=%2230%22%20fill=%22%23204793%22/%3E%3C/svg%3E&quot;);
+  background-size: cover;
+  background-repeat: no-repeat;
+}.container{max-width:270px}.hero{min-height:90px;background-position:center;color:white;padding:8px}&lt;/style&gt;&lt;div class=&quot;container&quot;&gt;&lt;div class=&quot;hero&quot;&gt;Cover&lt;/div&gt;&lt;/div&gt;"></iframe></details></div></details>
+<details class="exercise" id="f78"><summary><span class="num">06</span>Fill in the blanks so that: (1) text wraps around the image placed on the left, (2) a horizontal scroll bar appears only when it is needed, (3) a table row is highlighted while the mouse is over it.</summary><div class="inside"><span class="label filename">style.css</span><pre dir="ltr"><code>img {
+  ___(1)___: left;
+}
+footer {
+  clear: both;
+}
+.table-wrapper {
+  overflow-x: ___(2)___;
+}
+tr___(3)___ {
+  background-color: #f5f5f5;
+}</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) float<br>(2) auto<br>(3) :hover</p><p lang="ar" dir="rtl">float بيلف الكلام حوالين الصورة، وauto بيظهر السكرول وقت الحاجة، وhover للتمييز.</p><span class="label">Completed code</span><pre dir="ltr"><code>img {
+  float: left;
+}
+footer {
+  clear: both;
+}
+.table-wrapper {
+  overflow-x: auto;
+}
+tr:hover {
+  background-color: #f5f5f5;
+}</code></pre><span class="label">Preview · المعاينة</span> <p class="dim" dir="rtl" lang="ar">جرّب تحرّك الماوس على صف أو تمرّر أفقي في الجدول.</p><iframe title="Complete the Program 6 demo" sandbox loading="lazy" height="200" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}img {
+  float: left;
+}
+footer {
+  clear: both;
+}
+.table-wrapper {
+  overflow-x: auto;
+}
+tr:hover {
+  background-color: #f5f5f5;
+}img{margin:0 8px 8px 0}table{min-width:500px}td{padding:4px 8px;border:1px solid #bbb}&lt;/style&gt;&lt;img src=&quot;data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2276%22%20height=%2234%22%3E%3Crect%20width=%2276%22%20height=%2234%22%20rx=%225%22%20fill=%22%23204793%22/%3E%3Ctext%20x=%2210%22%20y=%2222%22%20font-size=%2214%22%20fill=%22white%22%3ELOGO%3C/text%3E%3C/svg%3E&quot; alt=&quot;Example logo&quot;&gt;&lt;p&gt;Text wraps around the floating image.&lt;/p&gt;&lt;footer&gt;Below the float&lt;/footer&gt;&lt;div class=&quot;table-wrapper&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;CSS&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Flexbox&lt;/td&gt;&lt;td&gt;Grid&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;"></iframe></details></div></details>
+<details class="exercise" id="f79"><summary><span class="num">07</span>Fill in the blanks so that: (1) Flexbox is turned on for the navbar, (2) the logo is at the left end, the cart at the right end, the links between, (3) cards move onto a new line when they do not fit.</summary><div class="inside"><span class="label filename">store.css</span><pre dir="ltr"><code>.navbar {
+  ___(1)___;
+  justify-content: ___(2)___;
+  align-items: center;
+}
+.products {
+  display: flex;
+  ___(3)___;
+  gap: 16px;
+}</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) display: flex<br>(2) space-between<br>(3) flex-wrap: wrap</p><p lang="ar" dir="rtl">display:flex بيشغّل الفليكس، وspace-between بيوزع الأطراف، وwrap بينزل سطر جديد.</p><span class="label">Completed code</span><pre dir="ltr"><code>.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}</code></pre><span class="label">Preview · المعاينة</span><iframe title="Complete the Program 7 demo" sandbox loading="lazy" height="188" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}.products div{flex:0 0 72px;background:#e2ecff;outline:1px solid #86a9e8;padding:6px;text-align:center}&lt;/style&gt;&lt;nav class=&quot;navbar&quot;&gt;&lt;b&gt;Shop&lt;/b&gt;&lt;span&gt;Home&lt;/span&gt;&lt;span&gt;Cart&lt;/span&gt;&lt;/nav&gt;&lt;div class=&quot;products&quot;&gt;&lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;&lt;div&gt;4&lt;/div&gt;&lt;div&gt;5&lt;/div&gt;&lt;div&gt;6&lt;/div&gt;&lt;div&gt;7&lt;/div&gt;&lt;/div&gt;"></iframe></details></div></details>
+<details class="exercise" id="f80"><summary><span class="num">08</span>Fill in the blanks so that: (1) Grid is turned on for the gallery, (2) as many columns as fit, each at least 150px wide, (3) an 8px space between the images.</summary><div class="inside"><span class="label filename">gallery.css</span><pre dir="ltr"><code>.gallery {
+  ___(1)___;
+  grid-template-columns:
+      repeat(___(2)___, minmax(150px, 1fr));
+  ___(3)___: 8px;
+}</code></pre><details class="answer"><summary lang="ar">اظهر الحل والشرح</summary><p>(1) display: grid<br>(2) auto-fill<br>(3) gap</p><p lang="ar" dir="rtl">display:grid للجريد، وauto-fill بيعمل أكبر عدد أعمدة ينفع، وgap للمسافات.</p><span class="label">Completed code</span><pre dir="ltr"><code>.gallery {
+  display: grid;
+  grid-template-columns:
+      repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}</code></pre><span class="label">Preview · المعاينة</span><iframe title="Complete the Program 8 demo" sandbox loading="lazy" height="200" data-preview="&lt;!doctype html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;&lt;style&gt;body{font:15px system-ui,Arial;color:#16213a;background:white;margin:12px}p:first-child{margin-top:0}label{margin-right:6px}.gallery {
+  display: grid;
+  grid-template-columns:
+      repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}.gallery div{background:#e2ecff;outline:1px solid #86a9e8;padding:6px;text-align:center}&lt;/style&gt;&lt;div class=&quot;gallery&quot;&gt;&lt;div&gt;1&lt;/div&gt;&lt;div&gt;2&lt;/div&gt;&lt;div&gt;3&lt;/div&gt;&lt;div&gt;4&lt;/div&gt;&lt;div&gt;5&lt;/div&gt;&lt;div&gt;6&lt;/div&gt;&lt;div&gt;7&lt;/div&gt;&lt;/div&gt;"></iframe></details></div></details>
+</section>
+<footer><p>Based on the Final Review Quiz by Dr. Asmaa Elsify and Dr. Fatima Azzam.</p><nav><a class="chip" href="#top">Back to the top ↑</a><a class="chip" href="../../#web">← Study Hub</a></nav></footer></main><script>document.querySelectorAll('.answer').forEach(d=>d.addEventListener('toggle',()=>{const f=d.querySelector('iframe[data-preview]'); if(d.open&&f){f.srcdoc=f.dataset.preview; f.removeAttribute('data-preview')}}));</script></body></html>
