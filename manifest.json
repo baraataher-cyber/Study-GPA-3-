@@ -1,7 +1,7 @@
 {
  "title": "Study Hub",
  "owner": "Baraa",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "subjects": [
   {
    "id": "oop",
@@ -252,9 +252,19 @@
     },
     {
      "n": 7,
-     "title": "Lecture 7",
-     "html": [],
-     "pdf": []
+     "title": "Lecture 7: Flexbox Layout",
+     "html": [
+      {
+       "label": "Summary",
+       "url": "files/web/lec7-summary.html"
+      }
+     ],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/web/Web_Programming_Lecture7 (1) (1).pdf"
+      }
+     ]
     },
     {
      "n": 8,
@@ -265,7 +275,12 @@
        "url": "files/web/lec8-summary.html"
       }
      ],
-     "pdf": []
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/web/Web_Programming_Lecture8.pdf"
+      }
+     ]
     },
     {
      "n": 9,
@@ -276,7 +291,12 @@
        "url": "files/web/lec9-summary.html"
       }
      ],
-     "pdf": []
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/web/Web_Programming_Lecture9.pdf"
+      }
+     ]
     }
    ],
    "extras": [
