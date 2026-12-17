@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0f1e">
+<title>Lecture 7: Flexbox Layout · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 64px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;color:var(--dim);font-size:.9rem;padding:6px 0}
+.sub{color:var(--dim);font-size:.85rem;margin:10px 0 0}
+h1{font-size:1.45rem;margin:4px 0 0;line-height:1.3}
+h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:4px}
+.star{background:var(--goldbg);border:1px solid var(--gold);border-radius:16px;padding:16px;margin:20px 0 8px;box-shadow:0 0 0 4px rgba(251,191,36,.06)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:#0a0f1e;background:var(--gold);border-radius:999px;padding:3px 10px}
+.star .en{font-size:1.08rem;font-weight:600;margin:12px 0 0;color:#fff8e6}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--dim);margin:6px 0 0}
+.star .ar{color:#f3e2b6;font-size:1rem}
+h2{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:28px 0 8px}
+ol.pts{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pts li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 46px;margin:10px 0;position:relative}
+ol.pts li::before{content:counter(p);position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.pts b{display:block;font-size:1rem;margin-bottom:2px}
+ol.pts .en{margin:0;font-size:.95rem}
+ol.pts .ar{font-size:.92rem;margin-top:4px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ex p{margin:6px 0 0;font-size:.95rem}
+.ex .q{color:var(--dim);font-size:.85rem;margin:0}
+.ex .a{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;background:#0e1730;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap;font-size:.92rem}
+ul.chk{padding:0;margin:0;list-style:none}
+ul.chk li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.chk li:last-child{border-bottom:0}
+ul.chk li::before{content:"☐";position:absolute;left:2px;top:7px;color:var(--accent)}
+footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
+footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
+footer a.hub{background:#1d2b57;color:var(--txt)}
+code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#c5d8ff} .ex pre{overflow-wrap:anywhere} .preview{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:72px;margin-top:8px;padding:10px 12px;background:#0a0f1e;border:1px dashed #486298;border-radius:10px} .preview span{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:8px} .preview em{font-size:.82rem;font-style:normal;color:#dce8ff;background:#24335f;border-radius:7px;padding:3px 7px} .source{margin:18px 0 0;color:var(--dim);font-size:.82rem} .quiz summary{cursor:pointer;padding-block:4px;color:var(--txt)} .quiz p{color:var(--dim)}</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="../../#web">← Study Hub</a>
+<p class="sub">Programming 2 (Web) · برمجة 2 (ويب)</p>
+<h1>Lecture 7: Flexbox Layout<small lang="ar" dir="rtl" style="text-align:left">المحاضرة 7: ترتيب العناصر بالـ Flexbox</small></h1>
+<section class="star">
+<span class="tag">أهم حاجة في المحاضرة · the one thing</span>
+<p class="en">Flex on the parent. Justify on the main axis. Align on the cross axis.</p>
+<p class="ar" lang="ar">حط <code>display: flex</code> على الأب عشان ترتّب الأبناء المباشرين. حدّد الاتجاه الأول: <code>justify-content</code> على المحور الرئيسي، و<code>align-items</code> على المحور التاني. لو بدّلت من <code>row</code> لـ <code>column</code>، المحورين بيتبدّلوا.</p>
+</section>
+<h2>أهم النقاط · key points</h2>
+<ol class="pts">
+<li><b>Container &amp; direct children</b><p class="ar" lang="ar"><code>display: flex</code> بيخلّي العناصر المباشرة Flex items. <code>inline-flex</code> بيخلّي الـ container نفسه inline وياخد عرض على قد المحتوى لو مفيش عرض محدد.</p></li>
+<li><b>Direction &amp; wrapping</b><p class="ar" lang="ar"><code>row</code> هو الافتراضي ومحوره الرئيسي أفقي، و<code>column</code> محوره رأسي. اتجاه الـ <code>row</code> بيتبع اتجاه الصفحة، و<code>-reverse</code> بيعكسه. الافتراضي <code>nowrap</code>؛ استخدم <code>flex-wrap: wrap</code> عشان العناصر اللي مش سايعة تنزل لسطر جديد. <code>flex-flow: row wrap</code> اختصار للاتنين.</p></li>
+<li><b>Items vs. lines</b><p class="ar" lang="ar"><code>justify-content</code> بيوزّع المساحة الفاضية على المحور الرئيسي، زي <code>center</code> أو <code>space-between</code>. <code>align-items</code> بيرتّب العناصر جوّه كل سطر على المحور التاني، والافتراضي <code>stretch</code>. <code>align-content</code> بيرتّب سطور الـ wrap نفسها لما يبقى فيه أكتر من سطر ومساحة فاضية. <code>gap</code> مسافة بين العناصر أو السطور، مش على الحواف.</p></li>
+<li><b>One item: align-self &amp; order</b><p class="ar" lang="ar"><code>align-self</code> بيغيّر محاذاة عنصر واحد بدل قاعدة الأب. <code>order</code> الافتراضي <code>0</code>؛ الرقم الأصغر يظهر الأول، بس ترتيب الـ HTML والتنقّل بالـ Tab ما بيتغيّروش.</p></li>
+<li><b>Size: grow · shrink · basis</b><p class="ar" lang="ar"><code>flex-basis</code> هو المقاس المبدئي على المحور الرئيسي. <code>flex-grow</code> بيوزّع المساحة الزيادة (الافتراضي <code>0</code>)، و<code>flex-shrink</code> بيتعامل مع نقص المساحة (الافتراضي <code>1</code>، و<code>0</code> يمنع التصغير). <code>flex: 1 0 200px</code> يعني يبدأ بـ <code>200px</code>، يتمدّد لو فيه مساحة، وما يتصغّرش.</p></li>
+</ol>
+<h2>مثال سريع · navbar</h2>
+<div class="ex">
+<p class="q">Logo on one side, four links on the other.</p>
+<pre class="a"><code>.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.links { display: flex; gap: 8px; }</code></pre>
+<div class="preview" aria-label="Navbar preview"><strong>ShopNow</strong><span><em>Home</em><em>Deals</em><em>About</em><em>Cart</em></span></div>
+</div>
+<h2>قبل العملي · lab checklist</h2>
+<ul class="chk" lang="ar">
+<li>اعمل <code>nav.html</code> فيه لوجو و٤ لينكات على الأقل. استخدم <code>space-between</code> و<code>align-items: center</code> و<code>gap</code> بين اللينكات بدل الـ margins.</li>
+<li>في <code>cards.html</code> اعمل ٦ كروت على الأقل. خلّيها تلفّ على شاشة صغيرة بـ <code>flex-wrap: wrap</code>، وحط مسافة واحدة بـ <code>gap</code>، وطلّع كارت الـ featured الأول بـ <code>order: -1</code>. استخدم ملف CSS خارجي.</li>
+<li>احتفظ بسكرينشوت لآخر مستوى وصلت له في لعبة الـ Flexbox، زي ما مطلوب في سلايد تسليم اللاب.</li>
+</ul>
+<h2>اختبر نفسك · quick check</h2>
+<div class="ex quiz" lang="ar" dir="rtl">
+<details><summary>لو الاتجاه <code>column</code>، إيه اللي يحرّك العناصر فوق وتحت؟</summary><p><code>justify-content</code>، لأن المحور الرئيسي بقى رأسي. لازم يبقى فيه مساحة فاضية عشان تشوف فرق.</p></details>
+<details><summary>ليه <code>align-content</code> ممكن ما يبانش ليه تأثير؟</summary><p>لو الـ <code>wrap</code> مش متفعّل، أو العناصر مش عاملة أكتر من سطر، أو مفيش مساحة فاضية على المحور التاني.</p></details>
+</div>
+<p class="source">Based on the Lecture 7 slides · Dr. Asmaa Elsify &amp; Dr. Fatima Azzam</p>
+<footer>
+<a class="pdf" href="Web_Programming_Lecture7%20%281%29%20%281%29.pdf">محاضرة PDF</a>
+<a class="hub" href="../../#web">رجوع لـ Study Hub</a>
+</footer>
+</main>
+</body>
+</html>
