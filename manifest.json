@@ -301,6 +301,21 @@
    ],
    "extras": [
     {
+     "title": "Web Programming Final Review Quiz (80 questions)",
+     "html": [
+      {
+       "label": "Explanations + Previews",
+       "url": "files/web/web-revision-quiz-explained.html"
+      }
+     ],
+     "pdf": [
+      {
+       "label": "Original PDF",
+       "url": "files/web/Web Programming revision.pdf"
+      }
+     ]
+    },
+    {
      "title": "Practical exam model 8: Team page (Flexbox)",
      "html": [],
      "pdf": [
