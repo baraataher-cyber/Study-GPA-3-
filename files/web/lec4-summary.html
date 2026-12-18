@@ -56,6 +56,19 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 .cheat .pick .pl{color:var(--txt);font-weight:700}
 .cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
 @media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
+
+/* preview buttons for the cheat sheet */
+.pv{grid-column:1/-1;margin:3px 0 0}
+.pv-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #3b5bdb;background:#17203a;color:#c7d7ff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pv-btn:hover{background:#1e2a4a}
+.pv-btn[aria-expanded="true"]{background:#3b5bdb;color:#fff;border-color:#3b5bdb}
+.pv-slot{margin:9px 0 2px}
+.pv-in{border:1px solid var(--line);border-radius:14px;padding:11px;background:#0b1224}
+.pv-hint{margin:0 0 8px;font-size:.92rem;color:#dbe6ff;font-weight:600;line-height:1.5}
+.pv-code{margin:0 0 9px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;line-height:1.5;background:#0e1730;border:1px solid #2b3b6b;border-radius:8px;padding:8px 10px;color:#c5d8ff;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.pv-fw{border-radius:10px;overflow:hidden;background:#fff}
+.pv-frame{display:block;width:100%;border:0;height:210px;background:#fff}
+@media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -88,7 +101,7 @@ Answer: RED — the id wins.</p></div>
 <section class="cheat" id="cheatsheet">
 <h2>شيت سريع · cheat sheet</h2>
 <p class="cheat-intro">CSS in one page: the three ways to attach it, every selector, and the rule that decides who wins.</p>
-<p class="cheat-intro ca" lang="ar" dir="rtl">الـ CSS في صفحة واحدة: التلات طرق لإضافته، كل المحددات، والقاعدة اللي بتحدد مين بيكسب.</p>
+<p class="cheat-intro ca" lang="ar" dir="rtl">الـ CSS في صفحة واحدة: التلات طرق لإضافته، كل المحددات، والقاعدة اللي بتحدد مين بيكسب.</p><p class="cheat-intro" style="margin-top:6px"><b style="color:#fbbf24">Preview</b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
 <p class="cgt">تضيف الـ CSS إزاي · how to attach it</p>
 <div class="crow">
@@ -96,19 +109,19 @@ Answer: RED — the id wins.</p></div>
 <div>
 <p class="cw">Inline: on one element only, beats everything except !important. For a quick one-off, never for a whole page.</p>
 <p class="ca" lang="ar" dir="rtl">إنلاين: على عنصر واحد بس، وبيغلب كل حاجة ما عدا !important. لحل سريع لعنصر واحد، مش لصفحة كاملة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="0">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;style&gt; … &lt;/style&gt;</code>
 <div>
 <p class="cw">Internal: a style block in the head. Styles this page only. Fine while learning, not reusable.</p>
 <p class="ca" lang="ar" dir="rtl">إنترنال: بلوك ستايل جوه الـ head. بيظبط الصفحة دي بس. مقبول وانت بتتعلم، بس مش قابل لإعادة الاستخدام.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="1">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code>
 <div>
 <p class="cw">External: one .css file linked from the head. The standard: one edit updates every page.</p>
 <p class="ca" lang="ar" dir="rtl">إكسترنال: ملف .css واحد بيتوصل من الـ head. ده الأصل: تعديل واحد بيظبط كل الصفحات.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="2">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="cg">
 <p class="cgt">المحددات · selectors</p>
@@ -117,55 +130,55 @@ Answer: RED — the id wins.</p></div>
 <div>
 <p class="cw">Element selector: every p on the page. Good for a baseline, dangerous for one exception.</p>
 <p class="ca" lang="ar" dir="rtl">محدد بالوسم: كل الـ p في الصفحة. كويس كأساس، خطر لو عندك استثناء واحد.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="3">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>.card { … }</code>
 <div>
 <p class="cw">Class selector, starts with a dot: every element with class="card". The workhorse, reusable.</p>
 <p class="ca" lang="ar" dir="rtl">محدد بالكلاس، بيبدأ بنقطة: كل عنصر عنده class="card". ده الحصان الشغال، وبيتكرر.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="4">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>#header { … }</code>
 <div>
 <p class="cw">ID selector, starts with #: one unique element. Highest specificity of the three, so it is hard to override later.</p>
 <p class="ca" lang="ar" dir="rtl">محدد بالـ id، بيبدأ بـ #: عنصر واحد فريد. أعلى أولوية من التلاتة، فصعب تغلبه بعدين.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="5">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>h1, h2, h3 { … }</code>
 <div>
 <p class="cw">Grouping with a comma: one rule, several selectors. Each keeps its own specificity.</p>
 <p class="ca" lang="ar" dir="rtl">تجميع بفاصلة: قاعدة واحدة لأكتر من محدد. وكل محدد بيحتفظ بأولويته لوحده.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="6">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>section.card p { … }</code>
 <div>
 <p class="cw">Descendant: a p anywhere inside section.card. More precise, and it does not leak to the rest of the page.</p>
 <p class="ca" lang="ar" dir="rtl">محدد بالتتابع: أي p جوه section.card. أدق، ومش بيتسرب لباقي الصفحة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="7">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>:hover</code>
 <div>
 <p class="cw">While the mouse is over the element. Buttons, rows, cards.</p>
 <p class="ca" lang="ar" dir="rtl">طول ما الماوس فوق العنصر. أزرار، صفوف، كروت.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="8">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>:focus</code>
 <div>
 <p class="cw">While the element is selected by keyboard or click, like an input field. Also the visible ring for Tab users.</p>
 <p class="ca" lang="ar" dir="rtl">طول ما العنصر متحدد بالكيبورد أو بالدوس، زي خانة الإدخال. وكمان الإطار اللي بيبان لمستخدم الـ Tab.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="9">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>:active</code>
 <div>
 <p class="cw">The split second of the click itself. Put it after :hover.</p>
 <p class="ca" lang="ar" dir="rtl">لحظة الدوس نفسها. بيتكتب بعد :hover.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="10">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>:link و :visited</code>
 <div>
 <p class="cw">A link not opened yet and one already in the browser history. Order matters: link, visited, hover, active.</p>
 <p class="ca" lang="ar" dir="rtl">لينك لسه ما اتفتحش ولينك موجود في تاريخ المتصفح. الترتيب مهم: link ثم visited ثم hover ثم active.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="11">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="cg">
 <p class="cgt">مين بيكسب · cascade و specificity</p>
@@ -174,19 +187,19 @@ Answer: RED — the id wins.</p></div>
 <div>
 <p class="cw">Overrides everything. Works, and then nobody can override you. Emergency only.</p>
 <p class="ca" lang="ar" dir="rtl">بيغلب كل حاجة. شغال، وبعدها محدش يقدر يغلبك. للحالات الطارئة بس.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="12">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>ID &gt; class &gt; element</code>
 <div>
 <p class="cw">The specificity score. When two rules hit the same element, the more specific one wins.</p>
 <p class="ca" lang="ar" dir="rtl">ترتيب الأولوية. لما قاعدتين يلمسوا نفس العنصر، الأكثر تحديدًا بيكسب.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="13">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>same level → last wins</code>
 <div>
 <p class="cw">Two rules with equal specificity: the one written later in the file wins. Same for external vs internal.</p>
 <p class="ca" lang="ar" dir="rtl">قاعدتين بنفس الأولوية: اللي مكتوبة بعد كده في الملف بتكسب. ونفس الحكاية بين الخارجي والداخلي.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="14">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="cg">
 <p class="cgt">خصائص بتتكرر · properties you will use</p>
@@ -195,49 +208,49 @@ Answer: RED — the id wins.</p></div>
 <div>
 <p class="cw">Text colour and the colour behind it. Names, #hex, rgb().</p>
 <p class="ca" lang="ar" dir="rtl">لون النص واللون اللي وراه. أسماء أو #hex أو rgb().</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="15">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>font-family · font-size · font-weight</code>
 <div>
 <p class="cw">Typeface, size (px or rem) and thickness (400 normal, 700 bold).</p>
 <p class="ca" lang="ar" dir="rtl">نوع الخط، مقاسه (px أو rem) وسماكته (400 عادي، 700 عريض).</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="16">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>text-align · line-height</code>
 <div>
 <p class="cw">Horizontal alignment, and the breathing room between lines. 1.5 to 1.6 reads well.</p>
 <p class="ca" lang="ar" dir="rtl">محاذاة النص أفقيًا، والمسافة بين السطور. من 1.5 لـ 1.6 مريحة للقراية.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="17">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>margin · padding</code>
 <div>
 <p class="cw">Space outside the element versus space inside it. Same shorthand order in both.</p>
 <p class="ca" lang="ar" dir="rtl">مسافة برّه العنصر مقابل مسافة جواه. ونفس ترتيب الاختصار في الاتنين.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="18">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>border · border-radius</code>
 <div>
 <p class="cw">A line around the box, and how round its corners are. border-radius: 50% makes a circle.</p>
 <p class="ca" lang="ar" dir="rtl">خط حوالين الصندوق، وقد إيه الكورنرات مدورة. border-radius: 50% بيعمل دايرة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="19">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>width · height · max-width</code>
 <div>
 <p class="cw">Fixed size versus a ceiling. max-width is what keeps a page from stretching on a big screen.</p>
 <p class="ca" lang="ar" dir="rtl">مقاس ثابت مقابل حد أقصى. max-width هو اللي بيمنع الصفحة تتمطط على شاشة كبيرة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="20">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>box-shadow · transition · transform</code>
 <div>
 <p class="cw">Shadow, smooth change between states, and move/scale/rotate. transition needs a start and an end state.</p>
 <p class="ca" lang="ar" dir="rtl">ظل، وتغيير ناعم بين حالتين، وتحريك أو تكبير أو لف. الـ transition محتاج حالة قبل وحالة بعد.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="21">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>text-decoration · object-fit</code>
 <div>
 <p class="cw">Underline or none; and how an image fills its box (cover crops, contain fits).</p>
 <p class="ca" lang="ar" dir="rtl">خط تحت النص أو من غيره؛ وإزاي الصورة تملأ الصندوق (cover بتقص، contain بتظبط جوه).</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="22">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="pick">
 <p class="cgt">متى تختار إيه؟ · which one</p>
@@ -263,5 +276,73 @@ Answer: RED — the id wins.</p></div>
 <a class="hub" href="../../index.html">كل المواد</a>
 </footer>
 </div>
+<script>
+(function(){
+  var BASE = "\n*{box-sizing:border-box}\nbody{margin:0;padding:12px;background:#fff;color:#14181f;font:14px/1.5 -apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}\n.ba{display:grid;gap:8px}\n.pane{border:1px solid #e3e8f2;border-radius:10px;padding:10px;background:#fbfcff}\n.lbl{font:700 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#8492a6;margin:0 0 6px}\n.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}\n.tbar button{font:600 12px/1 inherit;padding:7px 9px;border-radius:8px;border:1px solid #c9d6ef;background:#eef3ff;color:#1d3b7a;cursor:pointer}\n.tbar button.on{background:#1d3b7a;color:#fff;border-color:#1d3b7a}\n.box{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px}\n.it{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px;font-size:13px}\n.note{font-size:12px;color:#5d6b80;margin:8px 0 0}\n.mono{font-family:ui-monospace,Consolas,monospace}\n.demo-lnk{color:#1d4ed8;text-decoration:underline;cursor:pointer}\n.src{font:12px/1.6 ui-monospace,Consolas,monospace;background:#0f172a;color:#dbe4ff;border-radius:10px;padding:10px 12px;white-space:pre-wrap;margin:0}\n.src .cm{color:#7c8aa8}\n.win{border:1px solid #c9d4e6;border-radius:10px;overflow:hidden;background:#fff}\n.win-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#eef1f7;border-bottom:1px solid #dbe2ee;font-size:11px;color:#5d6b80}\n.dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1}\n.tab{background:#fff;border:1px solid #dbe2ee;border-bottom:none;border-radius:7px 7px 0 0;padding:4px 9px;font-size:11px;color:#1f2937;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.tag{display:inline-block;font:600 11px/1 ui-monospace,monospace;background:#eef3ff;border:1px solid #c9d6ef;color:#1d3b7a;border-radius:6px;padding:3px 6px}\n.vis{outline:2px dashed #ef4444;outline-offset:2px}\n";
+  var D = [
+    {h:"الستايل اللي على التاج بيكسب أي قاعدة في ملف الـ CSS (إلا !important).",c:"style=\"color:red\"",p:180,b:"<style>.x{color:#1d4ed8}<\/style><div class=\"pane\"><p class=\"lbl\">stylesheet: p{color:blue} + inline style<\/p><p class=\"x\" style=\"margin:0;font-size:16px\">This line is blue from the file…<\/p><p class=\"x\" style=\"margin:6px 0 0;font-size:16px;color:#dc2626\">…and this one is red, from the tag.<\/p><p class=\"note\">الـ inline بيغلب لأن ترتيبه في الحساب أقوى. مناسب لتجربة سريعة، ومزعج لو استخدمته كتير.<\/p><\/div>"},
+    {h:"بلوك style في الـ head بيمشي على الصفحة دي بس.",c:"<style> … <\/style>",p:200,b:"<div class=\"pane\"><pre class=\"src\">&lt;style&gt;\n  .t { color:#0f766e; font-weight:700 }\n&lt;/style&gt;<\/pre><p class=\"t\" style=\"margin:10px 0 0\">Every element with class=\"t\" gets this look.<\/p><p class=\"note\">كويس وانت بتتعلم. المشروع الحقيقي بيستخدم ملف خارجي.<\/p><\/div>"},
+    {h:"ملف CSS خارجي: تعديل واحد بيظبط كل الصفحات.",c:"<link rel=\"stylesheet\" href=\"styles.css\">",p:180,b:"<div class=\"pane\"><div class=\"mono\" style=\"font-size:12.5px;line-height:1.9\"><span style=\"background:#dbeafe;border-radius:5px;padding:1px 5px\">styles.css<\/span> ← ملف واحد<br>├ index.html<br>├ about.html<br>└ contact.html<\/div><p class=\"note\">الصفحات التلاتة بيلينكوا نفس الملف: تغيّر اللون مرة، يتغيّر في التلاتة.<\/p><\/div>"},
+    {h:"سيلكتور العنصر: كل p في الصفحة. جرب تشغّله وتطفيه.",c:"p { color: blue; }",p:190,b:"<div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"document.getElementById('el1').classList.add('on')\">شغّل p{color:blue}<\/button><button type=\"button\" class=\"\" onclick=\"document.getElementById('el1').classList.remove('on')\">شيله<\/button><\/div><style>#el1 p{color:#1d4ed8}#el1{font-size:15px}#el1 p{margin:4px 0}<\/style><div id=\"el1\" class=\"on\"><p>First paragraph.<\/p><p>Second paragraph.<\/p><p>Third paragraph — كلهم اتغيّروا مع بعض.<\/p><\/div>"},
+    {h:"سيلكتور الكلاس (.): بيوصل لكل عنصر شايل نفس الكلاس، وده الشغل اليومي.",c:".card { … }",p:210,b:"<style>.cd{border:1px solid #dbe2ee;border-radius:10px;padding:10px;margin:0 0 8px;background:#fff}.cd.on{border-color:#7c3aed;background:#f5f3ff;box-shadow:0 0 0 3px #ede9fe}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"document.querySelectorAll('.cd').forEach(function(e){e.classList.add('on')})\">شغّل .card<\/button><button type=\"button\" class=\"\" onclick=\"document.querySelectorAll('.cd').forEach(function(e){e.classList.remove('on')})\">شيله<\/button><\/div><div class=\"cd on\">Card one<\/div><div class=\"cd on\">Card two<\/div><p class=\"note\">قاعدة .card واحدة، وأي كارت جديد تحط عليه الكلاس بياخد نفس الشكل.<\/p>"},
+    {h:"سيلكتور الـ id (#): عنصر واحد بس. أقوى من الكلاس، فمتستخدمهوش للستايل العادي.",c:"#header { … }",p:180,b:"<style>#hd{background:#1e293b;color:#fff;border-radius:10px;padding:12px;font-weight:700}<\/style><div class=\"pane\"><div id=\"hd\">#header · site title<\/div><p class=\"note\">الـ id ليه وظيفة تانية أهم: اللينكات والجافاسكريبت بيدوروا عليه. لو محتاج ستايل متكرر، استخدم كلاس.<\/p><\/div>"},
+    {h:"فاصلة بين السيلكتورز: قاعدة واحدة على تلات مستويات عناوين.",c:"h1, h2, h3 { … }",p:200,b:"<style>.grp{color:#0f766e;border-bottom:2px solid #99f6e4;padding-bottom:2px;margin:6px 0}<\/style><div class=\"pane\"><h3 class=\"grp\" style=\"font-size:17px;margin-top:0\">h1 · Main title<\/h3><h4 class=\"grp\" style=\"font-size:15px\">h2 · Section<\/h4><h5 class=\"grp\" style=\"font-size:14px\">h3 · Sub-section<\/h5><p style=\"margin:6px 0 0\">p — مش داخل في القاعدة<\/p><\/div>"},
+    {h:"سيلكتور التابع: p جوه section.card بس، واللي برّه مش بيتأثر.",c:"section.card p { … }",p:190,b:"<style>.dc .card{border:1px solid #dbe2ee;border-radius:10px;padding:10px;margin:0 0 8px}.dc section.card p{color:#b45309;font-weight:700}<\/style><div class=\"dc\"><section class=\"card\"><p style=\"margin:0\">Inside section.card → styled.<\/p><\/section><div class=\"card\"><p style=\"margin:0\">Inside a plain div.card → not styled.<\/p><\/div><p style=\"margin:0\">A p outside any card → not styled.<\/p><\/div>"},
+    {h:"جرب: حرّك الماوس على الزرار — الشكل بيتغيّر وانت واقف عليه.",c:":hover",p:180,b:"<style>.hv{padding:10px 16px;border-radius:10px;border:1px solid #1d3b7a;background:#eef3ff;color:#1d3b7a;font-weight:700;cursor:pointer;transition:background .2s,color .2s,transform .2s}.hv:hover{background:#1d3b7a;color:#fff;transform:translateY(-1px)}<\/style><div class=\"pane\" style=\"text-align:center\"><button class=\"hv\">Hover me<\/button><p class=\"note\" style=\"margin:10px 0 0\">:hover بيشتغل بالماوس. على الموبايل مفيش hover، فمتعتمدش عليه في حاجة أساسية.<\/p><\/div>"},
+    {h:"جرب: دوس جوه الخانة (أو Tab من الكيبورد) وشوف الإطار.",c:":focus",p:170,b:"<style>.fc{padding:8px 10px;border:1px solid #c9d4e6;border-radius:8px;outline:none}.fc:focus{border-color:#1d4ed8;box-shadow:0 0 0 3px #dbeafe}<\/style><div class=\"pane\"><input class=\"fc\" placeholder=\"دوس هنا\" style=\"width:100%\"><p class=\"note\">الإطار ده مهم لمستخدم الكيبورد: من غيره مش عارف هو واقف فين.<\/p><\/div>"},
+    {h:"جرب: دوس وانت ماسك — الحالة دي بتدوم لحظة الضغط بس.",c:":active",p:170,b:"<style>.ac{padding:10px 16px;border-radius:10px;border:1px solid #1d3b7a;background:#1d3b7a;color:#fff;font-weight:700;cursor:pointer;transition:transform .08s}.ac:active{transform:scale(.96);background:#0f2a5c}<\/style><div class=\"pane\" style=\"text-align:center\"><button class=\"ac\">Press and hold<\/button><p class=\"note\" style=\"margin:10px 0 0\">الترتيب الصح في الملف: link → visited → hover → focus → active.<\/p><\/div>"},
+    {h:"اللينك اللي لسه مفتوحش لونه مختلف عن اللي زرته. المتصفح هو اللي بيفتكر.",c:":link  ·  :visited",p:180,b:"<style>.l1 a:link{color:#1d4ed8}.l1 a:visited{color:#7c3aed}<\/style><div class=\"pane l1\"><p style=\"margin:0\">not visited yet: <a href=\"#never\" class=\"demo-lnk\" style=\"color:#1d4ed8\">/chapter-3.html<\/a><\/p><p style=\"margin:6px 0 0\">already visited: <a href=\"#\" style=\"color:#7c3aed;text-decoration:underline\">/chapter-1.html<\/a> <span class=\"note\">(محاكاة للّون)<\/span><\/p><p class=\"note\">الـ visited لونه ثابت ومحدود في المتصفحات لأسباب خصوصية.<\/p><\/div>"},
+    {h:"جرب: قاعدة بقاعدة !important بغلب كل حاجة، حتى الـ inline.",c:"!important",p:190,b:"<style>.imp{color:#1d4ed8}.imp.on{color:#dc2626 !important}<\/style><div class=\"tbar\"><button type=\"button\" class=\"\" onclick=\"document.getElementById('im').classList.remove('on')\">قاعدة عادية<\/button><button type=\"button\" class=\"on\" onclick=\"document.getElementById('im').classList.add('on')\">مع !important<\/button><\/div><div class=\"pane\"><p id=\"im\" class=\"imp on\" style=\"margin:0;font-size:16px;color:#0f766e\">This line keeps its colour.<\/p><p class=\"note\">اللون الأخضر ده inline. الـ !important بيغلب حتى الـ inline، وده اللي بيخلي التعديل بعد كده مستحيل.<\/p><\/div>"},
+    {h:"الترتيب: id أقوى من class، والكلاس أقوى من اسم العنصر.",c:"ID > class > element",p:180,b:"<style>.sp p{color:#64748b}#spx{color:#7c3aed}.spc{color:#0f766e}<\/style><div class=\"pane sp\"><p id=\"spx\" class=\"spc\" style=\"margin:0;font-size:16px\">Which colour wins?<\/p><p class=\"note\">التلات قواعد بيوصلوا لنفس العنصر: id (#spx) كسب → بنفسجي. شيل الـ id وشوف مين بيكسب بعد كده.<\/p><\/div>"},
+    {h:"نفس المستوى: اللي مكتوب بعد كده هو اللي بيكسب.",c:"same specificity → last wins",p:170,b:"<style>.lw p{color:#0f766e}.lw p{color:#b45309}<\/style><div class=\"pane lw\"><p style=\"margin:0;font-size:16px\">Two equal rules, the second one wins.<\/p><p class=\"note\">الترتيب بيفرق كمان بين الملفات: اللي متحمّل بعد كده بيكسب لو نفس القوة.<\/p><\/div>"},
+    {h:"اللون: اسم أو #hex أو rgb(). والخلفية بـ background-color.",c:"<style>color · background-color<\/style>",p:180,b:"<div class=\"pane\"><div style=\"display:flex;gap:8px;flex-wrap:wrap\"><span style=\"background:#fef3c7;color:#b45309;border-radius:8px;padding:8px 12px;font-weight:700\">color:#b45309<\/span><span style=\"background:rgb(219,234,254);color:rgb(29,78,216);border-radius:8px;padding:8px 12px;font-weight:700\">rgb(29,78,216)<\/span><span style=\"background:#dcfce7;color:#166534;border-radius:8px;padding:8px 12px;font-weight:700\">color:green<\/span><\/div><p class=\"note\">اللون للكلام، والخلفية للمساحة اللي وراه. النص لازم يبان على الخلفية بتباين كافي.<\/p><\/div>"},
+    {h:"الخط: النوع، الحجم، والتخانة (400 عادي، 700 بولد).",c:"font-family · font-size · font-weight",p:190,b:"<div class=\"pane\"><p style=\"margin:0;font-size:16px\">Segoe UI · 16px · 400<\/p><p style=\"margin:6px 0 0;font-family:ui-monospace,Consolas,monospace;font-size:15px\">Consolas · 15px · 400<\/p><p style=\"margin:6px 0 0;font-size:16px;font-weight:700\">Segoe UI · 16px · 700<\/p><p style=\"margin:6px 0 0;font-family:Georgia,serif;font-size:17px\">Georgia · 17px · 400<\/p><\/div>"},
+    {h:"المحاذاة والمسافة بين السطور: الأرقام الكبيرة دي اللي بتخلي النص مقروء.",c:"text-align · line-height",p:230,b:"<div class=\"pane\"><p style=\"margin:0;line-height:1.15\">line-height:1.15 — السطور لازقة في بعض، والنص بيتعب العين.<\/p><p style=\"margin:10px 0 0;line-height:1.6\">line-height:1.6 — مساحة مريحة، ودي اللي تتستخدم في القراءة الطويلة.<\/p><p style=\"margin:10px 0 0;text-align:center;background:#f8fafc;border-radius:8px;padding:6px\">text-align:center<\/p><p style=\"margin:6px 0 0;text-align:right;background:#f8fafc;border-radius:8px;padding:6px\">text-align:right<\/p><\/div>"},
+    {h:"أهم صورة في المحاضرة: المسافة برّه الصندوق (margin) وجوّه (padding).",c:"margin · padding",p:230,b:"<style>.bm{margin:0 auto;max-width:300px}.bm .o{background:#dbeafe;border-radius:8px;padding:14px}.bm .i{background:#f59e0b;border-radius:6px;padding:16px;color:#3b1d00;font-size:12px;font-weight:700;text-align:center}<\/style><div class=\"bm\"><div class=\"o\"><p class=\"lbl\" style=\"color:#1d4ed8;margin:0 0 6px\">margin · المسافة برّه (الأزرق)<\/p><div class=\"i\">padding · المسافة جوّه (البرتقالي)<br>النص هنا<\/div><\/div><\/div><p class=\"note\">الـ padding بياخد لون الخلفية، والـ margin لأ. والاتنين مش جزء من المحتوى.<\/p>"},
+    {h:"الإطار وتدوير الأركان. 50% بتعمل دايرة كاملة.",c:"border · border-radius",p:200,b:"<div class=\"pane\"><div style=\"display:flex;gap:12px;align-items:center;flex-wrap:wrap\"><div style=\"width:70px;height:70px;border:3px solid #1d4ed8;border-radius:8px\"><\/div><div style=\"width:70px;height:70px;border:3px dashed #b45309;border-radius:50%\"><\/div><div style=\"width:70px;height:70px;border:3px solid #0f766e;border-radius:50% 0 50% 0\"><\/div><div style=\"width:70px;height:70px;background:#ede9fe;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:12px\">card<\/div><\/div><p class=\"note\">الـ 50% بيشتغل على أي مربع: صورة، أفاتار، دايرة.<\/p><\/div>"},
+    {h:"جرب: حرّك السلايدر. العرض بيزيد، بس max-width بيوقف النمو.",c:"width · height · max-width",p:250,b:"<div class=\"tbar\"><button type=\"button\" onclick=\"mw(-1)\">أصغر<\/button><button type=\"button\" onclick=\"mw(1)\">أكبر<\/button><span class=\"note\" id=\"mwl\" style=\"margin:0 0 0 6px\">container: 300px<\/span><\/div><div style=\"border:1px dashed #cbd5e1;border-radius:8px;padding:8px\" id=\"mwc\"><div id=\"mwb\" style=\"width:100%;max-width:260px;background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:10px;font-size:12px\">width:100%; max-width:260px<\/div><\/div><p class=\"note\">الصندوق بيملأ الأب لحد 260px، وبعد كده بيقف. ده اللي بيمنع الصفحة إنها تتمدد على شاشة كبيرة.<\/p><\u0073cript>var w=300;function mw(d){w=Math.max(220,Math.min(420,w+d*40));document.getElementById(\"mwc\").style.width=w+\"px\";document.getElementById(\"mwl\").textContent=\"container: \"+w+\"px\";}<\/script>"},
+    {h:"جرب: حرّك الماوس على الكارت — الظل والرفعة بيمشوا بـ transition.",c:"box-shadow · transition · transform",p:190,b:"<style>.bx{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;text-align:center;font-weight:700;color:#1e293b;box-shadow:0 1px 3px rgba(15,23,42,.12);transition:transform .25s,box-shadow .25s}.bx:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 28px rgba(15,23,42,.18)}<\/style><div class=\"pane\"><div class=\"bx\">Hover this card<\/div><p class=\"note\">transition محتاج حالتين: العادي، والحالة التانية (:hover). من غيره التغيير بيحصل فجأة.<\/p><\/div>"},
+    {h:"شكل الصورة جوّه الصندوق: cover بيقص ويملأ، contain بيسيب فراغ.",c:"text-decoration · object-fit",p:210,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">object-fit: cover<\/p><img src=\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Crect width='240' height='160' fill='%23bfdbfe'/%3E%3Ccircle cx='190' cy='36' r='18' fill='%23fde68a'/%3E%3Cpath d='M0 160 L70 70 L120 130 L160 90 L240 160 Z' fill='%232563eb'/%3E%3C/svg%3E\" alt=\"photo\" style=\"width:100%;height:110px;object-fit:cover;border-radius:8px\"><\/div><div class=\"pane\"><p class=\"lbl\">object-fit: contain<\/p><img src=\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Crect width='240' height='160' fill='%23bfdbfe'/%3E%3Ccircle cx='190' cy='36' r='18' fill='%23fde68a'/%3E%3Cpath d='M0 160 L70 70 L120 130 L160 90 L240 160 Z' fill='%232563eb'/%3E%3C/svg%3E\" alt=\"photo\" style=\"width:100%;height:110px;object-fit:contain;background:#eef1f7;border-radius:8px\"><\/div><\/div><p class=\"note\">text-decoration:underline / none بيتحكم في الخط تحت اللينك.<\/p>"}
+  ];
+  function esc(s){return String(s).replace(/<\/script/gi,'<\\/script');}
+  function makeFrame(i){
+    var f=document.createElement('iframe');
+    f.className='pv-frame';
+    f.setAttribute('title','preview example');
+    f.setAttribute('data-pv',i);
+    var minh=(D[i].p||210);
+    f.style.height=minh+'px';
+    function fit(){try{var h=f.contentDocument.documentElement.scrollHeight;if(h){f.style.height=Math.max(minh,Math.min(1200,h+4))+'px';}}catch(e){}}
+    f.addEventListener('load',function(){fit();setTimeout(fit,250);setTimeout(fit,900);});
+    f.srcdoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>'+BASE+'</style></head><body>'+D[i].b+
+      '<scr'+'ipt>function pvh(){try{parent.postMessage({pv:'+i+',h:document.documentElement.scrollHeight},'*')}catch(e){}}'+
+      'window.addEventListener("load",pvh);document.addEventListener("click",function(){setTimeout(pvh,60)});'+
+      'document.addEventListener("input",function(){setTimeout(pvh,60)});setInterval(pvh,700);</scr'+'ipt></body></html>';
+    return f;
+  }
+  window.addEventListener('message',function(e){
+    var d=e.data; if(!d||typeof d.pv==='undefined'||typeof d.h!=='number') return;
+    var f=document.querySelector('iframe.pv-frame[data-pv="'+d.pv+'"]');
+    if(f){var idx=+f.getAttribute('data-pv'); var min=(D[idx]&&D[idx].p)||210; var h=Math.max(min,Math.min(1200,d.h+4)); f.style.height=h+'px';}
+  });
+  var btns=document.querySelectorAll('.pv-btn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      var b=this, idx=+b.getAttribute('data-pv');
+      var slot=b.parentNode.querySelector('.pv-slot');
+      var open=b.getAttribute('aria-expanded')==='true';
+      if(open){b.setAttribute('aria-expanded','false');b.innerHTML='\u25B6 Preview';slot.hidden=true;slot.innerHTML='';return;}
+      b.setAttribute('aria-expanded','true');b.innerHTML='\u25B2 Preview';
+      var box=document.createElement('div'); box.className='pv-in';
+      var hint=document.createElement('p'); hint.className='pv-hint'; hint.textContent='\u25B8 '+D[idx].h;
+      var code=document.createElement('pre'); code.className='pv-code'; code.textContent=D[idx].c;
+      var fw=document.createElement('div'); fw.className='pv-fw';
+      fw.appendChild(makeFrame(idx));
+      box.appendChild(hint); box.appendChild(code); box.appendChild(fw);
+      slot.innerHTML=''; slot.appendChild(box); slot.hidden=false;
+    });
+  }
+})();
+</script>
 </body>
 </html>

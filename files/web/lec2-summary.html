@@ -56,6 +56,19 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 .cheat .pick .pl{color:var(--txt);font-weight:700}
 .cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
 @media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
+
+/* preview buttons for the cheat sheet */
+.pv{grid-column:1/-1;margin:3px 0 0}
+.pv-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #3b5bdb;background:#17203a;color:#c7d7ff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pv-btn:hover{background:#1e2a4a}
+.pv-btn[aria-expanded="true"]{background:#3b5bdb;color:#fff;border-color:#3b5bdb}
+.pv-slot{margin:9px 0 2px}
+.pv-in{border:1px solid var(--line);border-radius:14px;padding:11px;background:#0b1224}
+.pv-hint{margin:0 0 8px;font-size:.92rem;color:#dbe6ff;font-weight:600;line-height:1.5}
+.pv-code{margin:0 0 9px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;line-height:1.5;background:#0e1730;border:1px solid #2b3b6b;border-radius:8px;padding:8px 10px;color:#c5d8ff;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.pv-fw{border-radius:10px;overflow:hidden;background:#fff}
+.pv-frame{display:block;width:100%;border:0;height:210px;background:#fff}
+@media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -84,7 +97,7 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 <section class="cheat" id="cheatsheet">
 <h2>شيت سريع · cheat sheet</h2>
 <p class="cheat-intro">Links, images, lists and paths from this lecture, with the rule for picking each one.</p>
-<p class="cheat-intro ca" lang="ar" dir="rtl">اللينكات والصور والقوايم والمسارات في المحاضرة دي، ومعاها قاعدة الاختيار بين كل واحد والتاني.</p>
+<p class="cheat-intro ca" lang="ar" dir="rtl">اللينكات والصور والقوايم والمسارات في المحاضرة دي، ومعاها قاعدة الاختيار بين كل واحد والتاني.</p><p class="cheat-intro" style="margin-top:6px"><b style="color:#fbbf24">Preview</b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
 <p class="cgt">اللينكات · links</p>
 <div class="crow">
@@ -92,49 +105,49 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 <div>
 <p class="cw">The anchor. href is where the browser goes, the text between the tags is what the user clicks. Both matter.</p>
 <p class="ca" lang="ar" dir="rtl">اللينك. href هو المكان اللي المتصفح بيروحه، والنص اللي بين التاجين هو اللي المستخدم بيدوس عليه. الاتنين مهمين.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="0">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;a href="https://site.com/a.html"&gt;</code>
 <div>
 <p class="cw">Absolute URL: protocol + domain + path. Works from any page on the internet, and breaks if that site moves.</p>
 <p class="ca" lang="ar" dir="rtl">لينك مطلق: بروتوكول ودومين ومسار. بيشتغل من أي صفحة على الإنترنت، وبيبوظ لو الموقع التاني غيّر مكانه.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="1">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;a href="pages/contact.html"&gt;</code>
 <div>
 <p class="cw">Relative URL: a path from the page you are on. Same folder needs no slash, a subfolder needs one, ../ climbs one folder.</p>
 <p class="ca" lang="ar" dir="rtl">لينك نسبي: مسار من الصفحة اللي انت فيها. نفس الفولدر من غير سلاش، فولدر جواه بسلاش، و ../ بيطلع فولدر لفوق.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="2">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>target="_blank" rel="noopener"</code>
 <div>
 <p class="cw">Opens the link in a new tab so the visitor keeps your page. rel="noopener" stops the new page from touching yours. External links only.</p>
 <p class="ca" lang="ar" dir="rtl">بيفتح اللينك في تاب جديد عشان الزائر ميضيعش صفحتك. و rel="noopener" بيمنع الصفحة الجديدة إنها تتحكم في صفحتك. للينكات الخارجية بس.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="3">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>href="mailto:me@mu.edu.eg"</code>
 <div>
 <p class="cw">Opens the mail app with the address already filled in.</p>
 <p class="ca" lang="ar" dir="rtl">بيفتح برنامج الإيميل والعنوان متكتب جاهز.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="4">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>href="tel:+201234567890"</code>
 <div>
 <p class="cw">Starts a phone call on a phone. Useless on a laptop.</p>
 <p class="ca" lang="ar" dir="rtl">بيبدأ مكالمة على الموبايل. على الكمبيوتر ملهوش لازمة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="5">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>href="#section2"</code>
 <div>
 <p class="cw">Jumps to the element that carries id="section2" on the same page. The id must exist and be spelled the same.</p>
 <p class="ca" lang="ar" dir="rtl">بينط للعنصر اللي عنده id="section2" في نفس الصفحة. لازم الـ id يكون موجود ومكتوب بنفس الحروف.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="6">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>href="cv.pdf" download</code>
 <div>
 <p class="cw">Downloads the file instead of opening it in the browser.</p>
 <p class="ca" lang="ar" dir="rtl">بينزّل الملف بدل ما يفتحه في المتصفح.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="7">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="cg">
 <p class="cgt">الصور · images</p>
@@ -143,25 +156,25 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 <div>
 <p class="cw">Self-closing, no &lt;/img&gt;. src points at the file, alt describes it. The image is not inside the HTML; the tag only points at it.</p>
 <p class="ca" lang="ar" dir="rtl">بيتقفل لوحده، مفيش &lt;/img&gt;. الـ src بيشاور على الملف والـ alt بيوصفه. الصورة مش جوه الـ HTML، التاج بيشاور عليها بس.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="8">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>src="images/cat.jpg"</code>
 <div>
 <p class="cw">Exactly the same path rules as href: same folder, a subfolder, or ../ to go up. Forward slash only, never a backslash.</p>
 <p class="ca" lang="ar" dir="rtl">نفس قواعد مسار الـ href بالظبط: نفس الفولدر، فولدر جواه، أو ../ لفوق. السلاش للأمام بس، مش باك سلاش.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="9">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>alt="A grey cat asleep on a keyboard"</code>
 <div>
 <p class="cw">Read aloud by screen readers, shown when the image fails, and read by Google. Describe what the picture shows, not the filename.</p>
 <p class="ca" lang="ar" dir="rtl">القارئ الصوتي بيقراه، وبيظهر لو الصورة باظت، وجوجل بيقراه. اوصف اللي في الصورة مش اسم الملف.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="10">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>width="150"</code>
 <div>
 <p class="cw">A quick size on the tag. Works, but real sizing is CSS; use it only for a fast fix in a lab.</p>
 <p class="ca" lang="ar" dir="rtl">مقاس سريع على التاج. شغال، بس المقاسات الحقيقية شغل CSS؛ استخدمه في اللاب لما تحتاج حل سريع.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="11">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="cg">
 <p class="cgt">القوايم · lists</p>
@@ -170,31 +183,31 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 <div>
 <p class="cw">Unordered list: the order does not matter, so each item gets a bullet. Hobbies, links, ingredients.</p>
 <p class="ca" lang="ar" dir="rtl">قايمة مش مرتبة: الترتيب مش مهم، فكل عنصر بياخد نقطة. هوايات، لينكات، مكونات.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="12">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;ol&gt;</code>
 <div>
 <p class="cw">Ordered list: the order is the point, so items get numbers. Steps, top five, instructions.</p>
 <p class="ca" lang="ar" dir="rtl">قايمة مرتبة: الترتيب هو المعنى، فالعناصر بتاخد أرقام. خطوات، أفضل خمسة، تعليمات.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="13">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;li&gt;</code>
 <div>
 <p class="cw">One item. Every item sits inside li, and li sits directly inside ul or ol. Never text loose inside ul.</p>
 <p class="ca" lang="ar" dir="rtl">عنصر واحد. كل عنصر جوه li، و li جوه ul أو ol مباشرة. ومفيش نص سايب جوه ul لوحده.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="14">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;li&gt;A &lt;ul&gt;&lt;li&gt;A1&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;</code>
 <div>
 <p class="cw">A nested list goes inside the li it belongs to, after the item text. Outside the li it breaks the list.</p>
 <p class="ca" lang="ar" dir="rtl">القايمة المتداخلة بتتحط جوه الـ li اللي بتخصها، بعد نص العنصر. برّه الـ li بتكسر القايمة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="15">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;!-- note --&gt;</code>
 <div>
 <p class="cw">A comment: invisible to visitors, useful to label which file this is or to park a line while testing.</p>
 <p class="ca" lang="ar" dir="rtl">كومنت: مش بيتشاف للزائر، ومفيد تقول فيه الملف ده إيه أو تعطّل سطر وانت بتجرب.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="16">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="pick">
 <p class="cgt">متى تختار إيه؟ · which one</p>
@@ -223,5 +236,67 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 <a class="hub" href="../../index.html">كل المواد</a>
 </footer>
 </div>
+<script>
+(function(){
+  var BASE = "\n*{box-sizing:border-box}\nbody{margin:0;padding:12px;background:#fff;color:#14181f;font:14px/1.5 -apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}\n.ba{display:grid;gap:8px}\n.pane{border:1px solid #e3e8f2;border-radius:10px;padding:10px;background:#fbfcff}\n.lbl{font:700 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#8492a6;margin:0 0 6px}\n.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}\n.tbar button{font:600 12px/1 inherit;padding:7px 9px;border-radius:8px;border:1px solid #c9d6ef;background:#eef3ff;color:#1d3b7a;cursor:pointer}\n.tbar button.on{background:#1d3b7a;color:#fff;border-color:#1d3b7a}\n.box{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px}\n.it{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px;font-size:13px}\n.note{font-size:12px;color:#5d6b80;margin:8px 0 0}\n.mono{font-family:ui-monospace,Consolas,monospace}\n.demo-lnk{color:#1d4ed8;text-decoration:underline;cursor:pointer}\n.src{font:12px/1.6 ui-monospace,Consolas,monospace;background:#0f172a;color:#dbe4ff;border-radius:10px;padding:10px 12px;white-space:pre-wrap;margin:0}\n.src .cm{color:#7c8aa8}\n.win{border:1px solid #c9d4e6;border-radius:10px;overflow:hidden;background:#fff}\n.win-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#eef1f7;border-bottom:1px solid #dbe2ee;font-size:11px;color:#5d6b80}\n.dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1}\n.tab{background:#fff;border:1px solid #dbe2ee;border-bottom:none;border-radius:7px 7px 0 0;padding:4px 9px;font-size:11px;color:#1f2937;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.tag{display:inline-block;font:600 11px/1 ui-monospace,monospace;background:#eef3ff;border:1px solid #c9d6ef;color:#1d3b7a;border-radius:6px;padding:3px 6px}\n.vis{outline:2px dashed #ef4444;outline-offset:2px}\n";
+  var D = [
+    {h:"اللينك: href هو الوجهة، والنص اللي بين التاجين هو اللي المستخدم بيقراه ويضغط عليه.",c:"href=\"page.html\"",p:170,b:"<p style=\"margin:0 0 10px\">Read more: <a class=\"demo-lnk\" href=\"page.html\" onclick=\"document.getElementById('bar').textContent='page.html';return false\">Contact us<\/a><\/p><div class=\"win\"><div class=\"win-bar\"><span class=\"dot\"><\/span><span class=\"dot\"><\/span><span class=\"dot\"><\/span><span id=\"bar\" style=\"font-size:11px\">index.html<\/span><\/div><div style=\"padding:10px\"><p class=\"note\" style=\"margin:0\">دوس اللينك: اللي بيتغيّر هو العنوان في الشريط، مش النص.<\/p><\/div><\/div>"},
+    {h:"الـ URL المطلق: بروتوكول + دومين + مسار. شغال من أي صفحة في أي مكان.",c:"href=\"https://site.com/a.html\"",p:150,b:"<div class=\"pane\" style=\"font:600 15px/2 ui-monospace,Consolas,monospace\"><span style=\"background:#dbeafe;border-radius:6px;padding:2px 6px\">https://<\/span><span style=\"background:#dcfce7;border-radius:6px;padding:2px 6px\">site.com<\/span><span style=\"background:#fef3c7;border-radius:6px;padding:2px 6px\">/a.html<\/span><\/div><p class=\"note\">protocol · domain · path. لو الدومين غلط أو الموقع قفل، اللينك بيموت.<\/p>"},
+    {h:"الـ URL النسبي: مسار من الصفحة اللي انت واقف فيها، مش من الدومين.",c:"href=\"pages/contact.html\"",p:170,b:"<div class=\"pane\"><p class=\"lbl\">files<\/p><div class=\"mono\" style=\"font-size:12.5px;line-height:1.9\">index.html <span style=\"color:#1d4ed8\">← you are here<\/span><br>└ pages/<br>&nbsp;&nbsp;└ <span style=\"background:#dcfce7;border-radius:5px;padding:1px 5px\">contact.html<\/span><\/div><\/div><p class=\"note\">من index.html: <code>pages/contact.html<\/code>. من جوه pages: <code>contact.html<\/code> على طول، و <code>../index.html<\/code> ترجع لفوق.<\/p>"},
+    {h:"target=\"_blank\" بيفتح تاب جديد، و rel=\"noopener\" بيمنع الصفحة الجديدة تتحكم في صفحتك.",c:"target=\"_blank\" rel=\"noopener\"",p:170,b:"<div class=\"pane\"><p class=\"lbl\">بعد الضغط<\/p><div class=\"win\"><div class=\"win-bar\"><span class=\"dot\"><\/span><span class=\"dot\"><\/span><span class=\"dot\"><\/span><span class=\"tab\">My page<\/span><span class=\"tab\" style=\"border-color:#1d4ed8\">New tab · site.com/a.html<\/span><\/div><div style=\"padding:10px\"><p class=\"note\" style=\"margin:0\">الصفحة الأصلية لسه مفتوحة في التاب الأول، فالمستخدم مش ضايع.<\/p><\/div><\/div><\/div>"},
+    {h:"mailto بيفتح برنامج الميل والعنوان مليان جاهز.",c:"href=\"mailto:me@mu.edu.eg\"",p:200,b:"<div class=\"pane\"><p class=\"lbl\">compose window<\/p><div style=\"border:1px solid #dbe2ee;border-radius:8px;font-size:13px\"><div style=\"padding:8px 10px;border-bottom:1px solid #eef1f7\"><b>To:<\/b> me@mu.edu.eg<\/div><div style=\"padding:8px 10px;border-bottom:1px solid #eef1f7\"><b>Subject:<\/b> <\/div><div style=\"padding:16px 10px;color:#9aa6b8\">…<\/div><\/div><\/div><p class=\"note\">مفيد في صفحة «اتصل بنا». على اللابتوب لو مفيش برنامج ميل متظبط، مفيش حاجة هتحصل.<\/p>"},
+    {h:"tel بيفتح الاتصال على الموبايل.",c:"href=\"tel:+201234567890\"",p:190,b:"<div class=\"pane\"><p class=\"lbl\">phone<\/p><div style=\"border:1px solid #dbe2ee;border-radius:12px;padding:14px;text-align:center;font-size:15px\"><div class=\"mono\" style=\"font-size:16px\">+20 123 456 7890<\/div><div style=\"margin-top:10px;display:inline-block;background:#16a34a;color:#fff;border-radius:999px;padding:8px 16px;font-size:13px\">Call<\/div><\/div><\/div><p class=\"note\">على الكمبيوتر مفيش أي أثر — ده للفون بس.<\/p>"},
+    {h:"جرب: لينك بيقفز لجزء تاني في نفس الصفحة. الـ id لازم يكون موجود بنفس الاسم.",c:"href=\"#section2\"  ·  id=\"section2\"",p:210,b:"<div style=\"height:150px;overflow:auto;border:1px solid #dbe2ee;border-radius:10px;padding:10px;background:#fbfcff\"><a class=\"demo-lnk\" href=\"#section2\">↓ go to section2<\/a><p style=\"margin:10px 0\">. . . محتوى . . .<\/p><p style=\"margin:10px 0\">. . . محتوى . . .<\/p><h4 id=\"section2\" style=\"margin:10px 0;background:#fef9c3;border-radius:8px;padding:6px;font-size:14px\">id=\"section2\"<\/h4><p style=\"margin:10px 0\">. . . باقي الصفحة . . .<\/p><\/div><p class=\"note\">لو الـ id غلط أو مش موجود، الضغط بيحصل ومفيش أي قفزة — أشهر غلطة في الفايل.<\/p>"},
+    {h:"جرب: لينك download بينزّل الملف بدل ما يفتحه في المتصفح.",c:"href=\"cv.pdf\" download",p:140,b:"<p style=\"margin:0 0 10px\"><a class=\"demo-lnk\" href=\"data:text/plain;charset=utf-8,Hello%20from%20the%20preview%20file.\" download=\"cv.txt\">↓ Download cv.txt<\/a><\/p><p class=\"note\">دوس عليه: الملف هينزل على جهازك باسم cv.txt بدل ما يفتح. من غير download، الـ PDF بيفتح في تاب.<\/p>"},
+    {h:"الصورة: src مكان الملف، و alt وصف مكتوب. ومفيش تاج إغلاق.",c:"<img src=\"cat.jpg\" alt=\"A sleeping cat\">",p:200,b:"<div class=\"pane\"><img src=\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='110'%3E%3Crect width='160' height='110' fill='%23fde68a'/%3E%3Ccircle cx='60' cy='52' r='30' fill='%23f59e0b'/%3E%3Ccircle cx='100' cy='52' r='30' fill='%23fbbf24'/%3E%3Cpath d='M20 110 L50 70 L80 110 Z' fill='%23b45309'/%3E%3Ctext x='80' y='104' font-size='11' text-anchor='middle' fill='%2378350f'%3Ecat.jpg%3C/text%3E%3C/svg%3E\" alt=\"A sleeping cat\" style=\"border-radius:8px;display:block\"><p class=\"note\" style=\"margin:8px 0 0\">الصورة عنصر inline، فبتقعد في السطر مع النص. الحجم الطبيعي بييجي من الملف نفسه.<\/p><\/div>"},
+    {h:"مسار الصورة بيتبع نفس قواعد اللينك: نفس الفولدر، فولدر جوّاه، أو ../ لفوق.",c:"src=\"images/cat.jpg\"",p:160,b:"<div class=\"pane\"><div class=\"mono\" style=\"font-size:12.5px;line-height:1.9\">index.html<br>└ images/<br>&nbsp;&nbsp;└ <span style=\"background:#dcfce7;border-radius:5px;padding:1px 5px\">cat.jpg<\/span><\/div><\/div><p class=\"note\">من index.html: <code>images/cat.jpg<\/code>. من جوه images: <code>cat.jpg<\/code>. غلطة واحدة في المسار = صورة مكسورة.<\/p>"},
+    {h:"جرب: شيل الصورة، الـ alt هو اللي بيظهر. وشوفه بيوصف إيه.",c:"alt=\"A grey cat asleep on a keyboard\"",p:230,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">الصورة موجودة<\/p><img src=\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='110'%3E%3Crect width='160' height='110' fill='%23fde68a'/%3E%3Ccircle cx='60' cy='52' r='30' fill='%23f59e0b'/%3E%3Ccircle cx='100' cy='52' r='30' fill='%23fbbf24'/%3E%3Cpath d='M20 110 L50 70 L80 110 Z' fill='%23b45309'/%3E%3Ctext x='80' y='104' font-size='11' text-anchor='middle' fill='%2378350f'%3Ecat.jpg%3C/text%3E%3C/svg%3E\" alt=\"A grey cat asleep on a keyboard\" style=\"width:120px;border-radius:8px\"><\/div><div class=\"pane\"><p class=\"lbl\">الصورة ناقصة (src غلط)<\/p><img src=\"missing-cat.jpg\" alt=\"A grey cat asleep on a keyboard\" style=\"max-width:100%\"><p class=\"note\" style=\"margin:6px 0 0\">المتصفح بيوري النص البديل، والـ screen reader بيقراه.<\/p><\/div><\/div>"},
+    {h:"العرض على التاج شغال، بس الستايل هو المكان الصح.",c:"width=\"150\"",p:190,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">width=\"60\"<\/p><img src=\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='110'%3E%3Crect width='160' height='110' fill='%23fde68a'/%3E%3Ccircle cx='60' cy='52' r='30' fill='%23f59e0b'/%3E%3Ccircle cx='100' cy='52' r='30' fill='%23fbbf24'/%3E%3Cpath d='M20 110 L50 70 L80 110 Z' fill='%23b45309'/%3E%3Ctext x='80' y='104' font-size='11' text-anchor='middle' fill='%2378350f'%3Ecat.jpg%3C/text%3E%3C/svg%3E\" alt=\"cat\" width=\"60\"><\/div><div class=\"pane\"><p class=\"lbl\">width=\"150\"<\/p><img src=\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='110'%3E%3Crect width='160' height='110' fill='%23fde68a'/%3E%3Ccircle cx='60' cy='52' r='30' fill='%23f59e0b'/%3E%3Ccircle cx='100' cy='52' r='30' fill='%23fbbf24'/%3E%3Cpath d='M20 110 L50 70 L80 110 Z' fill='%23b45309'/%3E%3Ctext x='80' y='104' font-size='11' text-anchor='middle' fill='%2378350f'%3Ecat.jpg%3C/text%3E%3C/svg%3E\" alt=\"cat\" width=\"150\"><\/div><\/div><p class=\"note\">نفس الملف، مقاسين. الحل الصح في الـ CSS: <code>img{width:150px;height:auto}<\/code>.<\/p>"},
+    {h:"ul = ترتيب مش مهم، فكل عنصر بياخد نقطة.",c:"<ul>",p:150,b:"<div class=\"pane\"><ul style=\"margin:0;padding-left:22px\"><li>Milk<\/li><li>Bread<\/li><li>Eggs<\/li><\/ul><\/div><p class=\"note\">لو الترتيب مش مهم (مشتريات، لينكات) → ul. النقطة جاية من المتصفح نفسه، مش منك.<\/p>"},
+    {h:"ol = الترتيب هو المعنى، فالعناصر بتترقّم لوحدها.",c:"<ol>",p:150,b:"<div class=\"pane\"><ol style=\"margin:0;padding-left:22px\"><li>Open the editor<\/li><li>Write the tags<\/li><li>Save and refresh<\/li><\/ol><\/div><p class=\"note\">لو زوّدت خطوة في النص، الأرقام بتتعدّل لوحدها — عشان كده متكتبش «1-» بإيدك.<\/p>"},
+    {h:"كل عنصر لازم يكون جوه li، و li جوه ul أو ol. النص الحر بيكسر القايمة.",c:"<li>",p:170,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">صح<\/p><ul style=\"margin:0;padding-left:22px\"><li>Milk<\/li><li>Bread<\/li><\/ul><\/div><div class=\"pane\"><p class=\"lbl\">غلط · نص بره li<\/p><ul style=\"margin:0;padding-left:22px\">Milk<li>Bread<\/li><\/ul><p class=\"note\" style=\"margin:6px 0 0\">«Milk» طلع بره القايمة، من غير نقطة.<\/p><\/div><\/div>"},
+    {h:"القايمة المتداخلة بتروح جوه الـ li بتاع العنصر الأب، بعد النص.",c:"<li>A <ul><li>A1<\/li><\/ul><\/li>",p:200,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">صح · جوّه li<\/p><ul style=\"margin:0;padding-left:22px\"><li>Web<ul style=\"padding-left:18px\"><li>HTML<\/li><li>CSS<\/li><\/ul><\/li><li>Discrete<\/li><\/ul><\/div><div class=\"pane\"><p class=\"lbl\">غلط · بعد li<\/p><ul style=\"margin:0;padding-left:22px\"><li>Web<\/li><ul style=\"padding-left:18px\"><li>HTML<\/li><li>CSS<\/li><\/ul><li>Discrete<\/li><\/ul><p class=\"note\" style=\"margin:6px 0 0\">شكلها قريبة، بس HTML و CSS بقوا مش تابعين لـ Web.<\/p><\/div><\/div>"},
+    {h:"الكومنت مفيد كعنوان للملف: تقول فيه إيه وانت راجع له بعد شهر.",c:"<\u0021-- note -->",p:170,b:"<div class=\"pane\"><p class=\"lbl\">أول سطرين في الملف<\/p><pre class=\"src\"><span class=\"cm\">&lt;!-- contact.html · form page, done 12 Dec --&gt;<\/span>\n&lt;!DOCTYPE html&gt;<\/pre><p class=\"note\">المتصفح بيتجاهله، وانت بتلاقي الفايل بسرعة.<\/p><\/div>"}
+  ];
+  function esc(s){return String(s).replace(/<\/script/gi,'<\\/script');}
+  function makeFrame(i){
+    var f=document.createElement('iframe');
+    f.className='pv-frame';
+    f.setAttribute('title','preview example');
+    f.setAttribute('data-pv',i);
+    var minh=(D[i].p||210);
+    f.style.height=minh+'px';
+    function fit(){try{var h=f.contentDocument.documentElement.scrollHeight;if(h){f.style.height=Math.max(minh,Math.min(1200,h+4))+'px';}}catch(e){}}
+    f.addEventListener('load',function(){fit();setTimeout(fit,250);setTimeout(fit,900);});
+    f.srcdoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>'+BASE+'</style></head><body>'+D[i].b+
+      '<scr'+'ipt>function pvh(){try{parent.postMessage({pv:'+i+',h:document.documentElement.scrollHeight},'*')}catch(e){}}'+
+      'window.addEventListener("load",pvh);document.addEventListener("click",function(){setTimeout(pvh,60)});'+
+      'document.addEventListener("input",function(){setTimeout(pvh,60)});setInterval(pvh,700);</scr'+'ipt></body></html>';
+    return f;
+  }
+  window.addEventListener('message',function(e){
+    var d=e.data; if(!d||typeof d.pv==='undefined'||typeof d.h!=='number') return;
+    var f=document.querySelector('iframe.pv-frame[data-pv="'+d.pv+'"]');
+    if(f){var idx=+f.getAttribute('data-pv'); var min=(D[idx]&&D[idx].p)||210; var h=Math.max(min,Math.min(1200,d.h+4)); f.style.height=h+'px';}
+  });
+  var btns=document.querySelectorAll('.pv-btn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      var b=this, idx=+b.getAttribute('data-pv');
+      var slot=b.parentNode.querySelector('.pv-slot');
+      var open=b.getAttribute('aria-expanded')==='true';
+      if(open){b.setAttribute('aria-expanded','false');b.innerHTML='\u25B6 Preview';slot.hidden=true;slot.innerHTML='';return;}
+      b.setAttribute('aria-expanded','true');b.innerHTML='\u25B2 Preview';
+      var box=document.createElement('div'); box.className='pv-in';
+      var hint=document.createElement('p'); hint.className='pv-hint'; hint.textContent='\u25B8 '+D[idx].h;
+      var code=document.createElement('pre'); code.className='pv-code'; code.textContent=D[idx].c;
+      var fw=document.createElement('div'); fw.className='pv-fw';
+      fw.appendChild(makeFrame(idx));
+      box.appendChild(hint); box.appendChild(code); box.appendChild(fw);
+      slot.innerHTML=''; slot.appendChild(box); slot.hidden=false;
+    });
+  }
+})();
+</script>
 </body>
 </html>

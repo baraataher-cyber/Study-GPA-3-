@@ -56,6 +56,19 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 .cheat .pick .pl{color:var(--txt);font-weight:700}
 .cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
 @media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
+
+/* preview buttons for the cheat sheet */
+.pv{grid-column:1/-1;margin:3px 0 0}
+.pv-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #3b5bdb;background:#17203a;color:#c7d7ff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pv-btn:hover{background:#1e2a4a}
+.pv-btn[aria-expanded="true"]{background:#3b5bdb;color:#fff;border-color:#3b5bdb}
+.pv-slot{margin:9px 0 2px}
+.pv-in{border:1px solid var(--line);border-radius:14px;padding:11px;background:#0b1224}
+.pv-hint{margin:0 0 8px;font-size:.92rem;color:#dbe6ff;font-weight:600;line-height:1.5}
+.pv-code{margin:0 0 9px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;line-height:1.5;background:#0e1730;border:1px solid #2b3b6b;border-radius:8px;padding:8px 10px;color:#c5d8ff;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.pv-fw{border-radius:10px;overflow:hidden;background:#fff}
+.pv-frame{display:block;width:100%;border:0;height:210px;background:#fff}
+@media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -85,7 +98,7 @@ border-box:            exactly 300px
 <section class="cheat" id="cheatsheet">
 <h2>شيت سريع · cheat sheet</h2>
 <p class="cheat-intro">Page structure, the box model and display: the four display values side by side, and the line that fixes every width.</p>
-<p class="cheat-intro ca" lang="ar" dir="rtl">هيكل الصفحة والـ box model والـ display: الأربع قيم جنب بعض، والسطر اللي بيحل مشكلة المقاسات.</p>
+<p class="cheat-intro ca" lang="ar" dir="rtl">هيكل الصفحة والـ box model والـ display: الأربع قيم جنب بعض، والسطر اللي بيحل مشكلة المقاسات.</p><p class="cheat-intro" style="margin-top:6px"><b style="color:#fbbf24">Preview</b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
 <p class="cgt">هيكل الصفحة · page structure</p>
 <div class="crow">
@@ -93,43 +106,43 @@ border-box:            exactly 300px
 <div>
 <p class="cw">The top strip of the page: logo, site name. Behaves like a div, but says what it is.</p>
 <p class="ca" lang="ar" dir="rtl">الشريط اللي فوق: اللوجو واسم الموقع. بيتصرف زي div، بس اسمه بيقول هو إيه.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="0">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;nav&gt;</code>
 <div>
 <p class="cw">The block of navigation links. Screen readers can jump straight to it.</p>
 <p class="ca" lang="ar" dir="rtl">بلوك لينكات التنقل. القارئ الصوتي يقدر ينط عليه على طول.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="1">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;main&gt;</code>
 <div>
 <p class="cw">The one part of the page that is about this page's content. One per page.</p>
 <p class="ca" lang="ar" dir="rtl">الجزء اللي بيتكلم عن محتوى الصفحة دي. واحد بس في الصفحة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="2">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;footer&gt;</code>
 <div>
 <p class="cw">The bottom strip: copyright, contact, small links.</p>
 <p class="ca" lang="ar" dir="rtl">الشريط اللي تحت: حقوق، تواصل، لينكات صغيرة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="3">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;article&gt;</code>
 <div>
 <p class="cw">A complete thing that would still make sense on its own: a post, a card, a product.</p>
 <p class="ca" lang="ar" dir="rtl">حاجة كاملة تنفع لوحدها في مكان تاني: بوست، كارت، منتج.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="4">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;section&gt;</code>
 <div>
 <p class="cw">A themed part of this page, and it should carry a heading. Chapters of one topic.</p>
 <p class="ca" lang="ar" dir="rtl">جزء من موضوع الصفحة دي، ولازم يبقى ليه عنوان. فصول من نفس الموضوع.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="5">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;div&gt;</code>
 <div>
 <p class="cw">A box with no meaning at all, used only to group things for styling or layout.</p>
 <p class="ca" lang="ar" dir="rtl">صندوق ملهوش معنى، بيتستخدم بس لتجميع حاجات للستايل أو التخطيط.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="6">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="cg">
 <p class="cgt">الـ box model</p>
@@ -138,31 +151,31 @@ border-box:            exactly 300px
 <div>
 <p class="cw">From the inside out. padding is inside the border and takes the background colour; margin is outside, always transparent, and can be negative.</p>
 <p class="ca" lang="ar" dir="rtl">من جوه لبره. الـ padding جوه الإطار وبياخد لون الخلفية؛ والـ margin برّه، شفاف دايمًا، وينفع يبقى سالب.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="7">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>padding: 10px 20px;</code>
 <div>
 <p class="cw">Two values: top/bottom then left/right. Four values run clockwise from the top: top right bottom left.</p>
 <p class="ca" lang="ar" dir="rtl">قيمتين: فوق/تحت ثم يمين/شمال. أربع قيم بتبدأ من فوق ومع عقارب الساعة: فوق يمين تحت شمال.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="8">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>margin: 0 auto;</code>
 <div>
 <p class="cw">Zero top and bottom, equal automatic sides: the classic way to centre a fixed-width box.</p>
 <p class="ca" lang="ar" dir="rtl">صفر فوق وتحت، والجوانب أوتوماتيك بالتساوي: الطريقة الكلاسيكية لتوسيط صندوق بعرض ثابت.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="9">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>width · height · max-width</code>
 <div>
 <p class="cw">width sets the content width only, height the content height. max-width caps it so it never gets wider than the screen.</p>
 <p class="ca" lang="ar" dir="rtl">الـ width بيحدد عرض المحتوى بس، والـ height طوله. والـ max-width بيحط سقف فمبيزيدش عن الشاشة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="10">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>box-sizing: border-box;</code>
 <div>
 <p class="cw">Makes width mean the whole visible box, padding and border included. Put * { box-sizing: border-box; } at the top of every stylesheet.</p>
 <p class="ca" lang="ar" dir="rtl">بيخلّي الـ width هو عرض الصندوق الظاهر كله، بالـ padding والإطار. حط * { box-sizing: border-box; } أول أي ملف CSS.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="11">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="cg">
 <p class="cgt">الـ display</p>
@@ -171,31 +184,31 @@ border-box:            exactly 300px
 <div>
 <p class="cw">Starts on a new line, takes the full width available, width/height and all margins work. Default for div, p, h1, ul, li, section.</p>
 <p class="ca" lang="ar" dir="rtl">بيبدأ سطر جديد، بياخد العرض كله، والـ width والـ height وكل المسافات شغالين. ده الافتراضي لـ div و p و h1 و ul و li.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="12">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>display: inline</code>
 <div>
 <p class="cw">Sits on the line with the text, only as wide as its content, and width/height are ignored. Default for span, a, strong, em, img.</p>
 <p class="ca" lang="ar" dir="rtl">بيقعد جنب النص في نفس السطر، عرضه على قد محتواه، والـ width والـ height بيتجاهلوا. ده الافتراضي لـ span و a و strong.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="13">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>display: inline-block</code>
 <div>
 <p class="cw">Sits on the same line like inline, but width, height and padding all work like block. The old way to put cards or buttons in a row.</p>
 <p class="ca" lang="ar" dir="rtl">بيقعد في نفس السطر زي inline، بس العرض والطول والـ padding شغالين زي block. الطريقة القديمة لصف كروت أو أزرار.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="14">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>display: none</code>
 <div>
 <p class="cw">Removed completely, and the gap closes as if it never existed. For menus, tabs, hiding on small screens.</p>
 <p class="ca" lang="ar" dir="rtl">بيتشال خالص، والفراغ بيتقفل كأنه مكانش. للمنيوهات والتابات وإخفاء حاجات على الشاشات الصغيرة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="15">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>visibility: hidden</code>
 <div>
 <p class="cw">Still there and still taking its space, just invisible. You get a hole.</p>
 <p class="ca" lang="ar" dir="rtl">لسه موجود وبياخد مساحته، بس مش باين. يعني بيسيب فراغ.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="16">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="cg">
 <p class="cgt">خلفيات · backgrounds</p>
@@ -204,25 +217,25 @@ border-box:            exactly 300px
 <div>
 <p class="cw">Puts a picture behind the element. The path follows the same rules as img src.</p>
 <p class="ca" lang="ar" dir="rtl">بيحط صورة ورا العنصر. المسار بنفس قواعد img src.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="17">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>background-size: cover | contain</code>
 <div>
 <p class="cw">cover fills the box and crops what does not fit; contain fits the whole image inside and may leave gaps. cover is the usual choice.</p>
 <p class="ca" lang="ar" dir="rtl">cover بيملأ الصندوق ويقص الزيادة؛ contain بيدخّل الصورة كلها جوه ويسيب فراغ. الغالب cover.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="18">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>background-repeat: no-repeat;</code>
 <div>
 <p class="cw">By default the image tiles over and over. no-repeat draws it once.</p>
 <p class="ca" lang="ar" dir="rtl">افتراضيًا الصورة بتتكرر وتترصف. no-repeat بيرسمها مرة واحدة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="19">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>linear-gradient(135deg, #f97316, #ec4899)</code>
 <div>
 <p class="cw">A gradient counts as a background image, not a colour: direction first, then two or more colours. radial-gradient is the circular one.</p>
 <p class="ca" lang="ar" dir="rtl">الجراديانت بيتحسب صورة خلفية مش لون: الاتجاه الأول وبعده لونين أو أكتر. و radial-gradient هو الدايرة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="20">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="pick">
 <p class="cgt">متى تختار إيه؟ · which one</p>
@@ -251,5 +264,71 @@ border-box:            exactly 300px
 <a class="hub" href="../../index.html">كل المواد</a>
 </footer>
 </div>
+<script>
+(function(){
+  var BASE = "\n*{box-sizing:border-box}\nbody{margin:0;padding:12px;background:#fff;color:#14181f;font:14px/1.5 -apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}\n.ba{display:grid;gap:8px}\n.pane{border:1px solid #e3e8f2;border-radius:10px;padding:10px;background:#fbfcff}\n.lbl{font:700 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#8492a6;margin:0 0 6px}\n.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}\n.tbar button{font:600 12px/1 inherit;padding:7px 9px;border-radius:8px;border:1px solid #c9d6ef;background:#eef3ff;color:#1d3b7a;cursor:pointer}\n.tbar button.on{background:#1d3b7a;color:#fff;border-color:#1d3b7a}\n.box{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px}\n.it{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px;font-size:13px}\n.note{font-size:12px;color:#5d6b80;margin:8px 0 0}\n.mono{font-family:ui-monospace,Consolas,monospace}\n.demo-lnk{color:#1d4ed8;text-decoration:underline;cursor:pointer}\n.src{font:12px/1.6 ui-monospace,Consolas,monospace;background:#0f172a;color:#dbe4ff;border-radius:10px;padding:10px 12px;white-space:pre-wrap;margin:0}\n.src .cm{color:#7c8aa8}\n.win{border:1px solid #c9d4e6;border-radius:10px;overflow:hidden;background:#fff}\n.win-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#eef1f7;border-bottom:1px solid #dbe2ee;font-size:11px;color:#5d6b80}\n.dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1}\n.tab{background:#fff;border:1px solid #dbe2ee;border-bottom:none;border-radius:7px 7px 0 0;padding:4px 9px;font-size:11px;color:#1f2937;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.tag{display:inline-block;font:600 11px/1 ui-monospace,monospace;background:#eef3ff;border:1px solid #c9d6ef;color:#1d3b7a;border-radius:6px;padding:3px 6px}\n.vis{outline:2px dashed #ef4444;outline-offset:2px}\n";
+  var D = [
+    {h:"header = الشريط اللي فوق: اللوجو واسم الموقع. شكله زي div، بس معناه واضح.",c:"<header>",p:200,b:"<style>.sk{border:1px solid #dbe2ee;border-radius:10px;overflow:hidden;font-size:12px}.sk div{padding:7px 9px}.sk .hd{background:#eef3ff;border-bottom:1px solid #dbe2ee}.sk .hi{background:#fef08a;outline:2px solid #eab308;outline-offset:-2px;font-weight:700;color:#713f12}.sk .mt{padding:14px 9px;color:#64748b}.sk .ft{background:#f1f5f9;border-top:1px solid #dbe2ee}<\/style><div class=\"sk\"><div class=\"hd\"><div class=\"hi\">header · logo + site name<\/div><div class=\"\">nav · Home · Lectures · About<\/div><\/div><div class=\"\" style=\"padding:14px 9px\">main · the content of this page<\/div><div class=\"ft\"><div class=\"\">footer · copyright, contact<\/div><\/div><\/div><p class=\"note\">مفيش شكل افتراضي، لكن الـ screen reader بيعرف دي منطقة الهيدر ويقفز لها.<\/p>"},
+    {h:"nav = بلوك لينكات التنقّل. القارئ بيعرف يقفز له على طول.",c:"<nav>",p:200,b:"<style>.sk{border:1px solid #dbe2ee;border-radius:10px;overflow:hidden;font-size:12px}.sk div{padding:7px 9px}.sk .hd{background:#eef3ff;border-bottom:1px solid #dbe2ee}.sk .hi{background:#fef08a;outline:2px solid #eab308;outline-offset:-2px;font-weight:700;color:#713f12}.sk .mt{padding:14px 9px;color:#64748b}.sk .ft{background:#f1f5f9;border-top:1px solid #dbe2ee}<\/style><div class=\"sk\"><div class=\"hd\"><div class=\"\">header · logo + site name<\/div><div class=\"hi\">nav · Home · Lectures · About<\/div><\/div><div class=\"\" style=\"padding:14px 9px\">main · the content of this page<\/div><div class=\"ft\"><div class=\"\">footer · copyright, contact<\/div><\/div><\/div><p class=\"note\">لو عندك أكتر من مجموعة لينكات (رئيسية + فوتر)، حط كل واحدة في nav.<\/p>"},
+    {h:"main = محتوى الصفحة دي. واحد بس في الصفحة.",c:"<main>",p:200,b:"<style>.sk{border:1px solid #dbe2ee;border-radius:10px;overflow:hidden;font-size:12px}.sk div{padding:7px 9px}.sk .hd{background:#eef3ff;border-bottom:1px solid #dbe2ee}.sk .hi{background:#fef08a;outline:2px solid #eab308;outline-offset:-2px;font-weight:700;color:#713f12}.sk .mt{padding:14px 9px;color:#64748b}.sk .ft{background:#f1f5f9;border-top:1px solid #dbe2ee}<\/style><div class=\"sk\"><div class=\"hd\"><div class=\"\">header · logo + site name<\/div><div class=\"\">nav · Home · Lectures · About<\/div><\/div><div class=\"hi\" style=\"padding:14px 9px\">main · the content of this page<\/div><div class=\"ft\"><div class=\"\">footer · copyright, contact<\/div><\/div><\/div><p class=\"note\">اللينكات والقوائم الجانبية مكانها بره main.<\/p>"},
+    {h:"footer = آخر الصفحة: حقوق، تواصل، لينكات صغيرة.",c:"<footer>",p:200,b:"<style>.sk{border:1px solid #dbe2ee;border-radius:10px;overflow:hidden;font-size:12px}.sk div{padding:7px 9px}.sk .hd{background:#eef3ff;border-bottom:1px solid #dbe2ee}.sk .hi{background:#fef08a;outline:2px solid #eab308;outline-offset:-2px;font-weight:700;color:#713f12}.sk .mt{padding:14px 9px;color:#64748b}.sk .ft{background:#f1f5f9;border-top:1px solid #dbe2ee}<\/style><div class=\"sk\"><div class=\"hd\"><div class=\"\">header · logo + site name<\/div><div class=\"\">nav · Home · Lectures · About<\/div><\/div><div class=\"\" style=\"padding:14px 9px\">main · the content of this page<\/div><div class=\"ft\"><div class=\"hi\">footer · copyright, contact<\/div><\/div><\/div><p class=\"note\">من غير ما تكتب div class=&quot;footer&quot;: التاج نفسه بيقول المعنى.<\/p>"},
+    {h:"article = حاجة كاملة ليها معنى لوحدها: بوست، كارت، منتج.",c:"<article>",p:230,b:"<div style=\"display:grid;gap:8px\"><div style=\"border:2px solid #eab308;background:#fefce8;border-radius:10px;padding:10px\"><p class=\"lbl\" style=\"color:#a16207\">article<\/p><b style=\"font-size:14px\">Flexbox in 5 minutes<\/b><p style=\"margin:4px 0 0;font-size:12.5px;color:#4b5563\">لو خدت الكارت ده لوحده على صفحة تانية، لسه بيفهم.<\/p><\/div><div style=\"border:1px solid #dbe2ee;border-radius:10px;padding:10px\"><b style=\"font-size:14px\">Grid in 5 minutes<\/b><p style=\"margin:4px 0 0;font-size:12.5px;color:#4b5563\">كارت تاني، نفس الفكرة.<\/p><\/div><\/div>"},
+    {h:"section = جزء من الموضوع، ولازم يكون ليه عنوان.",c:"<section>",p:210,b:"<div class=\"pane\"><section style=\"margin:0 0 10px\"><h4 style=\"margin:0;font-size:14px\">1. Container basics<\/h4><p style=\"margin:4px 0 0;font-size:12.5px;color:#4b5563\">display:flex على الأب.<\/p><\/section><section><h4 style=\"margin:0;font-size:14px\">2. Placing items<\/h4><p style=\"margin:4px 0 0;font-size:12.5px;color:#4b5563\">justify و align.<\/p><\/section><\/div><p class=\"note\">العنوان هو اللي بيفرق section عن div.<\/p>"},
+    {h:"div = صندوق من غير أي معنى. بيتستخدم للتجميع والستايل بس.",c:"<div>",p:200,b:"<div class=\"pane\"><div style=\"border:1px dashed #94a3b8;border-radius:10px;padding:12px;background:#f8fafc\"><p style=\"margin:0;font-size:12.5px;color:#475569\">مجموعة عناصر محتاجة تتظبط مع بعض<\/p><div style=\"display:flex;gap:6px;margin-top:8px\"><span class=\"it\">A<\/span><span class=\"it\">B<\/span><\/div><\/div><p class=\"note\">لو فيه معنى (header, nav, article)، استخدم التاج الصح. div آخر اختيار.<\/p><\/div>"},
+    {h:"الترتيب من جوّه لبرّه: المحتوى، padding، border، margin.",c:"content → padding → border → margin",p:280,b:"<style>.bmx{max-width:320px;margin:0 auto;background:#fee2e2;border-radius:12px;padding:16px;border:1px dashed #dc2626}.bmx .bd{background:#fde68a;padding:12px;border:4px solid #b45309;border-radius:8px}.bmx .pd{background:#bfdbfe;padding:12px;border-radius:6px}.bmx .ct{background:#fff;padding:10px;border-radius:4px;font-size:12px;text-align:center;font-weight:700}<\/style><div class=\"bmx\"><p class=\"lbl\" style=\"color:#b91c1c;margin:0 0 6px\">margin (الأحمر)<\/p><div class=\"bd\"><p class=\"lbl\" style=\"color:#b45309;margin:0 0 6px\">border (البنّي)<\/p><div class=\"pd\"><p class=\"lbl\" style=\"color:#1d4ed8;margin:0 0 6px\">padding (الأزرق)<\/p><div class=\"ct\">content<\/div><\/div><\/div><\/div>"},
+    {h:"اختصار الـ padding: قيمة أو اتنين أو أربعة، والترتيب من فوق مع عقارب الساعة.",c:"padding: 10px 20px;",p:210,b:"<style>.ps{padding:10px 20px;background:#dbeafe;border-radius:8px;font-size:12px;margin:0 0 8px}.ps2{padding:10px 20px 30px 4px;background:#fde68a;border-radius:8px;font-size:12px}<\/style><div class=\"pane\"><div class=\"ps\">padding:10px 20px → فوق/تحت 10 · يمين/شمال 20<\/div><div class=\"ps2\">padding:10px 20px 30px 4px → فوق 10 · يمين 20 · تحت 30 · شمال 4<\/div><p class=\"note\">لاحظ إن الجناب مش متساوية في التاني — الترتيب هو اللي بيحدد.<\/p><\/div>"},
+    {h:"جرب: margin: 0 auto بيوسّط صندوق بعرض ثابت.",c:"margin: 0 auto;",p:220,b:"<style>.ctr{width:180px;background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:10px;font-size:12px;text-align:center}<\/style><div class=\"tbar\"><button type=\"button\" onclick=\"document.getElementById('ct').style.margin='0'\">margin: 0<\/button><button type=\"button\" class=\"on\" onclick=\"document.getElementById('ct').style.margin='0 auto'\">margin: 0 auto<\/button><\/div><div style=\"border:1px dashed #cbd5e1;border-radius:8px;padding:8px\"><div id=\"ct\" class=\"ctr\" style=\"margin:0 auto\">180px box<\/div><\/div><p class=\"note\">بيشتغل بس لما يكون فيه عرض، وفيه مساحة فاضية حواليه.<\/p>"},
+    {h:"width هو عرض المحتوى، و max-width سقف بيمنع التمدد.",c:"width · height · max-width",p:190,b:"<div class=\"pane\"><div style=\"border:1px dashed #cbd5e1;border-radius:8px;padding:8px\"><div style=\"width:100%;max-width:240px;background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px;font-size:12px\">width:100% + max-width:240px<\/div><\/div><p class=\"note\">على الموبايل بيملأ الشاشة، وعلى الكمبيوتر بيقف عند 240px. ده أساس أي صفحة متجاوبة.<\/p><\/div>"},
+    {h:"جرب: box-sizing: border-box بيخلي width يشمل الـ padding والإطار.",c:"box-sizing: border-box;",p:220,b:"<style>.bsx{width:160px;padding:16px;border:4px solid #1d4ed8;background:#dbeafe;font-size:11px;margin:0 0 8px;border-radius:6px}.bsx2{width:160px;padding:16px;border:4px solid #0f766e;background:#ccfbf1;font-size:11px;box-sizing:border-box;border-radius:6px}<\/style><div class=\"pane\"><div class=\"bsx\">content-box: 160 + 32 + 8 = 200px فعليًا<\/div><div class=\"bsx2\">border-box: 160px فعليًا، والمحتوى اتضغط<\/div><p class=\"note\">عشان كده بنحط <code>*{box-sizing:border-box}<\/code> في أول أي ملف CSS.<\/p><\/div>"},
+    {h:"جرب: block بياخد السطر كله وبيبدأ من جديد.",c:"display: block",p:180,b:"<style>.db span.blk{display:block;background:#dbeafe;border:1px solid #93c5fd;border-radius:6px;padding:6px;margin:0 0 6px;font-size:12px}<\/style><div class=\"pane db\"><span class=\"blk\">span · display:block<\/span><span class=\"blk\">span · display:block<\/span><p class=\"note\">نفس عنصر span، بس اتحول لبلوك: كل واحد خد سطر لوحده.<\/p><\/div>"},
+    {h:"جرب: inline بيمشي في السطر، و width/height مش شغالين عليه.",c:"display: inline",p:230,b:"<style>.di span{background:#fef08a;border:1px solid #eab308;border-radius:6px;padding:2px 6px;font-size:12px}.di .w{width:220px;height:60px;background:#fca5a5;border-color:#dc2626}<\/style><div class=\"pane di\"><p style=\"margin:0;font-size:13px\">Text before <span>inline span<\/span> text after, all on one line.<\/p><p style=\"margin:10px 0 4px;font-size:12px;color:#5d6b80\">نفس العنصر بـ width:220px;height:60px →<\/p><span class=\"w\">width/height اتحانوا<\/span><p class=\"note\">المقاسات اتلغت: العرض على قد النص، والطول على قد السطر.<\/p><\/div>"},
+    {h:"inline-block: يقعد في السطر زي inline، ويقبل width و height زي block.",c:"display: inline-block",p:240,b:"<style>.ib{display:inline-block;width:90px;height:52px;background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;text-align:center;line-height:52px;font-size:12px;margin:0 6px 6px 0}.ib.inl{display:inline;width:90px;height:52px;background:#fecaca;border:1px solid #f87171;border-radius:8px}<\/style><div class=\"pane\"><span class=\"ib\">inline-block<\/span><span class=\"ib\">inline-block<\/span><span class=\"ib\">inline-block<\/span><p style=\"margin:8px 0 4px;font-size:12px;color:#5d6b80\">للمقارنة: نفس الكود بـ display:inline<\/p><span class=\"inl\">inline<\/span><span class=\"inl\">inline<\/span><p class=\"note\">الـ inline-block جنب بعض ومحتفظين بالمقاس. الـ inline المقاسات ضاعت.<\/p><\/div>"},
+    {h:"جرب: display:none بيشيل العنصر والمساحة اللي كان واخدها.",c:"display: none",p:230,b:"<div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"document.getElementById('dn').style.display=''\">ظاهر<\/button><button type=\"button\" onclick=\"document.getElementById('dn').style.display='none'\">display:none<\/button><\/div><div class=\"pane\"><div style=\"border:1px solid #dbe2ee;border-radius:8px;padding:8px\"><div style=\"background:#dbeafe;border-radius:6px;padding:6px;font-size:12px;margin-bottom:6px\">Box above<\/div><div id=\"dn\" style=\"background:#fca5a5;border-radius:6px;padding:6px;font-size:12px;margin-bottom:6px\">Box with display:none<\/div><div style=\"background:#dbeafe;border-radius:6px;padding:6px;font-size:12px\">Box below<\/div><\/div><p class=\"note\">لما يتشال، اللي تحته بيطلع لفوق ويكمل الفراغ.<\/p><\/div>"},
+    {h:"جرب: visibility:hidden بيخفي العنصر ويسيب مكانه فاضي.",c:"visibility: hidden",p:230,b:"<div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"document.getElementById('vh').style.visibility=''\">ظاهر<\/button><button type=\"button\" onclick=\"document.getElementById('vh').style.visibility='hidden'\">visibility:hidden<\/button><\/div><div class=\"pane\"><div style=\"border:1px solid #dbe2ee;border-radius:8px;padding:8px\"><div style=\"background:#dbeafe;border-radius:6px;padding:6px;font-size:12px;margin-bottom:6px\">Box above<\/div><div id=\"vh\" style=\"background:#fca5a5;border-radius:6px;padding:6px;font-size:12px;margin-bottom:6px\">Box with visibility:hidden<\/div><div style=\"background:#dbeafe;border-radius:6px;padding:6px;font-size:12px\">Box below<\/div><\/div><p class=\"note\">الفراغ باقي: العنصر مش شايفينه بس لسه واخد مكانه.<\/p><\/div>"},
+    {h:"صورة كخلفية للعنصر بدل ما تكون img جوّاه.",c:"background-image: url(\"images/bg.jpg\");",p:210,b:"<div class=\"pane\"><div style=\"height:120px;border-radius:10px;background-image:url('data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Crect width='240' height='160' fill='%23bfdbfe'/%3E%3Ccircle cx='190' cy='36' r='18' fill='%23fde68a'/%3E%3Cpath d='M0 160 L70 70 L120 130 L160 90 L240 160 Z' fill='%232563eb'/%3E%3C/svg%3E');background-size:cover;background-position:center\"><\/div><p class=\"note\">المسار زي مسار الصورة بالظبط. الفرق: الخلفية مش محتوى، فمفيش alt ومش بتتقرا.<\/p><\/div>"},
+    {h:"جرب الفرق: cover بيملأ وبيقص، contain بيدخل كله ويسيب فراغ.",c:"background-size: cover | contain",p:220,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">cover<\/p><div style=\"height:100px;border-radius:8px;background-image:url('data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Crect width='240' height='160' fill='%23bfdbfe'/%3E%3Ccircle cx='190' cy='36' r='18' fill='%23fde68a'/%3E%3Cpath d='M0 160 L70 70 L120 130 L160 90 L240 160 Z' fill='%232563eb'/%3E%3C/svg%3E');background-size:cover;background-position:center\"><\/div><\/div><div class=\"pane\"><p class=\"lbl\">contain<\/p><div style=\"height:100px;border-radius:8px;background-color:#eef1f7;background-image:url('data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Crect width='240' height='160' fill='%23bfdbfe'/%3E%3Ccircle cx='190' cy='36' r='18' fill='%23fde68a'/%3E%3Cpath d='M0 160 L70 70 L120 130 L160 90 L240 160 Z' fill='%232563eb'/%3E%3C/svg%3E');background-size:contain;background-repeat:no-repeat;background-position:center\"><\/div><\/div><\/div><p class=\"note\">كارت أو بانر → cover. صورة لازم تبان كاملة (زي شهادة) → contain.<\/p>"},
+    {h:"جرب: الخلفية بتتكرر لوحدها، و no-repeat بيمنع التكرار.",c:"background-repeat: no-repeat;",p:220,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">default · repeat<\/p><div style=\"height:100px;border-radius:8px;background-image:url('data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Crect width='240' height='160' fill='%23bfdbfe'/%3E%3Ccircle cx='190' cy='36' r='18' fill='%23fde68a'/%3E%3Cpath d='M0 160 L70 70 L120 130 L160 90 L240 160 Z' fill='%232563eb'/%3E%3C/svg%3E');background-size:60px 40px\"><\/div><\/div><div class=\"pane\"><p class=\"lbl\">no-repeat<\/p><div style=\"height:100px;border-radius:8px;background-color:#eef1f7;background-image:url('data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Crect width='240' height='160' fill='%23bfdbfe'/%3E%3Ccircle cx='190' cy='36' r='18' fill='%23fde68a'/%3E%3Cpath d='M0 160 L70 70 L120 130 L160 90 L240 160 Z' fill='%232563eb'/%3E%3C/svg%3E');background-size:60px 40px;background-repeat:no-repeat\"><\/div><\/div><\/div>"},
+    {h:"جرب الزاوية: التدرّج بيتحسب كصورة خلفية، مش لون.",c:"linear-gradient(135deg, #f97316, #ec4899)",p:230,b:"<div class=\"tbar\"><button type=\"button\" onclick=\"g1(135)\" class=\"on\">135deg<\/button><button type=\"button\" onclick=\"g1(0)\">0deg<\/button><button type=\"button\" onclick=\"g1(90)\">90deg<\/button><button type=\"button\" onclick=\"g1(180)\">180deg<\/button><\/div><div id=\"g1\" style=\"height:110px;border-radius:10px;background:linear-gradient(135deg,#f97316,#ec4899)\"><\/div><p class=\"note\">الزاوية الأول، وبعدها لونين أو أكتر. لو حطيت تلات ألوان، النص في النص.<\/p><\u0073cript>function g1(a){document.getElementById(\"g1\").style.background=\"linear-gradient(\"+a+\"deg,#f97316,#ec4899)\";var b=document.querySelectorAll(\".tbar button\");for(var i=0;i<b.length;i++)b[i].className=(b[i].textContent==a+\"deg\")?\"on\":\"\";}<\/script>"}
+  ];
+  function esc(s){return String(s).replace(/<\/script/gi,'<\\/script');}
+  function makeFrame(i){
+    var f=document.createElement('iframe');
+    f.className='pv-frame';
+    f.setAttribute('title','preview example');
+    f.setAttribute('data-pv',i);
+    var minh=(D[i].p||210);
+    f.style.height=minh+'px';
+    function fit(){try{var h=f.contentDocument.documentElement.scrollHeight;if(h){f.style.height=Math.max(minh,Math.min(1200,h+4))+'px';}}catch(e){}}
+    f.addEventListener('load',function(){fit();setTimeout(fit,250);setTimeout(fit,900);});
+    f.srcdoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>'+BASE+'</style></head><body>'+D[i].b+
+      '<scr'+'ipt>function pvh(){try{parent.postMessage({pv:'+i+',h:document.documentElement.scrollHeight},'*')}catch(e){}}'+
+      'window.addEventListener("load",pvh);document.addEventListener("click",function(){setTimeout(pvh,60)});'+
+      'document.addEventListener("input",function(){setTimeout(pvh,60)});setInterval(pvh,700);</scr'+'ipt></body></html>';
+    return f;
+  }
+  window.addEventListener('message',function(e){
+    var d=e.data; if(!d||typeof d.pv==='undefined'||typeof d.h!=='number') return;
+    var f=document.querySelector('iframe.pv-frame[data-pv="'+d.pv+'"]');
+    if(f){var idx=+f.getAttribute('data-pv'); var min=(D[idx]&&D[idx].p)||210; var h=Math.max(min,Math.min(1200,d.h+4)); f.style.height=h+'px';}
+  });
+  var btns=document.querySelectorAll('.pv-btn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      var b=this, idx=+b.getAttribute('data-pv');
+      var slot=b.parentNode.querySelector('.pv-slot');
+      var open=b.getAttribute('aria-expanded')==='true';
+      if(open){b.setAttribute('aria-expanded','false');b.innerHTML='\u25B6 Preview';slot.hidden=true;slot.innerHTML='';return;}
+      b.setAttribute('aria-expanded','true');b.innerHTML='\u25B2 Preview';
+      var box=document.createElement('div'); box.className='pv-in';
+      var hint=document.createElement('p'); hint.className='pv-hint'; hint.textContent='\u25B8 '+D[idx].h;
+      var code=document.createElement('pre'); code.className='pv-code'; code.textContent=D[idx].c;
+      var fw=document.createElement('div'); fw.className='pv-fw';
+      fw.appendChild(makeFrame(idx));
+      box.appendChild(hint); box.appendChild(code); box.appendChild(fw);
+      slot.innerHTML=''; slot.appendChild(box); slot.hidden=false;
+    });
+  }
+})();
+</script>
 </body>
 </html>

@@ -56,6 +56,19 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 .cheat .pick .pl{color:var(--txt);font-weight:700}
 .cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
 @media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
+
+/* preview buttons for the cheat sheet */
+.pv{grid-column:1/-1;margin:3px 0 0}
+.pv-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #3b5bdb;background:#17203a;color:#c7d7ff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pv-btn:hover{background:#1e2a4a}
+.pv-btn[aria-expanded="true"]{background:#3b5bdb;color:#fff;border-color:#3b5bdb}
+.pv-slot{margin:9px 0 2px}
+.pv-in{border:1px solid var(--line);border-radius:14px;padding:11px;background:#0b1224}
+.pv-hint{margin:0 0 8px;font-size:.92rem;color:#dbe6ff;font-weight:600;line-height:1.5}
+.pv-code{margin:0 0 9px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;line-height:1.5;background:#0e1730;border:1px solid #2b3b6b;border-radius:8px;padding:8px 10px;color:#c5d8ff;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.pv-fw{border-radius:10px;overflow:hidden;background:#fff}
+.pv-frame{display:block;width:100%;border:0;height:210px;background:#fff}
+@media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -85,7 +98,7 @@ Add a third cell to row 2 and the table goes ragged.</p></div>
 <section class="cheat" id="cheatsheet">
 <h2>شيت سريع · cheat sheet</h2>
 <p class="cheat-intro">Tables and forms: every tag here, what it is for, and the pair you must not mix up.</p>
-<p class="cheat-intro ca" lang="ar" dir="rtl">الجداول والفورمات: كل تاج هنا، بيعمل إيه، والأزواج اللي لازم متتلخبطش بينها.</p>
+<p class="cheat-intro ca" lang="ar" dir="rtl">الجداول والفورمات: كل تاج هنا، بيعمل إيه، والأزواج اللي لازم متتلخبطش بينها.</p><p class="cheat-intro" style="margin-top:6px"><b style="color:#fbbf24">Preview</b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
 <p class="cgt">الجداول · tables</p>
 <div class="crow">
@@ -93,49 +106,49 @@ Add a third cell to row 2 and the table goes ragged.</p></div>
 <div>
 <p class="cw">The container for data that naturally lives in rows and columns. For data only, never for page layout.</p>
 <p class="ca" lang="ar" dir="rtl">الكونتينر لبيانات طبيعتها صفوف وأعمدة. للبيانات بس، مش لتخطيط الصفحة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="0">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;tr&gt;</code>
 <div>
 <p class="cw">One row. You build the table row by row, left to right; there is no column tag.</p>
 <p class="ca" lang="ar" dir="rtl">صف واحد. الجدول بيتبني صف ورا صف من الشمال لليمين؛ مفيش تاج اسمه عمود.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="1">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;td&gt;</code>
 <div>
 <p class="cw">One data cell inside a row. Every row must end up with the same number of columns or the table goes ragged.</p>
 <p class="ca" lang="ar" dir="rtl">خلية بيانات جوه الصف. كل الصفوف لازم تطلع بنفس عدد الأعمدة وإلا الجدول بيتلخبط.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="2">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;th&gt;</code>
 <div>
 <p class="cw">A heading cell. Bold and centred by default, and screen readers use it to label the data under it.</p>
 <p class="ca" lang="ar" dir="rtl">خلية عنوان. بتطلع عريضة وفي النص، والقارئ الصوتي بيستخدمها عشان يسمّي البيانات اللي تحتها.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="3">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;thead&gt; &lt;tbody&gt;</code>
 <div>
 <p class="cw">Group the heading rows apart from the data rows. Nothing changes on screen, but printing, CSS and sorting all get a clean split.</p>
 <p class="ca" lang="ar" dir="rtl">بيفصلوا صفوف العناوين عن صفوف البيانات. مفيش تغيير على الشاشة، بس الطباعة والـ CSS والترتيب بيبقوا أوضح.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="4">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>border="1"</code>
 <div>
 <p class="cw">Draws the grid lines. Without it the browser shows no lines at all. Old way; CSS borders replace it later.</p>
 <p class="ca" lang="ar" dir="rtl">بيرسم خطوط الجدول. من غيره مفيش خطوط خالص. طريقة قديمة، والـ CSS borders بتاخد مكانه بعدين.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="5">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>colspan="2"</code>
 <div>
 <p class="cw">One cell as wide as two columns. That row then needs one fewer cell.</p>
 <p class="ca" lang="ar" dir="rtl">خلية بعرض عمودين. الصف ده بيحتاج خلية أقل بواحدة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="6">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>rowspan="2"</code>
 <div>
 <p class="cw">One cell as tall as two rows. The row below must leave that position out completely.</p>
 <p class="ca" lang="ar" dir="rtl">خلية بطول صفين. الصف اللي تحتها لازم يسيب المكان ده فاضي خالص.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="7">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="cg">
 <p class="cgt">الفورم · the form</p>
@@ -144,61 +157,61 @@ Add a third cell to row 2 and the table goes ragged.</p></div>
 <div>
 <p class="cw">The container that collects the inputs and sends them as one request when submitted.</p>
 <p class="ca" lang="ar" dir="rtl">الكونتينر اللي بيجمع الـ inputs وبيبعتهم في طلب واحد وقت الإرسال.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="8">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;input&gt;</code>
 <div>
 <p class="cw">One control, self-closing. type chooses what it is; name is what the server receives.</p>
 <p class="ca" lang="ar" dir="rtl">أداة إدخال واحدة، بتتقفل لوحدها. type بيحدد نوعها، و name هو الاسم اللي السيرفر بيستقبله.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="9">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>type="text" / "password" / "email"</code>
 <div>
 <p class="cw">text for anything, password hides the characters as dots, email makes the browser check for an @ before sending.</p>
 <p class="ca" lang="ar" dir="rtl">text لأي نص، password بيخفي الحروف نقط، و email بيخلّي المتصفح يتأكد إن فيه @ قبل الإرسال.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="10">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>type="radio"</code>
 <div>
 <p class="cw">One choice out of a group. All the radios of one question must share the same name, or the browser lets the user pick two.</p>
 <p class="ca" lang="ar" dir="rtl">اختيار واحد من مجموعة. كل الراديوهات بتاعة نفس السؤال لازم تشترك في نفس الـ name، وإلا المتصفح يسمح باختيار اتنين.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="11">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>type="checkbox"</code>
 <div>
 <p class="cw">Zero or more choices. Each box is independent; an unticked box sends nothing at all.</p>
 <p class="ca" lang="ar" dir="rtl">صفر أو أكتر. كل بوكس مستقل؛ والبوكس اللي مش متعلم مش بيبعت حاجة خالص.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="12">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>type="submit" value="Register"</code>
 <div>
 <p class="cw">The button that sends the whole form. Enter inside a text field submits too.</p>
 <p class="ca" lang="ar" dir="rtl">الزرار اللي بيبعت الفورم كله. و Enter جوه خانة نص بتبعت برضه.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="13">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;label for="email"&gt;</code>
 <div>
 <p class="cw">The field's name on screen. for must equal the input's id: clicking the text focuses the box and screen readers announce it.</p>
 <p class="ca" lang="ar" dir="rtl">اسم الخانة على الشاشة. الـ for لازم يساوي الـ id بتاع الخانة: الدوس على النص بيدخل جوه الخانة والقارئ الصوتي بيقولها.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="14">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;select&gt;&lt;option value="eg"&gt;Egypt&lt;/option&gt;&lt;/select&gt;</code>
 <div>
 <p class="cw">A dropdown. value is what is sent, the text is what is shown, selected pre-picks one.</p>
 <p class="ca" lang="ar" dir="rtl">قايمة منسدلة. الـ value هو اللي بيتبعت، والنص هو اللي بيظهر، و selected بيختار واحد مقدمًا.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="15">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;textarea rows="4" cols="40"&gt;</code>
 <div>
 <p class="cw">Multi-line text. Needs a closing tag, and anything between the tags becomes default content, indentation included.</p>
 <p class="ca" lang="ar" dir="rtl">نص متعدد السطور. محتاج تاج قفل، وأي حاجة بين التاجين بتبقى محتوى افتراضي، حتى المسافات.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="16">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>action="/register" method="post"</code>
 <div>
 <p class="cw">action is where the data goes, method is how. get puts it in the URL, post hides it in the request body.</p>
 <p class="ca" lang="ar" dir="rtl">action هو المكان اللي البيانات بتروحه، و method هي الطريقة. get بيحطها في اللينك، و post بيخبيها في جسم الطلب.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="17">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="pick">
 <p class="cgt">متى تختار إيه؟ · which one</p>
@@ -230,5 +243,68 @@ Add a third cell to row 2 and the table goes ragged.</p></div>
 <a class="hub" href="../../index.html">كل المواد</a>
 </footer>
 </div>
+<script>
+(function(){
+  var BASE = "\n*{box-sizing:border-box}\nbody{margin:0;padding:12px;background:#fff;color:#14181f;font:14px/1.5 -apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}\n.ba{display:grid;gap:8px}\n.pane{border:1px solid #e3e8f2;border-radius:10px;padding:10px;background:#fbfcff}\n.lbl{font:700 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#8492a6;margin:0 0 6px}\n.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}\n.tbar button{font:600 12px/1 inherit;padding:7px 9px;border-radius:8px;border:1px solid #c9d6ef;background:#eef3ff;color:#1d3b7a;cursor:pointer}\n.tbar button.on{background:#1d3b7a;color:#fff;border-color:#1d3b7a}\n.box{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px}\n.it{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px;font-size:13px}\n.note{font-size:12px;color:#5d6b80;margin:8px 0 0}\n.mono{font-family:ui-monospace,Consolas,monospace}\n.demo-lnk{color:#1d4ed8;text-decoration:underline;cursor:pointer}\n.src{font:12px/1.6 ui-monospace,Consolas,monospace;background:#0f172a;color:#dbe4ff;border-radius:10px;padding:10px 12px;white-space:pre-wrap;margin:0}\n.src .cm{color:#7c8aa8}\n.win{border:1px solid #c9d4e6;border-radius:10px;overflow:hidden;background:#fff}\n.win-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#eef1f7;border-bottom:1px solid #dbe2ee;font-size:11px;color:#5d6b80}\n.dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1}\n.tab{background:#fff;border:1px solid #dbe2ee;border-bottom:none;border-radius:7px 7px 0 0;padding:4px 9px;font-size:11px;color:#1f2937;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.tag{display:inline-block;font:600 11px/1 ui-monospace,monospace;background:#eef3ff;border:1px solid #c9d6ef;color:#1d3b7a;border-radius:6px;padding:3px 6px}\n.vis{outline:2px dashed #ef4444;outline-offset:2px}\n";
+  var D = [
+    {h:"الجدول للحاجات اللي طبيعتها صفوف وأعمدة: علامات، أسعار، مواعيد.",c:"<table>",p:180,b:"<div class=\"pane\"><table style=\"border-collapse:collapse;font-size:13px;width:100%\"><tr><th style=\"border-bottom:2px solid #cbd5e1;text-align:left;padding:6px\">Subject<\/th><th style=\"border-bottom:2px solid #cbd5e1;text-align:left;padding:6px\">Grade<\/th><\/tr><tr><td style=\"border-bottom:1px solid #eef1f7;padding:6px\">Web<\/td><td style=\"border-bottom:1px solid #eef1f7;padding:6px\">A<\/td><\/tr><tr><td style=\"padding:6px\">Discrete<\/td><td style=\"padding:6px\">B+<\/td><\/tr><\/table><\/div><p class=\"note\">مش للترتيب (ده شغل CSS grid) — للداتا اللي ليها معنى في صفوف وأعمدة.<\/p>"},
+    {h:"الصف: بتتبني الجدول صف صف، من الشمال لليمين. مفيش تاج للعمود.",c:"<tr>",p:170,b:"<div class=\"pane\"><table style=\"border-collapse:collapse;font-size:13px;width:100%\"><tr style=\"background:#fef9c3\"><td style=\"padding:6px\">Web<\/td><td style=\"padding:6px\">A<\/td><td style=\"padding:6px\">3<\/td><\/tr><tr><td style=\"padding:6px\">Discrete<\/td><td style=\"padding:6px\">B+<\/td><td style=\"padding:6px\">3<\/td><\/tr><tr><td style=\"padding:6px\">OS<\/td><td style=\"padding:6px\">A-<\/td><td style=\"padding:6px\">3<\/td><\/tr><\/table><\/div><p class=\"note\">الصف الملوّن = tr واحد. جواه تلات خلايا.<\/p>"},
+    {h:"كل td خلية. لو صف ناقص خلية، الجدول بيطلع مكسور.",c:"<td>",p:200,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">صفوف متساوية<\/p><table style=\"border-collapse:collapse;font-size:13px;width:100%\"><tr><td style=\"padding:6px;border:1px solid #e2e8f0\">Web<\/td><td style=\"padding:6px;border:1px solid #e2e8f0\">A<\/td><td style=\"padding:6px;border:1px solid #e2e8f0\">3<\/td><\/tr><tr><td style=\"padding:6px;border:1px solid #e2e8f0\">OS<\/td><td style=\"padding:6px;border:1px solid #e2e8f0\">A-<\/td><td style=\"padding:6px;border:1px solid #e2e8f0\">3<\/td><\/tr><\/table><\/div><div class=\"pane\"><p class=\"lbl\">صف ناقص td<\/p><table style=\"border-collapse:collapse;font-size:13px;width:100%\"><tr><td style=\"padding:6px;border:1px solid #e2e8f0\">Web<\/td><td style=\"padding:6px;border:1px solid #e2e8f0\">A<\/td><td style=\"padding:6px;border:1px solid #e2e8f0\">3<\/td><\/tr><tr><td style=\"padding:6px;border:1px solid #e2e8f0\">OS<\/td><td style=\"padding:6px;border:1px solid #e2e8f0\">A-<\/td><\/tr><\/table><p class=\"note\" style=\"margin:6px 0 0\">العمود التالت فضى.<\/p><\/div><\/div>"},
+    {h:"th = خلية عنوان: بولد وفي النص، والـ screen reader بيستخدمها تسمية للعمود.",c:"<th>",p:170,b:"<div class=\"pane\"><table style=\"border-collapse:collapse;font-size:13px;width:100%\"><tr><th style=\"border-bottom:2px solid #cbd5e1;text-align:center;padding:6px\">Subject<\/th><th style=\"border-bottom:2px solid #cbd5e1;text-align:center;padding:6px\">Grade<\/th><\/tr><tr><td style=\"padding:6px\">Web<\/td><td style=\"padding:6px\">A<\/td><\/tr><\/table><p class=\"note\">أول صف th، والباقي td. من غير th الجدول بيبقى أرقام من غير عنوان.<\/p><\/div>"},
+    {h:"thead و tbody: نفس الشكل، بس الـ th بيتكرر مع كل صفحة طباعة.",c:"<thead> <tbody>",p:180,b:"<div class=\"pane\"><table style=\"border-collapse:collapse;font-size:13px;width:100%\"><thead><tr><th style=\"border-bottom:2px solid #cbd5e1;text-align:left;padding:6px\">Subject<\/th><th style=\"border-bottom:2px solid #cbd5e1;text-align:left;padding:6px\">Grade<\/th><\/tr><\/thead><tbody><tr><td style=\"padding:6px\">Web<\/td><td style=\"padding:6px\">A<\/td><\/tr><tr><td style=\"padding:6px\">OS<\/td><td style=\"padding:6px\">A-<\/td><\/tr><\/tbody><\/table><p class=\"note\">على الشاشة مفيش فرق. في الطباعة والـ screen reader بيفرق كتير.<\/p><\/div>"},
+    {h:"border=\"1\" بيرسم الخطوط. من غيره مفيش أي خطوط خالص.",c:"border=\"1\"",p:190,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">بدون border<\/p><table style=\"border-collapse:collapse;font-size:13px;width:100%\"><tr><td style=\"padding:6px\">Web<\/td><td style=\"padding:6px\">A<\/td><\/tr><tr><td style=\"padding:6px\">OS<\/td><td style=\"padding:6px\">A-<\/td><\/tr><\/table><\/div><div class=\"pane\"><p class=\"lbl\">border=\"1\"<\/p><table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse;font-size:13px\"><tr><td>Web<\/td><td>A<\/td><\/tr><tr><td>OS<\/td><td>A-<\/td><\/tr><\/table><\/div><\/div><p class=\"note\">ده الطريقة القديمة. في الشغل الحقيقي: <code>border-collapse<\/code> و <code>border<\/code> في الـ CSS.<\/p>"},
+    {h:"colspan: خلية واحدة بعرض عمودين، والصف بيحتاج خلية أقل.",c:"colspan=\"2\"",p:190,b:"<div class=\"pane\"><table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse;font-size:13px\"><tr><th>Subject<\/th><th>Grade<\/th><th>Hours<\/th><\/tr><tr><td colspan=\"3\" style=\"background:#fef9c3\">Term 1 results<\/td><\/tr><tr><td>Web<\/td><td>A<\/td><td>3<\/td><\/tr><\/table><p class=\"note\">الصف الملوّن فيه td واحد بس، ممتد على التلات أعمدة.<\/p><\/div>"},
+    {h:"rowspan: خلية واحدة بطول صفين، والصف اللي تحتها بتسيب مكانها فاضي.",c:"rowspan=\"2\"",p:190,b:"<div class=\"pane\"><table border=\"1\" cellpadding=\"6\" style=\"border-collapse:collapse;font-size:13px\"><tr><th>Day<\/th><th>Subject<\/th><\/tr><tr><td rowspan=\"2\" style=\"background:#fef9c3\">Sat<\/td><td>Web<\/td><\/tr><tr><td>OS<\/td><\/tr><\/table><p class=\"note\">الصف التاني فيه td واحد بس، لأن الأولى محجوزة بالـ rowspan.<\/p><\/div>"},
+    {h:"جرب: الفورم بيجمّع المدخلات كلها ويبعتها طلب واحد. اكتب اسمك واضغط.",c:"<form>",p:170,b:"<form onsubmit=\"document.getElementById('fs').textContent='name='+encodeURIComponent(document.getElementById('fn').value);return false\"><div style=\"display:flex;gap:8px;flex-wrap:wrap;align-items:center\"><label for=\"fn\" style=\"font-size:13px\">Name<\/label><input id=\"fn\" name=\"name\" value=\"Baraa\" style=\"padding:7px 9px;border:1px solid #c9d4e6;border-radius:8px\"><button type=\"submit\" style=\"padding:8px 12px;border-radius:8px;border:1px solid #1d3b7a;background:#1d3b7a;color:#fff;font-size:13px\">Send<\/button><\/div><p class=\"note\" style=\"margin:10px 0 0\">اللي هيتبعت: <code id=\"fs\">—<\/code><\/p><\/form>"},
+    {h:"input عنصر واحد، self-closing. type بيحدد شكله، و name هو الاسم اللي السيرفر بيستقبله.",c:"<input>",p:170,b:"<div class=\"pane\"><label style=\"font-size:13px\">Email<br><input type=\"email\" name=\"email\" value=\"baraa@example.com\" style=\"margin-top:4px;padding:7px 9px;border:1px solid #c9d4e6;border-radius:8px;width:100%\"><\/label><p class=\"note\">من غير name، القيمة مش هتتبعت للسيرفر خالص.<\/p><\/div>"},
+    {h:"جرب التلاتة: password بيخفي الحروف، و email بيفحص الشكل قبل الإرسال.",c:"type=\"text\" | \"password\" | \"email\"",p:260,b:"<form onsubmit=\"return false\"><p style=\"margin:0 0 4px;font-size:12px;color:#5d6b80\">text<\/p><input type=\"text\" value=\"Ahmed\" style=\"padding:7px 9px;border:1px solid #c9d4e6;border-radius:8px;width:100%\"><p style=\"margin:10px 0 4px;font-size:12px;color:#5d6b80\">password<\/p><input type=\"password\" value=\"secret123\" style=\"padding:7px 9px;border:1px solid #c9d4e6;border-radius:8px;width:100%\"><p style=\"margin:10px 0 4px;font-size:12px;color:#5d6b80\">email — اكتب baraa و دوس Send<\/p><div style=\"display:flex;gap:8px\"><input type=\"email\" value=\"baraa\" style=\"flex:1;padding:7px 9px;border:1px solid #c9d4e6;border-radius:8px\"><button style=\"padding:8px 12px;border-radius:8px;border:1px solid #1d3b7a;background:#1d3b7a;color:#fff;font-size:13px\">Send<\/button><\/div><\/form>"},
+    {h:"جرب: الراديو بيختار واحد بس، بشرط كلهم نفس الـ name. لو الاسم مختلف، بيختاروا كلهم.",c:"type=\"radio\"",p:190,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">نفس name=\"pay\"<\/p><label style=\"display:block;font-size:13px\"><input type=\"radio\" name=\"pay\" checked> Cash<\/label><label style=\"display:block;font-size:13px\"><input type=\"radio\" name=\"pay\"> Card<\/label><\/div><div class=\"pane\"><p class=\"lbl\">name مختلف لكل واحد<\/p><label style=\"display:block;font-size:13px\"><input type=\"radio\" name=\"a\" checked> Cash<\/label><label style=\"display:block;font-size:13px\"><input type=\"radio\" name=\"b\" checked> Card<\/label><p class=\"note\" style=\"margin:6px 0 0\">الاتنين متحددين — واللي بيتبعت واحد بس.<\/p><\/div><\/div>"},
+    {h:"الـ checkbox مستقل: صفر أو أكتر، واللي مش متعلم مش بيتبعت خالص.",c:"type=\"checkbox\"",p:200,b:"<div class=\"pane\"><label style=\"display:block;font-size:13px\"><input type=\"checkbox\" class=\"cb\" value=\"web\" checked> Web<\/label><label style=\"display:block;font-size:13px\"><input type=\"checkbox\" class=\"cb\" value=\"os\"> OS<\/label><label style=\"display:block;font-size:13px\"><input type=\"checkbox\" class=\"cb\" value=\"db\" checked> Database<\/label><p class=\"note\" style=\"margin:8px 0 0\">اللي هيتبعت: <code id=\"cbo\">—<\/code><\/p><\/div><\u0073cript>function u(){var a=[].map.call(document.querySelectorAll(\".cb\"),function(c){return c.checked?c.value:null}).filter(Boolean);document.getElementById(\"cbo\").textContent=a.length?a.join(\"&\"):\"(nothing)\";}document.addEventListener(\"change\",u);u();<\/script>"},
+    {h:"زرار الإرسال: بيبعت الفورم. و Enter جوه خانة نص بتبعت كمان.",c:"type=\"submit\" value=\"Register\"",p:190,b:"<form onsubmit=\"document.getElementById('sb').textContent='form sent ✓';return false\"><input value=\"Baraa\" style=\"padding:7px 9px;border:1px solid #c9d4e6;border-radius:8px;margin:0 0 8px;width:100%\"><input type=\"submit\" value=\"Register\" style=\"padding:8px 14px;border-radius:8px;border:1px solid #1d3b7a;background:#1d3b7a;color:#fff;font-size:13px;cursor:pointer\"><p class=\"note\" id=\"sb\" style=\"margin:10px 0 0\">جرّب Enter جوه الخانة كمان.<\/p><\/form>"},
+    {h:"جرب: دوس على كلمة Email — المؤشر بيروح للخانة، بفضل for = id.",c:"label for=\"email\"",p:180,b:"<div class=\"pane\"><label for=\"em\" style=\"font-size:13px;font-weight:600;cursor:pointer;display:block;margin-bottom:4px\">Email ← دوس هنا<\/label><input id=\"em\" type=\"email\" style=\"padding:7px 9px;border:1px solid #c9d4e6;border-radius:8px;width:100%\"><p class=\"note\">ده اللي بيخلي الفورم سهل على الموبايل: تكبير منطقة الضغط من غير ما تشيل شكلها.<\/p><\/div>"},
+    {h:"جرب الاختيار من الليستة: value هو اللي بيتبعت، والنص هو اللي بيتشوف.",c:"<select><option value=\"eg\">Egypt<\/option><\/select>",p:170,b:"<div class=\"pane\"><select id=\"sel\" style=\"padding:7px 9px;border:1px solid #c9d4e6;border-radius:8px\"><option value=\"eg\">Egypt<\/option><option value=\"sa\" selected>Saudi Arabia<\/option><option value=\"ae\">UAE<\/option><\/select><p class=\"note\" style=\"margin:8px 0 0\">هيتبعت: <code id=\"sv\">sa<\/code><\/p><\/div><\u0073cript>document.getElementById(\"sel\").addEventListener(\"change\",function(e){document.getElementById(\"sv\").textContent=e.target.value;});<\/script>"},
+    {h:"textarea لسطور كتير. محتاج تاج إغلاق، وأي حاجة بينهم بتبقى نص جاهز.",c:"textarea rows=\"4\" cols=\"40\"",p:190,b:"<div class=\"pane\"><textarea rows=\"3\" style=\"width:100%;padding:8px;border:1px solid #c9d4e6;border-radius:8px;font:inherit\">First line\nSecond line\nThird line<\/textarea><p class=\"note\">Enter جواه بينزل سطر جديد، مش بيبعت الفورم.<\/p><\/div>"},
+    {h:"جرب: get بيحط الداتا في العنوان، post بيخبيها في الطلب.",c:"action=\"/register\" method=\"post\"",p:220,b:"<div class=\"pane\"><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"m1(0)\">method=\"get\"<\/button><button type=\"button\" onclick=\"m1(1)\">method=\"post\"<\/button><\/div><pre class=\"src\" id=\"mq\">GET /register?name=Baraa&amp;city=Minya<\/pre><p class=\"note\" id=\"mn\">البيانات بانت في العنوان: أي حد شايفها، وبتتحفظ في الهيستوري. مينفعش لكلمة سر.<\/p><\/div><\u0073cript>function m1(p){var b=document.querySelectorAll(\".tbar button\");b[0].className=p?\"\":\"on\";b[1].className=p?\"on\":\"\";var q=document.getElementById(\"mq\"),n=document.getElementById(\"mn\");if(p){q.textContent=\"POST /register\\n\\nname=Baraa&city=Minya\";n.textContent=\"نفس الداتا، بس جوه جسم الطلب: مش بانت في العنوان.\";}else{q.textContent=\"GET /register?name=Baraa&city=Minya\";n.textContent=\"البيانات بانت في العنوان: أي حد شايفها، وبتتحفظ في الهيستوري. مينفعش لكلمة سر.\";}}<\/script>"}
+  ];
+  function esc(s){return String(s).replace(/<\/script/gi,'<\\/script');}
+  function makeFrame(i){
+    var f=document.createElement('iframe');
+    f.className='pv-frame';
+    f.setAttribute('title','preview example');
+    f.setAttribute('data-pv',i);
+    var minh=(D[i].p||210);
+    f.style.height=minh+'px';
+    function fit(){try{var h=f.contentDocument.documentElement.scrollHeight;if(h){f.style.height=Math.max(minh,Math.min(1200,h+4))+'px';}}catch(e){}}
+    f.addEventListener('load',function(){fit();setTimeout(fit,250);setTimeout(fit,900);});
+    f.srcdoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>'+BASE+'</style></head><body>'+D[i].b+
+      '<scr'+'ipt>function pvh(){try{parent.postMessage({pv:'+i+',h:document.documentElement.scrollHeight},'*')}catch(e){}}'+
+      'window.addEventListener("load",pvh);document.addEventListener("click",function(){setTimeout(pvh,60)});'+
+      'document.addEventListener("input",function(){setTimeout(pvh,60)});setInterval(pvh,700);</scr'+'ipt></body></html>';
+    return f;
+  }
+  window.addEventListener('message',function(e){
+    var d=e.data; if(!d||typeof d.pv==='undefined'||typeof d.h!=='number') return;
+    var f=document.querySelector('iframe.pv-frame[data-pv="'+d.pv+'"]');
+    if(f){var idx=+f.getAttribute('data-pv'); var min=(D[idx]&&D[idx].p)||210; var h=Math.max(min,Math.min(1200,d.h+4)); f.style.height=h+'px';}
+  });
+  var btns=document.querySelectorAll('.pv-btn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      var b=this, idx=+b.getAttribute('data-pv');
+      var slot=b.parentNode.querySelector('.pv-slot');
+      var open=b.getAttribute('aria-expanded')==='true';
+      if(open){b.setAttribute('aria-expanded','false');b.innerHTML='\u25B6 Preview';slot.hidden=true;slot.innerHTML='';return;}
+      b.setAttribute('aria-expanded','true');b.innerHTML='\u25B2 Preview';
+      var box=document.createElement('div'); box.className='pv-in';
+      var hint=document.createElement('p'); hint.className='pv-hint'; hint.textContent='\u25B8 '+D[idx].h;
+      var code=document.createElement('pre'); code.className='pv-code'; code.textContent=D[idx].c;
+      var fw=document.createElement('div'); fw.className='pv-fw';
+      fw.appendChild(makeFrame(idx));
+      box.appendChild(hint); box.appendChild(code); box.appendChild(fw);
+      slot.innerHTML=''; slot.appendChild(box); slot.hidden=false;
+    });
+  }
+})();
+</script>
 </body>
 </html>

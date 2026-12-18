@@ -80,6 +80,19 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 .cheat .pick .pl{color:var(--txt);font-weight:700}
 .cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
 @media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
+
+/* preview buttons for the cheat sheet */
+.pv{grid-column:1/-1;margin:3px 0 0}
+.pv-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #3b5bdb;background:#17203a;color:#c7d7ff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pv-btn:hover{background:#1e2a4a}
+.pv-btn[aria-expanded="true"]{background:#3b5bdb;color:#fff;border-color:#3b5bdb}
+.pv-slot{margin:9px 0 2px}
+.pv-in{border:1px solid var(--line);border-radius:14px;padding:11px;background:#0b1224}
+.pv-hint{margin:0 0 8px;font-size:.92rem;color:#dbe6ff;font-weight:600;line-height:1.5}
+.pv-code{margin:0 0 9px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;line-height:1.5;background:#0e1730;border:1px solid #2b3b6b;border-radius:8px;padding:8px 10px;color:#c5d8ff;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.pv-fw{border-radius:10px;overflow:hidden;background:#fff}
+.pv-frame{display:block;width:100%;border:0;height:210px;background:#fff}
+@media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -155,7 +168,7 @@ footer { grid-area: footer; }
 <section class="cheat" id="cheatsheet">
 <h2>شيت سريع · cheat sheet</h2>
 <p class="cheat-intro">Grid in one screen: tracks and units, the two ways to place an item, and the line that makes a gallery responsive with no media queries.</p>
-<p class="cheat-intro ca" lang="ar" dir="rtl">الجريد في شاشة واحدة: التراكات والوحدات، والطريقتين لتحط عنصر، والسطر اللي بيخلي الجاليري متجاوب من غير media queries.</p>
+<p class="cheat-intro ca" lang="ar" dir="rtl">الجريد في شاشة واحدة: التراكات والوحدات، والطريقتين لتحط عنصر، والسطر اللي بيخلي الجاليري متجاوب من غير media queries.</p><p class="cheat-intro" style="margin-top:6px"><b style="color:#fbbf24">Preview</b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
 <p class="cgt">الكونتينر والتراكات · container and tracks</p>
 <div class="crow">
@@ -163,37 +176,37 @@ footer { grid-area: footer; }
 <div>
 <p class="cw">Turns the element into a grid container; every direct child becomes a grid item automatically. On the parent, never on the item.</p>
 <p class="ca" lang="ar" dir="rtl">بيحوّل العنصر لـ grid container وكل ولد مباشر بيبقى grid item أوتوماتيك. على الأب، مش على العنصر.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="0">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>grid-template-columns: 1fr 1fr 1fr</code>
 <div>
 <p class="cw">Draws three equal columns. fr is a share of the free space left after the fixed sizes, so it always fits the width.</p>
 <p class="ca" lang="ar" dir="rtl">بيرسم تلات أعمدة متساوية. الـ fr نصيب من المساحة الفاضية بعد الثابت، فدايمًا على قد العرض.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="1">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>repeat(3, 1fr)</code>
 <div>
 <p class="cw">The same three columns, written once. repeat(4, 100px) makes four fixed ones.</p>
 <p class="ca" lang="ar" dir="rtl">نفس التلات أعمدة مكتوبين مرة واحدة. و repeat(4, 100px) بيعمل أربعة بعرض ثابت.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="2">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>px · % · auto · fr</code>
 <div>
 <p class="cw">px fixed, % of the container and it ignores the gaps, auto as big as the content, fr a share of the free space. Percentages plus gap are how you get a sideways scrollbar.</p>
 <p class="ca" lang="ar" dir="rtl">px ثابت، و % من الكونتينر ومش حاسب الـ gap، و auto على قد المحتوى، و fr نصيب من الفاضي. النسب مع الـ gap هي اللي بتعملك سكرول أفقي.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="3">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))</code>
 <div>
 <p class="cw">As many columns as fit, none narrower than 150px, each taking its equal share. The responsive gallery in one line.</p>
 <p class="ca" lang="ar" dir="rtl">أكبر عدد أعمدة يستحملها العرض، مفيش عمود أقل من 150px، وكل واحد بياخد نصيبه المتساوي. الجاليري المتجاوب في سطر واحد.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="4">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>gap: 16px</code>
 <div>
 <p class="cw">Space between rows and columns. row-gap and column-gap set them separately. No margins on the items.</p>
 <p class="ca" lang="ar" dir="rtl">مسافة بين الصفوف والأعمدة. و row-gap و column-gap بتحددهم لوحدهم. ومفيش margin على العناصر.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="5">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="cg">
 <p class="cgt">تحط العنصر فين · placing an item</p>
@@ -202,31 +215,31 @@ footer { grid-area: footer; }
 <div>
 <p class="cw">From line 1 to line 3, which covers two columns. n columns have n+1 lines, so full width on three columns is 1 / 4.</p>
 <p class="ca" lang="ar" dir="rtl">من الخط 1 للخط 3، يعني عمودين. عدد الخطوط = عدد الأعمدة + 1، فالعرض الكامل في تلات أعمدة = 1 / 4.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="6">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>grid-column: 1 / -1</code>
 <div>
 <p class="cw">Always to the last line, whatever the column count. Safer than counting when the layout changes.</p>
 <p class="ca" lang="ar" dir="rtl">لآخر خط دايمًا، مهما كان عدد الأعمدة. أأمن من العد لما التخطيط يتغير.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="7">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>grid-row: span 2</code>
 <div>
 <p class="cw">Covers two rows, without naming line numbers. span works on both axes.</p>
 <p class="ca" lang="ar" dir="rtl">بياخد صفين من غير ما تسمّي أرقام خطوط. و span شغال على المحورين.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="8">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>grid-template-areas</code>
 <div>
 <p class="cw">Draws the whole page as strings of names, one string per row, every row the same number of names, and a dot . for an empty cell.</p>
 <p class="ca" lang="ar" dir="rtl">بيرسم الصفحة كلها نصوص أسماء، سطر لكل صف، وكل الصفوف بنفس عدد الأسماء، والنقطة . للخلية الفاضية.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="9">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>grid-area: header</code>
 <div>
 <p class="cw">Gives an element its place by name. It must match the map exactly, letter for letter, or the item is not placed.</p>
 <p class="ca" lang="ar" dir="rtl">بيحط العنصر في مكانه بالاسم. لازم يطابق الخريطة بالحرف وإلا العنصر مش هيتحط.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="10">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="cg">
 <p class="cgt">المحاذاة · alignment</p>
@@ -235,13 +248,13 @@ footer { grid-area: footer; }
 <div>
 <p class="cw">Move each item inside its own cell: left/right with justify-items, up/down with align-items. place-items does both.</p>
 <p class="ca" lang="ar" dir="rtl">بيحركوا كل عنصر جوه خليته: يمين وشمال بـ justify-items، وفوق وتحت بـ align-items. و place-items للاتنين.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="11">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>justify-content · align-content</code>
 <div>
 <p class="cw">Move the whole block of tracks inside the container, and only when there is free space. With 1fr columns there is none, so nothing happens.</p>
 <p class="ca" lang="ar" dir="rtl">بيحركوا مجموعة التراكبات كلها جوه الكونتينر، وبس لما يبقى فيه مساحة فاضية. مع أعمدة 1fr مفيش فاضي، فمش بيحصل حاجة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="12">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="pick">
 <p class="cgt">متى تختار إيه؟ · which one</p>
@@ -320,5 +333,63 @@ footer { grid-area: footer; }
 <a class="hub" href="../../index.html">كل المواد</a>
 </footer>
 </div>
+<script>
+(function(){
+  var BASE = "\n*{box-sizing:border-box}\nbody{margin:0;padding:12px;background:#fff;color:#14181f;font:14px/1.5 -apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}\n.ba{display:grid;gap:8px}\n.pane{border:1px solid #e3e8f2;border-radius:10px;padding:10px;background:#fbfcff}\n.lbl{font:700 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#8492a6;margin:0 0 6px}\n.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}\n.tbar button{font:600 12px/1 inherit;padding:7px 9px;border-radius:8px;border:1px solid #c9d6ef;background:#eef3ff;color:#1d3b7a;cursor:pointer}\n.tbar button.on{background:#1d3b7a;color:#fff;border-color:#1d3b7a}\n.box{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px}\n.it{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px;font-size:13px}\n.note{font-size:12px;color:#5d6b80;margin:8px 0 0}\n.mono{font-family:ui-monospace,Consolas,monospace}\n.demo-lnk{color:#1d4ed8;text-decoration:underline;cursor:pointer}\n.src{font:12px/1.6 ui-monospace,Consolas,monospace;background:#0f172a;color:#dbe4ff;border-radius:10px;padding:10px 12px;white-space:pre-wrap;margin:0}\n.src .cm{color:#7c8aa8}\n.win{border:1px solid #c9d4e6;border-radius:10px;overflow:hidden;background:#fff}\n.win-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#eef1f7;border-bottom:1px solid #dbe2ee;font-size:11px;color:#5d6b80}\n.dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1}\n.tab{background:#fff;border:1px solid #dbe2ee;border-bottom:none;border-radius:7px 7px 0 0;padding:4px 9px;font-size:11px;color:#1f2937;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.tag{display:inline-block;font:600 11px/1 ui-monospace,monospace;background:#eef3ff;border:1px solid #c9d6ef;color:#1d3b7a;border-radius:6px;padding:3px 6px}\n.vis{outline:2px dashed #ef4444;outline-offset:2px}\n";
+  var D = [
+    {h:"قبل: العناصر تحت بعض. بعد: display:grid على الأب، وبعدها تحدّد الأعمدة.",c:"display: grid",p:250,b:"<style>.g{display:grid;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px}.g div{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:#fef08a;border-color:#eab308;color:#713f12;font-weight:700}<\/style><div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">before · block<\/p><div style=\"border:1px dashed #cbd5e1;border-radius:8px;padding:8px\"><div style=\"background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px;font-size:12px;margin-bottom:6px\">1<\/div><div style=\"background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px;font-size:12px;margin-bottom:6px\">2<\/div><div style=\"background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px;font-size:12px\">3<\/div><\/div><\/div><div class=\"pane\"><p class=\"lbl\">after · display:grid<\/p><div class=\"g\"><div>1<\/div><div>2<\/div><div>3<\/div><\/div><p class=\"note\" style=\"margin:6px 0 0\">display:grid لوحده بيعمل عمود واحد. الأعمدة بتيجي من grid-template-columns.<\/p><\/div><\/div>"},
+    {h:"جرب: 1fr 1fr 1fr بترسم تلات أعمدة متساوية.",c:"grid-template-columns: 1fr 1fr 1fr",p:300,b:"<style>.g{display:grid;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px}.g div{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:#fef08a;border-color:#eab308;color:#713f12;font-weight:700}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"gc('1fr')\">عمود واحد<\/button><button type=\"button\" class=\"\" onclick=\"gc('1fr 1fr 1fr')\">1fr 1fr 1fr<\/button><button type=\"button\" class=\"\" onclick=\"gc('200px 1fr')\">200px 1fr<\/button><\/div><div id=\"gc\" class=\"g\" style=\"grid-template-columns:1fr\"><div>1<\/div><div>2<\/div><div>3<\/div><div>4<\/div><div>5<\/div><div>6<\/div><\/div><p class=\"note\" id=\"gcn\">1fr: عمود واحد، كل عنصر بياخد سطر.<\/p><\u0073cript>function gc(v){document.getElementById(\"gc\").style.gridTemplateColumns=v;var b=document.querySelectorAll(\".tbar button\");for(var i=0;i<b.length;i++)b[i].className=(b[i].textContent==v)?\"on\":\"\";document.getElementById(\"gcn\").textContent=\"grid-template-columns: \"+v;}<\/script>"},
+    {h:"repeat(3, 1fr) نفس 1fr 1fr 1fr بس مكتوبة مرة واحدة.",c:"repeat(3, 1fr)",p:240,b:"<style>.g{display:grid;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px}.g div{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:#fef08a;border-color:#eab308;color:#713f12;font-weight:700}<\/style><div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">1fr 1fr 1fr<\/p><div class=\"g\" style=\"grid-template-columns:1fr 1fr 1fr\"><div>1<\/div><div>2<\/div><div>3<\/div><div>4<\/div><\/div><\/div><div class=\"pane\"><p class=\"lbl\">repeat(3, 1fr)<\/p><div class=\"g\" style=\"grid-template-columns:repeat(3,1fr)\"><div>1<\/div><div>2<\/div><div>3<\/div><div>4<\/div><\/div><p class=\"note\" style=\"margin:6px 0 0\">نفس النتيجة. و repeat(4, 100px) بتعمل ٤ أعمدة ثابتة.<\/p><\/div><\/div>"},
+    {h:"الوحدات: px ثابت، % من الأب، auto على قد المحتوى، fr حصة من الفاضي.",c:"px · % · auto · fr",p:320,b:"<style>.g{display:grid;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px}.g div{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:#fef08a;border-color:#eab308;color:#713f12;font-weight:700}<\/style><div style=\"display:grid;gap:8px\"><div><p class=\"lbl\" style=\"margin:0 0 4px\">px · 80px 80px 80px<\/p><div class=\"g\" style=\"grid-template-columns:80px 80px 80px\"><div>1<\/div><div>2<\/div><div>3<\/div><\/div><\/div><div><p class=\"lbl\" style=\"margin:0 0 4px\">fr · 1fr 2fr 1fr<\/p><div class=\"g\" style=\"grid-template-columns:1fr 2fr 1fr\"><div>1<\/div><div>2<\/div><div>3<\/div><\/div><\/div><div><p class=\"lbl\" style=\"margin:0 0 4px\">auto · auto auto auto<\/p><div class=\"g\" style=\"grid-template-columns:auto auto auto\"><div>short<\/div><div>a much longer cell<\/div><div>x<\/div><\/div><\/div><\/div><p class=\"note\">الـ fr بيقسّم المساحة الفاضية بعد ما px و auto ياخدوا حقهم.<\/p>"},
+    {h:"جرب: حرّك العرض وشوف عدد الأعمدة بيتغيّر لوحده — دي أشهر سطر responsive.",c:"repeat(auto-fill, minmax(150px, 1fr))",p:300,b:"<style>.g{display:grid;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px}.g div{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:#fef08a;border-color:#eab308;color:#713f12;font-weight:700}<\/style><div style=\"display:flex;gap:8px;align-items:center;margin:0 0 8px\"><span style=\"font-size:12px;color:#5d6b80\">container<\/span><input type=\"range\" min=\"200\" max=\"420\" value=\"360\" oninput=\"af(this.value)\" style=\"flex:1\"><span class=\"mono\" id=\"afv\" style=\"font-size:12px\">360px · 2 cols<\/span><\/div><div id=\"afc\" class=\"g\" style=\"grid-template-columns:repeat(auto-fill,minmax(150px,1fr));width:360px\"><div>1<\/div><div>2<\/div><div>3<\/div><div>4<\/div><div>5<\/div><\/div><p class=\"note\">أعمدة بعرض 150px على الأقل، وبعدد ما يسع. من غير media queries.<\/p><\u0073cript>function af(v){var e=document.getElementById(\"afc\");e.style.width=v+\"px\";var n=getComputedStyle(e).gridTemplateColumns.split(\" \").length;document.getElementById(\"afv\").textContent=v+\"px · \"+n+\" cols\";}<\/script>"},
+    {h:"جرب: gap بين الصفوف والأعمدة، و row-gap / column-gap كل واحد لوحده.",c:"gap: 16px",p:320,b:"<style>.g{display:grid;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px}.g div{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:#fef08a;border-color:#eab308;color:#713f12;font-weight:700}<\/style><div style=\"display:flex;gap:10px;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:#5d6b80\"><label>row-gap <input type=\"range\" min=\"0\" max=\"24\" value=\"16\" oninput=\"gg(1,this.value)\" style=\"vertical-align:middle\"><\/label><label>column-gap <input type=\"range\" min=\"0\" max=\"24\" value=\"16\" oninput=\"gg(2,this.value)\" style=\"vertical-align:middle\"><\/label><\/div><div id=\"gg\" class=\"g\" style=\"grid-template-columns:repeat(3,1fr);row-gap:16px;column-gap:16px\"><div>1<\/div><div>2<\/div><div>3<\/div><div>4<\/div><div>5<\/div><div>6<\/div><\/div><p class=\"note\">الـ gap على الأب مرة واحدة، ومفيش margins على العناصر.<\/p><\u0073cript>function gg(k,v){var e=document.getElementById(\"gg\");if(k==1)e.style.rowGap=v+\"px\";else e.style.columnGap=v+\"px\";}<\/script>"},
+    {h:"جرب: grid-column: 1 / 3 من الخط 1 للخط 3 = عمودين.",c:"grid-column: 1 / 3",p:240,b:"<style>.g{display:grid;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px}.g div{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:#fef08a;border-color:#eab308;color:#713f12;font-weight:700}<\/style><div class=\"g\" style=\"grid-template-columns:repeat(3,1fr)\"><div>1<\/div><div class=\"hi\" style=\"grid-column:1/3\">grid-column: 1 / 3<\/div><div>3<\/div><div>4<\/div><div>5<\/div><div>6<\/div><\/div><p class=\"note\">٣ أعمدة = ٤ خطوط. من 1 لـ 3 بيغطي العمود الأول والتاني. العنصر اللي بعده بيتزحزح.<\/p>"},
+    {h:"1 / -1 = من أول خط لآخر خط، مهما كان عدد الأعمدة.",c:"grid-column: 1 / -1",p:260,b:"<style>.g{display:grid;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px}.g div{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:#fef08a;border-color:#eab308;color:#713f12;font-weight:700}<\/style><div class=\"g\" style=\"grid-template-columns:repeat(4,1fr)\"><div>1<\/div><div>2<\/div><div>3<\/div><div>4<\/div><div class=\"hi\" style=\"grid-column:1/-1\">grid-column: 1 / -1 · بعرض الصف كله<\/div><div>5<\/div><div>6<\/div><\/div><p class=\"note\">أأمن من رقم ثابت: لو عدد الأعمدة اتغيّر، السطر لسه بعرض الصف.<\/p>"},
+    {h:"جرب: grid-row: span 2 بياخد صفين من غير أرقام.",c:"grid-row: span 2",p:250,b:"<style>.g{display:grid;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px}.g div{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:#fef08a;border-color:#eab308;color:#713f12;font-weight:700}<\/style><div class=\"g\" style=\"grid-template-columns:repeat(3,1fr)\"><div class=\"hi\" style=\"grid-row:span 2\">span 2<\/div><div>2<\/div><div>3<\/div><div>4<\/div><div>5<\/div><\/div><p class=\"note\">العنصر الأول خد صفين، والباقي اترصّ جنبه. span شغال على الاتنين: grid-column: span 2 كمان.<\/p>"},
+    {h:"أشهر استخدام: ترسم الصفحة كلها بأسماء.",c:"grid-template-areas",p:380,b:"<style>.ar{display:grid;gap:6px;grid-template-columns:160px 1fr;grid-template-areas:\"hd hd\" \"sb mn\" \"ft ft\";border:1px dashed #cbd5e1;border-radius:8px;padding:8px;font-size:12px}.ar>div{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:10px;text-align:center}.ar .a1{grid-area:hd;background:#1e293b;color:#fff}.ar .a2{grid-area:sb;background:#e0e7ff}.ar .a3{grid-area:mn;min-height:90px}.ar .a4{grid-area:ft;background:#f1f5f9}<\/style><pre class=\"src\" style=\"margin:0 0 10px\">grid-template-areas:\n  \"hd hd\"\n  \"sb mn\"\n  \"ft ft\";<\/pre><div class=\"ar\"><div class=\"a1\">header<\/div><div class=\"a2\">sidebar<\/div><div class=\"a3\">main<\/div><div class=\"a4\">footer<\/div><\/div><p class=\"note\">كل سطر string، وكل سطر لازم نفس عدد الأسماء. الصفحة بقت خريطة تقراها.<\/p>"},
+    {h:"بعد ما رسمت الخريطة، كل عنصر بياخد اسمه بـ grid-area.",c:"grid-area: header",p:250,b:"<style>.ar2{display:grid;gap:6px;grid-template-columns:1fr 1fr;grid-template-areas:\"top top\" \"l r\";border:1px dashed #cbd5e1;border-radius:8px;padding:8px;font-size:12px}.ar2>div{border-radius:8px;padding:10px;text-align:center;background:#e0e7ff;border:1px solid #c7d2fe}.ar2 .t{grid-area:top;background:#1e293b;color:#fff}<\/style><div class=\"ar2\"><div class=\"t\">grid-area: top<\/div><div>grid-area: l<\/div><div>grid-area: r<\/div><\/div><p class=\"note\">الاسم لازم يطابق الخريطة حرف بحرف. غلطة حرف = العنصر مش هيتحط في مكانه.<\/p>"},
+    {h:"جرب: justify-items بيحرّك العنصر جوه خليته أفقيًا، و align-items رأسيًا.",c:"justify-items · align-items",p:280,b:"<style>.g{display:grid;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px}.g div{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:#fef08a;border-color:#eab308;color:#713f12;font-weight:700}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"ji('start','start')\">start/start<\/button><button type=\"button\" class=\"\" onclick=\"ji('center','center')\">center/center<\/button><button type=\"button\" class=\"\" onclick=\"ji('end','end')\">end/end<\/button><\/div><div id=\"ji\" class=\"g\" style=\"grid-template-columns:repeat(3,1fr);justify-items:start;align-items:start\"><div style=\"width:70%\">1<\/div><div style=\"width:70%;padding:18px\">2<\/div><div style=\"width:70%\">3<\/div><\/div><p class=\"note\" id=\"jin\">start: العنصر على أول خليته. لاحظ إن حجم الخلية نفسه ما اتغيّرش.<\/p><\u0073cript>function ji(a,b){var e=document.getElementById(\"ji\");e.style.justifyItems=a;e.style.alignItems=b;document.getElementById(\"jin\").textContent=\"justify-items:\"+a+\" · align-items:\"+b+\" — الحركة جوه الخلية.\";}<\/script>"},
+    {h:"جرب: justify-content بيحرّك كل الأعمدة مع بعض، بس لما يكون فيه مساحة فاضية.",c:"justify-content · align-content",p:300,b:"<style>.g{display:grid;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px}.g div{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px;font-size:12.5px;text-align:center}.g .hi{background:#fef08a;border-color:#eab308;color:#713f12;font-weight:700}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"jc2('start')\">start<\/button><button type=\"button\" class=\"\" onclick=\"jc2('center')\">center<\/button><button type=\"button\" class=\"\" onclick=\"jc2('space-between')\">space-between<\/button><\/div><div id=\"jc2\" class=\"g\" style=\"grid-template-columns:repeat(3,90px);justify-content:start;height:120px\"><div>1<\/div><div>2<\/div><div>3<\/div><\/div><p class=\"note\" id=\"jc2n\">start: الأعمدة على أول الصندوق، والفراغ كله على اليمين.<\/p><\u0073cript>function jc2(v){document.getElementById(\"jc2\").style.justifyContent=v;var b=document.querySelectorAll(\".tbar button\");for(var i=0;i<b.length;i++)b[i].className=(b[i].textContent==v)?\"on\":\"\";document.getElementById(\"jc2n\").textContent=v+\": بيحرّك مجموعة الأعمدة كلها جوه الصندوق.\";}<\/script>"}
+  ];
+  function esc(s){return String(s).replace(/<\/script/gi,'<\\/script');}
+  function makeFrame(i){
+    var f=document.createElement('iframe');
+    f.className='pv-frame';
+    f.setAttribute('title','preview example');
+    f.setAttribute('data-pv',i);
+    var minh=(D[i].p||210);
+    f.style.height=minh+'px';
+    function fit(){try{var h=f.contentDocument.documentElement.scrollHeight;if(h){f.style.height=Math.max(minh,Math.min(1200,h+4))+'px';}}catch(e){}}
+    f.addEventListener('load',function(){fit();setTimeout(fit,250);setTimeout(fit,900);});
+    f.srcdoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>'+BASE+'</style></head><body>'+D[i].b+
+      '<scr'+'ipt>function pvh(){try{parent.postMessage({pv:'+i+',h:document.documentElement.scrollHeight},'*')}catch(e){}}'+
+      'window.addEventListener("load",pvh);document.addEventListener("click",function(){setTimeout(pvh,60)});'+
+      'document.addEventListener("input",function(){setTimeout(pvh,60)});setInterval(pvh,700);</scr'+'ipt></body></html>';
+    return f;
+  }
+  window.addEventListener('message',function(e){
+    var d=e.data; if(!d||typeof d.pv==='undefined'||typeof d.h!=='number') return;
+    var f=document.querySelector('iframe.pv-frame[data-pv="'+d.pv+'"]');
+    if(f){var idx=+f.getAttribute('data-pv'); var min=(D[idx]&&D[idx].p)||210; var h=Math.max(min,Math.min(1200,d.h+4)); f.style.height=h+'px';}
+  });
+  var btns=document.querySelectorAll('.pv-btn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      var b=this, idx=+b.getAttribute('data-pv');
+      var slot=b.parentNode.querySelector('.pv-slot');
+      var open=b.getAttribute('aria-expanded')==='true';
+      if(open){b.setAttribute('aria-expanded','false');b.innerHTML='\u25B6 Preview';slot.hidden=true;slot.innerHTML='';return;}
+      b.setAttribute('aria-expanded','true');b.innerHTML='\u25B2 Preview';
+      var box=document.createElement('div'); box.className='pv-in';
+      var hint=document.createElement('p'); hint.className='pv-hint'; hint.textContent='\u25B8 '+D[idx].h;
+      var code=document.createElement('pre'); code.className='pv-code'; code.textContent=D[idx].c;
+      var fw=document.createElement('div'); fw.className='pv-fw';
+      fw.appendChild(makeFrame(idx));
+      box.appendChild(hint); box.appendChild(code); box.appendChild(fw);
+      slot.innerHTML=''; slot.appendChild(box); slot.hidden=false;
+    });
+  }
+})();
+</script>
 </body>
 </html>

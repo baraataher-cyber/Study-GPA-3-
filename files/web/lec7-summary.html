@@ -56,6 +56,19 @@ code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#c5d8ff} .e
 .cheat .pick .pl{color:var(--txt);font-weight:700}
 .cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
 @media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
+
+/* preview buttons for the cheat sheet */
+.pv{grid-column:1/-1;margin:3px 0 0}
+.pv-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #3b5bdb;background:#17203a;color:#c7d7ff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pv-btn:hover{background:#1e2a4a}
+.pv-btn[aria-expanded="true"]{background:#3b5bdb;color:#fff;border-color:#3b5bdb}
+.pv-slot{margin:9px 0 2px}
+.pv-in{border:1px solid var(--line);border-radius:14px;padding:11px;background:#0b1224}
+.pv-hint{margin:0 0 8px;font-size:.92rem;color:#dbe6ff;font-weight:600;line-height:1.5}
+.pv-code{margin:0 0 9px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;line-height:1.5;background:#0e1730;border:1px solid #2b3b6b;border-radius:8px;padding:8px 10px;color:#c5d8ff;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.pv-fw{border-radius:10px;overflow:hidden;background:#fff}
+.pv-frame{display:block;width:100%;border:0;height:210px;background:#fff}
+@media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -91,7 +104,7 @@ code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#c5d8ff} .e
 <section class="cheat" id="cheatsheet">
 <h2>شيت سريع · cheat sheet</h2>
 <p class="cheat-intro">Every flex property, plus the comparison that actually gets asked: inline-block vs inline-flex, and which axis each property moves.</p>
-<p class="cheat-intro ca" lang="ar" dir="rtl">كل خصائص الـ flex، ومعاها المقارنة اللي بتتسأل فعلًا: inline-block مقابل inline-flex، وكل خاصية بتتحرك على أنهي محور.</p>
+<p class="cheat-intro ca" lang="ar" dir="rtl">كل خصائص الـ flex، ومعاها المقارنة اللي بتتسأل فعلًا: inline-block مقابل inline-flex، وكل خاصية بتتحرك على أنهي محور.</p><p class="cheat-intro" style="margin-top:6px"><b style="color:#fbbf24">Preview</b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
 <p class="cgt">الكونتينر · the container</p>
 <div class="crow">
@@ -99,31 +112,31 @@ code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#c5d8ff} .e
 <div>
 <p class="cw">Turns the element into a flex container and its direct children into flex items. Block-level: it takes the full width of its line.</p>
 <p class="ca" lang="ar" dir="rtl">بيحوّل العنصر لـ flex container وأولاده المباشرين لـ flex items. وهو بلوك: بياخد عرض السطر كله.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="0">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>display: inline-flex</code>
 <div>
 <p class="cw">Same flex behaviour inside, but the container itself sits in the line like an inline element and shrinks to its content.</p>
 <p class="ca" lang="ar" dir="rtl">نفس سلوك الفليكس جوه، بس الكونتينر نفسه بيقعد في السطر زي عنصر inline وبياخد عرض على قد محتواه.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="1">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>flex-direction: row | column</code>
 <div>
 <p class="cw">Which way the main axis runs. row is the default (horizontal), column stacks vertically, and -reverse flips the order.</p>
 <p class="ca" lang="ar" dir="rtl">المحور الرئيسي بيمشي في أنهي اتجاه. row هو الافتراضي (أفقي)، و column بيرص رأسي، و -reverse بيعكس الترتيب.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="2">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>flex-wrap: wrap</code>
 <div>
 <p class="cw">Lets items that do not fit drop to a new line. Default is nowrap, which squeezes or overflows them.</p>
 <p class="ca" lang="ar" dir="rtl">بيخلّي العناصر اللي مش سايعة تنزل سطر جديد. الافتراضي nowrap، اللي بيضغطهم أو بيطلّعهم برّه.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="3">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>flex-flow: row wrap</code>
 <div>
 <p class="cw">Shorthand for direction plus wrap in one line.</p>
 <p class="ca" lang="ar" dir="rtl">اختصار للاتجاه واللف في سطر واحد.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="4">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="cg">
 <p class="cgt">توزيع العناصر · placing items</p>
@@ -132,37 +145,37 @@ code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#c5d8ff} .e
 <div>
 <p class="cw">Spreads the free space along the MAIN axis: center, space-between, space-around, flex-start. In a column it moves things up and down.</p>
 <p class="ca" lang="ar" dir="rtl">بيوزّع المساحة الفاضية على المحور الرئيسي: center أو space-between أو space-around. في الـ column بيحرّك لفوق وتحت.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="5">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>align-items</code>
 <div>
 <p class="cw">Aligns the items on the CROSS axis, inside their own line. Default stretch, so items fill the height. center is the navbar classic.</p>
 <p class="ca" lang="ar" dir="rtl">بيحاذي العناصر على المحور التاني، جوه سطرهم. الافتراضي stretch فالعناصر بتملأ الطول. و center هو الكلاسيك في النافبار.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="6">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>align-content</code>
 <div>
 <p class="cw">Spaces the wrapped LINES themselves, and only matters with wrap plus more than one line plus free space.</p>
 <p class="ca" lang="ar" dir="rtl">بيوزّع سطور الـ wrap نفسها، وملهوش لازمة إلا لو فيه wrap وأكتر من سطر ومساحة فاضية.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="7">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>align-self: center</code>
 <div>
 <p class="cw">Overrides align-items for one item only. The odd card in the row.</p>
 <p class="ca" lang="ar" dir="rtl">بيغلب align-items لعنصر واحد بس. الكارت الشاذ في الصف.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="8">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>gap: 12px</code>
 <div>
 <p class="cw">Space between items, and between lines when wrapped. Never on the outer edges, so no leftover margin to clean up.</p>
 <p class="ca" lang="ar" dir="rtl">مسافة بين العناصر، وبين السطور لو فيه wrap. ومش على الحواف، فمفيش margin زايد تنضفه.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="9">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>order: -1</code>
 <div>
 <p class="cw">Moves one item earlier or later visually. Default 0, smaller number first. The HTML and the Tab order do not change.</p>
 <p class="ca" lang="ar" dir="rtl">بيحرّك عنصر قبل أو بعد بصريًا. الافتراضي 0، والرقم الأصغر بيظهر الأول. لكن ترتيب الـ HTML والـ Tab مش بيتغير.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="10">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="cg">
 <p class="cgt">مقاس العناصر · sizing the items</p>
@@ -171,31 +184,31 @@ code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#c5d8ff} .e
 <div>
 <p class="cw">The starting size on the main axis, before growing or shrinking. Like width, but for the flex direction.</p>
 <p class="ca" lang="ar" dir="rtl">المقاس المبدئي على المحور الرئيسي قبل التمدد أو التصغير. زي الـ width بس باتجاه الفليكس.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="11">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>flex-grow: 1</code>
 <div>
 <p class="cw">How much of the extra space this item takes. Default 0 means it does not grow at all.</p>
 <p class="ca" lang="ar" dir="rtl">قد إيه من المساحة الزيادة العنصر ده بياخدها. الافتراضي 0 يعني مش بيتمدد.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="12">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>flex-shrink: 0</code>
 <div>
 <p class="cw">Whether the item may shrink when space runs out. Default 1 shrinks; 0 refuses to.</p>
 <p class="ca" lang="ar" dir="rtl">هل العنصر ينفع يتصغّر لما المساحة تقل. الافتراضي 1 بيصغّر، و 0 بيرفض.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="13">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>flex: 1 0 200px</code>
 <div>
 <p class="cw">Shorthand for grow, shrink, basis in that order: start at 200px, grow into spare space, never shrink.</p>
 <p class="ca" lang="ar" dir="rtl">اختصار للتمدد والتصغير والأساس بالترتيب ده: يبدأ 200px، يتمدد في الفاضي، وميتصغّرش.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="14">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>flex: 1</code>
 <div>
 <p class="cw">The everyday shorthand: grow and shrink evenly, basis 0. Equal columns that share the row.</p>
 <p class="ca" lang="ar" dir="rtl">الاختصار اليومي: تمدد وتصغير بالتساوي وأساس صفر. أعمدة متساوية بتتقسم الصف.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="15">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="pick">
 <p class="cgt">المقارنة اللي بتتسأل · the one that gets asked</p>
@@ -230,5 +243,66 @@ code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#c5d8ff} .e
 <a class="hub" href="../../#web">رجوع لـ Study Hub</a>
 </footer>
 </main>
+<script>
+(function(){
+  var BASE = "\n*{box-sizing:border-box}\nbody{margin:0;padding:12px;background:#fff;color:#14181f;font:14px/1.5 -apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}\n.ba{display:grid;gap:8px}\n.pane{border:1px solid #e3e8f2;border-radius:10px;padding:10px;background:#fbfcff}\n.lbl{font:700 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#8492a6;margin:0 0 6px}\n.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}\n.tbar button{font:600 12px/1 inherit;padding:7px 9px;border-radius:8px;border:1px solid #c9d6ef;background:#eef3ff;color:#1d3b7a;cursor:pointer}\n.tbar button.on{background:#1d3b7a;color:#fff;border-color:#1d3b7a}\n.box{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px}\n.it{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px;font-size:13px}\n.note{font-size:12px;color:#5d6b80;margin:8px 0 0}\n.mono{font-family:ui-monospace,Consolas,monospace}\n.demo-lnk{color:#1d4ed8;text-decoration:underline;cursor:pointer}\n.src{font:12px/1.6 ui-monospace,Consolas,monospace;background:#0f172a;color:#dbe4ff;border-radius:10px;padding:10px 12px;white-space:pre-wrap;margin:0}\n.src .cm{color:#7c8aa8}\n.win{border:1px solid #c9d4e6;border-radius:10px;overflow:hidden;background:#fff}\n.win-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#eef1f7;border-bottom:1px solid #dbe2ee;font-size:11px;color:#5d6b80}\n.dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1}\n.tab{background:#fff;border:1px solid #dbe2ee;border-bottom:none;border-radius:7px 7px 0 0;padding:4px 9px;font-size:11px;color:#1f2937;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.tag{display:inline-block;font:600 11px/1 ui-monospace,monospace;background:#eef3ff;border:1px solid #c9d6ef;color:#1d3b7a;border-radius:6px;padding:3px 6px}\n.vis{outline:2px dashed #ef4444;outline-offset:2px}\n";
+  var D = [
+    {h:"قبل: العناصر block تحت بعض. بعد: display:flex على الأب رصّهم في صف واحد.",c:"display: flex",p:220,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">before · 3 divs<\/p><div class=\"f\"><div class=\"it\" style=\"margin-bottom:6px\">1<\/div><div class=\"it\" style=\"margin-bottom:6px\">2<\/div><div class=\"it\">3<\/div><\/div><\/div><div class=\"pane\"><p class=\"lbl\">after · .row{display:flex}<\/p><div class=\"f\" style=\"display:flex\"><div class=\"it\" style=\"flex:1;margin-right:6px\">1<\/div><div class=\"it\" style=\"flex:1;margin-right:6px\">2<\/div><div class=\"it\" style=\"flex:1\">3<\/div><\/div><p class=\"note\" style=\"margin:6px 0 0\">الـ flex على الأب بس. الأولاد بقوا flex items.<\/p><\/div><\/div>"},
+    {h:"جرب التبديل: العنصر في السطر في الحالتين، بس inline-flex بيرتّب اللي جوّاه.",c:"display: inline-flex",p:230,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"ibx(0)\">inline-block<\/button><button type=\"button\" class=\"\" onclick=\"ibx(1)\">inline-flex<\/button><\/div><div class=\"pane\"><p style=\"margin:0 0 8px;font-size:13px\">Text before <span id=\"ib\" style=\"display:inline-block;background:#1d3b7a;color:#fff;border-radius:8px;padding:6px 10px;font-size:12px\"><span style=\"background:#f59e0b;border-radius:4px;padding:1px 4px\">★<\/span> Save<\/span> text after.<\/p><p class=\"note\" id=\"ibn\">inline-block: العنصر في السطر، والنجمة والنص جوّاه بيتصرفوا عادي — المسافة بينهم حرف مسافة.<\/p><\/div><\u0073cript>function ibx(on){var e=document.getElementById(\"ib\"),n=document.getElementById(\"ibn\"),b=document.querySelectorAll(\".tbar button\");e.style.display=on?\"inline-flex\":\"inline-block\";e.style.gap=on?\"8px\":\"0\";e.style.alignItems=on?\"center\":\"initial\";b[0].className=on?\"\":\"on\";b[1].className=on?\"on\":\"\";n.textContent=on?\"inline-flex: العنصر في السطر، والنجمة والنص بقوا flex items — اتوسّطوا راسيًا والمسافة بـ gap.\":\"inline-block: العنصر في السطر، والنجمة والنص جوّاه بيتصرفوا عادي — المسافة بينهم حرف مسافة.\";}<\/script>"},
+    {h:"جرب الأربع اتجاهات: شوف المحور الرئيسي بيتقلب إزاي.",c:"flex-direction: row | column",p:260,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"fd('row')\">row<\/button><button type=\"button\" class=\"\" onclick=\"fd('row-reverse')\">row-reverse<\/button><button type=\"button\" class=\"\" onclick=\"fd('column')\">column<\/button><button type=\"button\" class=\"\" onclick=\"fd('column-reverse')\">column-reverse<\/button><\/div><div id=\"fd\" class=\"f\" style=\"display:flex;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px;min-height:110px\"><div class=\"it\" style=\"flex:0 0 60px\">1<\/div><div class=\"it\" style=\"flex:0 0 60px\">2<\/div><div class=\"it\" style=\"flex:0 0 60px\">3<\/div><\/div><p class=\"note\" id=\"fdn\">row: المحور الرئيسي أفقي، فـ justify-content بيحرّك يمين وشمال.<\/p><\u0073cript>function fd(v){document.getElementById(\"fd\").style.flexDirection=v;var b=document.querySelectorAll(\".tbar button\");for(var i=0;i<b.length;i++)b[i].className=(b[i].textContent==v)?\"on\":\"\";document.getElementById(\"fdn\").textContent=(v.indexOf(\"column\")==0?\"column: المحور الرئيسي بقى رأسي، فـ justify-content بيحرّك فوق وتحت و align-items يمين وشمال.\":\"row: المحور الرئيسي أفقي، فـ justify-content بيحرّك يمين وشمال.\");}<\/script>"},
+    {h:"جرب: صغّر العرض وشوف nowrap بيعمل إيه مقابل wrap.",c:"flex-wrap: wrap",p:280,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"fw(0)\">nowrap<\/button><button type=\"button\" class=\"\" onclick=\"fw(1)\">wrap<\/button><\/div><div style=\"display:flex;gap:8px;align-items:center;margin:0 0 8px\"><span style=\"font-size:12px;color:#5d6b80\">width<\/span><input type=\"range\" min=\"120\" max=\"340\" value=\"240\" oninput=\"fww(this.value)\" style=\"flex:1\"><\/div><div id=\"fwc\" class=\"f\" style=\"display:flex;gap:6px;width:240px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px\"><div class=\"it\" style=\"flex:0 0 96px\">Card 1<\/div><div class=\"it\" style=\"flex:0 0 96px\">Card 2<\/div><div class=\"it\" style=\"flex:0 0 96px\">Card 3<\/div><\/div><p class=\"note\" id=\"fwn\">nowrap: العناصر بتتصغّر أو تطلع بره الصندوق، ومفيش سطر جديد.<\/p><\u0073cript>function fw(on){document.getElementById(\"fwc\").style.flexWrap=on?\"wrap\":\"nowrap\";var b=document.querySelectorAll(\".tbar button\");b[0].className=on?\"\":\"on\";b[1].className=on?\"on\":\"\";document.getElementById(\"fwn\").textContent=on?\"wrap: اللي مش سايع نزل سطر جديد.\":\"nowrap: العناصر بتتصغّر أو تطلع بره الصندوق، ومفيش سطر جديد.\";}function fww(v){document.getElementById(\"fwc\").style.width=v+\"px\";}<\/script>"},
+    {h:"الاختصار: flex-flow: row wrap = الاتنين مع بعض في سطر واحد.",c:"flex-flow: row wrap",p:240,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">سطرين<\/p><div class=\"f\" style=\"display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;width:180px;border:1px dashed #cbd5e1;padding:8px;border-radius:8px\"><div class=\"it\" style=\"flex:0 0 70px\">A<\/div><div class=\"it\" style=\"flex:0 0 70px\">B<\/div><div class=\"it\" style=\"flex:0 0 70px\">C<\/div><\/div><\/div><div class=\"pane\"><p class=\"lbl\">سطر واحد<\/p><div class=\"f\" style=\"display:flex;flex-flow:row wrap;gap:6px;width:180px;border:1px dashed #cbd5e1;padding:8px;border-radius:8px\"><div class=\"it\" style=\"flex:0 0 70px\">A<\/div><div class=\"it\" style=\"flex:0 0 70px\">B<\/div><div class=\"it\" style=\"flex:0 0 70px\">C<\/div><\/div><p class=\"note\" style=\"margin:6px 0 0\">نفس النتيجة بالظبط.<\/p><\/div><\/div>"},
+    {h:"جرب الخمس قيم: العناصر بتتحرك على المحور الرئيسي، والمساحة الفاضية هي اللي بتتوزّع.",c:"justify-content",p:290,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"jc('flex-start')\">flex-start<\/button><button type=\"button\" class=\"\" onclick=\"jc('center')\">center<\/button><button type=\"button\" class=\"\" onclick=\"jc('space-between')\">space-between<\/button><button type=\"button\" class=\"\" onclick=\"jc('space-around')\">space-around<\/button><button type=\"button\" class=\"\" onclick=\"jc('space-evenly')\">space-evenly<\/button><button type=\"button\" class=\"\" onclick=\"jcc()\">column<\/button><\/div><div id=\"jc\" class=\"f\" style=\"display:flex;justify-content:flex-start;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px;min-height:70px\"><div class=\"it\">A<\/div><div class=\"it\">B<\/div><div class=\"it\">C<\/div><\/div><p class=\"note\" id=\"jcn\">flex-start: كلهم على أول المحور. لاحظ إن فيه مساحة فاضية على اليمين — هي اللي بتتوزّع.<\/p><\u0073cript>var jcv=\"flex-start\",jccol=false;function jc(v){jcv=v;jccol=false;var e=document.getElementById(\"jc\");e.style.flexDirection=\"row\";e.style.justifyContent=v;var b=document.querySelectorAll(\".tbar button\");for(var i=0;i<b.length;i++)b[i].className=(b[i].textContent==v)?\"on\":\"\";document.getElementById(\"jcn\").textContent=v+\": بيوزّع المساحة على المحور الأفقي.\";}function jcc(){jccol=!jccol;var e=document.getElementById(\"jc\");e.style.flexDirection=jccol?\"column\":\"row\";e.style.minHeight=jccol?\"150px\":\"70px\";var b=document.querySelectorAll(\".tbar button\");b[5].className=jccol?\"on\":\"\";document.getElementById(\"jcn\").textContent=jccol?\"دلوقتي الاتجاه column: نفس justify-content بيحرّك فوق وتحت، لأن المحور الرئيسي بقى رأسي.\":jcv+\": بيوزّع المساحة على المحور الأفقي.\";}<\/script>"},
+    {h:"جرب: align-items بيحرّك على المحور التاني. stretch (الافتراضي) بيخلي العناصر تملأ الطول.",c:"align-items",p:280,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"ai('stretch')\">stretch<\/button><button type=\"button\" class=\"\" onclick=\"ai('flex-start')\">flex-start<\/button><button type=\"button\" class=\"\" onclick=\"ai('center')\">center<\/button><button type=\"button\" class=\"\" onclick=\"ai('flex-end')\">flex-end<\/button><\/div><div id=\"ai\" class=\"f\" style=\"display:flex;align-items:stretch;gap:6px;height:120px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px\"><div class=\"it\">A<\/div><div class=\"it\" style=\"padding-top:14px\">B<br><small style=\"font-size:10px;color:#475569\">taller<\/small><\/div><div class=\"it\">C<\/div><\/div><p class=\"note\" id=\"ain\">stretch: العناصر بتملأ طول السطر (لاحظ إن B أطول من غيره، فالسطر كله بقى أطول).<\/p><\u0073cript>function ai(v){document.getElementById(\"ai\").style.alignItems=v;var b=document.querySelectorAll(\".tbar button\");for(var i=0;i<b.length;i++)b[i].className=(b[i].textContent==v)?\"on\":\"\";document.getElementById(\"ain\").textContent=v+\": بيحاذي على المحور التاني جوه السطر.\";}<\/script>"},
+    {h:"جرب: align-content بيوزّع السطور نفسها، مش العناصر. محتاج wrap وأكتر من سطر.",c:"align-content",p:330,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"ac('flex-start')\">flex-start<\/button><button type=\"button\" class=\"\" onclick=\"ac('center')\">center<\/button><button type=\"button\" class=\"\" onclick=\"ac('space-between')\">space-between<\/button><button type=\"button\" class=\"\" onclick=\"ac('stretch')\">stretch<\/button><\/div><div id=\"ac\" class=\"f\" style=\"display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;height:170px;width:220px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px\"><div class=\"it\" style=\"flex:0 0 90px\">1<\/div><div class=\"it\" style=\"flex:0 0 90px\">2<\/div><div class=\"it\" style=\"flex:0 0 90px\">3<\/div><div class=\"it\" style=\"flex:0 0 90px\">4<\/div><\/div><p class=\"note\" id=\"acn\">flex-start: السطور فوق بعض في أول الصندوق، والفراغ كله تحت.<\/p><\u0073cript>function ac(v){document.getElementById(\"ac\").style.alignContent=v;var b=document.querySelectorAll(\".tbar button\");for(var i=0;i<b.length;i++)b[i].className=(b[i].textContent==v)?\"on\":\"\";document.getElementById(\"acn\").textContent=v+\": بيوزّع سطور الـ wrap جوه الصندوق.\";}<\/script>"},
+    {h:"جرب: عنصر واحد بيغلب القاعدة، من غير ما تغيّر الأب.",c:"align-self: center",p:280,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"as1(1)\">align-self:center<\/button><button type=\"button\" class=\"\" onclick=\"as1(0)\">شيله<\/button><\/div><div id=\"as\" class=\"f\" style=\"display:flex;align-items:flex-start;gap:6px;height:120px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px\"><div class=\"it\">A<\/div><div class=\"it\" id=\"asx\" style=\"align-self:center;box-shadow:0 0 0 2px #1d4ed8\">B · align-self<\/div><div class=\"it\">C<\/div><\/div><p class=\"note\" id=\"asn\">A و C على flex-start، و B اتوسّط لوحده.<\/p><\u0073cript>function as1(on){document.getElementById(\"asx\").style.alignSelf=on?\"center\":\"auto\";var b=document.querySelectorAll(\".tbar button\");b[0].className=on?\"on\":\"\";b[1].className=on?\"\":\"on\";document.getElementById(\"asn\").textContent=on?\"A و C على flex-start، و B اتوسّط لوحده.\":\"كله على align-items بتاع الأب.\";}<\/script>"},
+    {h:"جرب: gap مسافة بين العناصر بس، من غير أي مسافة على الحواف.",c:"gap: 12px",p:250,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div style=\"display:flex;gap:8px;align-items:center;margin:0 0 8px\"><span style=\"font-size:12px;color:#5d6b80\">gap<\/span><input type=\"range\" min=\"0\" max=\"28\" value=\"12\" oninput=\"gp(this.value)\" style=\"flex:1\"><span class=\"mono\" id=\"gpv\" style=\"font-size:12px\">12px<\/span><\/div><div id=\"gp\" class=\"f\" style=\"display:flex;gap:12px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:8px\"><div class=\"it\" style=\"flex:1\">A<\/div><div class=\"it\" style=\"flex:1\">B<\/div><div class=\"it\" style=\"flex:1\">C<\/div><\/div><p class=\"note\">جرّب 0: العناصر لازقة. الـ gap مش بيزوّد مسافة على الشمال واليمين زي ما margin بيعمل.<\/p><\u0073cript>function gp(v){document.getElementById(\"gp\").style.gap=v+\"px\";document.getElementById(\"gpv\").textContent=v+\"px\";}<\/script>"},
+    {h:"جرب: order بيغيّر الترتيب البصري بس — الـ HTML والتنقّل بالكيبورد زي ما هما.",c:"order: -1",p:270,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"or1(1)\">order: -1 للكارت C<\/button><button type=\"button\" class=\"\" onclick=\"or1(0)\">عادي<\/button><\/div><div id=\"or\" class=\"f\" style=\"display:flex;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px\"><div class=\"it\" style=\"flex:1\">A · order 0<\/div><div class=\"it\" style=\"flex:1\">B · order 0<\/div><div class=\"it\" id=\"orc\" style=\"flex:1\">C · order -1<\/div><\/div><p class=\"note\" id=\"orn\">الترتيب زي الـ HTML: A B C. دوس Tab وهتلاقي التركيز بيمشي على نفس ترتيب الـ HTML.<\/p><\u0073cript>function or1(on){document.getElementById(\"orc\").style.order=on?\"-1\":\"0\";var b=document.querySelectorAll(\".tbar button\");b[0].className=on?\"on\":\"\";b[1].className=on?\"\":\"on\";document.getElementById(\"orn\").textContent=on?\"C طلع الأول بصريًا، لكن ترتيب الـ HTML لسه A B C. ده مشكلة في الـ accessibility لو استخدمته كتير.\":\"الترتيب زي الـ HTML: A B C.\";}<\/script>"},
+    {h:"جرب: flex-basis هو المقاس المبدئي قبل التمدد. زي width بس على المحور الرئيسي.",c:"flex-basis: 200px",p:250,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div style=\"display:flex;gap:8px;align-items:center;margin:0 0 8px\"><span style=\"font-size:12px;color:#5d6b80\">flex-basis<\/span><input type=\"range\" min=\"40\" max=\"220\" value=\"200\" oninput=\"fb(this.value)\" style=\"flex:1\"><span class=\"mono\" id=\"fbv\" style=\"font-size:12px\">200px<\/span><\/div><div class=\"f\" style=\"display:flex;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px\"><div id=\"fb\" class=\"it\" style=\"flex:0 0 200px\">flex:0 0 basis<\/div><div class=\"it\" style=\"flex:1\">flex:1 · بياخد الباقي<\/div><\/div><p class=\"note\">لما الـ basis يزيد، التاني بياخد مساحة أقل. الـ grow هو اللي بيقسّم الفاضي.<\/p><\u0073cript>function fb(v){document.getElementById(\"fb\").style.flexBasis=v+\"px\";document.getElementById(\"fbv\").textContent=v+\"px\";}<\/script>"},
+    {h:"جرب: flex-grow بيقسّم المساحة الزيادة. 0 يعني مش بيتمدد.",c:"flex-grow: 1",p:260,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"gr(0,1,0)\">A=0 · B=1 · C=0<\/button><button type=\"button\" class=\"\" onclick=\"gr(1,1,1)\">A=1 · B=1 · C=1<\/button><button type=\"button\" class=\"\" onclick=\"gr(1,2,1)\">A=1 · B=2 · C=1<\/button><\/div><div class=\"f\" style=\"display:flex;gap:6px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px\"><div id=\"g1\" class=\"it\" style=\"flex-grow:0;flex-basis:90px\">A<\/div><div id=\"g2\" class=\"it\" style=\"flex-grow:1;flex-basis:90px\">B<\/div><div id=\"g3\" class=\"it\" style=\"flex-grow:0;flex-basis:90px\">C<\/div><\/div><p class=\"note\" id=\"grn\">A و C على مقاس الـ basis، و B خد كل المساحة الفاضية.<\/p><\u0073cript>function gr(a,b,c){document.getElementById(\"g1\").style.flexGrow=a;document.getElementById(\"g2\").style.flexGrow=b;document.getElementById(\"g3\").style.flexGrow=c;document.getElementById(\"grn\").textContent=\"grow: \"+a+\" · \"+b+\" · \"+c+\" — المساحة الفاضية بتتقسم بالنسبة دي.\";}<\/script>"},
+    {h:"جرب: flex-shrink بيتحكم في التصغير لما المساحة تقل.",c:"flex-shrink: 0",p:260,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"sh(1)\">الكل shrink:1<\/button><button type=\"button\" class=\"\" onclick=\"sh(0)\">B عليها shrink:0<\/button><\/div><div class=\"f\" style=\"display:flex;gap:6px;width:300px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px\"><div class=\"it\" style=\"flex:1 1 160px\">A<\/div><div id=\"shx\" class=\"it\" style=\"flex:1 1 160px\">B<\/div><div class=\"it\" style=\"flex:1 1 160px\">C<\/div><\/div><p class=\"note\" id=\"shn\">الصندوق 300px والتلاتة عايزين 160: كلهم بيتصغّروا بالتساوي.<\/p><\u0073cript>function sh(on){document.getElementById(\"shx\").style.flexShrink=on?1:0;var b=document.querySelectorAll(\".tbar button\");b[0].className=on?\"on\":\"\";b[1].className=on?\"\":\"on\";document.getElementById(\"shn\").textContent=on?\"الصندوق 300px والتلاتة عايزين 160: كلهم بيتصغّروا بالتساوي.\":\"B رافض يتصغّر (shrink:0)، فـ A و C اتصغّروا أكتر.\";}<\/script>"},
+    {h:"الاختصار: flex: grow shrink basis — الترتيب ده بالظبط.",c:"flex: 1 0 200px",p:240,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div class=\"pane\"><div class=\"mono\" style=\"font-size:12.5px;line-height:1.9;background:#0f172a;color:#dbe4ff;border-radius:8px;padding:10px\">flex: 1 0 200px<br>↑ &nbsp; ↑ &nbsp; ↑<br>grow &nbsp;shrink &nbsp;basis<\/div><div class=\"f\" style=\"display:flex;gap:6px;margin-top:10px;border:1px dashed #cbd5e1;border-radius:8px;padding:8px\"><div class=\"it\" style=\"flex:1 0 200px\">1 0 200px · يبدأ 200، يتمدد، ميتصغّرش<\/div><div class=\"it\" style=\"flex:0 1 auto\">0 1 auto<\/div><\/div><p class=\"note\">لو حطيت رقم واحد بس: <code>flex:1<\/code> معناها grow:1 shrink:1 basis:0%.<\/p><\/div>"},
+    {h:"flex:1 هو الاختصار اليومي: أعمدة متساوية بتتقسم الصف.",c:"flex: 1",p:230,b:"<style>.f .it{background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-size:12.5px;text-align:center}<\/style><div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">بدون flex<\/p><div class=\"f\" style=\"display:flex;gap:6px;border:1px dashed #cbd5e1;padding:8px;border-radius:8px\"><div class=\"it\">One<\/div><div class=\"it\">Two<\/div><div class=\"it\">Three<\/div><\/div><\/div><div class=\"pane\"><p class=\"lbl\">flex:1 على التلاتة<\/p><div class=\"f\" style=\"display:flex;gap:6px;border:1px dashed #cbd5e1;padding:8px;border-radius:8px\"><div class=\"it\" style=\"flex:1\">One<\/div><div class=\"it\" style=\"flex:1\">Two<\/div><div class=\"it\" style=\"flex:1\">Three<\/div><\/div><p class=\"note\" style=\"margin:6px 0 0\">أعمدة متساوية مهما كان طول النص.<\/p><\/div><\/div>"}
+  ];
+  function esc(s){return String(s).replace(/<\/script/gi,'<\\/script');}
+  function makeFrame(i){
+    var f=document.createElement('iframe');
+    f.className='pv-frame';
+    f.setAttribute('title','preview example');
+    f.setAttribute('data-pv',i);
+    var minh=(D[i].p||210);
+    f.style.height=minh+'px';
+    function fit(){try{var h=f.contentDocument.documentElement.scrollHeight;if(h){f.style.height=Math.max(minh,Math.min(1200,h+4))+'px';}}catch(e){}}
+    f.addEventListener('load',function(){fit();setTimeout(fit,250);setTimeout(fit,900);});
+    f.srcdoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>'+BASE+'</style></head><body>'+D[i].b+
+      '<scr'+'ipt>function pvh(){try{parent.postMessage({pv:'+i+',h:document.documentElement.scrollHeight},'*')}catch(e){}}'+
+      'window.addEventListener("load",pvh);document.addEventListener("click",function(){setTimeout(pvh,60)});'+
+      'document.addEventListener("input",function(){setTimeout(pvh,60)});setInterval(pvh,700);</scr'+'ipt></body></html>';
+    return f;
+  }
+  window.addEventListener('message',function(e){
+    var d=e.data; if(!d||typeof d.pv==='undefined'||typeof d.h!=='number') return;
+    var f=document.querySelector('iframe.pv-frame[data-pv="'+d.pv+'"]');
+    if(f){var idx=+f.getAttribute('data-pv'); var min=(D[idx]&&D[idx].p)||210; var h=Math.max(min,Math.min(1200,d.h+4)); f.style.height=h+'px';}
+  });
+  var btns=document.querySelectorAll('.pv-btn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      var b=this, idx=+b.getAttribute('data-pv');
+      var slot=b.parentNode.querySelector('.pv-slot');
+      var open=b.getAttribute('aria-expanded')==='true';
+      if(open){b.setAttribute('aria-expanded','false');b.innerHTML='\u25B6 Preview';slot.hidden=true;slot.innerHTML='';return;}
+      b.setAttribute('aria-expanded','true');b.innerHTML='\u25B2 Preview';
+      var box=document.createElement('div'); box.className='pv-in';
+      var hint=document.createElement('p'); hint.className='pv-hint'; hint.textContent='\u25B8 '+D[idx].h;
+      var code=document.createElement('pre'); code.className='pv-code'; code.textContent=D[idx].c;
+      var fw=document.createElement('div'); fw.className='pv-fw';
+      fw.appendChild(makeFrame(idx));
+      box.appendChild(hint); box.appendChild(code); box.appendChild(fw);
+      slot.innerHTML=''; slot.appendChild(box); slot.hidden=false;
+    });
+  }
+})();
+</script>
 </body>
 </html>

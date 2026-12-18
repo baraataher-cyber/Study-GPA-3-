@@ -56,6 +56,19 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 .cheat .pick .pl{color:var(--txt);font-weight:700}
 .cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
 @media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
+
+/* preview buttons for the cheat sheet */
+.pv{grid-column:1/-1;margin:3px 0 0}
+.pv-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid #3b5bdb;background:#17203a;color:#c7d7ff;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pv-btn:hover{background:#1e2a4a}
+.pv-btn[aria-expanded="true"]{background:#3b5bdb;color:#fff;border-color:#3b5bdb}
+.pv-slot{margin:9px 0 2px}
+.pv-in{border:1px solid var(--line);border-radius:14px;padding:11px;background:#0b1224}
+.pv-hint{margin:0 0 8px;font-size:.92rem;color:#dbe6ff;font-weight:600;line-height:1.5}
+.pv-code{margin:0 0 9px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;line-height:1.5;background:#0e1730;border:1px solid #2b3b6b;border-radius:8px;padding:8px 10px;color:#c5d8ff;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.pv-fw{border-radius:10px;overflow:hidden;background:#fff}
+.pv-frame{display:block;width:100%;border:0;height:210px;background:#fff}
+@media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -86,7 +99,7 @@ positions itself against the page body instead.</p></div>
 <section class="cheat" id="cheatsheet">
 <h2>شيت سريع · cheat sheet</h2>
 <p class="cheat-intro">Float, the five position values and the table styling you need for the lab, with the rule for choosing between them.</p>
-<p class="cheat-intro ca" lang="ar" dir="rtl">الـ float والخمس قيم بتاعة position وتنسيق الجداول اللي محتاجه في اللاب، ومعاهم قاعدة الاختيار.</p>
+<p class="cheat-intro ca" lang="ar" dir="rtl">الـ float والخمس قيم بتاعة position وتنسيق الجداول اللي محتاجه في اللاب، ومعاهم قاعدة الاختيار.</p><p class="cheat-intro" style="margin-top:6px"><b style="color:#fbbf24">Preview</b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
 <p class="cgt">خروج من الترتيب · leaving normal flow</p>
 <div class="crow">
@@ -94,19 +107,19 @@ positions itself against the page body instead.</p></div>
 <div>
 <p class="cw">Overriding display turns a stacked list into a horizontal menu. It changes how the box behaves, not what the element is.</p>
 <p class="ca" lang="ar" dir="rtl">تغيير الـ display بيحوّل قايمة تحت بعضها لمنيو أفقي. بيغيّر تصرف الصندوق، مش نوع العنصر.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="0">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>float: left | right</code>
 <div>
 <p class="cw">Pushes the element to one side and lets the following content wrap around it, like a magazine picture. It leaves normal flow.</p>
 <p class="ca" lang="ar" dir="rtl">بيدفع العنصر لجنب والباقي بيلف حواليه، زي صورة في مجلة. وبيخرج من الترتيب الطبيعي.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="1">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>clear: both</code>
 <div>
 <p class="cw">Says this element may not sit beside anything floating, so it starts below it. The fix for a footer that wraps a floated image.</p>
 <p class="ca" lang="ar" dir="rtl">بيقول العنصر ده ميقعدش جنب أي حاجة عايمة، فبينزل تحتها. ده حل الفوتر اللي بيلف حوالين صورة عايمة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="2">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="cg">
 <p class="cgt">الـ position</p>
@@ -115,43 +128,43 @@ positions itself against the page body instead.</p></div>
 <div>
 <p class="cw">The default. Normal flow decides the place, and top/left/right/bottom are ignored completely.</p>
 <p class="ca" lang="ar" dir="rtl">الافتراضي. الترتيب الطبيعي بيحدد المكان، و top و left و right و bottom بيتجاهلوا خالص.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="3">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>position: relative</code>
 <div>
 <p class="cw">Moved from where it would have been, and its original gap stays reserved. The usual job: being the anchor for an absolute child.</p>
 <p class="ca" lang="ar" dir="rtl">بيتحرك من مكانه الأصلي، وفراغه الأصلي بيفضل محجوز. أشهر استخدام: يكون هو المرجع لعنصر absolute جواه.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="4">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>position: absolute</code>
 <div>
 <p class="cw">Placed against the nearest ancestor that has any position except static. With none, it goes against the page body.</p>
 <p class="ca" lang="ar" dir="rtl">بيتحط بالنسبة لأقرب أب عنده position مش static. ولو مفيش، بيبقى بالنسبة لجسم الصفحة.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="5">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>position: fixed</code>
 <div>
 <p class="cw">Stuck to the viewport: it stays in the same spot while the page scrolls. A fixed header or a floating button.</p>
 <p class="ca" lang="ar" dir="rtl">ملزوق في الشاشة: بيفضل في نفس المكان وانت بتعمل سكرول. هيدر ثابت أو زرار عايم.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="6">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>position: sticky</code>
 <div>
 <p class="cw">Normal until the scroll reaches the offset you set, then it sticks. Needs a top value, or it never sticks.</p>
 <p class="ca" lang="ar" dir="rtl">عادي لحد ما السكرول يوصل للحد اللي انت محدده، وبعدها بيلزق. لازم تحدد top وإلا مش هيلزق.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="7">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>top · right · bottom · left</code>
 <div>
 <p class="cw">The offsets that move a positioned element. They do nothing at all while position is static.</p>
 <p class="ca" lang="ar" dir="rtl">الإزاحات اللي بتحرك العنصر المتموضع. مش بتعمل حاجة خالص طول ما الـ position لسه static.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="8">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>z-index: 2</code>
 <div>
 <p class="cw">Stack order for positioned elements. Bigger number in front. Without any z-index, the element later in the HTML is on top.</p>
 <p class="ca" lang="ar" dir="rtl">ترتيب الرص للعناصر المتموضعة. الرقم الأكبر قدام. ولو مفيش z-index، اللي مكتوب بعد في HTML بيبقى فوق.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="9">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="cg">
 <p class="cgt">تنسيق الجداول · styling tables</p>
@@ -160,43 +173,43 @@ positions itself against the page body instead.</p></div>
 <div>
 <p class="cw">Merges the table and cell borders into single lines. Without it every border shows twice.</p>
 <p class="ca" lang="ar" dir="rtl">بيدمج إطار الجدول وإطار الخلايا في خط واحد. من غيره كل إطار بيبان مرتين.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="10">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>th, td { padding: 15px; text-align: left; }</code>
 <div>
 <p class="cw">Space between the cell border and its text, and the alignment inside the cell. Tables look cramped with no padding.</p>
 <p class="ca" lang="ar" dir="rtl">مسافة بين إطار الخلية ونصها، والمحاذاة جوه الخلية. الجدول من غير padding بيبقى مخنوق.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="11">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>th, td { border-bottom: 1px solid #ddd; }</code>
 <div>
 <p class="cw">A divider line under each row instead of a full grid. The modern clean look.</p>
 <p class="ca" lang="ar" dir="rtl">خط فاصل تحت كل صف بدل شبكة كاملة. ده الشكل النضيف الحديث.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="12">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>tr:hover { background-color: #f5f5f5; }</code>
 <div>
 <p class="cw">Highlights the row under the mouse, so the eye does not lose the line on a wide table.</p>
 <p class="ca" lang="ar" dir="rtl">بيلوّن الصف اللي تحت الماوس، فعينك متتوهش في جدول عريض.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="13">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>tr:nth-child(even) { … }</code>
 <div>
 <p class="cw">Zebra stripes: every second row. The header row counts as row 1, so even means the second data row onwards.</p>
 <p class="ca" lang="ar" dir="rtl">خطوط زيبرا: كل صف تاني. صف العناوين بيتحسب رقم 1، فـ even بيبدأ من تاني صف بيانات.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="14">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;caption&gt; + caption-side</code>
 <div>
 <p class="cw">A table title, top by default, caption-side: bottom moves it under the table.</p>
 <p class="ca" lang="ar" dir="rtl">عنوان للجدول، فوق افتراضيًا، و caption-side: bottom بينزّله تحت.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="15">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 <div class="crow">
 <code>&lt;div style="overflow-x: auto"&gt;…&lt;/div&gt;</code>
 <div>
 <p class="cw">Wraps a wide table so it scrolls sideways on a phone instead of breaking the page. Wrap it, do not shrink it.</p>
 <p class="ca" lang="ar" dir="rtl">بيلف الجدول العريض فيعمل سكرول أفقي على الموبايل بدل ما يكسر الصفحة. لفّه، متصغّرش الخط.</p>
-</div></div>
+</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="16">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
 </div>
 <div class="pick">
 <p class="cgt">متى تختار إيه؟ · which one</p>
@@ -222,5 +235,67 @@ positions itself against the page body instead.</p></div>
 <a class="hub" href="../../index.html">كل المواد</a>
 </footer>
 </div>
+<script>
+(function(){
+  var BASE = "\n*{box-sizing:border-box}\nbody{margin:0;padding:12px;background:#fff;color:#14181f;font:14px/1.5 -apple-system,\"Segoe UI\",Roboto,Arial,sans-serif}\n.ba{display:grid;gap:8px}\n.pane{border:1px solid #e3e8f2;border-radius:10px;padding:10px;background:#fbfcff}\n.lbl{font:700 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#8492a6;margin:0 0 6px}\n.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}\n.tbar button{font:600 12px/1 inherit;padding:7px 9px;border-radius:8px;border:1px solid #c9d6ef;background:#eef3ff;color:#1d3b7a;cursor:pointer}\n.tbar button.on{background:#1d3b7a;color:#fff;border-color:#1d3b7a}\n.box{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px}\n.it{background:#e8efff;border:1px solid #b9cdf5;border-radius:8px;padding:8px 10px;font-size:13px}\n.note{font-size:12px;color:#5d6b80;margin:8px 0 0}\n.mono{font-family:ui-monospace,Consolas,monospace}\n.demo-lnk{color:#1d4ed8;text-decoration:underline;cursor:pointer}\n.src{font:12px/1.6 ui-monospace,Consolas,monospace;background:#0f172a;color:#dbe4ff;border-radius:10px;padding:10px 12px;white-space:pre-wrap;margin:0}\n.src .cm{color:#7c8aa8}\n.win{border:1px solid #c9d4e6;border-radius:10px;overflow:hidden;background:#fff}\n.win-bar{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#eef1f7;border-bottom:1px solid #dbe2ee;font-size:11px;color:#5d6b80}\n.dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1}\n.tab{background:#fff;border:1px solid #dbe2ee;border-bottom:none;border-radius:7px 7px 0 0;padding:4px 9px;font-size:11px;color:#1f2937;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.tag{display:inline-block;font:600 11px/1 ui-monospace,monospace;background:#eef3ff;border:1px solid #c9d6ef;color:#1d3b7a;border-radius:6px;padding:3px 6px}\n.vis{outline:2px dashed #ef4444;outline-offset:2px}\n";
+  var D = [
+    {h:"جرب: نفس القايمة، وبسطر CSS واحد بقت منيو أفقي.",c:"li { display: inline; }",p:220,b:"<style>.mn{list-style:none;margin:0;padding:0;display:flex;gap:6px}.mn li{background:#eef3ff;border:1px solid #c9d6ef;border-radius:8px;padding:6px 10px;font-size:12.5px}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"document.getElementById('mn1').className=''\">رأسي (افتراضي)<\/button><button type=\"button\" class=\"\" onclick=\"document.getElementById('mn1').className='mn'\">display:inline<\/button><\/div><ul id=\"mn1\" style=\"margin:0;padding-left:20px;font-size:13px\"><li>Home<\/li><li>Lectures<\/li><li>About<\/li><li>Contact<\/li><\/ul><p class=\"note\">الـ display بيغيّر شكل الصندوق، مش معناه. (في الشغل الحقيقي: flex على الـ ul.)<\/p>"},
+    {h:"float: العنصر بيروح جنب، والنص بيلفّ حواليه.",c:"float: left | right",p:220,b:"<div class=\"pane\"><div style=\"background:#dbeafe;border:1px solid #93c5fd;border-radius:8px;width:96px;height:70px;float:left;margin:0 10px 6px 0;display:flex;align-items:center;justify-content:center;font-size:12px\">float:left<\/div><p style=\"margin:0;font-size:12.5px;color:#334155\">النص بيلفّ حوالين الصورة زي المجلة. الـ float كان الطريقة القديمة لعمل الأعمدة، واتعوّض بـ flex و grid. لسه مستخدم في لف النص حوالين صورة.<\/p><p style=\"clear:both;margin:8px 0 0;font-size:12px;color:#5d6b80\">السطر ده عليه clear:both فوقف تحت العنصر.<\/p><\/div>"},
+    {h:"clear:both بيقول «ممنوع أقف جنب عنصر عايم»، فبينزل تحته.",c:"clear: both",p:210,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">بدون clear<\/p><div style=\"background:#fca5a5;border-radius:6px;width:70px;height:50px;float:left;margin-right:8px;font-size:11px;text-align:center;line-height:50px\">float<\/div><div style=\"background:#e2e8f0;border-radius:6px;padding:6px;font-size:12px\">Footer block — بيقعد جنب العنصر<\/div><\/div><div class=\"pane\"><p class=\"lbl\">مع clear:both<\/p><div style=\"background:#fca5a5;border-radius:6px;width:70px;height:50px;float:left;margin-right:8px;font-size:11px;text-align:center;line-height:50px\">float<\/div><div style=\"clear:both;background:#e2e8f0;border-radius:6px;padding:6px;font-size:12px\">Footer block — نزل تحت العنصر<\/div><\/div><\/div>"},
+    {h:"static هو الافتراضي: العناصر بتمشي في التدفق العادي، والإزاحات مش شغالة.",c:"position: static",p:220,b:"<div class=\"pane\"><div style=\"border:1px dashed #cbd5e1;border-radius:8px;padding:8px\"><div style=\"background:#dbeafe;border-radius:6px;padding:8px;font-size:12px;margin-bottom:6px\">Box 1<\/div><div style=\"background:#bfdbfe;border-radius:6px;padding:8px;font-size:12px;margin-bottom:6px;position:static;top:20px;left:20px\">Box 2 · static + top:20px left:20px (مفيش أي أثر)<\/div><div style=\"background:#93c5fd;border-radius:6px;padding:8px;font-size:12px\">Box 3<\/div><\/div><p class=\"note\">عشان كده top/left مش شغالين غير مع position.<\/p><\/div>"},
+    {h:"relative: بيتحرك من مكانه، ومكانه الأصلي بيفضل محجوز.",c:"position: relative",p:250,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">من غير إزاحة<\/p><div style=\"background:#dbeafe;border-radius:6px;padding:8px;font-size:12px;margin-bottom:6px\">Box 1<\/div><div style=\"background:#bfdbfe;border-radius:6px;padding:8px;font-size:12px;margin-bottom:6px\">Box 2<\/div><div style=\"background:#93c5fd;border-radius:6px;padding:8px;font-size:12px\">Box 3<\/div><\/div><div class=\"pane\"><p class=\"lbl\">position:relative; top:14px; left:24px<\/p><div style=\"background:#dbeafe;border-radius:6px;padding:8px;font-size:12px;margin-bottom:6px\">Box 1<\/div><div style=\"background:#bfdbfe;border-radius:6px;padding:8px;font-size:12px;margin-bottom:6px;position:relative;top:14px;left:24px;box-shadow:0 0 0 2px #1d4ed8\">Box 2 · اتحرك<\/div><div style=\"background:#93c5fd;border-radius:6px;padding:8px;font-size:12px\">Box 3 · مكانه الأصلي لسه محجوز<\/div><\/div><\/div>"},
+    {h:"absolute: بيتحدد بالنسبة لأقرب أب عنده position. من غير أب، بيطلع للصفحة.",c:"position: absolute",p:250,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">أب position:relative ✓<\/p><div style=\"position:relative;height:110px;background:#f1f5f9;border-radius:8px;border:1px dashed #cbd5e1\"><span style=\"position:absolute;top:8px;right:8px;background:#dc2626;color:#fff;border-radius:999px;padding:3px 8px;font-size:11px\">badge<\/span><p style=\"margin:0;padding:10px;font-size:12px;color:#475569\">الكارت ده هو الأب، فالبادج اتعلّق في ركنه.<\/p><\/div><\/div><div class=\"pane\"><p class=\"lbl\">مفيش أب → بيطلع لفوق<\/p><div style=\"height:110px;background:#f1f5f9;border-radius:8px;border:1px dashed #cbd5e1;overflow:hidden\"><span style=\"position:absolute;top:8px;right:8px;background:#f59e0b;color:#fff;border-radius:999px;padding:3px 8px;font-size:11px\">badge<\/span><p style=\"margin:0;padding:10px;font-size:12px;color:#475569\">البادج طلع بره الكارت واتعلّق بأعلى الصفحة.<\/p><\/div><\/div><\/div>"},
+    {h:"fixed: مثبت في الشاشة، مش بيتحرك مع السكرول. جرب تسكرول جوه الصندوق.",c:"position: fixed",p:250,b:"<div class=\"pane\"><div style=\"height:150px;overflow:auto;border:1px solid #dbe2ee;border-radius:8px;position:relative\"><div style=\"position:sticky;top:0;background:#1e293b;color:#fff;padding:8px 10px;font-size:12px;font-weight:700\">هيدر ثابت — سكرول وشوف<\/div><div style=\"padding:10px;font-size:12.5px;color:#475569;line-height:2.1\">سطر ١<br>سطر ٢<br>سطر ٣<br>سطر ٤<br>سطر ٥<br>سطر ٦<br>سطر ٧<br>سطر ٨<br>سطر ٩<br>سطر ١٠<\/div><\/div><p class=\"note\">هنا مستخدم sticky عشان يبان جوه الصندوق. الـ fixed نفسه بيشتغل بالنسبة لشاشة المتصفح كلها، وبيطلع من تدفق الصفحة.<\/p><\/div>"},
+    {h:"sticky: عادي لحد ما توصل لنقطة معينة، وبعدها يلزق. لازم top.",c:"position: sticky",p:240,b:"<div class=\"pane\"><div style=\"height:150px;overflow:auto;border:1px solid #dbe2ee;border-radius:8px\"><div style=\"padding:10px;font-size:12.5px;color:#475569\">مقدمة<br>سطر<br>سطر<\/div><div style=\"position:sticky;top:0;background:#fef08a;border-top:1px solid #eab308;border-bottom:1px solid #eab308;padding:7px 10px;font-size:12px;font-weight:700\">Section 2 · sticky<\/div><div style=\"padding:10px;font-size:12.5px;color:#475569;line-height:2\">سطر<br>سطر<br>سطر<br>سطر<br>سطر<br>سطر<\/div><\/div><p class=\"note\">سكرول جوه الصندوق: العنوان بيلزق في الأعلى لحد ما القسم يخلص.<\/p><\/div>"},
+    {h:"جرب: top/left مش بيعملوا حاجة مع static، وبيشتغلوا مع relative.",c:"top · right · bottom · left",p:230,b:"<style>.ps2{position:relative;top:0;left:0}<\/style><div class=\"tbar\"><button type=\"button\" class=\"on\" onclick=\"pz(0)\">position:static<\/button><button type=\"button\" onclick=\"pz(1)\">position:relative + top:16 left:28<\/button><\/div><div class=\"pane\"><div style=\"border:1px dashed #cbd5e1;border-radius:8px;padding:8px;height:90px\"><div id=\"pz\" style=\"background:#dbeafe;border-radius:6px;padding:8px;font-size:12px;width:180px\">move me<\/div><\/div><p class=\"note\" id=\"pzn\">position:static — الإزاحة بتتجاهل تمامًا.<\/p><\/div><\u0073cript>function pz(on){var e=document.getElementById(\"pz\"),n=document.getElementById(\"pzn\"),b=document.querySelectorAll(\".tbar button\");e.style.position=on?\"relative\":\"static\";e.style.top=on?\"16px\":\"0\";e.style.left=on?\"28px\":\"0\";b[0].className=on?\"\":\"on\";b[1].className=on?\"on\":\"\";n.textContent=on?\"position:relative — اتحرك، ومكانه الأصلي لسه محجوز.\":\"position:static — الإزاحة بتتجاهل تمامًا.\";}<\/script>"},
+    {h:"z-index: مين فوق مين. بيشتغل مع العناصر اللي عندها position بس.",c:"z-index: 2",p:250,b:"<div class=\"pane\"><div style=\"position:relative;height:110px\"><div id=\"z1\" style=\"position:absolute;top:0;left:0;width:120px;height:70px;background:#93c5fd;border-radius:8px;font-size:12px;padding:6px;z-index:1\">A · z-index:1<\/div><div id=\"z2\" style=\"position:absolute;top:26px;left:56px;width:120px;height:70px;background:#fca5a5;border-radius:8px;font-size:12px;padding:6px;z-index:2\">B · z-index:2<\/div><\/div><div class=\"tbar\" style=\"margin-top:8px\"><button type=\"button\" onclick=\"zz(1,2)\">B فوق<\/button><button type=\"button\" onclick=\"zz(2,1)\">A فوق<\/button><\/div><p class=\"note\">الرقم الأكبر في المقدمة. لو مفيش z-index، اللي متكتب بعد في HTML بيطلع فوق.<\/p><\/div><\u0073cript>function zz(a,b){document.getElementById(\"z1\").style.zIndex=a;document.getElementById(\"z2\").style.zIndex=b;}<\/script>"},
+    {h:"border-collapse: collapse بيدمج الإطارات، فكل خط بيبان مرة واحدة.",c:"border-collapse: collapse;",p:210,b:"<style>.t1{border-collapse:separate;border-spacing:2px;font-size:12px}.t1 td{border:1px solid #94a3b8;padding:5px 8px}.t2{border-collapse:collapse;font-size:12px}.t2 td{border:1px solid #94a3b8;padding:5px 8px}<\/style><div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">separate (افتراضي)<\/p><table class=\"t1\"><tr><td>Web<\/td><td>A<\/td><\/tr><tr><td>OS<\/td><td>A-<\/td><\/tr><\/table><\/div><div class=\"pane\"><p class=\"lbl\">collapse<\/p><table class=\"t2\"><tr><td>Web<\/td><td>A<\/td><\/tr><tr><td>OS<\/td><td>A-<\/td><\/tr><\/table><\/div><\/div>"},
+    {h:"padding جوّه الخلية و text-align للمحاذاة: دي اللي بتخلي الجدول يبان محترم.",c:"th, td { padding: 15px; text-align: left; }",p:220,b:"<style>.t3{border-collapse:collapse;font-size:12px;width:100%}.t3 th{text-align:left;padding:10px;border-bottom:2px solid #cbd5e1}.t3 td{padding:10px;border-bottom:1px solid #eef1f7}.t3.tight td,.t3.tight th{padding:0}<\/style><div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">بدون padding<\/p><table class=\"t3 tight\"><tr><th>Subject<\/th><th>Grade<\/th><\/tr><tr><td>Web<\/td><td>A<\/td><\/tr><tr><td>OS<\/td><td>A-<\/td><\/tr><\/table><\/div><div class=\"pane\"><p class=\"lbl\">padding:10px<\/p><table class=\"t3\"><tr><th>Subject<\/th><th>Grade<\/th><\/tr><tr><td>Web<\/td><td>A<\/td><\/tr><tr><td>OS<\/td><td>A-<\/td><\/tr><\/table><\/div><\/div>"},
+    {h:"خط تحت كل صف بدل الشبكة الكاملة: الشكل النضيف الحديث.",c:"th, td { border-bottom: 1px solid #ddd; }",p:210,b:"<style>.t4{border-collapse:collapse;font-size:12px;width:100%}.t4 th{text-align:left;padding:8px;border-bottom:2px solid #cbd5e1}.t4 td{padding:8px;border-bottom:1px solid #e2e8f0}<\/style><div class=\"pane\"><table class=\"t4\"><tr><th>Subject<\/th><th>Grade<\/th><th>Hours<\/th><\/tr><tr><td>Web<\/td><td>A<\/td><td>3<\/td><\/tr><tr><td>Discrete<\/td><td>B+<\/td><td>3<\/td><\/tr><tr><td>OS<\/td><td>A-<\/td><td>3<\/td><\/tr><\/table><\/div><p class=\"note\">من غير خطوط رأسية، العين بتمشي على الصف أفقي بسهولة.<\/p>"},
+    {h:"جرب: مرّر على الصف — بيتلوّن عشان متضيعش السطر.",c:"tr:hover { background-color: #f5f5f5; }",p:210,b:"<style>.t5{border-collapse:collapse;font-size:12px;width:100%}.t5 td{padding:8px;border-bottom:1px solid #e2e8f0}.t5 tbody tr:hover{background:#fef9c3}<\/style><div class=\"pane\"><table class=\"t5\"><tr><td>Web<\/td><td>A<\/td><td>3<\/td><\/tr><tr><td>Discrete<\/td><td>B+<\/td><td>3<\/td><\/tr><tr><td>OS<\/td><td>A-<\/td><td>3<\/td><\/tr><tr><td>Networks<\/td><td>A<\/td><td>3<\/td><\/tr><\/table><p class=\"note\">مهم في الجداول العريضة: الصف بيفضل مقروء.<\/p><\/div>"},
+    {h:"nth-child(even): صف ورا صف بلون مختلف (زيبرا).",c:"tr:nth-child(even) { … }",p:220,b:"<style>.t6{border-collapse:collapse;font-size:12px;width:100%}.t6 td{padding:8px}.t6 tbody tr:nth-child(even){background:#eef2ff}<\/style><div class=\"pane\"><table class=\"t6\"><thead><tr><th style=\"text-align:left;padding:8px;background:#e2e8f0\">Subject<\/th><th style=\"text-align:left;padding:8px;background:#e2e8f0\">Grade<\/th><\/tr><\/thead><tbody><tr><td>Web<\/td><td>A<\/td><\/tr><tr><td>Discrete<\/td><td>B+<\/td><\/tr><tr><td>OS<\/td><td>A-<\/td><\/tr><tr><td>Networks<\/td><td>A<\/td><\/tr><\/tbody><\/table><p class=\"note\">صف العنوان هو الأول، فـ even معناها الصف التاني من الداتا.<\/p><\/div>"},
+    {h:"caption عنوان للجدول، و caption-side بيحدد فوقه ولا تحته.",c:"caption-side",p:210,b:"<div class=\"ba\"><div class=\"pane\"><p class=\"lbl\">caption-side: top<\/p><table style=\"border-collapse:collapse;font-size:12px;width:100%\"><caption style=\"caption-side:top;text-align:left;font-weight:700;padding:4px\">Term 1 results<\/caption><tr><td style=\"border:1px solid #cbd5e1;padding:6px\">Web<\/td><td style=\"border:1px solid #cbd5e1;padding:6px\">A<\/td><\/tr><\/table><\/div><div class=\"pane\"><p class=\"lbl\">caption-side: bottom<\/p><table style=\"border-collapse:collapse;font-size:12px;width:100%\"><caption style=\"caption-side:bottom;text-align:left;font-weight:700;padding:4px\">Term 1 results<\/caption><tr><td style=\"border:1px solid #cbd5e1;padding:6px\">Web<\/td><td style=\"border:1px solid #cbd5e1;padding:6px\">A<\/td><\/tr><\/table><\/div><\/div>"},
+    {h:"جرب: لف الجدول العريض في صندوق بـ overflow-x:auto، بيسكرول بدل ما يكسر الصفحة.",c:"<div style=\"overflow-x: auto\">…<\/div>",p:230,b:"<div class=\"pane\"><div style=\"overflow-x:auto;border:1px solid #dbe2ee;border-radius:8px\"><table style=\"border-collapse:collapse;font-size:12px;min-width:520px\"><tr><th style=\"border-bottom:2px solid #cbd5e1;padding:8px;text-align:left\">Subject<\/th><th style=\"border-bottom:2px solid #cbd5e1;padding:8px;text-align:left\">Doctor<\/th><th style=\"border-bottom:2px solid #cbd5e1;padding:8px;text-align:left\">Day<\/th><th style=\"border-bottom:2px solid #cbd5e1;padding:8px;text-align:left\">Room<\/th><\/tr><tr><td style=\"padding:8px\">Programming 2<\/td><td style=\"padding:8px\">Dr. Asmaa<\/td><td style=\"padding:8px\">Sat<\/td><td style=\"padding:8px\">Lab 3<\/td><\/tr><tr><td style=\"padding:8px\">Operating Systems<\/td><td style=\"padding:8px\">Dr. Hala<\/td><td style=\"padding:8px\">Sun<\/td><td style=\"padding:8px\">Hall B<\/td><\/tr><\/table><\/div><p class=\"note\">اسحب الجدول أفقي جوه الصندوق: الصفحة نفسها مش بتتزحلق.<\/p><\/div>"}
+  ];
+  function esc(s){return String(s).replace(/<\/script/gi,'<\\/script');}
+  function makeFrame(i){
+    var f=document.createElement('iframe');
+    f.className='pv-frame';
+    f.setAttribute('title','preview example');
+    f.setAttribute('data-pv',i);
+    var minh=(D[i].p||210);
+    f.style.height=minh+'px';
+    function fit(){try{var h=f.contentDocument.documentElement.scrollHeight;if(h){f.style.height=Math.max(minh,Math.min(1200,h+4))+'px';}}catch(e){}}
+    f.addEventListener('load',function(){fit();setTimeout(fit,250);setTimeout(fit,900);});
+    f.srcdoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>'+BASE+'</style></head><body>'+D[i].b+
+      '<scr'+'ipt>function pvh(){try{parent.postMessage({pv:'+i+',h:document.documentElement.scrollHeight},'*')}catch(e){}}'+
+      'window.addEventListener("load",pvh);document.addEventListener("click",function(){setTimeout(pvh,60)});'+
+      'document.addEventListener("input",function(){setTimeout(pvh,60)});setInterval(pvh,700);</scr'+'ipt></body></html>';
+    return f;
+  }
+  window.addEventListener('message',function(e){
+    var d=e.data; if(!d||typeof d.pv==='undefined'||typeof d.h!=='number') return;
+    var f=document.querySelector('iframe.pv-frame[data-pv="'+d.pv+'"]');
+    if(f){var idx=+f.getAttribute('data-pv'); var min=(D[idx]&&D[idx].p)||210; var h=Math.max(min,Math.min(1200,d.h+4)); f.style.height=h+'px';}
+  });
+  var btns=document.querySelectorAll('.pv-btn');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      var b=this, idx=+b.getAttribute('data-pv');
+      var slot=b.parentNode.querySelector('.pv-slot');
+      var open=b.getAttribute('aria-expanded')==='true';
+      if(open){b.setAttribute('aria-expanded','false');b.innerHTML='\u25B6 Preview';slot.hidden=true;slot.innerHTML='';return;}
+      b.setAttribute('aria-expanded','true');b.innerHTML='\u25B2 Preview';
+      var box=document.createElement('div'); box.className='pv-in';
+      var hint=document.createElement('p'); hint.className='pv-hint'; hint.textContent='\u25B8 '+D[idx].h;
+      var code=document.createElement('pre'); code.className='pv-code'; code.textContent=D[idx].c;
+      var fw=document.createElement('div'); fw.className='pv-fw';
+      fw.appendChild(makeFrame(idx));
+      box.appendChild(hint); box.appendChild(code); box.appendChild(fw);
+      slot.innerHTML=''; slot.appendChild(box); slot.hidden=false;
+    });
+  }
+})();
+</script>
 </body>
 </html>
