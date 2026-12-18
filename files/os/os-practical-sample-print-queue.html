@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a0f1e">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
 <title>OS Practical Sample: Print Queue Manager (FCFS, C#) · Study Hub</title>
 <style>
 :root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110;--green:#7dd87d;--code:#0e1730}
@@ -66,21 +67,41 @@ footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
 footer a.hub{background:#1d2b57;color:var(--txt)}
 @media print{#sol{display:block!important}.btn{display:none}}
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
 <div class="wrap">
 <a class="back" href="../../index.html">← Study Hub</a>
-<p class="sub"><bdi>Operating System</bdi> · نظم التشغيل · <bdi>practical sample</bdi></p>
-<h1>Print Queue Manager — FCFS in C#<small>نموذج عملي: إدارة طابور الطباعة بالـ <bdi>FCFS</bdi></small></h1>
-
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi>Operating System</bdi> · نظم التشغيل · <bdi>practical sample</bdi></p>
+<h1>Print Queue Manager<span class="bil-h-ar" dir="rtl" lang="ar">FCFS in C# نموذج عملي · إدارة طابور الطباعة بالـ FCFS</span></h1>
 <section class="star">
 <span class="tag">أهم حاجة · <bdi>the one thing</bdi></span>
-<p class="en">FCFS keeps the arrival order, so the only real trap is idle time: if the CPU sits empty between two documents, the next one starts when it arrives, not when the previous one finished.</p>
-<p class="ar">الـ <bdi>FCFS</bdi> بيمشي بترتيب الوصول، فالفخ الحقيقي الوحيد هو وقت الفراغ: لو المعالج فضل فاضي بين مستندين، اللي بعده بيبدأ من وقت وصوله مش من وقت ما اللي قبله خلص.</p>
-<p class="ar"><bdi>Doc3</bdi> بيوصل عند 9 واللي قبله خلص عند 8، فالمعالج فاضي دقيقة كاملة. لو ما حسبتهاش، هتطلع <bdi>WT</bdi> بالسالب — وده غلط واضح.</p>
+<p class="en" data-bil="en" data-bil-lab="1">FCFS keeps the arrival order, so the only real trap is idle time: if the CPU sits empty between two documents, the next one starts when it arrives, not when the previous one finished.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ <bdi>FCFS</bdi> بيمشي بترتيب الوصول، فالفخ الحقيقي الوحيد هو وقت الفراغ: لو المعالج فضل فاضي بين مستندين، اللي بعده بيبدأ من وقت وصوله مش من وقت ما اللي قبله خلص.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi>Doc3</bdi> بيوصل عند 9 واللي قبله خلص عند 8، فالمعالج فاضي دقيقة كاملة. لو ما حسبتهاش، هتطلع <bdi>WT</bdi> بالسالب — وده غلط واضح.</p>
 </section>
-
-<h2><bdi>The question</bdi> · السؤال<span class="a">زي ما جالك في النموذج بالحرف</span></h2>
+<h2>The question<span class="bil-h-ar" dir="rtl" lang="ar">السؤال زي ما جالك في النموذج بالحرف</span></h2>
 <div class="card">
 <p class="q">Operating Systems – Practical Exam · Sample Model (for practice) · Time: 45 minutes</p>
 <p><b>Scenario – Print Queue Manager.</b> The faculty print room is building a small console application. It starts a helper program, serves the print requests in the order they arrive (First-Come, First-Served), and then saves a report about the waiting times.</p>
@@ -97,26 +118,22 @@ int[] burst    = { 5, 3, 2 };</code></pre>
 </ol>
 <div class="card">
 <p class="q">Hints from the paper</p>
-<p>CT = start + BT &nbsp;·&nbsp; TAT = CT − AT &nbsp;·&nbsp; WT = TAT − BT</p>
+<p>CT = start + BT  ·  TAT = CT − AT  ·  WT = TAT − BT</p>
 </div>
-
-<h2><bdi>Expected output</bdi> · الناتج المطلوب</h2>
+<h2>Expected output<span class="bil-h-ar" dir="rtl" lang="ar">الناتج المطلوب</span></h2>
 <div class="out">Doc1: CT=5, TAT=5, WT=0
 Doc2: CT=8, TAT=6, WT=3
 Doc3: CT=11, TAT=2, WT=0
 Documents in file: 3
 Average WT = 1.00
 Notepad closed.</div>
-
-<h2>حل نفسك الأول · <bdi>try it first</bdi></h2>
+<h2>try it first<span class="bil-h-ar" dir="rtl" lang="ar">حل نفسك الأول</span></h2>
 <div class="card">
-<p>خد ورقة واحسب الـ <bdi>CT</bdi> و <bdi>TAT</bdi> و <bdi>WT</bdi> للتلاتة لوحدك قبل ما تفتح الحل. لو طلعت معاك نفس الأرقام فوق، يبقى إنت جاهز.</p>
+<p data-bil="ar" dir="rtl" lang="ar">خد ورقة واحسب الـ <bdi>CT</bdi> و <bdi>TAT</bdi> و <bdi>WT</bdi> للتلاتة لوحدك قبل ما تفتح الحل. لو طلعت معاك نفس الأرقام فوق، يبقى إنت جاهز.</p>
 <button class="btn" id="reveal" onclick="document.getElementById('sol').classList.add('show');this.style.display='none'">شوف الحل والشرح ↓</button>
 </div>
-
 <div id="sol">
-<h2><bdi>Step by step</bdi> · الحل خطوة خطوة</h2>
-
+<h2>Step by step<span class="bil-h-ar" dir="rtl" lang="ar">الحل خطوة خطوة</span></h2>
 <h2>1) الحساب<span class="a">الجدول اللي بياخد الدرجة</span></h2>
 <table>
 <tr><th>Doc</th><th>AT</th><th>BT</th><th>Start</th><th>CT</th><th>TAT = CT − AT</th><th>WT = TAT − BT</th></tr>
@@ -125,14 +142,13 @@ Notepad closed.</div>
 <tr class="hl"><td class="l">Doc3</td><td>9</td><td>2</td><td>9</td><td>11</td><td>11 − 9 = 2</td><td>2 − 2 = 0</td></tr>
 </table>
 <div class="gantt">
-<div class="seg p" style="flex:5"><b>Doc1</b><span>0 &rarr; 5</span></div>
-<div class="seg p" style="flex:3"><b>Doc2</b><span>5 &rarr; 8</span></div>
-<div class="seg idle" style="flex:1"><b>idle</b><span>8 &rarr; 9</span></div>
-<div class="seg p" style="flex:2"><b>Doc3</b><span>9 &rarr; 11</span></div>
+<div class="seg p" style="flex:5"><b>Doc1</b><span>0 → 5</span></div>
+<div class="seg p" style="flex:3"><b>Doc2</b><span>5 → 8</span></div>
+<div class="seg idle" style="flex:1"><b>idle</b><span>8 → 9</span></div>
+<div class="seg p" style="flex:2"><b>Doc3</b><span>9 → 11</span></div>
 </div>
-<p class="ar"><bdi>Doc3</bdi> ليه <bdi>Start = 9</bdi> وليس 8؟ لأنه ما وصلش غير عند 9. الـ <bdi>idle</bdi> من 8 لـ 9 هو السبب إن <bdi>CT = 11</bdi> مش 10.</p>
-<p class="ar">متوسط الانتظار = (0 + 3 + 0) ÷ 3 = 1 → يطبع <span dir="ltr">1.00</span>.</p>
-
+<p class="ar" data-bil="ar" dir="rtl" lang="ar"><bdi>Doc3</bdi> ليه <bdi>Start = 9</bdi> وليس 8؟ لأنه ما وصلش غير عند 9. الـ <bdi>idle</bdi> من 8 لـ 9 هو السبب إن <bdi>CT = 11</bdi> مش 10.</p>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">متوسط الانتظار = (0 + 3 + 0) ÷ 3 = 1 → يطبع <span dir="ltr">1.00</span>.</p>
 <h2>2) الكود كامل<span class="a">انسخه زي ما هو وشغّله</span></h2>
 <button class="btn ghost" onclick="copyCode(this)">انسخ الكود</button>
 <pre id="code"><code>using System;
@@ -144,9 +160,9 @@ class Program
     static void Main()
     {
         // 1) نشغّل Notepad ونحفظ العملية
-        Process mine = Process.Start(&quot;notepad.exe&quot;);
+        Process mine = Process.Start("notepad.exe");
 
-        string[] names   = { &quot;Doc1&quot;, &quot;Doc2&quot;, &quot;Doc3&quot; };
+        string[] names   = { "Doc1", "Doc2", "Doc3" };
         int[]    arrival = { 0, 2, 9 };
         int[]    burst   = { 5, 3, 2 };
         int n = names.Length;
@@ -165,74 +181,67 @@ class Program
             tat[i] = ct[i] - arrival[i];
             wt[i]  = tat[i] - burst[i];
 
-            Console.WriteLine(names[i] + &quot;: CT=&quot; + ct[i] + &quot;, TAT=&quot; + tat[i] + &quot;, WT=&quot; + wt[i]);
+            Console.WriteLine(names[i] + ": CT=" + ct[i] + ", TAT=" + tat[i] + ", WT=" + wt[i]);
         }
 
         // 3) نحفظ نفس السطور في ملف
-        string path = &quot;print_report.txt&quot;;
+        string path = "print_report.txt";
         using (StreamWriter w = new StreamWriter(path))
         {
             for (int i = 0; i &lt; n; i++)
-                w.WriteLine(names[i] + &quot;: CT=&quot; + ct[i] + &quot;, TAT=&quot; + tat[i] + &quot;, WT=&quot; + wt[i]);
+                w.WriteLine(names[i] + ": CT=" + ct[i] + ", TAT=" + tat[i] + ", WT=" + wt[i]);
         }
 
         // 4) نقرأ الملف ونطبع العدد والمتوسط ونقفل Notepad
         string[] lines = File.ReadAllLines(path);
-        Console.WriteLine(&quot;Documents in file: &quot; + lines.Length);
+        Console.WriteLine("Documents in file: " + lines.Length);
 
         int total = 0;
         foreach (string line in lines)
         {
-            int p = line.IndexOf(&quot;WT=&quot;) + 3;
+            int p = line.IndexOf("WT=") + 3;
             total += int.Parse(line.Substring(p));
         }
         double avg = (double)total / lines.Length;
-        Console.WriteLine(&quot;Average WT = &quot; + avg.ToString(&quot;0.00&quot;));
+        Console.WriteLine("Average WT = " + avg.ToString("0.00"));
 
         mine.Kill();                      // نقفل نسختنا بس
-        Console.WriteLine(&quot;Notepad closed.&quot;);
+        Console.WriteLine("Notepad closed.");
     }
 }</code></pre>
-
 <h2>3) شرح سطر بسطر<span class="a">اللي بيتسأل عليه في المناقشة</span></h2>
 <ol class="steps">
-<li><b>Process.Start + Process</b><p>محتاج <code class="inl">using System.Diagnostics;</code>. المتغير من نوع <code class="inl">Process</code> وبيحمل العملية نفسها، وده اللي بيخلينا نقفلها لوحدها في الآخر بـ <code class="inl">mine.Kill()</code> من غير ما نلمس أي <bdi>Notepad</bdi> تاني مفتوح.</p></li>
-<li><b><bdi>time = arrival</bdi> لو المعالج فاضي</b><p>ده السطر اللي بيفرق بين حل صح وحل غلط. لو الـ <bdi>time</bdi> الحالي أصغر من وقت وصول المستند، الساعة بتتقدم لوقت الوصول الأول (<bdi>idle).</bdi> من غيره <bdi>Doc3</bdi> بتطلع <bdi>WT = −1.</bdi></p></li>
-<li><b><bdi>CT</bdi> ثم <bdi>TAT</bdi> ثم <bdi>WT</bdi></b><p>الترتيب مهم: الـ <bdi>CT</bdi> بتتاخد من الساعة بعد ما نضيف الـ <bdi>burst</bdi>، وبعدها الـ <bdi>TAT</bdi> بالطرح، وبعدها الـ <bdi>WT.</bdi> لو حسبت الـ <bdi>WT</bdi> من الـ <bdi>CT</bdi> على طول هتغلط.</p></li>
-<li><b><bdi>StreamWriter</bdi> و <bdi>using</bdi></b><p><code class="inl">using</code> بتقفل الملف تلقائيًا بعد البلوك، وده مهم لأن الـ <code class="inl">File.ReadAllLines</code> بعده محتاج الملف يكون مقفول ومكتوب.</p></li>
-<li><b><bdi>ReadAllLines</bdi> و <bdi>Length</bdi></b><p><code class="inl">lines.Length</code> هو عدد المستندات اللي في الملف = عدد السطور = 3. ده اللي بيطبع <span dir="ltr">Documents in file: 3</span>.</p></li>
-<li><b>استخراج <bdi>WT</bdi> من السطر</b><p><code class="inl">IndexOf("WT=") + 3</code> بيروح لآخر الرقم في السطر، و <code class="inl">Substring</code> بتاخد الباقي، و <code class="inl">int.Parse</code> بتحوله لرقم. ملحوظة: <span dir="ltr">TAT=</span> مش بتلمس <span dir="ltr">WT=</span> فالبحث آمن.</p></li>
-<li><b>ToString("0.00")</b><p>دي اللي بتخلي الناتج <span dir="ltr">1.00</span> مش <span dir="ltr">1</span>. من غيرها هتخسر درجة الشكل في التصحيح.</p></li>
+<li><b>Process.Start + Process</b><p data-bil="ar" dir="rtl" lang="ar">محتاج <code class="inl">using System.Diagnostics;</code>. المتغير من نوع <code class="inl">Process</code> وبيحمل العملية نفسها، وده اللي بيخلينا نقفلها لوحدها في الآخر بـ <code class="inl">mine.Kill()</code> من غير ما نلمس أي <bdi>Notepad</bdi> تاني مفتوح.</p></li>
+<li><b><bdi>time = arrival</bdi> لو المعالج فاضي</b><p data-bil="ar" dir="rtl" lang="ar">ده السطر اللي بيفرق بين حل صح وحل غلط. لو الـ <bdi>time</bdi> الحالي أصغر من وقت وصول المستند، الساعة بتتقدم لوقت الوصول الأول (<bdi>idle).</bdi> من غيره <bdi>Doc3</bdi> بتطلع <bdi>WT = −1.</bdi></p></li>
+<li><b><bdi>CT</bdi> ثم <bdi>TAT</bdi> ثم <bdi>WT</bdi></b><p data-bil="ar" dir="rtl" lang="ar">الترتيب مهم: الـ <bdi>CT</bdi> بتتاخد من الساعة بعد ما نضيف الـ <bdi>burst</bdi>، وبعدها الـ <bdi>TAT</bdi> بالطرح، وبعدها الـ <bdi>WT.</bdi> لو حسبت الـ <bdi>WT</bdi> من الـ <bdi>CT</bdi> على طول هتغلط.</p></li>
+<li><b><bdi>StreamWriter</bdi> و <bdi>using</bdi></b><p data-bil="ar" dir="rtl" lang="ar"><code class="inl">using</code> بتقفل الملف تلقائيًا بعد البلوك، وده مهم لأن الـ <code class="inl">File.ReadAllLines</code> بعده محتاج الملف يكون مقفول ومكتوب.</p></li>
+<li><b><bdi>ReadAllLines</bdi> و <bdi>Length</bdi></b><p data-bil="ar" dir="rtl" lang="ar"><code class="inl">lines.Length</code> هو عدد المستندات اللي في الملف = عدد السطور = 3. ده اللي بيطبع <span dir="ltr"><bdi class="bil-en" dir="ltr">Documents in file: 3</bdi></span>.</p></li>
+<li><b>استخراج <bdi>WT</bdi> من السطر</b><p data-bil="ar" dir="rtl" lang="ar"><code class="inl">IndexOf("WT=") + 3</code> بيروح لآخر الرقم في السطر، و <code class="inl">Substring</code> بتاخد الباقي، و <code class="inl">int.Parse</code> بتحوله لرقم. ملحوظة: <span dir="ltr"><bdi class="bil-en bil-nw" dir="ltr">TAT=</bdi></span> مش بتلمس <span dir="ltr"><bdi class="bil-en bil-nw" dir="ltr">WT=</bdi></span> فالبحث آمن.</p></li>
+<li><b>ToString("0.00")</b><p data-bil="ar" dir="rtl" lang="ar">دي اللي بتخلي الناتج <span dir="ltr">1.00</span> مش <span dir="ltr">1</span>. من غيرها هتخسر درجة الشكل في التصحيح.</p></li>
 </ol>
-
-<div class="note"><b>ملاحظة عن المسار:</b> الملف بيتكتب في فولدر التشغيل (غالبًا <span dir="ltr">bin\Debug\net8.0</span> جوه فولدر المشروع)، مش على الديسكتوب. لو عايز تشوفه: من <bdi>Solution Explorer</bdi> اعمل <bdi>Show All Files</bdi>، أو حط مسار كامل زي <span dir="ltr">Path.Combine(Environment.CurrentDirectory, "print_report.txt")</span>.</div>
-
-<h2>أخطاء بتخسر درجات · <bdi>common mistakes</bdi></h2>
+<div class="note" data-bil="ar" dir="rtl" lang="ar"><b>ملاحظة عن المسار:</b> الملف بيتكتب في فولدر التشغيل (غالبًا <span dir="ltr"><bdi class="bil-en bil-nw" dir="ltr">bin\Debug\net8.0</bdi></span> جوه فولدر المشروع)، مش على الديسكتوب. لو عايز تشوفه: من <bdi>Solution Explorer</bdi> اعمل <bdi>Show All Files</bdi>، أو حط مسار كامل زي <span dir="ltr"><bdi class="bil-en" dir="ltr">Path.Combine(Environment.CurrentDirectory, "print_report.txt")</bdi></span>.</div>
+<h2>common mistakes<span class="bil-h-ar" dir="rtl" lang="ar">أخطاء بتخسر درجات</span></h2>
 <ul class="mist">
-<li><b>نسيان الـ <bdi>idle time</bdi></b> — تطلع <bdi>Doc3: CT=10, TAT=1, WT=−1.</bdi> أي <bdi>WT</bdi> سالب معناه إن الحساب غلط.</li>
-<li><b>الخلط بين الترتيب ووقت الوصول</b> — هنا البيانات متطابقة (<bdi>Doc1</bdi> واصل 0، <bdi>Doc2</bdi> واصل 2، <bdi>Doc3</bdi> واصل 9)، بس لو البيانات مش مرتبة لازم ترتبها بوقت الوصول الأول قبل ما تحسب <bdi>FCFS.</bdi></li>
-<li><b>قفل كل برامج <bdi>Notepad</bdi></b> — <span dir="ltr">taskkill /IM notepad.exe /F</span> بيقفل كل النسخ. المطلوب <span dir="ltr">mine.Kill()</span> على العملية اللي إنت فتحتها بس.</li>
-<li><b>نسيان الملف أو قراءته من المصفوفة بدل الملف</b> — السؤال بيقول يقرأ الملف ويطبع عدد سطوره، فالقراءة من الملف هي المطلوب.</li>
-<li><b>طبع المتوسط من غير تنسيق</b> — <span dir="ltr">Average WT = 1</span> بدل <span dir="ltr">Average WT = 1.00</span>.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>نسيان الـ <bdi>idle time</bdi></b> — تطلع <bdi>Doc3: CT=10, TAT=1, WT=−1.</bdi> أي <bdi>WT</bdi> سالب معناه إن الحساب غلط.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>الخلط بين الترتيب ووقت الوصول</b> — هنا البيانات متطابقة (<bdi>Doc1</bdi> واصل 0، <bdi>Doc2</bdi> واصل 2، <bdi>Doc3</bdi> واصل 9)، بس لو البيانات مش مرتبة لازم ترتبها بوقت الوصول الأول قبل ما تحسب <bdi>FCFS.</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>قفل كل برامج <bdi>Notepad</bdi></b> — <span dir="ltr"><bdi class="bil-en" dir="ltr">taskkill /IM notepad.exe /F</bdi></span> بيقفل كل النسخ. المطلوب <span dir="ltr"><bdi class="bil-en bil-nw" dir="ltr">mine.Kill()</bdi></span> على العملية اللي إنت فتحتها بس.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>نسيان الملف أو قراءته من المصفوفة بدل الملف</b> — السؤال بيقول يقرأ الملف ويطبع عدد سطوره، فالقراءة من الملف هي المطلوب.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>طبع المتوسط من غير تنسيق</b> — <span dir="ltr"><bdi class="bil-en" dir="ltr">Average WT = 1</bdi></span> بدل <span dir="ltr"><bdi class="bil-en" dir="ltr">Average WT = 1.00</bdi></span>.</li>
 </ul>
-
-<div class="note"><b>على ويندوز 11:</b> <bdi>Notepad</bdi> بقى بيفتح تاب في نفس النسخة المفتوحة، فممكن العملية الجديدة تقفل لوحدها و <span dir="ltr">mine.Kill()</span> ترمي استثناء. في الامتحان اكتبها زي ما مطلوب، ولو جرّبتها على جهازك وقفلت على طول، جرّب <span dir="ltr">Process.Start(new ProcessStartInfo { FileName = "notepad.exe" })</span> وشوف.</div>
+<div class="note" data-bil="ar" dir="rtl" lang="ar"><b>على ويندوز 11:</b> <bdi>Notepad</bdi> بقى بيفتح تاب في نفس النسخة المفتوحة، فممكن العملية الجديدة تقفل لوحدها و <span dir="ltr"><bdi class="bil-en bil-nw" dir="ltr">mine.Kill()</bdi></span> ترمي استثناء. في الامتحان اكتبها زي ما مطلوب، ولو جرّبتها على جهازك وقفلت على طول، جرّب <span dir="ltr"><bdi class="bil-en" dir="ltr">Process.Start(new ProcessStartInfo { FileName = "notepad.exe" })</bdi></span> وشوف.</div>
 </div>
-
-<h2>قبل الامتحان · <bdi>checklist</bdi></h2>
+<h2>checklist<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="mist">
-<li>أعرف أحسب <bdi>CT</bdi> و <bdi>TAT</bdi> و <bdi>WT</bdi> من الجدول من غير ما أفكر</li>
-<li>أفتكر سطر الـ <bdi>idle (</bdi><span dir="ltr">if (time &lt; arrival[i]) time = arrival[i];</span>)</li>
-<li>أفتكر إن <span dir="ltr">Process.Start</span> بترجع <bdi>Process</bdi> أقفلها لوحدها في الآخر</li>
-<li>أفتكر <span dir="ltr">File.ReadAllLines</span> + <span dir="ltr">Length</span> + <span dir="ltr">ToString("0.00")</span></li>
+<li data-bil="ar" dir="rtl" lang="ar">أعرف أحسب <bdi>CT</bdi> و <bdi>TAT</bdi> و <bdi>WT</bdi> من الجدول من غير ما أفكر</li>
+<li data-bil="ar" dir="rtl" lang="ar">أفتكر سطر الـ <bdi>idle (</bdi><span dir="ltr"><bdi class="bil-en" dir="ltr">if (time &lt; arrival[i]) time = arrival[i];</bdi></span>)</li>
+<li data-bil="ar" dir="rtl" lang="ar">أفتكر إن <span dir="ltr"><bdi class="bil-en bil-nw" dir="ltr">Process.Start</bdi></span> بترجع <bdi>Process</bdi> أقفلها لوحدها في الآخر</li>
+<li data-bil="ar" dir="rtl" lang="ar">أفتكر <span dir="ltr"><bdi class="bil-en bil-nw" dir="ltr">File.ReadAllLines</bdi></span> + <span dir="ltr"><bdi class="bil-en bil-nw" dir="ltr">Length</bdi></span> + <span dir="ltr"><bdi class="bil-en bil-nw" dir="ltr">ToString("0.00")</bdi></span></li>
 </ul>
-
 <footer>
 <a class="pdf" href="../../files/os/os-practical-sample-print-queue.pdf"><span>نموذج العملي <bdi>PDF</bdi></span></a>
 <a class="hub" href="../../index.html">كل المواد</a>
 </footer>
 </div>
-
 <script>
 function copyCode(btn){
   var t=document.getElementById('code').innerText;

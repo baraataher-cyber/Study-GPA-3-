@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+
+<html dir="rtl" lang="ar">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>OS Practical — الأشكال الستة (C#)</title>
-<meta name="robots" content="noindex">
+<meta content="noindex" name="robots"/>
 <style>
 
 :root{
@@ -183,56 +184,72 @@ body{padding-bottom:96px}
 /* معادلات وسط الكلام العربي: تتقري من الشمال لليمين بالترتيب الصح */
 .m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Consolas,"Courier New",monospace;font-size:12.9px;color:#cfe3f7;background:#0d1620;border:1px solid #1e2b3a;border-radius:5px;padding:0 5px}
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
-<a class="hubback" href="https://baraataher-cyber.github.io/Study-GPA-3-/" aria-label="رجوع للـ Study Hub">&#127968; رجوع للـHub</a>
-
+<a aria-label="رجوع للـ Study Hub" class="hubback" href="https://baraataher-cyber.github.io/Study-GPA-3-/">🏠 رجوع للـHub</a>
 <div class="wrap">
 <header class="top">
-  <h1>OS Practical <span>— الأشكال الستة</span></h1>
-  <div class="sub">ستة أشكال بس. كل شكل: السؤال بيطلب إيه، الكود بيعمل إيه، ليه مهم، الهيكل، وتمرين بأرقام مختلفة.</div>
-  <div class="badges">
-    <span class="badge ok">C# Console</span>
-    <span class="badge">مفيش حفظ كود</span>
-    <span class="badge">6 أشكال</span>
-    <span class="badge">يشتغل أوفلاين</span>
-  </div>
+<h1>OS Practical<span class="bil-h-ar" dir="rtl" lang="ar">الأشكال الستة</span></h1>
+<div class="sub" data-bil="ar" dir="rtl" lang="ar">ستة أشكال بس. كل شكل: السؤال بيطلب إيه، الكود بيعمل إيه، ليه مهم، الهيكل، وتمرين بأرقام مختلفة.</div>
+<div class="badges" data-bil="ar" dir="rtl" lang="ar">
+<span class="badge ok"><bdi class="bil-en" dir="ltr">C# Console</bdi></span>
+<span class="badge">مفيش حفظ كود</span>
+<span class="badge">6 أشكال</span>
+<span class="badge">يشتغل أوفلاين</span>
+</div>
 </header>
-
 <nav class="tabs" id="tabs">
-  <button class="tabbtn on" data-tab="start">ابدأ من هنا</button>
-  <button class="tabbtn" data-tab="paging">1 · Paging</button>
-  <button class="tabbtn" data-tab="proc">2 · Processes</button>
-  <button class="tabbtn" data-tab="files">3 · Files</button>
-  <button class="tabbtn" data-tab="threads">4 · Threads</button>
-  <button class="tabbtn" data-tab="fcfs">5 · FCFS</button>
-  <button class="tabbtn" data-tab="sem">6 · Semaphore</button>
+<button class="tabbtn on" data-tab="start">ابدأ من هنا</button>
+<button class="tabbtn" data-tab="paging">1 · Paging</button>
+<button class="tabbtn" data-tab="proc">2 · Processes</button>
+<button class="tabbtn" data-tab="files">3 · Files</button>
+<button class="tabbtn" data-tab="threads">4 · Threads</button>
+<button class="tabbtn" data-tab="fcfs">5 · FCFS</button>
+<button class="tabbtn" data-tab="sem">6 · Semaphore</button>
 </nav>
-
 <section class="tab on" id="start">
-  <h2>الفكرة كلها في سطرين</h2>
-  <p class="lead">محدش بيحفظ كود. الأسئلة بتتكرر في كام شكل، وكل شكل ليه هيكل ثابت بتفتحه وتملا الأرقام. اللي بتتعلمه هو <b>تعرف الشكل</b> — والباقي بييجي لوحده.</p>
-
-  <div class="card good">
-    <div class="kv"><b>عدد الأشكال</b><span>ستة. خلاص. مفيش سابع.</span></div>
-    <div class="kv"><b>الشكل الواحد</b><span>6–8 سطور. مش صفحة كود.</span></div>
-    <div class="kv"><b>اللي بيتغير</b><span>الأرقام وأسماء الملفات والبرامج بس. الهيكل ثابت.</span></div>
-    <div class="kv"><b>الترتيب</b><span>الأشكال مرتبة: الأسهل في الفهم الأول، والأغلى في الدرجات آخر واحد.</span></div>
-  </div>
-
-  <h2>إزاي تستخدم الصفحة</h2>
-  <div class="card">
-    <ol>
-      <li>اقرأ تاب الشكل: <b>السؤال بيطلب إيه</b> ثم <b>الكود بيعمل إيه</b>. متبصش للهيكل لسه.</li>
-      <li>افتح <b>الهيكل</b> وقارنه بالشرح. الأجزاء الملوّنة بالأصفر هي اللي بتتغير في السؤال.</li>
-      <li>اقفل الصفحة. اكتب الهيكل من دماغك في Visual Studio مرة واحدة. لو وقفت، افتح وشوف السطر وبس.</li>
-      <li>حل <b>التمرين</b> بأرقام مختلفة قبل ما تفتح الإجابة.</li>
-      <li>بعد يومين: افتح الشكل واكتب الهيكل تاني في دقيقتين. لو طلع صح، الشكل ده خلص.</li>
-    </ol>
-  </div>
-
-  <h2>قبل ما تبدأ — 4 حاجات في كل برنامج</h2>
-  <pre><span class="k">using</span> System;
+<h2>الفكرة كلها في سطرين</h2>
+<p class="lead" data-bil="ar" dir="rtl" lang="ar">محدش بيحفظ كود. الأسئلة بتتكرر في كام شكل، وكل شكل ليه هيكل ثابت بتفتحه وتملا الأرقام. اللي بتتعلمه هو <b>تعرف الشكل</b> — والباقي بييجي لوحده.</p>
+<div class="card good">
+<div class="kv" data-bil="ar" dir="rtl" lang="ar"><b>عدد الأشكال</b><span>ستة. خلاص. مفيش سابع.</span></div>
+<div class="kv" data-bil="ar" dir="rtl" lang="ar"><b>الشكل الواحد</b><span>6–8 سطور. مش صفحة كود.</span></div>
+<div class="kv" data-bil="ar" dir="rtl" lang="ar"><b>اللي بيتغير</b><span>الأرقام وأسماء الملفات والبرامج بس. الهيكل ثابت.</span></div>
+<div class="kv" data-bil="ar" dir="rtl" lang="ar"><b>الترتيب</b><span>الأشكال مرتبة: الأسهل في الفهم الأول، والأغلى في الدرجات آخر واحد.</span></div>
+</div>
+<h2>إزاي تستخدم الصفحة</h2>
+<div class="card">
+<ol>
+<li data-bil="ar" dir="rtl" lang="ar">اقرأ تاب الشكل: <b>السؤال بيطلب إيه</b> ثم <b>الكود بيعمل إيه</b>. متبصش للهيكل لسه.</li>
+<li data-bil="ar" dir="rtl" lang="ar">افتح <b>الهيكل</b> وقارنه بالشرح. الأجزاء الملوّنة بالأصفر هي اللي بتتغير في السؤال.</li>
+<li data-bil="ar" dir="rtl" lang="ar">اقفل الصفحة. اكتب الهيكل من دماغك في<bdi class="bil-en" dir="ltr"> Visual Studio </bdi>مرة واحدة. لو وقفت، افتح وشوف السطر وبس.</li>
+<li data-bil="ar" dir="rtl" lang="ar">حل <b>التمرين</b> بأرقام مختلفة قبل ما تفتح الإجابة.</li>
+<li data-bil="ar" dir="rtl" lang="ar">بعد يومين: افتح الشكل واكتب الهيكل تاني في دقيقتين. لو طلع صح، الشكل ده خلص.</li>
+</ol>
+</div>
+<h2>قبل ما تبدأ — 4 حاجات في كل برنامج</h2>
+<pre><span class="k">using</span> System;
 <span class="k">using</span> System.IO;            <span class="c">// File</span>
 <span class="k">using</span> System.Diagnostics;   <span class="c">// Process</span>
 <span class="k">using</span> System.Threading;     <span class="c">// Thread, Thread.Sleep</span>
@@ -244,56 +261,48 @@ body{padding-bottom:96px}
         <span class="c">// الكود هنا</span>
     }
 }</pre>
-  <p class="ar">لو VS قالتلك الاسم مش موجود، يبقى ناقص <code class="i">using</code> من التلاتة اللي فوق. ضيفه وكمّل.</p>
-
-  <div class="card flat">
-    <h4>ملاحظة على الترتيب</h4>
-    <p class="ar">الـ Semaphore آخر تاب مش لأنه أصعب، لأنه بياخد أكبر عدد درجات في السيناريو. لو الوقت ضاق في الامتحان، اعمله قبل الفلاش الأخير.</p>
-  </div>
-
-  <div class="done" data-done="start"><input type="checkbox" id="d-start"><label for="d-start">خلصت الجزء ده</label></div>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">لو<bdi class="bil-en bil-nw" dir="ltr"> VS </bdi>قالتلك الاسم مش موجود، يبقى ناقص <code class="i">using</code> من التلاتة اللي فوق. ضيفه وكمّل.</p>
+<div class="card flat">
+<h4>ملاحظة على الترتيب</h4>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> Semaphore </bdi>آخر تاب مش لأنه أصعب، لأنه بياخد أكبر عدد درجات في السيناريو. لو الوقت ضاق في الامتحان، اعمله قبل الفلاش الأخير.</p>
+</div>
+<div class="done" data-bil="ar" data-done="start" dir="rtl" lang="ar"><input id="d-start" type="checkbox"/><label for="d-start">خلصت الجزء ده</label></div>
 </section>
-
 <section class="tab" id="paging">
-  <h2>1 · Paging — من عنوان منطقي لعنوان فيزيائي</h2>
-
-  <div class="card good">
-    <h4>السؤال بيطلب منك إيه</h4>
-    <p>معاك عنوان منطقي (logical address) وحجم الصفحة (page size) وجدول صفحات (page table). المطلوب تحوّل العنوان المنطقي لعنوان فيزيائي (physical address) وتطبعه.</p>
-  </div>
-
-  <h3>الكود بيعمل إيه — سطر سطر</h3>
-  <table>
-    <thead><tr><th style="width:46%">السطر</th><th>معناه</th></tr></thead>
-    <tbody>
-      <tr><td class="ltr">int pageSize = 100;</td><td>حجم الصفحة الواحدة: كل صفحة شايلة 100 عنوان.</td></tr>
-      <tr><td class="ltr">int[] pageTable = { 5, 2, 7 };</td><td>جدول الصفحات: الصفحة 0 محطوطة في الفريم 5، والصفحة 1 في الفريم 2، والصفحة 2 في الفريم 7.</td></tr>
-      <tr><td class="ltr">int logical = 250;</td><td>العنوان المنطقي اللي البرنامج بيشوفه. ده اللي بيتحوّل.</td></tr>
-      <tr><td class="ltr">int page = logical / pageSize;</td><td>رقم الصفحة: قسمة صحيحة. <span class="m">250 / 100 = 2</span>، يبقى العنوان في الصفحة رقم 2.</td></tr>
-      <tr><td class="ltr">int offset = logical % pageSize;</td><td>الأوفست: الباقي جوه الصفحة. <span class="m">250 % 100 = 50</span>، يبقى هو ساكن على بُعد 50 من أول الصفحة.</td></tr>
-      <tr><td class="ltr">int physical = pageTable[page] * pageSize + offset;</td><td>هات الفريم بتاع الصفحة دي من الجدول (7)، اضربه في حجم الصفحة (100) وزوّد الأوفست (50): <span class="m">7 * 100 + 50 = 750</span>.</td></tr>
-      <tr><td class="ltr">Console.WriteLine(physical);</td><td>يطبع العنوان الفيزيائي: 750.</td></tr>
-    </tbody>
-  </table>
-
-  <div class="card flat">
-    <h4>الجزء اللي الناس بتنساه</h4>
-    <p class="ar">العنوان بيتقسم نصين: <b>رقم الصفحة</b> و<b>الأوفست</b>. الجدول بيترجم <b>رقم الصفحة</b> لفريم، ومش بيلمس الأوفست. الأوفست بيفضل زي ما هو وانت داخل الفريم الجديد.</p>
-  </div>
-
-  <h3>ليه مهم — الامتحان بيختبر إيه</h3>
-  <div class="card warn">
-    <p class="ar">بيختبر إنك فاهم إن العنوان مش رقم واحد، وإن الـ page table هي اللي بتربط الصفحة بالفريم.</p>
-    <ul>
-      <li><b>لو استخدمت رقم الفريم كأنه العنوان:</b> هتطبع 7 بدل 750. غلط، لأن الفريم بيبدأ من عنوان 700.</li>
-      <li><b>لو نسيت الأوفست:</b> هتطبع 700، وكل حاجة جوه الصفحة هتبقى نفس العنوان.</li>
-      <li><b>لو استخدمت القسمة العشرية:</b> 250 ÷ 100 = 2.5 مش رقم صفحة. في C# خلي المتغيرين <code class="i">int</code> وبس.</li>
-      <li><b>لو رقم الصفحة أكبر من طول الجدول:</b> العنوان غلط (invalid). في الامتحان اكتب ملاحظة كده وسيب القيمة.</li>
-    </ul>
-  </div>
-
-  <h3>الهيكل</h3>
-  <pre><span class="k">int</span> pageSize = <span class="n">100</span>;                     <span class="c">// [page size]</span>
+<h2>1 · Paging<span class="bil-h-ar" dir="rtl" lang="ar">من عنوان منطقي لعنوان فيزيائي</span></h2>
+<div class="card good">
+<h4>السؤال بيطلب منك إيه</h4>
+<p data-bil="ar" dir="rtl" lang="ar">معاك عنوان منطقي<bdi class="bil-en" dir="ltr"> (logical address) </bdi>وحجم الصفحة<bdi class="bil-en" dir="ltr"> (page size) </bdi>وجدول صفحات<bdi class="bil-en" dir="ltr"> (page table). </bdi>المطلوب تحوّل العنوان المنطقي لعنوان فيزيائي<bdi class="bil-en" dir="ltr"> (physical address) </bdi>وتطبعه.</p>
+</div>
+<h3>الكود بيعمل إيه — سطر سطر</h3>
+<table>
+<thead><tr><th data-bil="ar" dir="rtl" lang="ar" style="width:46%">السطر</th><th data-bil="ar" dir="rtl" lang="ar">معناه</th></tr></thead>
+<tbody>
+<tr><td class="ltr">int pageSize = 100;</td><td data-bil="ar" dir="rtl" lang="ar">حجم الصفحة الواحدة: كل صفحة شايلة 100 عنوان.</td></tr>
+<tr><td class="ltr">int[] pageTable = { 5, 2, 7 };</td><td data-bil="ar" dir="rtl" lang="ar">جدول الصفحات: الصفحة 0 محطوطة في الفريم 5، والصفحة 1 في الفريم 2، والصفحة 2 في الفريم 7.</td></tr>
+<tr><td class="ltr">int logical = 250;</td><td data-bil="ar" dir="rtl" lang="ar">العنوان المنطقي اللي البرنامج بيشوفه. ده اللي بيتحوّل.</td></tr>
+<tr><td class="ltr">int page = logical / pageSize;</td><td data-bil="ar" dir="rtl" lang="ar">رقم الصفحة: قسمة صحيحة. <span class="m">250 / 100 = 2</span>، يبقى العنوان في الصفحة رقم 2.</td></tr>
+<tr><td class="ltr">int offset = logical % pageSize;</td><td data-bil="ar" dir="rtl" lang="ar">الأوفست: الباقي جوه الصفحة. <span class="m">250 % 100 = 50</span>، يبقى هو ساكن على بُعد 50 من أول الصفحة.</td></tr>
+<tr><td class="ltr">int physical = pageTable[page] * pageSize + offset;</td><td data-bil="ar" dir="rtl" lang="ar">هات الفريم بتاع الصفحة دي من الجدول (7)، اضربه في حجم الصفحة (100) وزوّد الأوفست (50): <span class="m">7 * 100 + 50 = 750</span>.</td></tr>
+<tr><td class="ltr">Console.WriteLine(physical);</td><td data-bil="ar" dir="rtl" lang="ar">يطبع العنوان الفيزيائي: 750.</td></tr>
+</tbody>
+</table>
+<div class="card flat">
+<h4>الجزء اللي الناس بتنساه</h4>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">العنوان بيتقسم نصين: <b>رقم الصفحة</b> و<b>الأوفست</b>. الجدول بيترجم <b>رقم الصفحة</b> لفريم، ومش بيلمس الأوفست. الأوفست بيفضل زي ما هو وانت داخل الفريم الجديد.</p>
+</div>
+<h3>ليه مهم — الامتحان بيختبر إيه</h3>
+<div class="card warn">
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">بيختبر إنك فاهم إن العنوان مش رقم واحد، وإن الـ<bdi class="bil-en" dir="ltr"> page table </bdi>هي اللي بتربط الصفحة بالفريم.</p>
+<ul>
+<li data-bil="ar" dir="rtl" lang="ar"><b>لو استخدمت رقم الفريم كأنه العنوان:</b> هتطبع 7 بدل 750. غلط، لأن الفريم بيبدأ من عنوان 700.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>لو نسيت الأوفست:</b> هتطبع 700، وكل حاجة جوه الصفحة هتبقى نفس العنوان.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>لو استخدمت القسمة العشرية:</b> 250 ÷ 100 = 2.5 مش رقم صفحة. في<bdi class="bil-en bil-nw" dir="ltr"> C# </bdi>خلي المتغيرين <code class="i">int</code> وبس.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>لو رقم الصفحة أكبر من طول الجدول:</b> العنوان غلط<bdi class="bil-en bil-nw" dir="ltr"> (invalid). </bdi>في الامتحان اكتب ملاحظة كده وسيب القيمة.</li>
+</ul>
+</div>
+<h3>الهيكل</h3>
+<pre><span class="k">int</span> pageSize = <span class="n">100</span>;                     <span class="c">// [page size]</span>
 <span class="k">int</span>[] pageTable = { <span class="n">5</span>, <span class="n">2</span>, <span class="n">7</span> };            <span class="c">// [frame numbers]</span>
 <span class="k">int</span> logical = <span class="n">250</span>;                    <span class="c">// [address]</span>
 
@@ -304,131 +313,112 @@ body{padding-bottom:96px}
 Console.WriteLine(<span class="s">"Page = "</span> + page);
 Console.WriteLine(<span class="s">"Offset = "</span> + offset);
 Console.WriteLine(<span class="s">"Physical Address = "</span> + physical);</pre>
-  <p class="ar">الأرقام الملوّنة بالأصفر هي اللي السؤال بيغيّرها. الأسطر التلاتة الأخيرة اختيارية — لو السؤال طلب الطباعة بس، سطر واحد كفاية.</p>
-
-  <details class="sol">
-    <summary>تمرين 1 — pageSize = 100، pageTable = {5, 2, 7}، logical = 250</summary>
-    <div class="body">
-      <p class="ar">رقم الصفحة <span class="m">250 / 100 = 2</span> · الأوفست <span class="m">250 % 100 = 50</span> · الفريم <span class="m">pageTable[2] = 7</span> · العنوان الفيزيائي <span class="m">7 * 100 + 50 = 750</span>.</p>
-      <pre><span class="k">int</span> pageSize = <span class="n">100</span>;
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">الأرقام الملوّنة بالأصفر هي اللي السؤال بيغيّرها. الأسطر التلاتة الأخيرة اختيارية — لو السؤال طلب الطباعة بس، سطر واحد كفاية.</p>
+<details class="sol">
+<summary>تمرين 1 — pageSize = 100، pageTable = {5, 2, 7}، logical = 250</summary>
+<div class="body">
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">رقم الصفحة <span class="m">250 / 100 = 2</span> · الأوفست <span class="m">250 % 100 = 50</span> · الفريم <span class="m"><bdi class="bil-en" dir="ltr">pageTable[2] = 7</bdi></span> · العنوان الفيزيائي <span class="m">7 * 100 + 50 = 750</span>.</p>
+<pre><span class="k">int</span> pageSize = <span class="n">100</span>;
 <span class="k">int</span>[] pageTable = { <span class="n">5</span>, <span class="n">2</span>, <span class="n">7</span> };
 <span class="k">int</span> logical = <span class="n">250</span>;
 <span class="k">int</span> page = logical / pageSize;      <span class="c">// 2</span>
 <span class="k">int</span> offset = logical % pageSize;    <span class="c">// 50</span>
 <span class="k">int</span> physical = pageTable[page] * pageSize + offset;  <span class="c">// 7*100+50 = 750</span>
 Console.WriteLine(physical);        <span class="c">// 750</span></pre>
-      <p class="ar">تمرين تاني في دماغك: نفس الجدول بـ <span class="m">logical = 40</span> → الصفحة 0، الأوفست 40، الفريم 5، العنوان الفيزيائي 540.</p>
-    </div>
-  </details>
-
-  <details class="hint">
-    <summary>لو السؤال صاغها بكلام تاني</summary>
-    <div class="body">
-      <ul>
-        <li>«frame size» = نفس الـ pageSize، الصفحة والفريم بنفس الحجم.</li>
-        <li>«page number» = <code class="i">logical / pageSize</code>، و«displacement / offset» = <code class="i">logical % pageSize</code>.</li>
-        <li>لو ادّاك الفريم على طول بدون جدول: physical = frame * pageSize + offset.</li>
-      </ul>
-    </div>
-  </details>
-
-  <h3>المخرج المتوقع</h3>
-  <p class="ar">البرنامج بيطبع تلات سطور في الكونسول — نفس أرقام الهيكل اللي فوق:</p>
-  <pre>Page = 2
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">تمرين تاني في دماغك: نفس الجدول بـ <span class="m"><bdi class="bil-en" dir="ltr">logical = 40</bdi></span> → الصفحة 0، الأوفست 40، الفريم 5، العنوان الفيزيائي 540.</p>
+</div>
+</details>
+<details class="hint">
+<summary>لو السؤال صاغها بكلام تاني</summary>
+<div class="body">
+<ul>
+<li data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">«frame size» = </bdi>نفس الـ<bdi class="bil-en bil-nw" dir="ltr"> pageSize</bdi>، الصفحة والفريم بنفس الحجم.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">«page number» = </bdi><code class="i">logical / pageSize</code>، و<bdi class="bil-en" dir="ltr">«displacement / offset» = </bdi><code class="i">logical % pageSize</code>.</li>
+<li data-bil="ar" dir="rtl" lang="ar">لو ادّاك الفريم على طول بدون جدول<bdi class="bil-en" dir="ltr">: physical = frame * pageSize + offset.</bdi></li>
+</ul>
+</div>
+</details>
+<h3>المخرج المتوقع</h3>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">البرنامج بيطبع تلات سطور في الكونسول — نفس أرقام الهيكل اللي فوق:</p>
+<pre>Page = 2
 Offset = 50
 Physical Address = 750</pre>
-  <p class="ar">ولو شغّلت نسخة التمرين اللي بتطبع سطر واحد (<code class="i">Console.WriteLine(physical)</code>)، المخرج سطر واحد بس: <code class="i">750</code>.</p>
-
-  <h3>الشكل</h3>
-  <div class="card flat">
-    <svg viewBox="0 0 360 344" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" role="img" aria-label="Paging: logical address 250 splits into page 2 and offset 50, page table row 2 gives frame 7, physical address 750">
-      <rect x="0.5" y="0.5" width="359" height="343" rx="12" fill="#0b1119" stroke="#1a2532"/>
-      <defs>
-        <marker id="pgA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0 L10 5 L0 10 z" fill="#4d6274"/>
-        </marker>
-      </defs>
-
-      <rect x="90" y="16" width="180" height="48" rx="9" fill="#131b25" stroke="#38d9a9"/>
-      <text x="180" y="37" text-anchor="middle" fill="#8ea2b7" font-size="12" font-family="Segoe UI,Tahoma,Arial,sans-serif">العنوان المنطقي</text>
-      <text x="180" y="55" text-anchor="middle" fill="#dce7f3" font-size="12.5" font-family="Consolas,monospace">logical = 250</text>
-
-      <path d="M180 64 V74 H94 V90" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#pgA)"/>
-      <path d="M180 74 H266 V90" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#pgA)"/>
-
-      <rect x="14" y="92" width="160" height="48" rx="9" fill="#131b25" stroke="#6cb6ff"/>
-      <text x="94" y="112" text-anchor="middle" fill="#8ea2b7" font-size="11.5" font-family="Segoe UI,Tahoma,Arial,sans-serif">الأوفست</text>
-      <text x="94" y="130" text-anchor="middle" fill="#cfe3f7" font-size="11.5" font-family="Consolas,monospace">250 % 100 = 50</text>
-
-      <rect x="186" y="92" width="160" height="48" rx="9" fill="#131b25" stroke="#6cb6ff"/>
-      <text x="266" y="112" text-anchor="middle" fill="#8ea2b7" font-size="11.5" font-family="Segoe UI,Tahoma,Arial,sans-serif">رقم الصفحة</text>
-      <text x="266" y="130" text-anchor="middle" fill="#cfe3f7" font-size="11.5" font-family="Consolas,monospace">250 / 100 = 2</text>
-
-      <path d="M266 140 V162" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#pgA)"/>
-
-      <rect x="186" y="164" width="160" height="86" rx="8" fill="#0d141c" stroke="#22303f"/>
-      <rect x="186" y="164" width="160" height="20" rx="8" fill="#101a24"/>
-      <text x="266" y="178" text-anchor="middle" fill="#cfdded" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">page table</text>
-      <text x="266" y="201" text-anchor="middle" fill="#9fb3c6" font-size="11.5" font-family="Consolas,monospace">0 → 5</text>
-      <text x="266" y="223" text-anchor="middle" fill="#9fb3c6" font-size="11.5" font-family="Consolas,monospace">1 → 2</text>
-      <rect x="188" y="228" width="156" height="20" fill="#191308"/>
-      <text x="266" y="243" text-anchor="middle" fill="#ffc861" font-size="11.5" font-family="Consolas,monospace">2 → 7</text>
-
-      <path d="M266 250 V270" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#pgA)"/>
-      <path d="M94 140 V270" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#pgA)"/>
-
-      <rect x="90" y="272" width="180" height="58" rx="9" fill="#0e1c19" stroke="#38d9a9"/>
-      <text x="180" y="292" text-anchor="middle" fill="#8ea2b7" font-size="11.5" font-family="Segoe UI,Tahoma,Arial,sans-serif">العنوان الفيزيائي</text>
-      <text x="180" y="314" text-anchor="middle" fill="#38d9a9" font-size="12.5" font-family="Consolas,monospace">7 × 100 + 50 = 750</text>
-    </svg>
-    <p class="ar" style="margin:10px 0 0;text-align:center;font-size:13px">الأوفست بينزل زي ما هو، والجدول بيغيّر رقم الصفحة بس.</p>
-  </div>
-
-  <div class="done" data-done="paging"><input type="checkbox" id="d-paging"><label for="d-paging">خلصت الشكل ده</label></div>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">ولو شغّلت نسخة التمرين اللي بتطبع سطر واحد (<code class="i">Console.WriteLine(physical)</code>)، المخرج سطر واحد بس: <code class="i">750</code>.</p>
+<h3>الشكل</h3>
+<div class="card flat">
+<svg aria-label="Paging: logical address 250 splits into page 2 and offset 50, page table row 2 gives frame 7, physical address 750" role="img" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" viewbox="0 0 360 344">
+<rect fill="#0b1119" height="343" rx="12" stroke="#1a2532" width="359" x="0.5" y="0.5"></rect>
+<defs>
+<marker id="pgA" markerheight="6" markerwidth="6" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 z" fill="#4d6274"></path>
+</marker>
+</defs>
+<rect fill="#131b25" height="48" rx="9" stroke="#38d9a9" width="180" x="90" y="16"></rect>
+<text fill="#8ea2b7" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="12" text-anchor="middle" x="180" y="37">العنوان المنطقي</text>
+<text fill="#dce7f3" font-family="Consolas,monospace" font-size="12.5" text-anchor="middle" x="180" y="55">logical = 250</text>
+<path d="M180 64 V74 H94 V90" fill="none" marker-end="url(#pgA)" stroke="#3a4c60" stroke-width="1.6"></path>
+<path d="M180 74 H266 V90" fill="none" marker-end="url(#pgA)" stroke="#3a4c60" stroke-width="1.6"></path>
+<rect fill="#131b25" height="48" rx="9" stroke="#6cb6ff" width="160" x="14" y="92"></rect>
+<text fill="#8ea2b7" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="11.5" text-anchor="middle" x="94" y="112">الأوفست</text>
+<text fill="#cfe3f7" font-family="Consolas,monospace" font-size="11.5" text-anchor="middle" x="94" y="130">250 % 100 = 50</text>
+<rect fill="#131b25" height="48" rx="9" stroke="#6cb6ff" width="160" x="186" y="92"></rect>
+<text fill="#8ea2b7" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="11.5" text-anchor="middle" x="266" y="112">رقم الصفحة</text>
+<text fill="#cfe3f7" font-family="Consolas,monospace" font-size="11.5" text-anchor="middle" x="266" y="130">250 / 100 = 2</text>
+<path d="M266 140 V162" fill="none" marker-end="url(#pgA)" stroke="#3a4c60" stroke-width="1.6"></path>
+<rect fill="#0d141c" height="86" rx="8" stroke="#22303f" width="160" x="186" y="164"></rect>
+<rect fill="#101a24" height="20" rx="8" width="160" x="186" y="164"></rect>
+<text fill="#cfdded" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="11" text-anchor="middle" x="266" y="178">page table</text>
+<text fill="#9fb3c6" font-family="Consolas,monospace" font-size="11.5" text-anchor="middle" x="266" y="201">0 → 5</text>
+<text fill="#9fb3c6" font-family="Consolas,monospace" font-size="11.5" text-anchor="middle" x="266" y="223">1 → 2</text>
+<rect fill="#191308" height="20" width="156" x="188" y="228"></rect>
+<text fill="#ffc861" font-family="Consolas,monospace" font-size="11.5" text-anchor="middle" x="266" y="243">2 → 7</text>
+<path d="M266 250 V270" fill="none" marker-end="url(#pgA)" stroke="#3a4c60" stroke-width="1.6"></path>
+<path d="M94 140 V270" fill="none" marker-end="url(#pgA)" stroke="#3a4c60" stroke-width="1.6"></path>
+<rect fill="#0e1c19" height="58" rx="9" stroke="#38d9a9" width="180" x="90" y="272"></rect>
+<text fill="#8ea2b7" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="11.5" text-anchor="middle" x="180" y="292">العنوان الفيزيائي</text>
+<text fill="#38d9a9" font-family="Consolas,monospace" font-size="12.5" text-anchor="middle" x="180" y="314">7 × 100 + 50 = 750</text>
+</svg>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar" style="margin:10px 0 0;text-align:center;font-size:13px">الأوفست بينزل زي ما هو، والجدول بيغيّر رقم الصفحة بس.</p>
+</div>
+<div class="done" data-bil="ar" data-done="paging" dir="rtl" lang="ar"><input id="d-paging" type="checkbox"/><label for="d-paging">خلصت الشكل ده</label></div>
 </section>
-
 <section class="tab" id="proc">
-  <h2>2 · Processes — تشغيل برنامج وقراءة بياناته وقفله</h2>
-
-  <div class="card good">
-    <h4>السؤال بيطلب منك إيه</h4>
-    <p>افتح برنامج من الكود (Notepad أو Calculator)، اطبع الـ Id والاسم بتاعه، وفي الآخر اقفل <b>هو بس</b>. ولو طلب يعرض كل البرامج الشغالة، تلف على <code class="i">Process.GetProcesses()</code> وتطبع الأسماء.</p>
-  </div>
-
-  <h3>الكود بيعمل إيه — سطر سطر</h3>
-  <table>
-    <thead><tr><th style="width:48%">السطر</th><th>معناه</th></tr></thead>
-    <tbody>
-      <tr><td class="ltr">Process mine = Process.Start("notepad.exe");</td><td>يشغّل Notepad ويرجّع <b>object</b> بيمثّل العملية اللي فتحها. خزّنه في متغير — ده اللي هتقفل بيه بعدين.</td></tr>
-      <tr><td class="ltr">Console.WriteLine(mine.Id);</td><td>الـ PID: رقم العملية عند الويندوز. بيتغير كل مرة تشغّل.</td></tr>
-      <tr><td class="ltr">Console.WriteLine(mine.ProcessName);</td><td>اسم العملية من غير <code class="i">.exe</code> — هيطبع <code class="i">notepad</code>.</td></tr>
-      <tr><td class="ltr">mine.Kill();</td><td>يقفل العملية اللي في المتغير <code class="i">mine</code> وبس. مش أي Notepad تاني.</td></tr>
-      <tr><td class="ltr">Console.WriteLine("Notepad closed");</td><td>رسالة تأكيد إن القفل حصل.</td></tr>
-    </tbody>
-  </table>
-
-  <div class="card flat">
-    <h4>الشكل التاني — اعرض كل البرامج الشغالة</h4>
-    <pre><span class="k">Process</span>[] all = Process.GetProcesses();
+<h2>2 · Processes<span class="bil-h-ar" dir="rtl" lang="ar">تشغيل برنامج وقراءة بياناته وقفله</span></h2>
+<div class="card good">
+<h4>السؤال بيطلب منك إيه</h4>
+<p data-bil="ar" dir="rtl" lang="ar">افتح برنامج من الكود<bdi class="bil-en bil-nw" dir="ltr"> (Notepad </bdi>أو<bdi class="bil-en bil-nw" dir="ltr"> Calculator)</bdi>، اطبع الـ<bdi class="bil-en bil-nw" dir="ltr"> Id </bdi>والاسم بتاعه، وفي الآخر اقفل <b>هو بس</b>. ولو طلب يعرض كل البرامج الشغالة، تلف على <code class="i">Process.GetProcesses()</code> وتطبع الأسماء.</p>
+</div>
+<h3>الكود بيعمل إيه — سطر سطر</h3>
+<table>
+<thead><tr><th data-bil="ar" dir="rtl" lang="ar" style="width:48%">السطر</th><th data-bil="ar" dir="rtl" lang="ar">معناه</th></tr></thead>
+<tbody>
+<tr><td class="ltr">Process mine = Process.Start("notepad.exe");</td><td data-bil="ar" dir="rtl" lang="ar">يشغّل<bdi class="bil-en" dir="ltr"> Notepad </bdi>ويرجّع <b><bdi class="bil-en" dir="ltr">object</bdi></b> بيمثّل العملية اللي فتحها. خزّنه في متغير — ده اللي هتقفل بيه بعدين.</td></tr>
+<tr><td class="ltr">Console.WriteLine(mine.Id);</td><td data-bil="ar" dir="rtl" lang="ar">الـ<bdi class="bil-en" dir="ltr"> PID: </bdi>رقم العملية عند الويندوز. بيتغير كل مرة تشغّل.</td></tr>
+<tr><td class="ltr">Console.WriteLine(mine.ProcessName);</td><td data-bil="ar" dir="rtl" lang="ar">اسم العملية من غير <code class="i">.exe</code> — هيطبع <code class="i">notepad</code>.</td></tr>
+<tr><td class="ltr">mine.Kill();</td><td data-bil="ar" dir="rtl" lang="ar">يقفل العملية اللي في المتغير <code class="i">mine</code> وبس. مش أي<bdi class="bil-en" dir="ltr"> Notepad </bdi>تاني.</td></tr>
+<tr><td class="ltr">Console.WriteLine("Notepad closed");</td><td data-bil="ar" dir="rtl" lang="ar">رسالة تأكيد إن القفل حصل.</td></tr>
+</tbody>
+</table>
+<div class="card flat">
+<h4>الشكل التاني — اعرض كل البرامج الشغالة</h4>
+<pre><span class="k">Process</span>[] all = Process.GetProcesses();
 <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; all.Length; i++)
 {
     Console.WriteLine(all[i].ProcessName);
 }</pre>
-    <p class="ar">السطر الأول بيجيب <b>مصفوفة</b> فيها كل العملية الشغالة دلوقتي. الـ <code class="i">for</code> بيلف عليها من 0 لآخر واحدة ويطبع اسم كل واحدة. لو عايز العدد: <code class="i">Console.WriteLine(all.Length);</code></p>
-  </div>
-
-  <h3>ليه مهم — الامتحان بيختبر إيه</h3>
-  <div class="card warn">
-    <ul>
-      <li><b>إنك ماسك الـ object:</b> السؤال بيقول «اقفل البرنامج اللي انت فتحته». عشان تعمل كده لازم تكون خزّنت ناتج <code class="i">Process.Start</code> في متغير.</li>
-      <li><b>لو استخدمت <code class="i">GetProcessesByName("notepad")</code>:</b> ده بيرجّع مصفوفة فيها كل النوتبادات، وممكن تقفل واحد المستخدم فاتحه. غلط في الامتحان.</li>
-      <li><b>لو نسيت <code class="i">using System.Diagnostics;</code>:</b> الاسم <code class="i">Process</code> مش هيتعرف خالص.</li>
-      <li><b>لو نسيت الـ Kill:</b> البرنامج بيفضل مفتوح بعد ما البرنامج بتاعك يخلص، والسؤال غالبًا بيحاسبك على الخطوة دي.</li>
-    </ul>
-  </div>
-
-  <h3>الهيكل</h3>
-  <pre><span class="k">using</span> System.Diagnostics;
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">السطر الأول بيجيب <b>مصفوفة</b> فيها كل العملية الشغالة دلوقتي. الـ <code class="i">for</code> بيلف عليها من 0 لآخر واحدة ويطبع اسم كل واحدة. لو عايز العدد: <code class="i">Console.WriteLine(all.Length);</code></p>
+</div>
+<h3>ليه مهم — الامتحان بيختبر إيه</h3>
+<div class="card warn">
+<ul>
+<li data-bil="ar" dir="rtl" lang="ar"><b>إنك ماسك الـ<bdi class="bil-en bil-nw" dir="ltr"> object:</bdi></b> السؤال بيقول «اقفل البرنامج اللي انت فتحته». عشان تعمل كده لازم تكون خزّنت ناتج <code class="i">Process.Start</code> في متغير.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>لو استخدمت <code class="i">GetProcessesByName("notepad")</code>:</b> ده بيرجّع مصفوفة فيها كل النوتبادات، وممكن تقفل واحد المستخدم فاتحه. غلط في الامتحان.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>لو نسيت <code class="i">using System.Diagnostics;</code>:</b> الاسم <code class="i">Process</code> مش هيتعرف خالص.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>لو نسيت الـ<bdi class="bil-en bil-nw" dir="ltr"> Kill:</bdi></b> البرنامج بيفضل مفتوح بعد ما البرنامج بتاعك يخلص، والسؤال غالبًا بيحاسبك على الخطوة دي.</li>
+</ul>
+</div>
+<h3>الهيكل</h3>
+<pre><span class="k">using</span> System.Diagnostics;
 
 <span class="k">Process</span> mine = Process.Start(<span class="s">"notepad.exe"</span>);   <span class="c">// [program.exe]</span>
 Console.WriteLine(mine.Id);                          <span class="c">// PID</span>
@@ -436,12 +426,11 @@ Console.WriteLine(mine.ProcessName);                 <span class="c">// notepad<
 
 mine.Kill();
 Console.WriteLine(<span class="s">"Notepad closed"</span>);               <span class="c">// [closed message]</span></pre>
-  <p class="ar">اللي بيتغير: اسم البرنامج (<code class="i">notepad.exe</code> / <code class="i">calc.exe</code> / <code class="i">mspaint.exe</code>) ونص رسالة القفل. الهيكل نفسه ما بيتغيرش.</p>
-
-  <details class="sol">
-    <summary>تمرين — افتح Calculator، اطبع Id والاسم، اقفله، واطبع «Calculator closed»</summary>
-    <div class="body">
-      <pre><span class="k">using</span> System;
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">اللي بيتغير: اسم البرنامج (<code class="i">notepad.exe</code> / <code class="i">calc.exe</code> / <code class="i">mspaint.exe</code>) ونص رسالة القفل. الهيكل نفسه ما بيتغيرش.</p>
+<details class="sol">
+<summary>تمرين — افتح Calculator، اطبع Id والاسم، اقفله، واطبع «Calculator closed»</summary>
+<div class="body">
+<pre><span class="k">using</span> System;
 <span class="k">using</span> System.Diagnostics;
 
 <span class="k">class</span> Program
@@ -457,15 +446,14 @@ Console.WriteLine(<span class="s">"Notepad closed"</span>);               <span 
         Console.WriteLine(<span class="s">"Calculator closed"</span>);
     }
 }</pre>
-      <p class="ar">المخرَج المتوقع: رقم Id مختلف كل مرة، والاسم <code class="i">Calculator</code> (في ويندوز 10 و11 الاسم كده مش <code class="i">calc</code>)، وبعدها رسالة القفل.</p>
-      <p class="ar">خد بالك: <code class="i">calc.exe</code> في ويندوز 11 بيقفل نفسه لو حاولت تقرأ بياناته بسرعة، فلو VS رميتلك استثناء، جرّب <code class="i">notepad.exe</code> — ونفس الهيكل بالظبط.</p>
-    </div>
-  </details>
-
-  <details class="sol">
-    <summary>تمرين 2 — اطبع أول 10 أسماء برامج شغالة وعددهم الكلي</summary>
-    <div class="body">
-      <pre><span class="k">Process</span>[] all = Process.GetProcesses();
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">المخرَج المتوقع: رقم<bdi class="bil-en bil-nw" dir="ltr"> Id </bdi>مختلف كل مرة، والاسم <code class="i">Calculator</code> (في ويندوز 10 و11 الاسم كده مش <code class="i">calc</code>)، وبعدها رسالة القفل.</p>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">خد بالك: <code class="i">calc.exe</code> في ويندوز 11 بيقفل نفسه لو حاولت تقرأ بياناته بسرعة، فلو<bdi class="bil-en bil-nw" dir="ltr"> VS </bdi>رميتلك استثناء، جرّب <code class="i">notepad.exe</code> — ونفس الهيكل بالظبط.</p>
+</div>
+</details>
+<details class="sol">
+<summary>تمرين 2 — اطبع أول 10 أسماء برامج شغالة وعددهم الكلي</summary>
+<div class="body">
+<pre><span class="k">Process</span>[] all = Process.GetProcesses();
 
 <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; all.Length &amp;&amp; i &lt; <span class="n">10</span>; i++)
 {
@@ -473,106 +461,91 @@ Console.WriteLine(<span class="s">"Notepad closed"</span>);               <span 
 }
 
 Console.WriteLine(<span class="s">"Total = "</span> + all.Length);</pre>
-      <p class="ar">الشرط <code class="i">i &lt; 10</code> هو اللي بيوقف اللوب بعد 10. من غير الجزء ده هيلف على كل البرامج وده بياخد وقت على جهاز فيه عمليات كتير.</p>
-    </div>
-  </details>
-
-  <h3>المخرج المتوقع</h3>
-  <p class="ar">الهيكل اللي فوق بيطبع الـ Id لوحده في سطر، وبعده الاسم، وبعده رسالة القفل:</p>
-  <pre>10744
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">الشرط <code class="i">i &lt; 10</code> هو اللي بيوقف اللوب بعد 10. من غير الجزء ده هيلف على كل البرامج وده بياخد وقت على جهاز فيه عمليات كتير.</p>
+</div>
+</details>
+<h3>المخرج المتوقع</h3>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">الهيكل اللي فوق بيطبع الـ<bdi class="bil-en bil-nw" dir="ltr"> Id </bdi>لوحده في سطر، وبعده الاسم، وبعده رسالة القفل:</p>
+<pre>10744
 notepad
 Notepad closed</pre>
-  <p class="ar">ونفس الشكل في التمرين بعد ما غيّرنا البرنامج والرسالة:</p>
-  <pre>Process Id = 14872
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">ونفس الشكل في التمرين بعد ما غيّرنا البرنامج والرسالة:</p>
+<pre>Process Id = 14872
 Process Name = Calculator
 Calculator closed</pre>
-  <p class="ar">رقم الـ Id بيتغيّر كل مرة تشغّل — ده الطبيعي، مش غلط. اللي ثابت: الاسم <code class="i">Calculator</code> (مش <code class="i">calc</code>)، والسطر الأخير بعد الـ <code class="i">Kill</code>.</p>
-
-  <h3>الشكل</h3>
-  <div class="card flat">
-    <svg viewBox="0 0 360 224" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" role="img" aria-label="Processes: the program starts a child process, the object points at it, then Kill closes it">
-      <rect x="0.5" y="0.5" width="359" height="223" rx="12" fill="#0b1119" stroke="#1a2532"/>
-      <defs>
-        <marker id="prA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0 L10 5 L0 10 z" fill="#4d6274"/>
-        </marker>
-        <marker id="prD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0 L10 5 L0 10 z" fill="#ffc861"/>
-        </marker>
-      </defs>
-
-      <rect x="110" y="12" width="140" height="44" rx="9" fill="#131b25" stroke="#38d9a9"/>
-      <text x="180" y="32" text-anchor="middle" fill="#8ea2b7" font-size="11.5" font-family="Segoe UI,Tahoma,Arial,sans-serif">برنامجك</text>
-      <text x="180" y="48" text-anchor="middle" fill="#dce7f3" font-size="12" font-family="Consolas,monospace">Main</text>
-
-      <path d="M180 56 V80" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#prA)"/>
-      <text x="188" y="72" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">Process.Start</text>
-
-      <rect x="120" y="82" width="210" height="56" rx="9" fill="#131b25" stroke="#6cb6ff"/>
-      <text x="225" y="101" text-anchor="middle" fill="#8ea2b7" font-size="11.5" font-family="Segoe UI,Tahoma,Arial,sans-serif">العملية الابن</text>
-      <text x="225" y="119" text-anchor="middle" fill="#dce7f3" font-size="12" font-family="Consolas,monospace">Calculator</text>
-      <text x="225" y="134" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">PID = 14872</text>
-
-      <rect x="4" y="88" width="98" height="44" rx="9" fill="#191308" stroke="#ffc861"/>
-      <text x="53" y="106" text-anchor="middle" fill="#ffc861" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">المتغير</text>
-      <text x="53" y="124" text-anchor="middle" fill="#ffc861" font-size="11.5" font-family="Consolas,monospace">calc</text>
-      <path d="M102 110 H118" fill="none" stroke="#ffc861" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#prD)"/>
-
-      <path d="M225 138 V164" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#prA)"/>
-      <text x="233" y="156" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">calc.Kill()</text>
-
-      <rect x="120" y="166" width="210" height="42" rx="9" fill="#1a1012" stroke="#ff7b72"/>
-      <text x="225" y="184" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">رسالة التأكيد في الكونسول</text>
-      <text x="225" y="200" text-anchor="middle" fill="#ffb3ad" font-size="11.5" font-family="Consolas,monospace">Calculator closed</text>
-    </svg>
-    <p class="ar" style="margin:10px 0 0;text-align:center;font-size:13px">الـ object هو اللي بيقفل العملية اللي انت فتحتها، مش أي Calculator تاني.</p>
-  </div>
-
-  <div class="done" data-done="proc"><input type="checkbox" id="d-proc"><label for="d-proc">خلصت الشكل ده</label></div>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">رقم الـ<bdi class="bil-en bil-nw" dir="ltr"> Id </bdi>بيتغيّر كل مرة تشغّل — ده الطبيعي، مش غلط. اللي ثابت: الاسم <code class="i">Calculator</code> (مش <code class="i">calc</code>)، والسطر الأخير بعد الـ <code class="i">Kill</code>.</p>
+<h3>الشكل</h3>
+<div class="card flat">
+<svg aria-label="Processes: the program starts a child process, the object points at it, then Kill closes it" role="img" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" viewbox="0 0 360 224">
+<rect fill="#0b1119" height="223" rx="12" stroke="#1a2532" width="359" x="0.5" y="0.5"></rect>
+<defs>
+<marker id="prA" markerheight="6" markerwidth="6" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 z" fill="#4d6274"></path>
+</marker>
+<marker id="prD" markerheight="6" markerwidth="6" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 z" fill="#ffc861"></path>
+</marker>
+</defs>
+<rect fill="#131b25" height="44" rx="9" stroke="#38d9a9" width="140" x="110" y="12"></rect>
+<text fill="#8ea2b7" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="11.5" text-anchor="middle" x="180" y="32">برنامجك</text>
+<text fill="#dce7f3" font-family="Consolas,monospace" font-size="12" text-anchor="middle" x="180" y="48">Main</text>
+<path d="M180 56 V80" fill="none" marker-end="url(#prA)" stroke="#3a4c60" stroke-width="1.6"></path>
+<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11" x="188" y="72">Process.Start</text>
+<rect fill="#131b25" height="56" rx="9" stroke="#6cb6ff" width="210" x="120" y="82"></rect>
+<text fill="#8ea2b7" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="11.5" text-anchor="middle" x="225" y="101">العملية الابن</text>
+<text fill="#dce7f3" font-family="Consolas,monospace" font-size="12" text-anchor="middle" x="225" y="119">Calculator</text>
+<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="225" y="134">PID = 14872</text>
+<rect fill="#191308" height="44" rx="9" stroke="#ffc861" width="98" x="4" y="88"></rect>
+<text fill="#ffc861" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="11" text-anchor="middle" x="53" y="106">المتغير</text>
+<text fill="#ffc861" font-family="Consolas,monospace" font-size="11.5" text-anchor="middle" x="53" y="124">calc</text>
+<path d="M102 110 H118" fill="none" marker-end="url(#prD)" stroke="#ffc861" stroke-dasharray="3 3" stroke-width="1.4"></path>
+<path d="M225 138 V164" fill="none" marker-end="url(#prA)" stroke="#3a4c60" stroke-width="1.6"></path>
+<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11" x="233" y="156">calc.Kill()</text>
+<rect fill="#1a1012" height="42" rx="9" stroke="#ff7b72" width="210" x="120" y="166"></rect>
+<text fill="#8ea2b7" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="11" text-anchor="middle" x="225" y="184">رسالة التأكيد في الكونسول</text>
+<text fill="#ffb3ad" font-family="Consolas,monospace" font-size="11.5" text-anchor="middle" x="225" y="200">Calculator closed</text>
+</svg>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar" style="margin:10px 0 0;text-align:center;font-size:13px">الـ<bdi class="bil-en bil-nw" dir="ltr"> object </bdi>هو اللي بيقفل العملية اللي انت فتحتها، مش أي<bdi class="bil-en bil-nw" dir="ltr"> Calculator </bdi>تاني.</p>
+</div>
+<div class="done" data-bil="ar" data-done="proc" dir="rtl" lang="ar"><input id="d-proc" type="checkbox"/><label for="d-proc">خلصت الشكل ده</label></div>
 </section>
-
 <section class="tab" id="files">
-  <h2>3 · Files — اكتب، ضيف، اقرأ، اطبع العدد</h2>
-
-  <div class="card good">
-    <h4>السؤال بيطلب منك إيه</h4>
-    <p>خزّن نتايج في ملف نصّي: اكتب سطور، بعدين ضيف سطور على اللي مكتوب، بعدين اقرأ الملف تاني واطبع عدد السطور أو اطبعهم واحد واحد.</p>
-  </div>
-
-  <h3>الكود بيعمل إيه — سطر سطر</h3>
-  <table>
-    <thead><tr><th style="width:50%">السطر</th><th>معناه</th></tr></thead>
-    <tbody>
-      <tr><td class="ltr">string path = "report.txt";</td><td>اسم الملف. من غير مسار، بيتعمل جنب ملف الـ exe بتاع البرنامج.</td></tr>
-      <tr><td class="ltr">string[] lines = { "Line 1", "Line 2" };</td><td>المصفوفة اللي هتتكتب. كل عنصر = سطر في الملف.</td></tr>
-      <tr><td class="ltr">File.WriteAllLines(path, lines);</td><td>يكتب السطور في الملف. <b>لو الملف موجود بيمسح اللي فيه ويكتب من الأول.</b></td></tr>
-      <tr><td class="ltr">File.AppendAllLines(path, new string[] { "Line 3" });</td><td>يضيف سطر في آخر الملف من غير ما يمسح حاجة. المصفوفة هنا معمولة على الطاير من غير اسم.</td></tr>
-      <tr><td class="ltr">string[] read = File.ReadAllLines(path);</td><td>يقرأ الملف كله ويرجّع مصفوفة، كل عنصر سطر. دلوقتي فيها 3 سطور.</td></tr>
-      <tr><td class="ltr">Console.WriteLine(read.Length);</td><td><code class="i">Length</code> = عدد السطور. هيطبع 3.</td></tr>
-    </tbody>
-  </table>
-
-  <div class="card flat">
-    <h4>لو عايز تطبع السطور نفسها</h4>
-    <pre><span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; read.Length; i++)
+<h2>3 · Files<span class="bil-h-ar" dir="rtl" lang="ar">اكتب، ضيف، اقرأ، اطبع العدد</span></h2>
+<div class="card good">
+<h4>السؤال بيطلب منك إيه</h4>
+<p data-bil="ar" dir="rtl" lang="ar">خزّن نتايج في ملف نصّي: اكتب سطور، بعدين ضيف سطور على اللي مكتوب، بعدين اقرأ الملف تاني واطبع عدد السطور أو اطبعهم واحد واحد.</p>
+</div>
+<h3>الكود بيعمل إيه — سطر سطر</h3>
+<table>
+<thead><tr><th data-bil="ar" dir="rtl" lang="ar" style="width:50%">السطر</th><th data-bil="ar" dir="rtl" lang="ar">معناه</th></tr></thead>
+<tbody>
+<tr><td class="ltr">string path = "report.txt";</td><td data-bil="ar" dir="rtl" lang="ar">اسم الملف. من غير مسار، بيتعمل جنب ملف الـ<bdi class="bil-en" dir="ltr"> exe </bdi>بتاع البرنامج.</td></tr>
+<tr><td class="ltr">string[] lines = { "Line 1", "Line 2" };</td><td data-bil="ar" dir="rtl" lang="ar">المصفوفة اللي هتتكتب. كل عنصر = سطر في الملف.</td></tr>
+<tr><td class="ltr">File.WriteAllLines(path, lines);</td><td data-bil="ar" dir="rtl" lang="ar">يكتب السطور في الملف. <b>لو الملف موجود بيمسح اللي فيه ويكتب من الأول.</b></td></tr>
+<tr><td class="ltr">File.AppendAllLines(path, new string[] { "Line 3" });</td><td data-bil="ar" dir="rtl" lang="ar">يضيف سطر في آخر الملف من غير ما يمسح حاجة. المصفوفة هنا معمولة على الطاير من غير اسم.</td></tr>
+<tr><td class="ltr">string[] read = File.ReadAllLines(path);</td><td data-bil="ar" dir="rtl" lang="ar">يقرأ الملف كله ويرجّع مصفوفة، كل عنصر سطر. دلوقتي فيها 3 سطور.</td></tr>
+<tr><td class="ltr">Console.WriteLine(read.Length);</td><td data-bil="ar" dir="rtl" lang="ar"><code class="i">Length</code> = عدد السطور. هيطبع 3.</td></tr>
+</tbody>
+</table>
+<div class="card flat">
+<h4>لو عايز تطبع السطور نفسها</h4>
+<pre><span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; read.Length; i++)
 {
     Console.WriteLine(read[i]);
 }</pre>
-    <p class="ar">نفس اللوب اللي بتستخدمه في أي مصفوفة. الفرق الوحيد إن المصفوفة جاية من ملف.</p>
-  </div>
-
-  <h3>ليه مهم — الامتحان بيختبر إيه</h3>
-  <div class="card warn">
-    <ul>
-      <li><b>الفرق بين Write و Append:</b> دي أكتر حاجة بيتلخبطوا فيها. «اكتب النتايج» = <code class="i">WriteAllLines</code>. «ضيف على الملف» = <code class="i">AppendAllLines</code>. لو عكستهم، بيانات أول خطوة بتتمسح.</li>
-      <li><b>القراءة بعد الكتابة:</b> لازم <code class="i">ReadAllLines</code> بعد ما تخلص كتابة، عشان تقرأ الملف النهائي مش نصه.</li>
-      <li><b><code class="i">using System.IO;</code>:</b> من غيره <code class="i">File</code> مش هيتعرف.</li>
-      <li><b>الملف مش هيتشال لوحده:</b> لو السؤال قال «خزّن النتايج»، الملف بيفضل موجود بعد ما البرنامج يقفل — وده المطلوب.</li>
-    </ul>
-  </div>
-
-  <h3>الهيكل</h3>
-  <pre><span class="k">using</span> System.IO;
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">نفس اللوب اللي بتستخدمه في أي مصفوفة. الفرق الوحيد إن المصفوفة جاية من ملف.</p>
+</div>
+<h3>ليه مهم — الامتحان بيختبر إيه</h3>
+<div class="card warn">
+<ul>
+<li data-bil="ar" dir="rtl" lang="ar"><b>الفرق بين<bdi class="bil-en bil-nw" dir="ltr"> Write </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> Append:</bdi></b> دي أكتر حاجة بيتلخبطوا فيها. «اكتب النتايج» = <code class="i">WriteAllLines</code>. «ضيف على الملف» = <code class="i">AppendAllLines</code>. لو عكستهم، بيانات أول خطوة بتتمسح.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>القراءة بعد الكتابة:</b> لازم <code class="i">ReadAllLines</code> بعد ما تخلص كتابة، عشان تقرأ الملف النهائي مش نصه.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b><code class="i">using System.IO;</code>:</b> من غيره <code class="i">File</code> مش هيتعرف.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>الملف مش هيتشال لوحده:</b> لو السؤال قال «خزّن النتايج»، الملف بيفضل موجود بعد ما البرنامج يقفل — وده المطلوب.</li>
+</ul>
+</div>
+<h3>الهيكل</h3>
+<pre><span class="k">using</span> System.IO;
 
 <span class="k">string</span> path = <span class="s">"report.txt"</span>;                          <span class="c">// [file.txt]</span>
 <span class="k">string</span>[] lines = { <span class="s">"Line 1"</span>, <span class="s">"Line 2"</span> };            <span class="c">// [line 1], [line 2]</span>
@@ -583,12 +556,11 @@ File.AppendAllLines(path, <span class="k">new</span> <span class="k">string</spa
 
 <span class="k">string</span>[] read = File.ReadAllLines(path);
 Console.WriteLine(read.Length);</pre>
-  <p class="ar">اللي بيتغير: اسم الملف، والسطور، وعددهم. الأربع دوال هما اللي ثابتين: Write / Append / Read / Length.</p>
-
-  <details class="sol">
-    <summary>تمرين — 3 سطور في students.txt، ضيف سطر رابع، اقرأ، اطبع كل سطر وعدد السطور</summary>
-    <div class="body">
-      <pre><span class="k">using</span> System;
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">اللي بيتغير: اسم الملف، والسطور، وعددهم. الأربع دوال هما اللي ثابتين<bdi class="bil-en" dir="ltr">: Write / Append / Read / Length.</bdi></p>
+<details class="sol">
+<summary>تمرين — 3 سطور في students.txt، ضيف سطر رابع، اقرأ، اطبع كل سطر وعدد السطور</summary>
+<div class="body">
+<pre><span class="k">using</span> System;
 <span class="k">using</span> System.IO;
 
 <span class="k">class</span> Program
@@ -612,119 +584,105 @@ Console.WriteLine(read.Length);</pre>
         Console.WriteLine(<span class="s">"Count = "</span> + read.Length);
     }
 }</pre>
-      <p class="ar">المخرَج: Ali / Mona / Omar / Sara، وبعدهم <code class="i">Count = 4</code>.</p>
-      <p class="ar">لو شلت سطر الـ Append، الـ Count هيبقى 3. ده أسرع اختبار لنفسك: تعرف تقول الفرق قبل ما تشغّل؟</p>
-    </div>
-  </details>
-
-  <details class="hint">
-    <summary>لو السؤال طلب تكرار الكتابة جوّه لوب</summary>
-    <div class="body">
-      <p class="ar">اكتب المصفوفة مرة واحدة بالـ Write، وبعدين جوّه اللوب استخدم Append:</p>
-      <pre><span class="k">string</span>[] header = { <span class="s">"Name,Grade"</span> };
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">المخرَج<bdi class="bil-en" dir="ltr">: Ali / Mona / Omar / Sara</bdi>، وبعدهم <code class="i">Count = 4</code>.</p>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">لو شلت سطر الـ<bdi class="bil-en bil-nw" dir="ltr"> Append</bdi>، الـ<bdi class="bil-en bil-nw" dir="ltr"> Count </bdi>هيبقى 3. ده أسرع اختبار لنفسك: تعرف تقول الفرق قبل ما تشغّل؟</p>
+</div>
+</details>
+<details class="hint">
+<summary>لو السؤال طلب تكرار الكتابة جوّه لوب</summary>
+<div class="body">
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">اكتب المصفوفة مرة واحدة بالـ<bdi class="bil-en bil-nw" dir="ltr"> Write</bdi>، وبعدين جوّه اللوب استخدم<bdi class="bil-en bil-nw" dir="ltr"> Append:</bdi></p>
+<pre><span class="k">string</span>[] header = { <span class="s">"Name,Grade"</span> };
 File.WriteAllLines(<span class="s">"grades.txt"</span>, header);
 
 <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++)
 {
     File.AppendAllLines(<span class="s">"grades.txt"</span>, <span class="k">new</span> <span class="k">string</span>[] { <span class="s">"Student"</span> + i });
 }</pre>
-      <p class="ar">لو استخدمت <code class="i">WriteAllLines</code> جوّه اللوب، كل لفة هتمسح اللي قبلها، وفي الآخر هتلاقي سطر واحد بس.</p>
-    </div>
-  </details>
-
-  <h3>المخرج المتوقع</h3>
-  <p class="ar">التمرين بيطبع السطور الأربعة بعد الكتابة والـ Append، وبعدهم العدد:</p>
-  <pre>Ali
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">لو استخدمت <code class="i">WriteAllLines</code> جوّه اللوب، كل لفة هتمسح اللي قبلها، وفي الآخر هتلاقي سطر واحد بس.</p>
+</div>
+</details>
+<h3>المخرج المتوقع</h3>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">التمرين بيطبع السطور الأربعة بعد الكتابة والـ<bdi class="bil-en bil-nw" dir="ltr"> Append</bdi>، وبعدهم العدد:</p>
+<pre>Ali
 Mona
 Omar
 Sara
 Count = 4</pre>
-  <p class="ar">والهيكل اللي فوق بيطبع العدد بس، لأن آخر سطر عنده <code class="i">Console.WriteLine(read.Length)</code>: <code class="i">3</code> (سطرين بالـ Write وسطر بالـ Append).</p>
-
-  <h3>الشكل</h3>
-  <div class="card flat">
-    <svg viewBox="0 0 360 250" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" role="img" aria-label="Files: write two lines, append one line, read the file back and count four">
-      <rect x="0.5" y="0.5" width="359" height="249" rx="12" fill="#0b1119" stroke="#1a2532"/>
-      <defs>
-        <marker id="flA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0 L10 5 L0 10 z" fill="#38d9a9"/>
-        </marker>
-        <marker id="flB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0 L10 5 L0 10 z" fill="#ffc861"/>
-        </marker>
-        <marker id="flC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0 L10 5 L0 10 z" fill="#4d6274"/>
-        </marker>
-      </defs>
-
-      <rect x="110" y="16" width="224" height="152" rx="9" fill="#0d141c" stroke="#22303f"/>
-      <rect x="110" y="16" width="224" height="30" rx="9" fill="#101a24"/>
-      <text x="222" y="36" text-anchor="middle" fill="#6cb6ff" font-size="12" font-family="Consolas,monospace">students.txt</text>
-      <line x1="110" y1="46" x2="334" y2="46" stroke="#22303f"/>
-      <text x="124" y="68" fill="#c8dbf0" font-size="12" font-family="Consolas,monospace">Ali</text>
-      <text x="124" y="95" fill="#c8dbf0" font-size="12" font-family="Consolas,monospace">Mona</text>
-      <text x="124" y="122" fill="#c8dbf0" font-size="12" font-family="Consolas,monospace">Omar</text>
-      <rect x="112" y="128" width="220" height="24" fill="#191308"/>
-      <text x="124" y="145" fill="#ffc861" font-size="12" font-family="Consolas,monospace">Sara</text>
-      <line x1="112" y1="76" x2="332" y2="76" stroke="#16212d"/>
-      <line x1="112" y1="103" x2="332" y2="103" stroke="#16212d"/>
-      <line x1="112" y1="128" x2="332" y2="128" stroke="#16212d"/>
-
-      <path d="M6 68 H104" fill="none" stroke="#38d9a9" stroke-width="1.6" marker-end="url(#flA)"/>
-      <text x="8" y="60" fill="#38d9a9" font-size="11" font-family="Consolas,monospace">Write</text>
-      <text x="8" y="86" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">2 lines</text>
-
-      <path d="M6 142 H104" fill="none" stroke="#ffc861" stroke-width="1.6" marker-end="url(#flB)"/>
-      <text x="8" y="134" fill="#ffc861" font-size="11" font-family="Consolas,monospace">Append</text>
-      <text x="8" y="160" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">1 line</text>
-
-      <path d="M222 168 V190" fill="none" stroke="#4d6274" stroke-width="1.6" marker-end="url(#flC)"/>
-      <text x="230" y="184" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">Read</text>
-
-      <rect x="130" y="192" width="184" height="46" rx="9" fill="#0e1c19" stroke="#38d9a9"/>
-      <text x="222" y="210" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">عدد السطور</text>
-      <text x="222" y="229" text-anchor="middle" fill="#38d9a9" font-size="12.5" font-family="Consolas,monospace">Count = 4</text>
-    </svg>
-    <p class="ar" style="margin:10px 0 0;text-align:center;font-size:13px">Write بيمسح ويكتب من الأول، Append بيزوّد سطر في الآخر.</p>
-  </div>
-
-  <div class="done" data-done="files"><input type="checkbox" id="d-files"><label for="d-files">خلصت الشكل ده</label></div>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">والهيكل اللي فوق بيطبع العدد بس، لأن آخر سطر عنده <code class="i">Console.WriteLine(read.Length)</code>: <code class="i">3</code> (سطرين بالـ<bdi class="bil-en bil-nw" dir="ltr"> Write </bdi>وسطر بالـ<bdi class="bil-en bil-nw" dir="ltr"> Append).</bdi></p>
+<h3>الشكل</h3>
+<div class="card flat">
+<svg aria-label="Files: write two lines, append one line, read the file back and count four" role="img" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" viewbox="0 0 360 250">
+<rect fill="#0b1119" height="249" rx="12" stroke="#1a2532" width="359" x="0.5" y="0.5"></rect>
+<defs>
+<marker id="flA" markerheight="6" markerwidth="6" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 z" fill="#38d9a9"></path>
+</marker>
+<marker id="flB" markerheight="6" markerwidth="6" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 z" fill="#ffc861"></path>
+</marker>
+<marker id="flC" markerheight="6" markerwidth="6" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 z" fill="#4d6274"></path>
+</marker>
+</defs>
+<rect fill="#0d141c" height="152" rx="9" stroke="#22303f" width="224" x="110" y="16"></rect>
+<rect fill="#101a24" height="30" rx="9" width="224" x="110" y="16"></rect>
+<text fill="#6cb6ff" font-family="Consolas,monospace" font-size="12" text-anchor="middle" x="222" y="36">students.txt</text>
+<line stroke="#22303f" x1="110" x2="334" y1="46" y2="46"></line>
+<text fill="#c8dbf0" font-family="Consolas,monospace" font-size="12" x="124" y="68">Ali</text>
+<text fill="#c8dbf0" font-family="Consolas,monospace" font-size="12" x="124" y="95">Mona</text>
+<text fill="#c8dbf0" font-family="Consolas,monospace" font-size="12" x="124" y="122">Omar</text>
+<rect fill="#191308" height="24" width="220" x="112" y="128"></rect>
+<text fill="#ffc861" font-family="Consolas,monospace" font-size="12" x="124" y="145">Sara</text>
+<line stroke="#16212d" x1="112" x2="332" y1="76" y2="76"></line>
+<line stroke="#16212d" x1="112" x2="332" y1="103" y2="103"></line>
+<line stroke="#16212d" x1="112" x2="332" y1="128" y2="128"></line>
+<path d="M6 68 H104" fill="none" marker-end="url(#flA)" stroke="#38d9a9" stroke-width="1.6"></path>
+<text fill="#38d9a9" font-family="Consolas,monospace" font-size="11" x="8" y="60">Write</text>
+<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11" x="8" y="86">2 lines</text>
+<path d="M6 142 H104" fill="none" marker-end="url(#flB)" stroke="#ffc861" stroke-width="1.6"></path>
+<text fill="#ffc861" font-family="Consolas,monospace" font-size="11" x="8" y="134">Append</text>
+<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11" x="8" y="160">1 line</text>
+<path d="M222 168 V190" fill="none" marker-end="url(#flC)" stroke="#4d6274" stroke-width="1.6"></path>
+<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11" x="230" y="184">Read</text>
+<rect fill="#0e1c19" height="46" rx="9" stroke="#38d9a9" width="184" x="130" y="192"></rect>
+<text fill="#8ea2b7" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="11" text-anchor="middle" x="222" y="210">عدد السطور</text>
+<text fill="#38d9a9" font-family="Consolas,monospace" font-size="12.5" text-anchor="middle" x="222" y="229">Count = 4</text>
+</svg>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar" style="margin:10px 0 0;text-align:center;font-size:13px"><bdi class="bil-en bil-nw" dir="ltr">Write </bdi>بيمسح ويكتب من الأول،<bdi class="bil-en bil-nw" dir="ltr"> Append </bdi>بيزوّد سطر في الآخر.</p>
+</div>
+<div class="done" data-bil="ar" data-done="files" dir="rtl" lang="ar"><input id="d-files" type="checkbox"/><label for="d-files">خلصت الشكل ده</label></div>
 </section>
-
 <section class="tab" id="threads">
-  <h2>4 · Threads — حاجتين بيحصلوا في نفس الوقت</h2>
-
-  <div class="card good">
-    <h4>السؤال بيطلب منك إيه</h4>
-    <p>شغّل حاجتين في نفس الوقت (مثلًا اتنين يطبعوا)، وبعدين استنى الاتنين يخلصوا، وبعدها اطبع رسالة إن كل حاجة خلصت.</p>
-  </div>
-
-  <h3>الكود بيعمل إيه — سطر سطر</h3>
-  <table>
-    <thead><tr><th style="width:48%">السطر</th><th>معناه</th></tr></thead>
-    <tbody>
-      <tr><td class="ltr">static void Work() { Console.WriteLine("Working..."); }</td><td>الدالة اللي الـ thread هيشغّلها. أي دالة بترجع <code class="i">void</code> ومن غير باراميتر تنفع.</td></tr>
-      <tr><td class="ltr">Thread t1 = new Thread(Work), t2 = new Thread(Work);</td><td>بيعمل اتنين thread، كل واحد متظبّط على نفس الدالة. لحد دلوقتي مفيش حاجة اشتغلت.</td></tr>
-      <tr><td class="ltr">t1.Start();</td><td>يبدأ الأول. من هنا بقى شغال في نفس وقت الـ Main.</td></tr>
-      <tr><td class="ltr">t2.Start();</td><td>يبدأ التاني. الاتنين شغالين مع بعض دلوقتي.</td></tr>
-      <tr><td class="ltr">t1.Join();</td><td>الـ Main يقف هنا ويستنى لحد ما t1 يخلص. مش بيقفله — بيستناه.</td></tr>
-      <tr><td class="ltr">t2.Join();</td><td>نفس الحكاية للتاني.</td></tr>
-      <tr><td class="ltr">Console.WriteLine("Done");</td><td>السطر ده بيوصل بعد ما الاتنين خلصوا. مضمون إنه آخر حاجة.</td></tr>
-    </tbody>
-  </table>
-
-  <h3>ليه مهم — الامتحان بيختبر إيه</h3>
-  <div class="card warn">
-    <ul>
-      <li><b>الترتيب Start ثم Join:</b> لو عملت <code class="i">t1.Join()</code> قبل <code class="i">t2.Start()</code>، التاني مش هيبدأ غير بعد ما الأول يخلص — يبقى مش concurrent، والسؤال كان عايز الاتنين مع بعض.</li>
-      <li><b>Join معناه «استنى»، مش «اقفل»:</b> ده الفرق اللي بيتسأل عليه في الشفوي كتير.</li>
-      <li><b>لو نسيت الـ Join:</b> رسالة «خلصنا» ممكن تطبع قبل شغل الـ threads، والبرنامج يقفل والشغل لسه مكمّل.</li>
-      <li><b>الترتيب بين السطور:</b> مين هيطبع الأول؟ مش مضمون. الامتحان بيسألك عن السلوك، فمتكتبش تعليق يقول الترتيب ثابت.</li>
-    </ul>
-  </div>
-
-  <h3>الهيكل</h3>
-  <pre><span class="k">using</span> System.Threading;
+<h2>4 · Threads<span class="bil-h-ar" dir="rtl" lang="ar">حاجتين بيحصلوا في نفس الوقت</span></h2>
+<div class="card good">
+<h4>السؤال بيطلب منك إيه</h4>
+<p data-bil="ar" dir="rtl" lang="ar">شغّل حاجتين في نفس الوقت (مثلًا اتنين يطبعوا)، وبعدين استنى الاتنين يخلصوا، وبعدها اطبع رسالة إن كل حاجة خلصت.</p>
+</div>
+<h3>الكود بيعمل إيه — سطر سطر</h3>
+<table>
+<thead><tr><th data-bil="ar" dir="rtl" lang="ar" style="width:48%">السطر</th><th data-bil="ar" dir="rtl" lang="ar">معناه</th></tr></thead>
+<tbody>
+<tr><td class="ltr">static void Work() { Console.WriteLine("Working..."); }</td><td data-bil="ar" dir="rtl" lang="ar">الدالة اللي الـ<bdi class="bil-en" dir="ltr"> thread </bdi>هيشغّلها. أي دالة بترجع <code class="i">void</code> ومن غير باراميتر تنفع.</td></tr>
+<tr><td class="ltr">Thread t1 = new Thread(Work), t2 = new Thread(Work);</td><td data-bil="ar" dir="rtl" lang="ar">بيعمل اتنين<bdi class="bil-en" dir="ltr"> thread</bdi>، كل واحد متظبّط على نفس الدالة. لحد دلوقتي مفيش حاجة اشتغلت.</td></tr>
+<tr><td class="ltr">t1.Start();</td><td data-bil="ar" dir="rtl" lang="ar">يبدأ الأول. من هنا بقى شغال في نفس وقت الـ<bdi class="bil-en" dir="ltr"> Main.</bdi></td></tr>
+<tr><td class="ltr">t2.Start();</td><td data-bil="ar" dir="rtl" lang="ar">يبدأ التاني. الاتنين شغالين مع بعض دلوقتي.</td></tr>
+<tr><td class="ltr">t1.Join();</td><td data-bil="ar" dir="rtl" lang="ar">الـ<bdi class="bil-en" dir="ltr"> Main </bdi>يقف هنا ويستنى لحد ما<bdi class="bil-en" dir="ltr"> t1 </bdi>يخلص. مش بيقفله — بيستناه.</td></tr>
+<tr><td class="ltr">t2.Join();</td><td data-bil="ar" dir="rtl" lang="ar">نفس الحكاية للتاني.</td></tr>
+<tr><td class="ltr">Console.WriteLine("Done");</td><td data-bil="ar" dir="rtl" lang="ar">السطر ده بيوصل بعد ما الاتنين خلصوا. مضمون إنه آخر حاجة.</td></tr>
+</tbody>
+</table>
+<h3>ليه مهم — الامتحان بيختبر إيه</h3>
+<div class="card warn">
+<ul>
+<li data-bil="ar" dir="rtl" lang="ar"><b>الترتيب<bdi class="bil-en bil-nw" dir="ltr"> Start </bdi>ثم<bdi class="bil-en bil-nw" dir="ltr"> Join:</bdi></b> لو عملت <code class="i">t1.Join()</code> قبل <code class="i">t2.Start()</code>، التاني مش هيبدأ غير بعد ما الأول يخلص — يبقى مش<bdi class="bil-en bil-nw" dir="ltr"> concurrent</bdi>، والسؤال كان عايز الاتنين مع بعض.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b><bdi class="bil-en bil-nw" dir="ltr">Join </bdi>معناه «استنى»، مش «اقفل»:</b> ده الفرق اللي بيتسأل عليه في الشفوي كتير.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>لو نسيت الـ<bdi class="bil-en bil-nw" dir="ltr"> Join:</bdi></b> رسالة «خلصنا» ممكن تطبع قبل شغل الـ<bdi class="bil-en bil-nw" dir="ltr"> threads</bdi>، والبرنامج يقفل والشغل لسه مكمّل.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>الترتيب بين السطور:</b> مين هيطبع الأول؟ مش مضمون. الامتحان بيسألك عن السلوك، فمتكتبش تعليق يقول الترتيب ثابت.</li>
+</ul>
+</div>
+<h3>الهيكل</h3>
+<pre><span class="k">using</span> System.Threading;
 
 <span class="k">static</span> <span class="k">void</span> Work()
 {
@@ -741,12 +699,11 @@ t1.Join();
 t2.Join();
 
 Console.WriteLine(<span class="s">"Done"</span>);                   <span class="c">// [done]</span></pre>
-  <p class="ar">اللي بيتغير: اللي جوه الدالة والرسالة الأخيرة. الأربع سطور <code class="i">Start/Join</code> هما قلب الشكل.</p>
-
-  <details class="sol">
-    <summary>تمرين — thread بيطبع A تلات مرات، وthread بيطبع B تلات مرات، وبعدين Finished</summary>
-    <div class="body">
-      <pre><span class="k">using</span> System;
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">اللي بيتغير: اللي جوه الدالة والرسالة الأخيرة. الأربع سطور <code class="i">Start/Join</code> هما قلب الشكل.</p>
+<details class="sol">
+<summary>تمرين — thread بيطبع A تلات مرات، وthread بيطبع B تلات مرات، وبعدين Finished</summary>
+<div class="body">
+<pre><span class="k">using</span> System;
 <span class="k">using</span> System.Threading;
 
 <span class="k">class</span> Program
@@ -781,128 +738,112 @@ Console.WriteLine(<span class="s">"Done"</span>);                   <span class=
         Console.WriteLine(<span class="s">"Finished"</span>);
     }
 }</pre>
-      <p class="ar">المخرَج: 6 سطور فيهم 3 × A و3 × B بترتيب مش مضمون، وبعدهم <code class="i">Finished</code> مضمون إنه آخر سطر.</p>
-    </div>
-  </details>
-
-  <details class="hint">
-    <summary>إزاي تعرف إن الـ Join شغال فعلًا</summary>
-    <div class="body">
-      <p class="ar">زوّد <code class="i">Thread.Sleep(1000);</code> جوّه الدالة قبل الطباعة. لو الـ Join موجود، رسالة «Done» هتستنى ثانية. لو شيلت الـ Join، هتلاقي «Done» طلعت الأول — وده بالظبط اللي السؤال بيقيسه.</p>
-    </div>
-  </details>
-
-  <h3>المخرج المتوقع</h3>
-  <p class="ar">التمرين بيطبع 6 سطور (3 × A و3 × B) وبعدهم <code class="i">Finished</code>. الترتيب بين A وB مش مضمون، فالتلات تشغيلات دي كلها صح:</p>
-  <h4>تشغيل 1</h4>
-  <pre>A is running
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">المخرَج: 6 سطور فيهم<bdi class="bil-en" dir="ltr"> 3 × A </bdi>و<bdi class="bil-en" dir="ltr">3 × B </bdi>بترتيب مش مضمون، وبعدهم <code class="i">Finished</code> مضمون إنه آخر سطر.</p>
+</div>
+</details>
+<details class="hint">
+<summary>إزاي تعرف إن الـ Join شغال فعلًا</summary>
+<div class="body">
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">زوّد <code class="i">Thread.Sleep(1000);</code> جوّه الدالة قبل الطباعة. لو الـ<bdi class="bil-en bil-nw" dir="ltr"> Join </bdi>موجود، رسالة<bdi class="bil-en bil-nw" dir="ltr"> «Done» </bdi>هتستنى ثانية. لو شيلت الـ<bdi class="bil-en bil-nw" dir="ltr"> Join</bdi>، هتلاقي<bdi class="bil-en bil-nw" dir="ltr"> «Done» </bdi>طلعت الأول — وده بالظبط اللي السؤال بيقيسه.</p>
+</div>
+</details>
+<h3>المخرج المتوقع</h3>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">التمرين بيطبع 6 سطور<bdi class="bil-en" dir="ltr"> (3 × A </bdi>و<bdi class="bil-en" dir="ltr">3 × B) </bdi>وبعدهم <code class="i">Finished</code>. الترتيب بين<bdi class="bil-en bil-nw" dir="ltr"> A </bdi>و<bdi class="bil-en bil-nw" dir="ltr">B </bdi>مش مضمون، فالتلات تشغيلات دي كلها صح:</p>
+<h4>تشغيل 1</h4>
+<pre>A is running
 A is running
 A is running
 B is running
 B is running
 B is running
 Finished</pre>
-  <h4>تشغيل 2</h4>
-  <pre>A is running
+<h4>تشغيل 2</h4>
+<pre>A is running
 B is running
 A is running
 B is running
 A is running
 B is running
 Finished</pre>
-  <h4>تشغيل 3</h4>
-  <pre>B is running
+<h4>تشغيل 3</h4>
+<pre>B is running
 B is running
 B is running
 A is running
 A is running
 A is running
 Finished</pre>
-  <p class="ar">ليه الترتيب بيتغيّر: نظام التشغيل هو اللي بيقرر مين ياخد الـ CPU وإمتى، فالـ threads بتتبادل. اللي <b>مضمون</b> حاجة واحدة بس: <code class="i">Finished</code> آخر سطر، لأن الـ <code class="i">Join</code> بيخلّي الـ Main يستنى الاتنين.</p>
-
-  <h3>الشكل</h3>
-  <div class="card flat">
-    <svg viewBox="0 0 360 186" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" role="img" aria-label="Threads: two lanes running at the same time between Start and Join, then Done">
-      <rect x="0.5" y="0.5" width="359" height="185" rx="12" fill="#0b1119" stroke="#1a2532"/>
-      <defs>
-        <marker id="thA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0 L10 5 L0 10 z" fill="#4d6274"/>
-        </marker>
-      </defs>
-
-      <rect x="64" y="30" width="138" height="76" fill="#12241e"/>
-      <line x1="64" y1="22" x2="64" y2="150" stroke="#38d9a9" stroke-width="1.4" stroke-dasharray="4 3"/>
-      <text x="64" y="16" text-anchor="middle" fill="#38d9a9" font-size="11" font-family="Consolas,monospace">Start</text>
-      <line x1="246" y1="22" x2="246" y2="150" stroke="#ffc861" stroke-width="1.4" stroke-dasharray="4 3"/>
-      <text x="240" y="16" text-anchor="end" fill="#ffc861" font-size="11" font-family="Consolas,monospace">Join</text>
-
-      <text x="58" y="48" text-anchor="end" fill="#8ea2b7" font-size="11.5" font-family="Consolas,monospace">t1</text>
-      <rect x="64" y="32" width="182" height="24" rx="4" fill="#1f4e46" stroke="#38d9a9"/>
-      <text x="155" y="48" text-anchor="middle" fill="#dce7f3" font-size="11.5" font-family="Consolas,monospace">PrintA × 3</text>
-
-      <text x="133" y="72" text-anchor="middle" fill="#38d9a9" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">نفس الوقت</text>
-
-      <text x="58" y="98" text-anchor="end" fill="#8ea2b7" font-size="11.5" font-family="Consolas,monospace">t2</text>
-      <rect x="64" y="82" width="138" height="24" rx="4" fill="#1f4e46" stroke="#38d9a9"/>
-      <text x="133" y="98" text-anchor="middle" fill="#dce7f3" font-size="11.5" font-family="Consolas,monospace">PrintB × 3</text>
-
-      <text x="58" y="136" text-anchor="end" fill="#8ea2b7" font-size="11.5" font-family="Consolas,monospace">Main</text>
-      <rect x="64" y="120" width="182" height="24" rx="4" fill="#131b25" stroke="#4d6274" stroke-dasharray="4 3"/>
-      <text x="155" y="136" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">Join</text>
-      <rect x="250" y="120" width="100" height="24" rx="12" fill="#0e1c19" stroke="#38d9a9"/>
-      <text x="300" y="136" text-anchor="middle" fill="#38d9a9" font-size="11.5" font-family="Consolas,monospace">Done</text>
-
-      <line x1="64" y1="166" x2="344" y2="166" stroke="#3a4c60" stroke-width="1.4" marker-end="url(#thA)"/>
-    </svg>
-    <p class="ar" style="margin:10px 0 0;text-align:center;font-size:13px">t1 و t2 شغالين في نفس الوقت، والـ Main واقف مستني لحد آخر Join.</p>
-  </div>
-
-  <div class="done" data-done="threads"><input type="checkbox" id="d-threads"><label for="d-threads">خلصت الشكل ده</label></div>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">ليه الترتيب بيتغيّر: نظام التشغيل هو اللي بيقرر مين ياخد الـ<bdi class="bil-en bil-nw" dir="ltr"> CPU </bdi>وإمتى، فالـ<bdi class="bil-en bil-nw" dir="ltr"> threads </bdi>بتتبادل. اللي <b>مضمون</b> حاجة واحدة بس: <code class="i">Finished</code> آخر سطر، لأن الـ <code class="i">Join</code> بيخلّي الـ<bdi class="bil-en bil-nw" dir="ltr"> Main </bdi>يستنى الاتنين.</p>
+<h3>الشكل</h3>
+<div class="card flat">
+<svg aria-label="Threads: two lanes running at the same time between Start and Join, then Done" role="img" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" viewbox="0 0 360 186">
+<rect fill="#0b1119" height="185" rx="12" stroke="#1a2532" width="359" x="0.5" y="0.5"></rect>
+<defs>
+<marker id="thA" markerheight="6" markerwidth="6" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 z" fill="#4d6274"></path>
+</marker>
+</defs>
+<rect fill="#12241e" height="76" width="138" x="64" y="30"></rect>
+<line stroke="#38d9a9" stroke-dasharray="4 3" stroke-width="1.4" x1="64" x2="64" y1="22" y2="150"></line>
+<text fill="#38d9a9" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="64" y="16">Start</text>
+<line stroke="#ffc861" stroke-dasharray="4 3" stroke-width="1.4" x1="246" x2="246" y1="22" y2="150"></line>
+<text fill="#ffc861" font-family="Consolas,monospace" font-size="11" text-anchor="end" x="240" y="16">Join</text>
+<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11.5" text-anchor="end" x="58" y="48">t1</text>
+<rect fill="#1f4e46" height="24" rx="4" stroke="#38d9a9" width="182" x="64" y="32"></rect>
+<text fill="#dce7f3" font-family="Consolas,monospace" font-size="11.5" text-anchor="middle" x="155" y="48">PrintA × 3</text>
+<text fill="#38d9a9" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="11" text-anchor="middle" x="133" y="72">نفس الوقت</text>
+<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11.5" text-anchor="end" x="58" y="98">t2</text>
+<rect fill="#1f4e46" height="24" rx="4" stroke="#38d9a9" width="138" x="64" y="82"></rect>
+<text fill="#dce7f3" font-family="Consolas,monospace" font-size="11.5" text-anchor="middle" x="133" y="98">PrintB × 3</text>
+<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11.5" text-anchor="end" x="58" y="136">Main</text>
+<rect fill="#131b25" height="24" rx="4" stroke="#4d6274" stroke-dasharray="4 3" width="182" x="64" y="120"></rect>
+<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="155" y="136">Join</text>
+<rect fill="#0e1c19" height="24" rx="12" stroke="#38d9a9" width="100" x="250" y="120"></rect>
+<text fill="#38d9a9" font-family="Consolas,monospace" font-size="11.5" text-anchor="middle" x="300" y="136">Done</text>
+<line marker-end="url(#thA)" stroke="#3a4c60" stroke-width="1.4" x1="64" x2="344" y1="166" y2="166"></line>
+</svg>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar" style="margin:10px 0 0;text-align:center;font-size:13px"><bdi class="bil-en bil-nw" dir="ltr">t1 </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> t2 </bdi>شغالين في نفس الوقت، والـ<bdi class="bil-en bil-nw" dir="ltr"> Main </bdi>واقف مستني لحد آخر<bdi class="bil-en bil-nw" dir="ltr"> Join.</bdi></p>
+</div>
+<div class="done" data-bil="ar" data-done="threads" dir="rtl" lang="ar"><input id="d-threads" type="checkbox"/><label for="d-threads">خلصت الشكل ده</label></div>
 </section>
-
 <section class="tab" id="fcfs">
-  <h2>5 · FCFS — امشي بالساعة واحسب CT و TAT و WT</h2>
-
-  <div class="card good">
-    <h4>السؤال بيطلب منك إيه</h4>
-    <p>معاك مصفوفة وصول (arrival) ومصفوفة تنفيذ (burst) بالترتيب. المطلوب لكل عملية: وقت الخلاص (CT)، زمن الاستدارة (TAT)، ووقت الانتظار (WT) — وفي الآخر متوسطاتهم.</p>
-  </div>
-
-  <h3>الكود بيعمل إيه — سطر سطر</h3>
-  <table>
-    <thead><tr><th style="width:52%">السطر</th><th>معناه</th></tr></thead>
-    <tbody>
-      <tr><td class="ltr">int time = 0;</td><td>الساعة. بتبدأ من الصفر وبتمشي مع الوقت.</td></tr>
-      <tr><td class="ltr">int n = arrival.Length;</td><td>عدد العملية. مش هتكتبه رقم — بياخده من المصفوفة.</td></tr>
-      <tr><td class="ltr">for (int i = 0; i &lt; n; i++)</td><td>لفة لكل عملية بالترتيب اللي وصلت بيه. ده اللي بيخليها FCFS.</td></tr>
-      <tr><td class="ltr">if (time &lt; arrival[i]) time = arrival[i];</td><td>لو الساعة لسه قبل وصول العملية، الساعة تستنى لحد ما توصل. الـ CPU مش بيشتغل على حاجة لسه مجتش.</td></tr>
-      <tr><td class="ltr">ct[i] = time + burst[i];</td><td>خلصت بعد ما تشتغل مدة الـ burst.</td></tr>
-      <tr><td class="ltr">tat[i] = ct[i] - arrival[i];</td><td>من لحظة وصولها لحد ما خلصت — كل الوقت اللي قعدته في النظام.</td></tr>
-      <tr><td class="ltr">wt[i] = tat[i] - burst[i];</td><td>من الـ TAT شيل الوقت اللي اشتغلت فيه فعلًا، يبقى اللي فاضل هو الانتظار.</td></tr>
-      <tr><td class="ltr">time = ct[i];</td><td>الساعة تكمّل من وقت الخلاص، عشان العملية اللي بعدها تبدأ من هنا.</td></tr>
-    </tbody>
-  </table>
-
-  <div class="card flat">
-    <h4>التلات معادلات اللي بيتبني عليها السؤال</h4>
-    <pre>CT  = (وقت ما تبدأ) + burst
+<h2>5 · FCFS<span class="bil-h-ar" dir="rtl" lang="ar">امشي بالساعة واحسب CT و TAT و WT</span></h2>
+<div class="card good">
+<h4>السؤال بيطلب منك إيه</h4>
+<p data-bil="ar" dir="rtl" lang="ar">معاك مصفوفة وصول<bdi class="bil-en bil-nw" dir="ltr"> (arrival) </bdi>ومصفوفة تنفيذ<bdi class="bil-en bil-nw" dir="ltr"> (burst) </bdi>بالترتيب. المطلوب لكل عملية: وقت الخلاص<bdi class="bil-en bil-nw" dir="ltr"> (CT)</bdi>، زمن الاستدارة<bdi class="bil-en bil-nw" dir="ltr"> (TAT)</bdi>، ووقت الانتظار<bdi class="bil-en" dir="ltr"> (WT) — </bdi>وفي الآخر متوسطاتهم.</p>
+</div>
+<h3>الكود بيعمل إيه — سطر سطر</h3>
+<table>
+<thead><tr><th data-bil="ar" dir="rtl" lang="ar" style="width:52%">السطر</th><th data-bil="ar" dir="rtl" lang="ar">معناه</th></tr></thead>
+<tbody>
+<tr><td class="ltr">int time = 0;</td><td data-bil="ar" dir="rtl" lang="ar">الساعة. بتبدأ من الصفر وبتمشي مع الوقت.</td></tr>
+<tr><td class="ltr">int n = arrival.Length;</td><td data-bil="ar" dir="rtl" lang="ar">عدد العملية. مش هتكتبه رقم — بياخده من المصفوفة.</td></tr>
+<tr><td class="ltr">for (int i = 0; i &lt; n; i++)</td><td data-bil="ar" dir="rtl" lang="ar">لفة لكل عملية بالترتيب اللي وصلت بيه. ده اللي بيخليها<bdi class="bil-en" dir="ltr"> FCFS.</bdi></td></tr>
+<tr><td class="ltr">if (time &lt; arrival[i]) time = arrival[i];</td><td data-bil="ar" dir="rtl" lang="ar">لو الساعة لسه قبل وصول العملية، الساعة تستنى لحد ما توصل. الـ<bdi class="bil-en" dir="ltr"> CPU </bdi>مش بيشتغل على حاجة لسه مجتش.</td></tr>
+<tr><td class="ltr">ct[i] = time + burst[i];</td><td data-bil="ar" dir="rtl" lang="ar">خلصت بعد ما تشتغل مدة الـ<bdi class="bil-en" dir="ltr"> burst.</bdi></td></tr>
+<tr><td class="ltr">tat[i] = ct[i] - arrival[i];</td><td data-bil="ar" dir="rtl" lang="ar">من لحظة وصولها لحد ما خلصت — كل الوقت اللي قعدته في النظام.</td></tr>
+<tr><td class="ltr">wt[i] = tat[i] - burst[i];</td><td data-bil="ar" dir="rtl" lang="ar">من الـ<bdi class="bil-en" dir="ltr"> TAT </bdi>شيل الوقت اللي اشتغلت فيه فعلًا، يبقى اللي فاضل هو الانتظار.</td></tr>
+<tr><td class="ltr">time = ct[i];</td><td data-bil="ar" dir="rtl" lang="ar">الساعة تكمّل من وقت الخلاص، عشان العملية اللي بعدها تبدأ من هنا.</td></tr>
+</tbody>
+</table>
+<div class="card flat">
+<h4>التلات معادلات اللي بيتبني عليها السؤال</h4>
+<pre>CT  = (وقت ما تبدأ) + burst
 TAT = CT - arrival
 WT  = TAT - burst</pre>
-    <p class="ar">لو حفظت التلاتة دول وعرفت إن الساعة لازم تستنى الوصول، تقدر تحل السؤال على ورق من غير كود.</p>
-  </div>
-
-  <h3>ليه مهم — الامتحان بيختبر إيه</h3>
-  <div class="card warn">
-    <ul>
-      <li><b>سطر الـ <code class="i">if</code>:</b> هو أكتر سطر بيتنسى. من غيره العملية اللي لسه مجتش بتبدأ بدري، والـ CT والتواريخ كلها تطلع غلط.</li>
-      <li><b>الترتيب:</b> FCFS = بترتيب الوصول. لو رتبت بالـ burst يبقى عملت SJF — سؤال تاني خالص.</li>
-      <li><b>الوسط الحسابي:</b> لازم تجمع وتقسم على <code class="i">n</code>. لو نسيت القسمة، الرقم غلط والدرجة بتضيع.</li>
-      <li><b>الأرقام مش دائمًا تبدأ من صفر:</b> لو أول arrival = 2، أول CT = 2 + burst مش burst لوحدها.</li>
-    </ul>
-  </div>
-
-  <h3>الهيكل</h3>
-  <pre><span class="k">int</span>[] arrival = { <span class="n">0</span>, <span class="n">1</span>, <span class="n">3</span> };         <span class="c">// [arrival times]</span>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">لو حفظت التلاتة دول وعرفت إن الساعة لازم تستنى الوصول، تقدر تحل السؤال على ورق من غير كود.</p>
+</div>
+<h3>ليه مهم — الامتحان بيختبر إيه</h3>
+<div class="card warn">
+<ul>
+<li data-bil="ar" dir="rtl" lang="ar"><b>سطر الـ <code class="i">if</code>:</b> هو أكتر سطر بيتنسى. من غيره العملية اللي لسه مجتش بتبدأ بدري، والـ<bdi class="bil-en bil-nw" dir="ltr"> CT </bdi>والتواريخ كلها تطلع غلط.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>الترتيب:</b><bdi class="bil-en" dir="ltr"> FCFS = </bdi>بترتيب الوصول. لو رتبت بالـ<bdi class="bil-en bil-nw" dir="ltr"> burst </bdi>يبقى عملت<bdi class="bil-en" dir="ltr"> SJF — </bdi>سؤال تاني خالص.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>الوسط الحسابي:</b> لازم تجمع وتقسم على <code class="i">n</code>. لو نسيت القسمة، الرقم غلط والدرجة بتضيع.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>الأرقام مش دائمًا تبدأ من صفر:</b> لو أول<bdi class="bil-en" dir="ltr"> arrival = 2</bdi>، أول<bdi class="bil-en" dir="ltr"> CT = 2 + burst </bdi>مش<bdi class="bil-en bil-nw" dir="ltr"> burst </bdi>لوحدها.</li>
+</ul>
+</div>
+<h3>الهيكل</h3>
+<pre><span class="k">int</span>[] arrival = { <span class="n">0</span>, <span class="n">1</span>, <span class="n">3</span> };         <span class="c">// [arrival times]</span>
 <span class="k">int</span>[] burst   = { <span class="n">5</span>, <span class="n">2</span>, <span class="n">4</span> };         <span class="c">// [burst times]</span>
 
 <span class="k">int</span> time = <span class="n">0</span>, n = arrival.Length;
@@ -918,16 +859,15 @@ WT  = TAT - burst</pre>
     wt[i] = tat[i] - burst[i];
     time = ct[i];
 }</pre>
-  <p class="ar">اللي بيتغير: الأرقام في المصفوفتين وعدد العملية. الستة سطور جوّه اللوب ما بيتغيروش.</p>
-
-  <details class="sol">
-    <summary>تمرين — arrival = {0, 1, 3}، burst = {5, 2, 4} — احسب CT و TAT و WT والمتوسطات</summary>
-    <div class="body">
-      <p class="ar">على ورق، الساعة بتمشي كده:</p>
-      <pre>P1: وصلت 0، الساعة 0  →  CT = 0+5 = 5    TAT = 5-0 = 5    WT = 5-5 = 0
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">اللي بيتغير: الأرقام في المصفوفتين وعدد العملية. الستة سطور جوّه اللوب ما بيتغيروش.</p>
+<details class="sol">
+<summary>تمرين — arrival = {0, 1, 3}، burst = {5, 2, 4} — احسب CT و TAT و WT والمتوسطات</summary>
+<div class="body">
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">على ورق، الساعة بتمشي كده:</p>
+<pre>P1: وصلت 0، الساعة 0  →  CT = 0+5 = 5    TAT = 5-0 = 5    WT = 5-5 = 0
 P2: وصلت 1، الساعة 5  →  CT = 5+2 = 7    TAT = 7-1 = 6    WT = 6-2 = 4
 P3: وصلت 3، الساعة 7  →  CT = 7+4 = 11   TAT = 11-3 = 8   WT = 8-4 = 4</pre>
-      <pre><span class="k">using</span> System;
+<pre><span class="k">using</span> System;
 
 <span class="k">class</span> Program
 {
@@ -966,104 +906,88 @@ P3: وصلت 3، الساعة 7  →  CT = 7+4 = 11   TAT = 11-3 = 8   WT = 8-4 
         Console.WriteLine(<span class="s">"Average WT  = "</span> + avgWt.ToString(<span class="s">"F2"</span>));
     }
 }</pre>
-      <p class="ar">المخرَج: P1: CT=5 TAT=5 WT=0 · P2: CT=7 TAT=6 WT=4 · P3: CT=11 TAT=8 WT=4 · Average TAT = 6.33 · Average WT = 2.67.</p>
-    </div>
-  </details>
-
-  <details class="hint">
-    <summary>غلطة شائعة في نفس التمرين</summary>
-    <div class="body">
-      <p class="ar">لو شلت سطر الـ <code class="i">if</code>، P2 هتاخد CT = 5 + 2 = 7 (صح هنا بالحظ لأن الساعة 5 أصلًا أكبر من وصولها 1). لكن جرّب arrival = {0, 8} وburst = {3, 2}: من غير الـ <code class="i">if</code> هتطلع CT للثانية = 5 وTAT = −3. بالسطر هتطلع CT = 10 وTAT = 2. ده اللي بيبان في التصحيح.</p>
-    </div>
-  </details>
-
-  <h3>المخرج المتوقع</h3>
-  <p class="ar">كود التمرين بيطبع سطر لكل عملية بالأرقام اللي حسبناها فوق، وبعدهم المتوسطين بـ <code class="i">F2</code> (رقمين عشريين):</p>
-  <pre>P1: CT=5 TAT=5 WT=0
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">المخرَج<bdi class="bil-en" dir="ltr">: P1: CT=5 TAT=5 WT=0 · P2: CT=7 TAT=6 WT=4 · P3: CT=11 TAT=8 WT=4 · Average TAT = 6.33 · Average WT = 2.67.</bdi></p>
+</div>
+</details>
+<details class="hint">
+<summary>غلطة شائعة في نفس التمرين</summary>
+<div class="body">
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">لو شلت سطر الـ <code class="i">if</code>،<bdi class="bil-en bil-nw" dir="ltr"> P2 </bdi>هتاخد<bdi class="bil-en" dir="ltr"> CT = 5 + 2 = 7 (</bdi>صح هنا بالحظ لأن الساعة 5 أصلًا أكبر من وصولها 1). لكن جرّب<bdi class="bil-en" dir="ltr"> arrival = {0, 8} </bdi>و<bdi class="bil-en" dir="ltr">burst = {3, 2}: </bdi>من غير الـ <code class="i">if</code> هتطلع<bdi class="bil-en bil-nw" dir="ltr"> CT </bdi>للثانية = 5 و<bdi class="bil-en" dir="ltr">TAT = −3. </bdi>بالسطر هتطلع<bdi class="bil-en" dir="ltr"> CT = 10 </bdi>و<bdi class="bil-en" dir="ltr">TAT = 2. </bdi>ده اللي بيبان في التصحيح.</p>
+</div>
+</details>
+<h3>المخرج المتوقع</h3>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">كود التمرين بيطبع سطر لكل عملية بالأرقام اللي حسبناها فوق، وبعدهم المتوسطين بـ <code class="i">F2</code> (رقمين عشريين):</p>
+<pre>P1: CT=5 TAT=5 WT=0
 P2: CT=7 TAT=6 WT=4
 P3: CT=11 TAT=8 WT=4
 Average TAT = 6.33
 Average WT  = 2.67</pre>
-  <p class="ar">التحقق السريع: مجموع الـ TAT = 5+6+8 = 19، ÷ 3 = 6.33. ومجموع الـ WT = 0+4+4 = 8، ÷ 3 = 2.67. لو الأرقام دي مش طالعة معاك، الغلط في سطر الـ <code class="i">if</code> أو في <code class="i">time = ct[i]</code>.</p>
-
-  <h3>الشكل</h3>
-  <div class="card flat">
-    <svg viewBox="0 0 360 172" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" role="img" aria-label="FCFS Gantt: P1 from 0 to 5, P2 from 5 to 7, P3 from 7 to 11, with CT, TAT and WT under each">
-      <rect x="0.5" y="0.5" width="359" height="171" rx="12" fill="#0b1119" stroke="#1a2532"/>
-
-      <rect x="44" y="36" width="136.4" height="32" rx="3" fill="#1f4e46" stroke="#38d9a9"/>
-      <text x="112" y="57" text-anchor="middle" fill="#dce7f3" font-size="12" font-family="Consolas,monospace">P1</text>
-      <rect x="180.4" y="36" width="54.5" height="32" fill="#1b3a5a" stroke="#6cb6ff"/>
-      <text x="207" y="57" text-anchor="middle" fill="#dce7f3" font-size="12" font-family="Consolas,monospace">P2</text>
-      <rect x="234.9" y="36" width="109.1" height="32" rx="3" fill="#2a2140" stroke="#b197fc"/>
-      <text x="289" y="57" text-anchor="middle" fill="#dce7f3" font-size="12" font-family="Consolas,monospace">P3</text>
-
-      <line x1="44" y1="68" x2="44" y2="75" stroke="#4d6274"/>
-      <line x1="180.4" y1="68" x2="180.4" y2="75" stroke="#4d6274"/>
-      <line x1="234.9" y1="68" x2="234.9" y2="75" stroke="#4d6274"/>
-      <line x1="344" y1="68" x2="344" y2="75" stroke="#4d6274"/>
-      <text x="46" y="88" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">0</text>
-      <text x="180.4" y="88" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">5</text>
-      <text x="234.9" y="88" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">7</text>
-      <text x="342" y="88" text-anchor="end" fill="#8ea2b7" font-size="11" font-family="Consolas,monospace">11</text>
-
-      <text x="112" y="108" text-anchor="middle" fill="#38d9a9" font-size="11" font-family="Consolas,monospace">CT=5</text>
-      <text x="112" y="122" text-anchor="middle" fill="#9fb3c6" font-size="11" font-family="Consolas,monospace">TAT=5</text>
-      <text x="112" y="136" text-anchor="middle" fill="#9fb3c6" font-size="11" font-family="Consolas,monospace">WT=0</text>
-
-      <text x="207" y="108" text-anchor="middle" fill="#38d9a9" font-size="11" font-family="Consolas,monospace">CT=7</text>
-      <text x="207" y="122" text-anchor="middle" fill="#9fb3c6" font-size="11" font-family="Consolas,monospace">TAT=6</text>
-      <text x="207" y="136" text-anchor="middle" fill="#9fb3c6" font-size="11" font-family="Consolas,monospace">WT=4</text>
-
-      <text x="289" y="108" text-anchor="middle" fill="#38d9a9" font-size="11" font-family="Consolas,monospace">CT=11</text>
-      <text x="289" y="122" text-anchor="middle" fill="#9fb3c6" font-size="11" font-family="Consolas,monospace">TAT=8</text>
-      <text x="289" y="136" text-anchor="middle" fill="#9fb3c6" font-size="11" font-family="Consolas,monospace">WT=4</text>
-
-      <text x="194" y="160" text-anchor="middle" fill="#ffc861" font-size="11" font-family="Consolas,monospace">Avg TAT = 6.33   Avg WT = 2.67</text>
-    </svg>
-    <p class="ar" style="margin:10px 0 0;text-align:center;font-size:13px">كل عملية بتبدأ من ساعة اللي قبلها، والساعة بتمشي لآخر CT.</p>
-  </div>
-
-  <div class="done" data-done="fcfs"><input type="checkbox" id="d-fcfs"><label for="d-fcfs">خلصت الشكل ده</label></div>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">التحقق السريع: مجموع الـ<bdi class="bil-en" dir="ltr"> TAT = 5+6+8 = 19</bdi>، ÷ 3 = 6.33. ومجموع الـ<bdi class="bil-en" dir="ltr"> WT = 0+4+4 = 8</bdi>، ÷ 3 = 2.67. لو الأرقام دي مش طالعة معاك، الغلط في سطر الـ <code class="i">if</code> أو في <code class="i">time = ct[i]</code>.</p>
+<h3>الشكل</h3>
+<div class="card flat">
+<svg aria-label="FCFS Gantt: P1 from 0 to 5, P2 from 5 to 7, P3 from 7 to 11, with CT, TAT and WT under each" role="img" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" viewbox="0 0 360 172">
+<rect fill="#0b1119" height="171" rx="12" stroke="#1a2532" width="359" x="0.5" y="0.5"></rect>
+<rect fill="#1f4e46" height="32" rx="3" stroke="#38d9a9" width="136.4" x="44" y="36"></rect>
+<text fill="#dce7f3" font-family="Consolas,monospace" font-size="12" text-anchor="middle" x="112" y="57">P1</text>
+<rect fill="#1b3a5a" height="32" stroke="#6cb6ff" width="54.5" x="180.4" y="36"></rect>
+<text fill="#dce7f3" font-family="Consolas,monospace" font-size="12" text-anchor="middle" x="207" y="57">P2</text>
+<rect fill="#2a2140" height="32" rx="3" stroke="#b197fc" width="109.1" x="234.9" y="36"></rect>
+<text fill="#dce7f3" font-family="Consolas,monospace" font-size="12" text-anchor="middle" x="289" y="57">P3</text>
+<line stroke="#4d6274" x1="44" x2="44" y1="68" y2="75"></line>
+<line stroke="#4d6274" x1="180.4" x2="180.4" y1="68" y2="75"></line>
+<line stroke="#4d6274" x1="234.9" x2="234.9" y1="68" y2="75"></line>
+<line stroke="#4d6274" x1="344" x2="344" y1="68" y2="75"></line>
+<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11" x="46" y="88">0</text>
+<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="180.4" y="88">5</text>
+<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="234.9" y="88">7</text>
+<text fill="#8ea2b7" font-family="Consolas,monospace" font-size="11" text-anchor="end" x="342" y="88">11</text>
+<text fill="#38d9a9" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="112" y="108">CT=5</text>
+<text fill="#9fb3c6" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="112" y="122">TAT=5</text>
+<text fill="#9fb3c6" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="112" y="136">WT=0</text>
+<text fill="#38d9a9" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="207" y="108">CT=7</text>
+<text fill="#9fb3c6" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="207" y="122">TAT=6</text>
+<text fill="#9fb3c6" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="207" y="136">WT=4</text>
+<text fill="#38d9a9" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="289" y="108">CT=11</text>
+<text fill="#9fb3c6" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="289" y="122">TAT=8</text>
+<text fill="#9fb3c6" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="289" y="136">WT=4</text>
+<text fill="#ffc861" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="194" y="160">Avg TAT = 6.33   Avg WT = 2.67</text>
+</svg>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar" style="margin:10px 0 0;text-align:center;font-size:13px">كل عملية بتبدأ من ساعة اللي قبلها، والساعة بتمشي لآخر<bdi class="bil-en bil-nw" dir="ltr"> CT.</bdi></p>
+</div>
+<div class="done" data-bil="ar" data-done="fcfs" dir="rtl" lang="ar"><input id="d-fcfs" type="checkbox"/><label for="d-fcfs">خلصت الشكل ده</label></div>
 </section>
-
 <section class="tab" id="sem">
-  <h2>6 · Semaphore — متغير مشترك وممنوع اتنين يلمسوه في نفس اللحظة</h2>
-
-  <div class="card good">
-    <h4>السؤال بيطلب منك إيه</h4>
-    <p>اتنين threads بيغيّروا نفس المتغير. المطلوب تحمي كل تغيير بـ <code class="i">Wait()</code> قبله و<code class="i">Signal()</code> بعده، عشان thread واحد بس يدخل في المرة.</p>
-  </div>
-
-  <h3>الكود بيعمل إيه — سطر سطر</h3>
-  <table>
-    <thead><tr><th style="width:48%">السطر</th><th>معناه</th></tr></thead>
-    <tbody>
-      <tr><td class="ltr">static MySemaphore gate = new MySemaphore();</td><td>البوابة. <code class="i">static</code> عشان الـ threads الاتنين يشوفوا نفس الكائن، مش كل واحد يبقى له واحد.</td></tr>
-      <tr><td class="ltr">static int shared = 0;</td><td>المتغير المشترك اللي بيتغير. <code class="i">static</code> لنفس السبب.</td></tr>
-      <tr><td class="ltr">for (int i = 0; i &lt; 5; i++)</td><td>كل thread هيعدّل المتغير خمس مرات. العدد ده هو اللي السؤال بيغيّره.</td></tr>
-      <tr><td class="ltr">gate.Wait();</td><td>اطلب البوابة. لو حد جوّه، استنى لحد ما يخرج.</td></tr>
-      <tr><td class="ltr">shared = shared + 1;</td><td>التغيير نفسه. ده الجزء اللي لازم يبقى محمي — قراءة ثم جمع ثم كتابة.</td></tr>
-      <tr><td class="ltr">gate.Signal();</td><td>خرجت. سيب حد تاني يدخل.</td></tr>
-    </tbody>
-  </table>
-
-  <h3>ليه مهم — الامتحان بيختبر إيه</h3>
-  <div class="card warn">
-    <p class="ar">السطر <code class="i">shared = shared + 1</code> مش عملية واحدة. هو تلاتة: اقرأ القيمة، اجمع واحد، اكتب. لو threadين عملوا التلاتة دول في نفس اللحظة، ممكن الاتنين يقرأوا نفس القيمة القديمة وواحد منهم يضيع — دي اسمها <b>race condition</b>.</p>
-    <ul>
-      <li><b>Wait قبل التغيير وSignal بعده، حوالين كل تغيير:</b> لو حطيتهم حوالين اللوب كله، هتبقى حماية أوسع من المطلوب. لو نسيت واحد، الحماية بتبقى صفر.</li>
-      <li><b>الـ <code class="i">static</code>:</b> من غيرها كل thread هيبقى له متغير وبوابة خاصة، ومفيش أي حماية فعلية.</li>
-      <li><b>الامتحان بيسألك على القيمة النهائية:</b> لو الحماية صح، الناتج = عدد الـ threads × عدد اللفات × التغيير. لو غلط، الناتج بيطلع أقل من كده.</li>
-    </ul>
-  </div>
-
-  <div class="card warn">
-    <p class="ar"><b>سطر واحد بس لازم تعرفه:</b> كلاس <code class="i">MySemaphore</code> بتاع اللاب مكتوب بـ check-then-set (يشوف العداد بعدين ينقّصه) — دي طريقة للتعليم والامتحان، مش semaphore مضمون في برنامج حقيقي. في الامتحان اكتبها زي ما هي، وخلاص.</p>
-  </div>
-
-  <h3>الهيكل</h3>
-  <pre><span class="k">static</span> MySemaphore gate = <span class="k">new</span> MySemaphore();   <span class="c">// البوابة</span>
+<h2>6 · Semaphore<span class="bil-h-ar" dir="rtl" lang="ar">متغير مشترك وممنوع اتنين يلمسوه في نفس اللحظة</span></h2>
+<div class="card good">
+<h4>السؤال بيطلب منك إيه</h4>
+<p data-bil="ar" dir="rtl" lang="ar">اتنين<bdi class="bil-en bil-nw" dir="ltr"> threads </bdi>بيغيّروا نفس المتغير. المطلوب تحمي كل تغيير بـ <code class="i">Wait()</code> قبله و<code class="i">Signal()</code> بعده، عشان<bdi class="bil-en bil-nw" dir="ltr"> thread </bdi>واحد بس يدخل في المرة.</p>
+</div>
+<h3>الكود بيعمل إيه — سطر سطر</h3>
+<table>
+<thead><tr><th data-bil="ar" dir="rtl" lang="ar" style="width:48%">السطر</th><th data-bil="ar" dir="rtl" lang="ar">معناه</th></tr></thead>
+<tbody>
+<tr><td class="ltr">static MySemaphore gate = new MySemaphore();</td><td data-bil="ar" dir="rtl" lang="ar">البوابة. <code class="i">static</code> عشان الـ<bdi class="bil-en" dir="ltr"> threads </bdi>الاتنين يشوفوا نفس الكائن، مش كل واحد يبقى له واحد.</td></tr>
+<tr><td class="ltr">static int shared = 0;</td><td data-bil="ar" dir="rtl" lang="ar">المتغير المشترك اللي بيتغير. <code class="i">static</code> لنفس السبب.</td></tr>
+<tr><td class="ltr">for (int i = 0; i &lt; 5; i++)</td><td data-bil="ar" dir="rtl" lang="ar">كل<bdi class="bil-en" dir="ltr"> thread </bdi>هيعدّل المتغير خمس مرات. العدد ده هو اللي السؤال بيغيّره.</td></tr>
+<tr><td class="ltr">gate.Wait();</td><td data-bil="ar" dir="rtl" lang="ar">اطلب البوابة. لو حد جوّه، استنى لحد ما يخرج.</td></tr>
+<tr><td class="ltr">shared = shared + 1;</td><td data-bil="ar" dir="rtl" lang="ar">التغيير نفسه. ده الجزء اللي لازم يبقى محمي — قراءة ثم جمع ثم كتابة.</td></tr>
+<tr><td class="ltr">gate.Signal();</td><td data-bil="ar" dir="rtl" lang="ar">خرجت. سيب حد تاني يدخل.</td></tr>
+</tbody>
+</table>
+<h3>ليه مهم — الامتحان بيختبر إيه</h3>
+<div class="card warn">
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">السطر <code class="i">shared = shared + 1</code> مش عملية واحدة. هو تلاتة: اقرأ القيمة، اجمع واحد، اكتب. لو<bdi class="bil-en bil-nw" dir="ltr"> thread</bdi>ين عملوا التلاتة دول في نفس اللحظة، ممكن الاتنين يقرأوا نفس القيمة القديمة وواحد منهم يضيع — دي اسمها <b><bdi class="bil-en" dir="ltr">race condition</bdi></b>.</p>
+<ul>
+<li data-bil="ar" dir="rtl" lang="ar"><b><bdi class="bil-en bil-nw" dir="ltr">Wait </bdi>قبل التغيير و<bdi class="bil-en bil-nw" dir="ltr">Signal </bdi>بعده، حوالين كل تغيير:</b> لو حطيتهم حوالين اللوب كله، هتبقى حماية أوسع من المطلوب. لو نسيت واحد، الحماية بتبقى صفر.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>الـ <code class="i">static</code>:</b> من غيرها كل<bdi class="bil-en bil-nw" dir="ltr"> thread </bdi>هيبقى له متغير وبوابة خاصة، ومفيش أي حماية فعلية.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>الامتحان بيسألك على القيمة النهائية:</b> لو الحماية صح، الناتج = عدد الـ<bdi class="bil-en" dir="ltr"> threads × </bdi>عدد اللفات × التغيير. لو غلط، الناتج بيطلع أقل من كده.</li>
+</ul>
+</div>
+<div class="card warn">
+<p class="ar" data-bil="ar" dir="rtl" lang="ar"><b>سطر واحد بس لازم تعرفه:</b> كلاس <code class="i">MySemaphore</code> بتاع اللاب مكتوب بـ<bdi class="bil-en" dir="ltr"> check-then-set (</bdi>يشوف العداد بعدين ينقّصه) — دي طريقة للتعليم والامتحان، مش<bdi class="bil-en bil-nw" dir="ltr"> semaphore </bdi>مضمون في برنامج حقيقي. في الامتحان اكتبها زي ما هي، وخلاص.</p>
+</div>
+<h3>الهيكل</h3>
+<pre><span class="k">static</span> MySemaphore gate = <span class="k">new</span> MySemaphore();   <span class="c">// البوابة</span>
 <span class="k">static</span> <span class="k">int</span> shared = <span class="n">0</span>;                          <span class="c">// المتغير المشترك</span>
 
 <span class="k">static</span> <span class="k">void</span> Work()
@@ -1075,13 +999,12 @@ Average WT  = 2.67</pre>
         gate.Signal();
     }
 }</pre>
-  <p class="ar">اللي بيتغير: عدد اللفات، ومقدار التغيير (+1 أو +2 أو ×2). الشكل نفسه: Wait، سطر التغيير، Signal.</p>
-
-  <details class="sol">
-    <summary>تمرين — threadين، كل واحد يزوّد المتغير 1 خمس مرات. كام القيمة النهائية؟</summary>
-    <div class="body">
-      <p class="ar">القيمة النهائية <span class="m">2 * 5 * 1 = 10</span>. الكلاس تحت هو اللي في اللاب:</p>
-      <pre><span class="k">using</span> System;
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">اللي بيتغير: عدد اللفات، ومقدار التغيير (+1 أو +2 أو ×2). الشكل نفسه<bdi class="bil-en" dir="ltr">: Wait</bdi>، سطر التغيير،<bdi class="bil-en bil-nw" dir="ltr"> Signal.</bdi></p>
+<details class="sol">
+<summary>تمرين — threadين، كل واحد يزوّد المتغير 1 خمس مرات. كام القيمة النهائية؟</summary>
+<div class="body">
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">القيمة النهائية <span class="m">2 * 5 * 1 = 10</span>. الكلاس تحت هو اللي في اللاب:</p>
+<pre><span class="k">using</span> System;
 <span class="k">using</span> System.Threading;
 
 <span class="k">class</span> MySemaphore
@@ -1132,79 +1055,66 @@ Average WT  = 2.67</pre>
         Console.WriteLine(<span class="s">"shared = "</span> + shared);
     }
 }</pre>
-      <p class="ar">المخرَج: <code class="i">shared = 10</code>. لو شلت <code class="i">Wait</code> و<code class="i">Signal</code>، الرقم بيطلع أقل من 10 في أغلب التشغيلات — وده بالظبط اللي السؤال بيختبره.</p>
-    </div>
-  </details>
-
-  <details class="hint">
-    <summary>لو السؤال مدّاك كلاس MySemaphore جاهز</summary>
-    <div class="body">
-      <p class="ar">متكتبوش تاني. ابدأ من <code class="i">static MySemaphore gate</code> وكمّل. الدرجة في حماية المتغير مش في كتابة الكلاس.</p>
-      <p class="ar">ولو السؤال عايز thread واحد بس في المرة، أي بوابة واحدة كفاية. الكلام عن «n سماحات» بيبقى في الأسئلة النظرية، مش هنا.</p>
-    </div>
-  </details>
-
-  <h3>المخرج المتوقع</h3>
-  <p class="ar">مع الحماية (<code class="i">Wait</code> قبل التغيير و<code class="i">Signal</code> بعده) الناتج ثابت كل مرة:</p>
-  <pre>shared = 10</pre>
-  <p class="ar">ولو شلت الـ <code class="i">Wait</code> والـ <code class="i">Signal</code>، الناتج بيبقى أقل ومتغيّر — تلات تشغيلات مثلًا:</p>
-  <pre>shared = 8</pre>
-  <pre>shared = 9</pre>
-  <pre>shared = 7</pre>
-  <p class="ar">ليه بيتغيّر: <code class="i">shared = shared + 1</code> مش خطوة واحدة، هي قراءة ثم جمع ثم كتابة. من غير البوابة، الاتنين ممكن يقرأوا نفس القيمة القديمة فيكتبوا فوق بعض ويضيع تغيير — وده اللي اسمه race condition. بالبوابة، تغيير واحد بس بيدخل في المرة، فالناتج <span class="m">2 × 5 × 1 = 10</span> مضمون.</p>
-
-  <h3>الشكل</h3>
-  <div class="card flat">
-    <svg viewBox="0 0 360 212" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" role="img" aria-label="Semaphore: two threads pass through one Wait/Signal gate to change the shared counter from 0 to 10">
-      <rect x="0.5" y="0.5" width="359" height="211" rx="12" fill="#0b1119" stroke="#1a2532"/>
-      <defs>
-        <marker id="smA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0 L10 5 L0 10 z" fill="#4d6274"/>
-        </marker>
-        <marker id="smB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path d="M0 0 L10 5 L0 10 z" fill="#ffc861"/>
-        </marker>
-      </defs>
-
-      <rect x="206" y="14" width="144" height="38" rx="9" fill="#131b25" stroke="#6cb6ff"/>
-      <text x="278" y="39" text-anchor="middle" fill="#dce7f3" font-size="13" font-family="Consolas,monospace">t1</text>
-      <rect x="10" y="14" width="144" height="38" rx="9" fill="#131b25" stroke="#6cb6ff"/>
-      <text x="82" y="39" text-anchor="middle" fill="#dce7f3" font-size="13" font-family="Consolas,monospace">t2</text>
-
-      <path d="M278 52 V72" fill="none" stroke="#3a4c60" stroke-width="1.6"/>
-      <path d="M82 52 V72" fill="none" stroke="#3a4c60" stroke-width="1.6"/>
-      <path d="M82 72 H278" fill="none" stroke="#3a4c60" stroke-width="1.6"/>
-      <path d="M278 72 V86" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#smA)"/>
-
-      <rect x="216" y="88" width="124" height="42" rx="9" fill="#191308" stroke="#ffc861"/>
-      <text x="278" y="105" text-anchor="middle" fill="#ffc861" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">البوابة</text>
-      <text x="278" y="122" text-anchor="middle" fill="#ffc861" font-size="11.5" font-family="Consolas,monospace">Wait / Signal</text>
-
-      <path d="M278 130 V146" fill="none" stroke="#3a4c60" stroke-width="1.6" marker-end="url(#smA)"/>
-
-      <rect x="210" y="148" width="136" height="56" rx="9" fill="#131b25" stroke="#22303f"/>
-      <text x="278" y="167" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">قبل</text>
-      <text x="278" y="190" text-anchor="middle" fill="#cfe3f7" font-size="12" font-family="Consolas,monospace">shared = 0</text>
-
-      <rect x="14" y="148" width="136" height="56" rx="9" fill="#0e1c19" stroke="#38d9a9"/>
-      <text x="82" y="167" text-anchor="middle" fill="#8ea2b7" font-size="11" font-family="Segoe UI,Tahoma,Arial,sans-serif">بعد</text>
-      <text x="82" y="190" text-anchor="middle" fill="#38d9a9" font-size="12" font-family="Consolas,monospace">shared = 10</text>
-
-      <path d="M210 184 H156" fill="none" stroke="#ffc861" stroke-width="1.6" marker-end="url(#smB)"/>
-      <text x="183" y="176" text-anchor="middle" fill="#ffc861" font-size="11" font-family="Consolas,monospace">2 × 5</text>
-    </svg>
-    <p class="ar" style="margin:10px 0 0;text-align:center;font-size:13px">thread واحد بس بيعدّي من البوابة في المرة، فالتغيير ما بيتلغيش.</p>
-  </div>
-
-  <div class="done" data-done="sem"><input type="checkbox" id="d-sem"><label for="d-sem">خلصت الشكل ده</label></div>
-</section>
-
-  <footer>
-    صفحة الأشكال الستة للعملي — C# Console · اتعملت ليك يا براء · شغالة أوفلاين<br>
-    الشكل الكامل للامتحان (خطة الحل والنموذج المحلول) في صفحة <a href="os-practical-exam-prep.html" style="color:var(--acc)">دليل العملي</a>
-  </footer>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">المخرَج: <code class="i">shared = 10</code>. لو شلت <code class="i">Wait</code> و<code class="i">Signal</code>، الرقم بيطلع أقل من 10 في أغلب التشغيلات — وده بالظبط اللي السؤال بيختبره.</p>
 </div>
-
+</details>
+<details class="hint">
+<summary>لو السؤال مدّاك كلاس MySemaphore جاهز</summary>
+<div class="body">
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">متكتبوش تاني. ابدأ من <code class="i">static MySemaphore gate</code> وكمّل. الدرجة في حماية المتغير مش في كتابة الكلاس.</p>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">ولو السؤال عايز<bdi class="bil-en bil-nw" dir="ltr"> thread </bdi>واحد بس في المرة، أي بوابة واحدة كفاية. الكلام عن<bdi class="bil-en bil-nw" dir="ltr"> «n </bdi>سماحات» بيبقى في الأسئلة النظرية، مش هنا.</p>
+</div>
+</details>
+<h3>المخرج المتوقع</h3>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">مع الحماية (<code class="i">Wait</code> قبل التغيير و<code class="i">Signal</code> بعده) الناتج ثابت كل مرة:</p>
+<pre>shared = 10</pre>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">ولو شلت الـ <code class="i">Wait</code> والـ <code class="i">Signal</code>، الناتج بيبقى أقل ومتغيّر — تلات تشغيلات مثلًا:</p>
+<pre>shared = 8</pre>
+<pre>shared = 9</pre>
+<pre>shared = 7</pre>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">ليه بيتغيّر: <code class="i">shared = shared + 1</code> مش خطوة واحدة، هي قراءة ثم جمع ثم كتابة. من غير البوابة، الاتنين ممكن يقرأوا نفس القيمة القديمة فيكتبوا فوق بعض ويضيع تغيير — وده اللي اسمه<bdi class="bil-en" dir="ltr"> race condition. </bdi>بالبوابة، تغيير واحد بس بيدخل في المرة، فالناتج <span class="m">2 × 5 × 1 = 10</span> مضمون.</p>
+<h3>الشكل</h3>
+<div class="card flat">
+<svg aria-label="Semaphore: two threads pass through one Wait/Signal gate to change the shared counter from 0 to 10" role="img" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto;direction:ltr" viewbox="0 0 360 212">
+<rect fill="#0b1119" height="211" rx="12" stroke="#1a2532" width="359" x="0.5" y="0.5"></rect>
+<defs>
+<marker id="smA" markerheight="6" markerwidth="6" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 z" fill="#4d6274"></path>
+</marker>
+<marker id="smB" markerheight="6" markerwidth="6" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
+<path d="M0 0 L10 5 L0 10 z" fill="#ffc861"></path>
+</marker>
+</defs>
+<rect fill="#131b25" height="38" rx="9" stroke="#6cb6ff" width="144" x="206" y="14"></rect>
+<text fill="#dce7f3" font-family="Consolas,monospace" font-size="13" text-anchor="middle" x="278" y="39">t1</text>
+<rect fill="#131b25" height="38" rx="9" stroke="#6cb6ff" width="144" x="10" y="14"></rect>
+<text fill="#dce7f3" font-family="Consolas,monospace" font-size="13" text-anchor="middle" x="82" y="39">t2</text>
+<path d="M278 52 V72" fill="none" stroke="#3a4c60" stroke-width="1.6"></path>
+<path d="M82 52 V72" fill="none" stroke="#3a4c60" stroke-width="1.6"></path>
+<path d="M82 72 H278" fill="none" stroke="#3a4c60" stroke-width="1.6"></path>
+<path d="M278 72 V86" fill="none" marker-end="url(#smA)" stroke="#3a4c60" stroke-width="1.6"></path>
+<rect fill="#191308" height="42" rx="9" stroke="#ffc861" width="124" x="216" y="88"></rect>
+<text fill="#ffc861" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="11" text-anchor="middle" x="278" y="105">البوابة</text>
+<text fill="#ffc861" font-family="Consolas,monospace" font-size="11.5" text-anchor="middle" x="278" y="122">Wait / Signal</text>
+<path d="M278 130 V146" fill="none" marker-end="url(#smA)" stroke="#3a4c60" stroke-width="1.6"></path>
+<rect fill="#131b25" height="56" rx="9" stroke="#22303f" width="136" x="210" y="148"></rect>
+<text fill="#8ea2b7" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="11" text-anchor="middle" x="278" y="167">قبل</text>
+<text fill="#cfe3f7" font-family="Consolas,monospace" font-size="12" text-anchor="middle" x="278" y="190">shared = 0</text>
+<rect fill="#0e1c19" height="56" rx="9" stroke="#38d9a9" width="136" x="14" y="148"></rect>
+<text fill="#8ea2b7" font-family="Segoe UI,Tahoma,Arial,sans-serif" font-size="11" text-anchor="middle" x="82" y="167">بعد</text>
+<text fill="#38d9a9" font-family="Consolas,monospace" font-size="12" text-anchor="middle" x="82" y="190">shared = 10</text>
+<path d="M210 184 H156" fill="none" marker-end="url(#smB)" stroke="#ffc861" stroke-width="1.6"></path>
+<text fill="#ffc861" font-family="Consolas,monospace" font-size="11" text-anchor="middle" x="183" y="176">2 × 5</text>
+</svg>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar" style="margin:10px 0 0;text-align:center;font-size:13px"><bdi class="bil-en bil-nw" dir="ltr">thread </bdi>واحد بس بيعدّي من البوابة في المرة، فالتغيير ما بيتلغيش.</p>
+</div>
+<div class="done" data-bil="ar" data-done="sem" dir="rtl" lang="ar"><input id="d-sem" type="checkbox"/><label for="d-sem">خلصت الشكل ده</label></div>
+</section>
+<footer>
+    صفحة الأشكال الستة للعملي — C# Console · اتعملت ليك يا براء · شغالة أوفلاين<br/>
+    الشكل الكامل للامتحان (خطة الحل والنموذج المحلول) في صفحة <a href="os-practical-exam-prep.html" style="color:var(--acc)">دليل العملي</a>
+</footer>
+</div>
 <script>
 // ---------- tabs ----------
 var btns = document.querySelectorAll('.tabbtn');
