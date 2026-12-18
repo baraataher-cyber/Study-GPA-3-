@@ -40,6 +40,22 @@ footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
 footer a.hub{background:#1d2b57;color:var(--txt)}
+
+.cheat{margin:4px 0 0}
+.cheat-intro{margin:0 0 4px;font-size:.9rem;color:var(--dim)}
+.cheat .cg{margin:13px 0 0}
+.cheat .cgt{margin:0 0 4px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.cheat .crow{display:grid;grid-template-columns:minmax(0,208px) minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid #1b2850}
+.cheat .crow:last-child{border-bottom:0}
+.cheat .crow code{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.79rem;line-height:1.35;background:#0e1730;border:1px solid #2b3b6b;border-radius:7px;padding:3px 7px;color:#c5d8ff;overflow-wrap:anywhere;justify-self:start}
+.cheat .cw{margin:0;font-size:.92rem}
+.cheat .ca{margin:3px 0 0;font-size:.9rem}
+.cheat .pick{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;background:var(--goldbg)}
+.cheat .pick .cgt{color:var(--gold);margin-bottom:2px}
+.cheat .pick p{margin:8px 0 0;font-size:.92rem}
+.cheat .pick .pl{color:var(--txt);font-weight:700}
+.cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
+@media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
 </style>
 </head>
 <body>
@@ -74,6 +90,116 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
     &lt;p&gt;This text is visible.&lt;/p&gt;
   &lt;/body&gt;
 &lt;/html&gt;</p></div>
+<section class="cheat" id="cheatsheet">
+<h2>شيت سريع · cheat sheet</h2>
+<p class="cheat-intro">Every tag and attribute from this lecture: what it does, how to write it, and when to pick it over the other one.</p>
+<p class="cheat-intro ca" lang="ar" dir="rtl">كل تاج و attribute في المحاضرة دي: بيعمل إيه، بتكتبه إزاي، وامتى تختاره بدل التاني.</p>
+<div class="cg">
+<p class="cgt">الهيكل · the skeleton</p>
+<div class="crow">
+<code>&lt;!DOCTYPE html&gt;</code>
+<div>
+<p class="cw">First line of every page. Puts the browser in HTML5 mode instead of old quirks mode. Type it exactly.</p>
+<p class="ca" lang="ar" dir="rtl">أول سطر في أي صفحة. بيخلّي المتصفح يشتغل بقواعد HTML5 مش الوضع القديم. بيتكتب بالحرف كده.</p>
+</div></div>
+<div class="crow">
+<code>&lt;html lang="en"&gt;</code>
+<div>
+<p class="cw">The root that holds everything, one per page. lang tells screen readers which language to pronounce; an Arabic page uses lang="ar" dir="rtl".</p>
+<p class="ca" lang="ar" dir="rtl">الجذر اللي شايل كل حاجة، واحد بس في الصفحة. lang بيقول للقارئ الصوتي اللغة، والصفحة العربي بتبقى lang="ar" dir="rtl".</p>
+</div></div>
+<div class="crow">
+<code>&lt;head&gt;</code>
+<div>
+<p class="cw">The invisible part: title, charset, links to CSS. First child of html, one per page, never shown on screen.</p>
+<p class="ca" lang="ar" dir="rtl">الجزء اللي مش بيتشاف: العنوان والترميز ولينكات الـ CSS. أول حاجة جوه html، وواحد بس، ومش بيظهر على الشاشة.</p>
+</div></div>
+<div class="crow">
+<code>&lt;meta charset="UTF-8"&gt;</code>
+<div>
+<p class="cw">Tells the browser how to read the letters. Without it Arabic and accents come out as garbage like Ã©.</p>
+<p class="ca" lang="ar" dir="rtl">بيقول للمتصفح يقرا الحروف إزاي. من غيره العربي والحروف المشددة بتطلع رموز غريبة زي Ã©.</p>
+</div></div>
+<div class="crow">
+<code>&lt;title&gt;</code>
+<div>
+<p class="cw">The text on the browser tab and the name Google shows. One per page, and it is not the page heading.</p>
+<p class="ca" lang="ar" dir="rtl">النص اللي على تاب المتصفح والاسم اللي جوجل بيوريه. واحد في الصفحة، ومش بديل عن عنوان الصفحة اللي جواها.</p>
+</div></div>
+<div class="crow">
+<code>&lt;body&gt;</code>
+<div>
+<p class="cw">Everything the user sees. Second child of html, one per page.</p>
+<p class="ca" lang="ar" dir="rtl">كل حاجة المستخدم بيشوفها. تاني حاجة جوه html، وواحد بس.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">محتوى الصفحة · page content</p>
+<div class="crow">
+<code>&lt;h1&gt; … &lt;h6&gt;</code>
+<div>
+<p class="cw">Headings by importance level, not by size. One h1 for the page title, h2 for sections, h3 inside them. Size is CSS's job.</p>
+<p class="ca" lang="ar" dir="rtl">عناوين بمستوى الأهمية مش بالمقاس. h1 واحد لعنوان الصفحة، و h2 للأقسام، و h3 جواها. المقاس شغل CSS مش HTML.</p>
+</div></div>
+<div class="crow">
+<code>&lt;p&gt;</code>
+<div>
+<p class="cw">One paragraph of text. Block: starts on a new line and gets space above and below by default.</p>
+<p class="ca" lang="ar" dir="rtl">فقرة نص واحدة. بلوك: بتبدأ سطر جديد وبيبقى فيه مسافة فوقها وتحت.</p>
+</div></div>
+<div class="crow">
+<code>&lt;br&gt;</code>
+<div>
+<p class="cw">A single line break inside the same paragraph: an address, a poem, a signature.</p>
+<p class="ca" lang="ar" dir="rtl">نقلة سطر واحدة جوه نفس الفقرة: عنوان بريدي، بيت شعر، توقيع.</p>
+</div></div>
+<div class="crow">
+<code>&lt;hr&gt;</code>
+<div>
+<p class="cw">A thematic break between two parts of the page. Draws a line and says the topic changed.</p>
+<p class="ca" lang="ar" dir="rtl">فاصل موضوعي بين جزئين في الصفحة. بيرسم خط ومعناه إن الموضوع اتغير.</p>
+</div></div>
+<div class="crow">
+<code>&lt;!-- note --&gt;</code>
+<div>
+<p class="cw">A comment for humans. The browser ignores it completely, and visitors never see it.</p>
+<p class="ca" lang="ar" dir="rtl">ملاحظة للبني آدم. المتصفح بيتجاهلها تمامًا والزائر مش بيشوفها.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">الـ attributes · id و class</p>
+<div class="crow">
+<code>id="top"</code>
+<div>
+<p class="cw">A unique name for exactly one element. Used by #anchor links, label for=, and JavaScript. Never repeat it on a page.</p>
+<p class="ca" lang="ar" dir="rtl">اسم فريد لعنصر واحد بس. بيستخدمه لينك الـ # والـ label والـ JavaScript. ميتكررش في نفس الصفحة.</p>
+</div></div>
+<div class="crow">
+<code>class="intro"</code>
+<div>
+<p class="cw">A shared label that many elements can carry, so one CSS rule styles them all at once.</p>
+<p class="ca" lang="ar" dir="rtl">لافتة مشتركة ممكن أكتر من عنصر ياخدها، فقاعدة CSS واحدة تظبطهم كلهم.</p>
+</div></div>
+<div class="crow">
+<code>&lt;!-- --&gt;</code>
+<div>
+<p class="cw">Wrap any part of the page to disable it while testing, without deleting it.</p>
+<p class="ca" lang="ar" dir="rtl">لو عايز تعطّل جزء وانت بتجرب من غير ما تمسحه، حطه بينهم.</p>
+</div></div>
+</div>
+<div class="pick">
+<p class="cgt">متى تختار إيه؟ · which one</p>
+<p class="pl"><code>&lt;br&gt;</code> ولا <code>&lt;p&gt;</code>؟</p>
+<p class="cw">Same idea needs one more line: br. A new idea needs its own paragraph: p. Spacing between blocks is margin, not a pile of br.</p>
+<p class="ca" lang="ar" dir="rtl">نفس الفكرة وعايز نقلة سطر → br. فكرة جديدة → p جديد. والمسافة بين البلوكات شغل margin مش سطر br ورا سطر.</p>
+<p class="pl">id ولا class؟</p>
+<p class="cw">One element that something points at (#link, label for, JS): id. Many elements sharing a look: class. When in doubt, class.</p>
+<p class="ca" lang="ar" dir="rtl">عنصر واحد في حاجة بتشاور عليه (#لينك، label، JS) → id. أكتر من عنصر بنفس الشكل → class. ولو مش متأكد، class.</p>
+<p class="pl"><code>&lt;title&gt;</code> ولا <code>&lt;h1&gt;</code>؟</p>
+<p class="cw">They are different jobs and a page needs both: title is the tab, h1 is the big heading the visitor reads.</p>
+<p class="ca" lang="ar" dir="rtl">اتنين شغل مختلف والصفحة محتاجة الاتنين: title اسم التاب، و h1 العنوان الكبير اللي الزائر بيقراه.</p>
+</div>
+</section>
 <h2>قبل الامتحان · before the exam</h2>
 <ul class="chk">
 <li>أفرّق بين Internet و Web في سطر</li>

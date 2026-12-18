@@ -40,6 +40,22 @@ footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
 footer a.hub{background:#1d2b57;color:var(--txt)}
+
+.cheat{margin:4px 0 0}
+.cheat-intro{margin:0 0 4px;font-size:.9rem;color:var(--dim)}
+.cheat .cg{margin:13px 0 0}
+.cheat .cgt{margin:0 0 4px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.cheat .crow{display:grid;grid-template-columns:minmax(0,208px) minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid #1b2850}
+.cheat .crow:last-child{border-bottom:0}
+.cheat .crow code{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.79rem;line-height:1.35;background:#0e1730;border:1px solid #2b3b6b;border-radius:7px;padding:3px 7px;color:#c5d8ff;overflow-wrap:anywhere;justify-self:start}
+.cheat .cw{margin:0;font-size:.92rem}
+.cheat .ca{margin:3px 0 0;font-size:.9rem}
+.cheat .pick{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;background:var(--goldbg)}
+.cheat .pick .cgt{color:var(--gold);margin-bottom:2px}
+.cheat .pick p{margin:8px 0 0;font-size:.92rem}
+.cheat .pick .pl{color:var(--txt);font-weight:700}
+.cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
+@media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
 </style>
 </head>
 <body>
@@ -69,6 +85,173 @@ p        { color: blue;  }   (0,0,1)
 #unique  { color: red;   }   (1,0,0)
 
 Answer: RED — the id wins.</p></div>
+<section class="cheat" id="cheatsheet">
+<h2>شيت سريع · cheat sheet</h2>
+<p class="cheat-intro">CSS in one page: the three ways to attach it, every selector, and the rule that decides who wins.</p>
+<p class="cheat-intro ca" lang="ar" dir="rtl">الـ CSS في صفحة واحدة: التلات طرق لإضافته، كل المحددات، والقاعدة اللي بتحدد مين بيكسب.</p>
+<div class="cg">
+<p class="cgt">تضيف الـ CSS إزاي · how to attach it</p>
+<div class="crow">
+<code>style="color:red"</code>
+<div>
+<p class="cw">Inline: on one element only, beats everything except !important. For a quick one-off, never for a whole page.</p>
+<p class="ca" lang="ar" dir="rtl">إنلاين: على عنصر واحد بس، وبيغلب كل حاجة ما عدا !important. لحل سريع لعنصر واحد، مش لصفحة كاملة.</p>
+</div></div>
+<div class="crow">
+<code>&lt;style&gt; … &lt;/style&gt;</code>
+<div>
+<p class="cw">Internal: a style block in the head. Styles this page only. Fine while learning, not reusable.</p>
+<p class="ca" lang="ar" dir="rtl">إنترنال: بلوك ستايل جوه الـ head. بيظبط الصفحة دي بس. مقبول وانت بتتعلم، بس مش قابل لإعادة الاستخدام.</p>
+</div></div>
+<div class="crow">
+<code>&lt;link rel="stylesheet" href="styles.css"&gt;</code>
+<div>
+<p class="cw">External: one .css file linked from the head. The standard: one edit updates every page.</p>
+<p class="ca" lang="ar" dir="rtl">إكسترنال: ملف .css واحد بيتوصل من الـ head. ده الأصل: تعديل واحد بيظبط كل الصفحات.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">المحددات · selectors</p>
+<div class="crow">
+<code>p { color: blue; }</code>
+<div>
+<p class="cw">Element selector: every p on the page. Good for a baseline, dangerous for one exception.</p>
+<p class="ca" lang="ar" dir="rtl">محدد بالوسم: كل الـ p في الصفحة. كويس كأساس، خطر لو عندك استثناء واحد.</p>
+</div></div>
+<div class="crow">
+<code>.card { … }</code>
+<div>
+<p class="cw">Class selector, starts with a dot: every element with class="card". The workhorse, reusable.</p>
+<p class="ca" lang="ar" dir="rtl">محدد بالكلاس، بيبدأ بنقطة: كل عنصر عنده class="card". ده الحصان الشغال، وبيتكرر.</p>
+</div></div>
+<div class="crow">
+<code>#header { … }</code>
+<div>
+<p class="cw">ID selector, starts with #: one unique element. Highest specificity of the three, so it is hard to override later.</p>
+<p class="ca" lang="ar" dir="rtl">محدد بالـ id، بيبدأ بـ #: عنصر واحد فريد. أعلى أولوية من التلاتة، فصعب تغلبه بعدين.</p>
+</div></div>
+<div class="crow">
+<code>h1, h2, h3 { … }</code>
+<div>
+<p class="cw">Grouping with a comma: one rule, several selectors. Each keeps its own specificity.</p>
+<p class="ca" lang="ar" dir="rtl">تجميع بفاصلة: قاعدة واحدة لأكتر من محدد. وكل محدد بيحتفظ بأولويته لوحده.</p>
+</div></div>
+<div class="crow">
+<code>section.card p { … }</code>
+<div>
+<p class="cw">Descendant: a p anywhere inside section.card. More precise, and it does not leak to the rest of the page.</p>
+<p class="ca" lang="ar" dir="rtl">محدد بالتتابع: أي p جوه section.card. أدق، ومش بيتسرب لباقي الصفحة.</p>
+</div></div>
+<div class="crow">
+<code>:hover</code>
+<div>
+<p class="cw">While the mouse is over the element. Buttons, rows, cards.</p>
+<p class="ca" lang="ar" dir="rtl">طول ما الماوس فوق العنصر. أزرار، صفوف، كروت.</p>
+</div></div>
+<div class="crow">
+<code>:focus</code>
+<div>
+<p class="cw">While the element is selected by keyboard or click, like an input field. Also the visible ring for Tab users.</p>
+<p class="ca" lang="ar" dir="rtl">طول ما العنصر متحدد بالكيبورد أو بالدوس، زي خانة الإدخال. وكمان الإطار اللي بيبان لمستخدم الـ Tab.</p>
+</div></div>
+<div class="crow">
+<code>:active</code>
+<div>
+<p class="cw">The split second of the click itself. Put it after :hover.</p>
+<p class="ca" lang="ar" dir="rtl">لحظة الدوس نفسها. بيتكتب بعد :hover.</p>
+</div></div>
+<div class="crow">
+<code>:link و :visited</code>
+<div>
+<p class="cw">A link not opened yet and one already in the browser history. Order matters: link, visited, hover, active.</p>
+<p class="ca" lang="ar" dir="rtl">لينك لسه ما اتفتحش ولينك موجود في تاريخ المتصفح. الترتيب مهم: link ثم visited ثم hover ثم active.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">مين بيكسب · cascade و specificity</p>
+<div class="crow">
+<code>!important</code>
+<div>
+<p class="cw">Overrides everything. Works, and then nobody can override you. Emergency only.</p>
+<p class="ca" lang="ar" dir="rtl">بيغلب كل حاجة. شغال، وبعدها محدش يقدر يغلبك. للحالات الطارئة بس.</p>
+</div></div>
+<div class="crow">
+<code>ID &gt; class &gt; element</code>
+<div>
+<p class="cw">The specificity score. When two rules hit the same element, the more specific one wins.</p>
+<p class="ca" lang="ar" dir="rtl">ترتيب الأولوية. لما قاعدتين يلمسوا نفس العنصر، الأكثر تحديدًا بيكسب.</p>
+</div></div>
+<div class="crow">
+<code>same level → last wins</code>
+<div>
+<p class="cw">Two rules with equal specificity: the one written later in the file wins. Same for external vs internal.</p>
+<p class="ca" lang="ar" dir="rtl">قاعدتين بنفس الأولوية: اللي مكتوبة بعد كده في الملف بتكسب. ونفس الحكاية بين الخارجي والداخلي.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">خصائص بتتكرر · properties you will use</p>
+<div class="crow">
+<code>color · background-color</code>
+<div>
+<p class="cw">Text colour and the colour behind it. Names, #hex, rgb().</p>
+<p class="ca" lang="ar" dir="rtl">لون النص واللون اللي وراه. أسماء أو #hex أو rgb().</p>
+</div></div>
+<div class="crow">
+<code>font-family · font-size · font-weight</code>
+<div>
+<p class="cw">Typeface, size (px or rem) and thickness (400 normal, 700 bold).</p>
+<p class="ca" lang="ar" dir="rtl">نوع الخط، مقاسه (px أو rem) وسماكته (400 عادي، 700 عريض).</p>
+</div></div>
+<div class="crow">
+<code>text-align · line-height</code>
+<div>
+<p class="cw">Horizontal alignment, and the breathing room between lines. 1.5 to 1.6 reads well.</p>
+<p class="ca" lang="ar" dir="rtl">محاذاة النص أفقيًا، والمسافة بين السطور. من 1.5 لـ 1.6 مريحة للقراية.</p>
+</div></div>
+<div class="crow">
+<code>margin · padding</code>
+<div>
+<p class="cw">Space outside the element versus space inside it. Same shorthand order in both.</p>
+<p class="ca" lang="ar" dir="rtl">مسافة برّه العنصر مقابل مسافة جواه. ونفس ترتيب الاختصار في الاتنين.</p>
+</div></div>
+<div class="crow">
+<code>border · border-radius</code>
+<div>
+<p class="cw">A line around the box, and how round its corners are. border-radius: 50% makes a circle.</p>
+<p class="ca" lang="ar" dir="rtl">خط حوالين الصندوق، وقد إيه الكورنرات مدورة. border-radius: 50% بيعمل دايرة.</p>
+</div></div>
+<div class="crow">
+<code>width · height · max-width</code>
+<div>
+<p class="cw">Fixed size versus a ceiling. max-width is what keeps a page from stretching on a big screen.</p>
+<p class="ca" lang="ar" dir="rtl">مقاس ثابت مقابل حد أقصى. max-width هو اللي بيمنع الصفحة تتمطط على شاشة كبيرة.</p>
+</div></div>
+<div class="crow">
+<code>box-shadow · transition · transform</code>
+<div>
+<p class="cw">Shadow, smooth change between states, and move/scale/rotate. transition needs a start and an end state.</p>
+<p class="ca" lang="ar" dir="rtl">ظل، وتغيير ناعم بين حالتين، وتحريك أو تكبير أو لف. الـ transition محتاج حالة قبل وحالة بعد.</p>
+</div></div>
+<div class="crow">
+<code>text-decoration · object-fit</code>
+<div>
+<p class="cw">Underline or none; and how an image fills its box (cover crops, contain fits).</p>
+<p class="ca" lang="ar" dir="rtl">خط تحت النص أو من غيره؛ وإزاي الصورة تملأ الصندوق (cover بتقص، contain بتظبط جوه).</p>
+</div></div>
+</div>
+<div class="pick">
+<p class="cgt">متى تختار إيه؟ · which one</p>
+<p class="pl">inline ولا internal ولا external؟</p>
+<p class="cw">Real pages: external, always. One page with a few rules: internal. One element, one exception, right now: inline.</p>
+<p class="ca" lang="ar" dir="rtl">صفحات حقيقية → external دايمًا. صفحة واحدة وقواعد قليلة → internal. عنصر واحد واستثناء سريع → inline.</p>
+<p class="pl">class ولا id؟</p>
+<p class="cw">Anything you will style: class, even if there is only one today. id is for anchors, label for and JavaScript, and it outranks everything you write later.</p>
+<p class="ca" lang="ar" dir="rtl">أي حاجة هتستايلها → class، حتى لو واحدة دلوقتي. الـ id للأنكور والـ label والـ JS، وبيغلب أي حاجة تكتبها بعده.</p>
+<p class="pl">مين بيكسب؟ الطريقة اللي أتذكرها</p>
+<p class="cw">Inline beats id beats class beats element; between equals, the last one written wins; !important beats all of it.</p>
+<p class="ca" lang="ar" dir="rtl">inline يغلب id يغلب class يغلب الوسم؛ ولو الاتنين زي بعض اللي مكتوب بعد بيكسب؛ و !important بيغلب الكل.</p>
+</div>
+</section>
 <h2>قبل الامتحان · before the exam</h2>
 <ul class="chk">
 <li>أحسب specificity لأي selector بالشكل (a,b,c)</li>

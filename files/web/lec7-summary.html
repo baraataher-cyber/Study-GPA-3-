@@ -40,7 +40,23 @@ footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
 footer a.hub{background:#1d2b57;color:var(--txt)}
-code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#c5d8ff} .ex pre{overflow-wrap:anywhere} .preview{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:72px;margin-top:8px;padding:10px 12px;background:#0a0f1e;border:1px dashed #486298;border-radius:10px} .preview span{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:8px} .preview em{font-size:.82rem;font-style:normal;color:#dce8ff;background:#24335f;border-radius:7px;padding:3px 7px} .source{margin:18px 0 0;color:var(--dim);font-size:.82rem} .quiz summary{cursor:pointer;padding-block:4px;color:var(--txt)} .quiz p{color:var(--dim)}</style>
+code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#c5d8ff} .ex pre{overflow-wrap:anywhere} .preview{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:72px;margin-top:8px;padding:10px 12px;background:#0a0f1e;border:1px dashed #486298;border-radius:10px} .preview span{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:8px} .preview em{font-size:.82rem;font-style:normal;color:#dce8ff;background:#24335f;border-radius:7px;padding:3px 7px} .source{margin:18px 0 0;color:var(--dim);font-size:.82rem} .quiz summary{cursor:pointer;padding-block:4px;color:var(--txt)} .quiz p{color:var(--dim)}
+.cheat{margin:4px 0 0}
+.cheat-intro{margin:0 0 4px;font-size:.9rem;color:var(--dim)}
+.cheat .cg{margin:13px 0 0}
+.cheat .cgt{margin:0 0 4px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.cheat .crow{display:grid;grid-template-columns:minmax(0,208px) minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid #1b2850}
+.cheat .crow:last-child{border-bottom:0}
+.cheat .crow code{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.79rem;line-height:1.35;background:#0e1730;border:1px solid #2b3b6b;border-radius:7px;padding:3px 7px;color:#c5d8ff;overflow-wrap:anywhere;justify-self:start}
+.cheat .cw{margin:0;font-size:.92rem}
+.cheat .ca{margin:3px 0 0;font-size:.9rem}
+.cheat .pick{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;background:var(--goldbg)}
+.cheat .pick .cgt{color:var(--gold);margin-bottom:2px}
+.cheat .pick p{margin:8px 0 0;font-size:.92rem}
+.cheat .pick .pl{color:var(--txt);font-weight:700}
+.cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
+@media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -72,6 +88,131 @@ code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#c5d8ff} .e
 .links { display: flex; gap: 8px; }</code></pre>
 <div class="preview" aria-label="Navbar preview"><strong>ShopNow</strong><span><em>Home</em><em>Deals</em><em>About</em><em>Cart</em></span></div>
 </div>
+<section class="cheat" id="cheatsheet">
+<h2>شيت سريع · cheat sheet</h2>
+<p class="cheat-intro">Every flex property, plus the comparison that actually gets asked: inline-block vs inline-flex, and which axis each property moves.</p>
+<p class="cheat-intro ca" lang="ar" dir="rtl">كل خصائص الـ flex، ومعاها المقارنة اللي بتتسأل فعلًا: inline-block مقابل inline-flex، وكل خاصية بتتحرك على أنهي محور.</p>
+<div class="cg">
+<p class="cgt">الكونتينر · the container</p>
+<div class="crow">
+<code>display: flex</code>
+<div>
+<p class="cw">Turns the element into a flex container and its direct children into flex items. Block-level: it takes the full width of its line.</p>
+<p class="ca" lang="ar" dir="rtl">بيحوّل العنصر لـ flex container وأولاده المباشرين لـ flex items. وهو بلوك: بياخد عرض السطر كله.</p>
+</div></div>
+<div class="crow">
+<code>display: inline-flex</code>
+<div>
+<p class="cw">Same flex behaviour inside, but the container itself sits in the line like an inline element and shrinks to its content.</p>
+<p class="ca" lang="ar" dir="rtl">نفس سلوك الفليكس جوه، بس الكونتينر نفسه بيقعد في السطر زي عنصر inline وبياخد عرض على قد محتواه.</p>
+</div></div>
+<div class="crow">
+<code>flex-direction: row | column</code>
+<div>
+<p class="cw">Which way the main axis runs. row is the default (horizontal), column stacks vertically, and -reverse flips the order.</p>
+<p class="ca" lang="ar" dir="rtl">المحور الرئيسي بيمشي في أنهي اتجاه. row هو الافتراضي (أفقي)، و column بيرص رأسي، و -reverse بيعكس الترتيب.</p>
+</div></div>
+<div class="crow">
+<code>flex-wrap: wrap</code>
+<div>
+<p class="cw">Lets items that do not fit drop to a new line. Default is nowrap, which squeezes or overflows them.</p>
+<p class="ca" lang="ar" dir="rtl">بيخلّي العناصر اللي مش سايعة تنزل سطر جديد. الافتراضي nowrap، اللي بيضغطهم أو بيطلّعهم برّه.</p>
+</div></div>
+<div class="crow">
+<code>flex-flow: row wrap</code>
+<div>
+<p class="cw">Shorthand for direction plus wrap in one line.</p>
+<p class="ca" lang="ar" dir="rtl">اختصار للاتجاه واللف في سطر واحد.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">توزيع العناصر · placing items</p>
+<div class="crow">
+<code>justify-content</code>
+<div>
+<p class="cw">Spreads the free space along the MAIN axis: center, space-between, space-around, flex-start. In a column it moves things up and down.</p>
+<p class="ca" lang="ar" dir="rtl">بيوزّع المساحة الفاضية على المحور الرئيسي: center أو space-between أو space-around. في الـ column بيحرّك لفوق وتحت.</p>
+</div></div>
+<div class="crow">
+<code>align-items</code>
+<div>
+<p class="cw">Aligns the items on the CROSS axis, inside their own line. Default stretch, so items fill the height. center is the navbar classic.</p>
+<p class="ca" lang="ar" dir="rtl">بيحاذي العناصر على المحور التاني، جوه سطرهم. الافتراضي stretch فالعناصر بتملأ الطول. و center هو الكلاسيك في النافبار.</p>
+</div></div>
+<div class="crow">
+<code>align-content</code>
+<div>
+<p class="cw">Spaces the wrapped LINES themselves, and only matters with wrap plus more than one line plus free space.</p>
+<p class="ca" lang="ar" dir="rtl">بيوزّع سطور الـ wrap نفسها، وملهوش لازمة إلا لو فيه wrap وأكتر من سطر ومساحة فاضية.</p>
+</div></div>
+<div class="crow">
+<code>align-self: center</code>
+<div>
+<p class="cw">Overrides align-items for one item only. The odd card in the row.</p>
+<p class="ca" lang="ar" dir="rtl">بيغلب align-items لعنصر واحد بس. الكارت الشاذ في الصف.</p>
+</div></div>
+<div class="crow">
+<code>gap: 12px</code>
+<div>
+<p class="cw">Space between items, and between lines when wrapped. Never on the outer edges, so no leftover margin to clean up.</p>
+<p class="ca" lang="ar" dir="rtl">مسافة بين العناصر، وبين السطور لو فيه wrap. ومش على الحواف، فمفيش margin زايد تنضفه.</p>
+</div></div>
+<div class="crow">
+<code>order: -1</code>
+<div>
+<p class="cw">Moves one item earlier or later visually. Default 0, smaller number first. The HTML and the Tab order do not change.</p>
+<p class="ca" lang="ar" dir="rtl">بيحرّك عنصر قبل أو بعد بصريًا. الافتراضي 0، والرقم الأصغر بيظهر الأول. لكن ترتيب الـ HTML والـ Tab مش بيتغير.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">مقاس العناصر · sizing the items</p>
+<div class="crow">
+<code>flex-basis: 200px</code>
+<div>
+<p class="cw">The starting size on the main axis, before growing or shrinking. Like width, but for the flex direction.</p>
+<p class="ca" lang="ar" dir="rtl">المقاس المبدئي على المحور الرئيسي قبل التمدد أو التصغير. زي الـ width بس باتجاه الفليكس.</p>
+</div></div>
+<div class="crow">
+<code>flex-grow: 1</code>
+<div>
+<p class="cw">How much of the extra space this item takes. Default 0 means it does not grow at all.</p>
+<p class="ca" lang="ar" dir="rtl">قد إيه من المساحة الزيادة العنصر ده بياخدها. الافتراضي 0 يعني مش بيتمدد.</p>
+</div></div>
+<div class="crow">
+<code>flex-shrink: 0</code>
+<div>
+<p class="cw">Whether the item may shrink when space runs out. Default 1 shrinks; 0 refuses to.</p>
+<p class="ca" lang="ar" dir="rtl">هل العنصر ينفع يتصغّر لما المساحة تقل. الافتراضي 1 بيصغّر، و 0 بيرفض.</p>
+</div></div>
+<div class="crow">
+<code>flex: 1 0 200px</code>
+<div>
+<p class="cw">Shorthand for grow, shrink, basis in that order: start at 200px, grow into spare space, never shrink.</p>
+<p class="ca" lang="ar" dir="rtl">اختصار للتمدد والتصغير والأساس بالترتيب ده: يبدأ 200px، يتمدد في الفاضي، وميتصغّرش.</p>
+</div></div>
+<div class="crow">
+<code>flex: 1</code>
+<div>
+<p class="cw">The everyday shorthand: grow and shrink evenly, basis 0. Equal columns that share the row.</p>
+<p class="ca" lang="ar" dir="rtl">الاختصار اليومي: تمدد وتصغير بالتساوي وأساس صفر. أعمدة متساوية بتتقسم الصف.</p>
+</div></div>
+</div>
+<div class="pick">
+<p class="cgt">المقارنة اللي بتتسأل · the one that gets asked</p>
+<p class="pl">inline-block ولا inline-flex؟</p>
+<p class="cw">Both are display values, not position values. inline-block makes the ELEMENT sit in the line and keeps its width, but the things inside it still lay out the normal way. inline-flex makes the element sit in the line AND makes its children flex items, so they line up, centre and space with gap. A button with an icon and a label that must line up: inline-flex. A single badge or tag with padding: either, inline-block is enough.</p>
+<p class="ca" lang="ar" dir="rtl">الاتنين قيم لـ display مش لـ position. inline-block بيخلّي العنصر نفسه يقعد في السطر ويحتفظ بعرضه، لكن اللي جواه بيتصرف طبيعي. inline-flex بيقعد العنصر في السطر وكمان بيحوّل أولاده لـ flex items، فيصطفوا ويتوسّطوا والمسافة بينهم بـ gap. زرار فيه أيقونة ونص لازم يتظبطوا: inline-flex. بادج أو تاج لوحده فيه padding: inline-block يكفي.</p>
+<p class="pl">flex ولا inline-flex؟</p>
+<p class="cw">Same inside. The difference is outside: flex is block-level and takes the whole line, inline-flex shrinks to its content and sits beside other things. A navbar: flex. A small chip in the middle of a paragraph: inline-flex.</p>
+<p class="ca" lang="ar" dir="rtl">الجوه واحد. الفرق برّه: flex بلوك وبياخد السطر كله، و inline-flex بياخد على قد محتواه ويقعد جنب غيره. نافبار → flex. شيب صغير في وسط جملة → inline-flex.</p>
+<p class="pl">justify-content ولا align-items؟</p>
+<p class="cw">Main axis versus cross axis, nothing else. Row: justify moves left and right, align moves up and down. Switch to column and the two swap jobs.</p>
+<p class="ca" lang="ar" dir="rtl">المحور الرئيسي مقابل المحور التاني، وخلاص. في الـ row: justify بيحرّك يمين وشمال، و align بيحرّك فوق وتحت. ولو بدّلت column بيتبادلوا.</p>
+<p class="pl">gap ولا margin؟</p>
+<p class="cw">Space between items: gap, once, on the parent. margin keeps getting added at the edges and needs :last-child clean-up.</p>
+<p class="ca" lang="ar" dir="rtl">المسافة بين العناصر → gap مرة واحدة على الأب. الـ margin بيزيد على الحواف كمان ومحتاج تشيله من الآخر بـ :last-child.</p>
+</div>
+</section>
 <h2>قبل العملي · lab checklist</h2>
 <ul class="chk" lang="ar">
 <li>اعمل <code>nav.html</code> فيه لوجو و٤ لينكات على الأقل. استخدم <code>space-between</code> و<code>align-items: center</code> و<code>gap</code> بين اللينكات بدل الـ margins.</li>

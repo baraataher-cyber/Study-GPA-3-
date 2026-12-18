@@ -64,6 +64,22 @@ footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.go{background:var(--accent);border-color:var(--accent);color:#fff}
 footer a.hub{background:#1d2b57;color:var(--txt)}
+
+.cheat{margin:4px 0 0}
+.cheat-intro{margin:0 0 4px;font-size:.9rem;color:var(--dim)}
+.cheat .cg{margin:13px 0 0}
+.cheat .cgt{margin:0 0 4px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.cheat .crow{display:grid;grid-template-columns:minmax(0,208px) minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid #1b2850}
+.cheat .crow:last-child{border-bottom:0}
+.cheat .crow code{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.79rem;line-height:1.35;background:#0e1730;border:1px solid #2b3b6b;border-radius:7px;padding:3px 7px;color:#c5d8ff;overflow-wrap:anywhere;justify-self:start}
+.cheat .cw{margin:0;font-size:.92rem}
+.cheat .ca{margin:3px 0 0;font-size:.9rem}
+.cheat .pick{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;background:var(--goldbg)}
+.cheat .pick .cgt{color:var(--gold);margin-bottom:2px}
+.cheat .pick p{margin:8px 0 0;font-size:.92rem}
+.cheat .pick .pl{color:var(--txt);font-weight:700}
+.cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
+@media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
 </style>
 </head>
 <body>
@@ -136,6 +152,113 @@ footer { grid-area: footer; }
 /* a dot would leave a cell empty: "side ." */</p></div>
 <p class="ar" style="font-size:.92rem">نفس الهيكل ينفع بالأرقام كمان: header و nav و footer بياخدوا grid-column: 1 / 3 (عمودين = 3 خطوط)، و aside في العمود 1 و main في العمود 2. الأسماء أسهل في القراءة، والأرقام أسرع في الكتابة.</p>
 
+<section class="cheat" id="cheatsheet">
+<h2>شيت سريع · cheat sheet</h2>
+<p class="cheat-intro">Grid in one screen: tracks and units, the two ways to place an item, and the line that makes a gallery responsive with no media queries.</p>
+<p class="cheat-intro ca" lang="ar" dir="rtl">الجريد في شاشة واحدة: التراكات والوحدات، والطريقتين لتحط عنصر، والسطر اللي بيخلي الجاليري متجاوب من غير media queries.</p>
+<div class="cg">
+<p class="cgt">الكونتينر والتراكات · container and tracks</p>
+<div class="crow">
+<code>display: grid</code>
+<div>
+<p class="cw">Turns the element into a grid container; every direct child becomes a grid item automatically. On the parent, never on the item.</p>
+<p class="ca" lang="ar" dir="rtl">بيحوّل العنصر لـ grid container وكل ولد مباشر بيبقى grid item أوتوماتيك. على الأب، مش على العنصر.</p>
+</div></div>
+<div class="crow">
+<code>grid-template-columns: 1fr 1fr 1fr</code>
+<div>
+<p class="cw">Draws three equal columns. fr is a share of the free space left after the fixed sizes, so it always fits the width.</p>
+<p class="ca" lang="ar" dir="rtl">بيرسم تلات أعمدة متساوية. الـ fr نصيب من المساحة الفاضية بعد الثابت، فدايمًا على قد العرض.</p>
+</div></div>
+<div class="crow">
+<code>repeat(3, 1fr)</code>
+<div>
+<p class="cw">The same three columns, written once. repeat(4, 100px) makes four fixed ones.</p>
+<p class="ca" lang="ar" dir="rtl">نفس التلات أعمدة مكتوبين مرة واحدة. و repeat(4, 100px) بيعمل أربعة بعرض ثابت.</p>
+</div></div>
+<div class="crow">
+<code>px · % · auto · fr</code>
+<div>
+<p class="cw">px fixed, % of the container and it ignores the gaps, auto as big as the content, fr a share of the free space. Percentages plus gap are how you get a sideways scrollbar.</p>
+<p class="ca" lang="ar" dir="rtl">px ثابت، و % من الكونتينر ومش حاسب الـ gap، و auto على قد المحتوى، و fr نصيب من الفاضي. النسب مع الـ gap هي اللي بتعملك سكرول أفقي.</p>
+</div></div>
+<div class="crow">
+<code>grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))</code>
+<div>
+<p class="cw">As many columns as fit, none narrower than 150px, each taking its equal share. The responsive gallery in one line.</p>
+<p class="ca" lang="ar" dir="rtl">أكبر عدد أعمدة يستحملها العرض، مفيش عمود أقل من 150px، وكل واحد بياخد نصيبه المتساوي. الجاليري المتجاوب في سطر واحد.</p>
+</div></div>
+<div class="crow">
+<code>gap: 16px</code>
+<div>
+<p class="cw">Space between rows and columns. row-gap and column-gap set them separately. No margins on the items.</p>
+<p class="ca" lang="ar" dir="rtl">مسافة بين الصفوف والأعمدة. و row-gap و column-gap بتحددهم لوحدهم. ومفيش margin على العناصر.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">تحط العنصر فين · placing an item</p>
+<div class="crow">
+<code>grid-column: 1 / 3</code>
+<div>
+<p class="cw">From line 1 to line 3, which covers two columns. n columns have n+1 lines, so full width on three columns is 1 / 4.</p>
+<p class="ca" lang="ar" dir="rtl">من الخط 1 للخط 3، يعني عمودين. عدد الخطوط = عدد الأعمدة + 1، فالعرض الكامل في تلات أعمدة = 1 / 4.</p>
+</div></div>
+<div class="crow">
+<code>grid-column: 1 / -1</code>
+<div>
+<p class="cw">Always to the last line, whatever the column count. Safer than counting when the layout changes.</p>
+<p class="ca" lang="ar" dir="rtl">لآخر خط دايمًا، مهما كان عدد الأعمدة. أأمن من العد لما التخطيط يتغير.</p>
+</div></div>
+<div class="crow">
+<code>grid-row: span 2</code>
+<div>
+<p class="cw">Covers two rows, without naming line numbers. span works on both axes.</p>
+<p class="ca" lang="ar" dir="rtl">بياخد صفين من غير ما تسمّي أرقام خطوط. و span شغال على المحورين.</p>
+</div></div>
+<div class="crow">
+<code>grid-template-areas</code>
+<div>
+<p class="cw">Draws the whole page as strings of names, one string per row, every row the same number of names, and a dot . for an empty cell.</p>
+<p class="ca" lang="ar" dir="rtl">بيرسم الصفحة كلها نصوص أسماء، سطر لكل صف، وكل الصفوف بنفس عدد الأسماء، والنقطة . للخلية الفاضية.</p>
+</div></div>
+<div class="crow">
+<code>grid-area: header</code>
+<div>
+<p class="cw">Gives an element its place by name. It must match the map exactly, letter for letter, or the item is not placed.</p>
+<p class="ca" lang="ar" dir="rtl">بيحط العنصر في مكانه بالاسم. لازم يطابق الخريطة بالحرف وإلا العنصر مش هيتحط.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">المحاذاة · alignment</p>
+<div class="crow">
+<code>justify-items · align-items</code>
+<div>
+<p class="cw">Move each item inside its own cell: left/right with justify-items, up/down with align-items. place-items does both.</p>
+<p class="ca" lang="ar" dir="rtl">بيحركوا كل عنصر جوه خليته: يمين وشمال بـ justify-items، وفوق وتحت بـ align-items. و place-items للاتنين.</p>
+</div></div>
+<div class="crow">
+<code>justify-content · align-content</code>
+<div>
+<p class="cw">Move the whole block of tracks inside the container, and only when there is free space. With 1fr columns there is none, so nothing happens.</p>
+<p class="ca" lang="ar" dir="rtl">بيحركوا مجموعة التراكبات كلها جوه الكونتينر، وبس لما يبقى فيه مساحة فاضية. مع أعمدة 1fr مفيش فاضي، فمش بيحصل حاجة.</p>
+</div></div>
+</div>
+<div class="pick">
+<p class="cgt">متى تختار إيه؟ · which one</p>
+<p class="pl">grid ولا flex؟</p>
+<p class="cw">A row or a column of things: flex. Rows AND columns at the same time, or a whole page skeleton: grid. They combine: a grid page with a flex navbar.</p>
+<p class="ca" lang="ar" dir="rtl">صف أو عمود حاجات → flex. صفوف وأعمدة مع بعض، أو هيكل صفحة كامل → grid. والاتنين بيتجمعوا: صفحة grid وجواها نافبار flex.</p>
+<p class="pl">أرقام ولا أسماء؟</p>
+<p class="cw">A layout you will re-read or change: areas, because the map is readable. One quick span: line numbers, because they are faster to type.</p>
+<p class="ca" lang="ar" dir="rtl">تخطيط هترجعله وتغيّره → الأسماء، لأن الخريطة مقروءة. امتداد سريع لعنصر → الأرقام، لأنها أسرع في الكتابة.</p>
+<p class="pl">auto-fill ولا auto-fit؟</p>
+<p class="cw">auto-fill keeps the empty tracks, so cards stay the same width. auto-fit collapses them and stretches the cards. Gallery of equal cards: auto-fill.</p>
+<p class="ca" lang="ar" dir="rtl">auto-fill بيسيب الأعمدة الفاضية فالكروت بتحافظ على عرضها. auto-fit بيقفلها فالكروت تتمطط. جاليري كروت متساوية → auto-fill.</p>
+<p class="pl">justify-content ولا justify-items؟</p>
+<p class="cw">Items inside their cells: justify-items. The whole grid inside the container: justify-content. Wrong one, nothing moves.</p>
+<p class="ca" lang="ar" dir="rtl">العناصر جوه خلاياها → justify-items. الشبكة كلها جوه الكونتينر → justify-content. لو اخترت الغلط مش هيتحرك حاجة.</p>
+</div>
+</section>
 <h2>أسئلة زي الامتحان · exam-style check</h2>
 <div class="ex" dir="rtl"><p class="q">1) شبكة فيها 4 أعمدة — كام خط عمودي؟</p><p><b>5</b> (n + 1)، وآخر خط تقدر تكتبه 5 أو <code>-1</code>.</p></div>
 <div class="ex" dir="rtl"><p class="q">2) إيه اللي بيدي 3 أعمدة متساوية بالظبط في أي عرض؟</p><p><code>repeat(3, 1fr)</code> — مش <span dir="ltr">33% 33% 33%</span> لأن النسب مش حاسبة الـ gap، ومش <span dir="ltr">133px</span> لأن البكسل مش بيتبع عرض الكونتينر.</p></div>

@@ -40,6 +40,22 @@ footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
 footer a.hub{background:#1d2b57;color:var(--txt)}
+
+.cheat{margin:4px 0 0}
+.cheat-intro{margin:0 0 4px;font-size:.9rem;color:var(--dim)}
+.cheat .cg{margin:13px 0 0}
+.cheat .cgt{margin:0 0 4px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.cheat .crow{display:grid;grid-template-columns:minmax(0,208px) minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid #1b2850}
+.cheat .crow:last-child{border-bottom:0}
+.cheat .crow code{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.79rem;line-height:1.35;background:#0e1730;border:1px solid #2b3b6b;border-radius:7px;padding:3px 7px;color:#c5d8ff;overflow-wrap:anywhere;justify-self:start}
+.cheat .cw{margin:0;font-size:.92rem}
+.cheat .ca{margin:3px 0 0;font-size:.9rem}
+.cheat .pick{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;background:var(--goldbg)}
+.cheat .pick .cgt{color:var(--gold);margin-bottom:2px}
+.cheat .pick p{margin:8px 0 0;font-size:.92rem}
+.cheat .pick .pl{color:var(--txt);font-weight:700}
+.cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
+@media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
 </style>
 </head>
 <body>
@@ -66,6 +82,143 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 &lt;tr&gt;&lt;td&gt;Phone&lt;/td&gt;&lt;td&gt;Email&lt;/td&gt;&lt;/tr&gt;   -&gt; 2 cells    = 2 columns  OK
 
 Add a third cell to row 2 and the table goes ragged.</p></div>
+<section class="cheat" id="cheatsheet">
+<h2>شيت سريع · cheat sheet</h2>
+<p class="cheat-intro">Tables and forms: every tag here, what it is for, and the pair you must not mix up.</p>
+<p class="cheat-intro ca" lang="ar" dir="rtl">الجداول والفورمات: كل تاج هنا، بيعمل إيه، والأزواج اللي لازم متتلخبطش بينها.</p>
+<div class="cg">
+<p class="cgt">الجداول · tables</p>
+<div class="crow">
+<code>&lt;table&gt;</code>
+<div>
+<p class="cw">The container for data that naturally lives in rows and columns. For data only, never for page layout.</p>
+<p class="ca" lang="ar" dir="rtl">الكونتينر لبيانات طبيعتها صفوف وأعمدة. للبيانات بس، مش لتخطيط الصفحة.</p>
+</div></div>
+<div class="crow">
+<code>&lt;tr&gt;</code>
+<div>
+<p class="cw">One row. You build the table row by row, left to right; there is no column tag.</p>
+<p class="ca" lang="ar" dir="rtl">صف واحد. الجدول بيتبني صف ورا صف من الشمال لليمين؛ مفيش تاج اسمه عمود.</p>
+</div></div>
+<div class="crow">
+<code>&lt;td&gt;</code>
+<div>
+<p class="cw">One data cell inside a row. Every row must end up with the same number of columns or the table goes ragged.</p>
+<p class="ca" lang="ar" dir="rtl">خلية بيانات جوه الصف. كل الصفوف لازم تطلع بنفس عدد الأعمدة وإلا الجدول بيتلخبط.</p>
+</div></div>
+<div class="crow">
+<code>&lt;th&gt;</code>
+<div>
+<p class="cw">A heading cell. Bold and centred by default, and screen readers use it to label the data under it.</p>
+<p class="ca" lang="ar" dir="rtl">خلية عنوان. بتطلع عريضة وفي النص، والقارئ الصوتي بيستخدمها عشان يسمّي البيانات اللي تحتها.</p>
+</div></div>
+<div class="crow">
+<code>&lt;thead&gt; &lt;tbody&gt;</code>
+<div>
+<p class="cw">Group the heading rows apart from the data rows. Nothing changes on screen, but printing, CSS and sorting all get a clean split.</p>
+<p class="ca" lang="ar" dir="rtl">بيفصلوا صفوف العناوين عن صفوف البيانات. مفيش تغيير على الشاشة، بس الطباعة والـ CSS والترتيب بيبقوا أوضح.</p>
+</div></div>
+<div class="crow">
+<code>border="1"</code>
+<div>
+<p class="cw">Draws the grid lines. Without it the browser shows no lines at all. Old way; CSS borders replace it later.</p>
+<p class="ca" lang="ar" dir="rtl">بيرسم خطوط الجدول. من غيره مفيش خطوط خالص. طريقة قديمة، والـ CSS borders بتاخد مكانه بعدين.</p>
+</div></div>
+<div class="crow">
+<code>colspan="2"</code>
+<div>
+<p class="cw">One cell as wide as two columns. That row then needs one fewer cell.</p>
+<p class="ca" lang="ar" dir="rtl">خلية بعرض عمودين. الصف ده بيحتاج خلية أقل بواحدة.</p>
+</div></div>
+<div class="crow">
+<code>rowspan="2"</code>
+<div>
+<p class="cw">One cell as tall as two rows. The row below must leave that position out completely.</p>
+<p class="ca" lang="ar" dir="rtl">خلية بطول صفين. الصف اللي تحتها لازم يسيب المكان ده فاضي خالص.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">الفورم · the form</p>
+<div class="crow">
+<code>&lt;form&gt;</code>
+<div>
+<p class="cw">The container that collects the inputs and sends them as one request when submitted.</p>
+<p class="ca" lang="ar" dir="rtl">الكونتينر اللي بيجمع الـ inputs وبيبعتهم في طلب واحد وقت الإرسال.</p>
+</div></div>
+<div class="crow">
+<code>&lt;input&gt;</code>
+<div>
+<p class="cw">One control, self-closing. type chooses what it is; name is what the server receives.</p>
+<p class="ca" lang="ar" dir="rtl">أداة إدخال واحدة، بتتقفل لوحدها. type بيحدد نوعها، و name هو الاسم اللي السيرفر بيستقبله.</p>
+</div></div>
+<div class="crow">
+<code>type="text" / "password" / "email"</code>
+<div>
+<p class="cw">text for anything, password hides the characters as dots, email makes the browser check for an @ before sending.</p>
+<p class="ca" lang="ar" dir="rtl">text لأي نص، password بيخفي الحروف نقط، و email بيخلّي المتصفح يتأكد إن فيه @ قبل الإرسال.</p>
+</div></div>
+<div class="crow">
+<code>type="radio"</code>
+<div>
+<p class="cw">One choice out of a group. All the radios of one question must share the same name, or the browser lets the user pick two.</p>
+<p class="ca" lang="ar" dir="rtl">اختيار واحد من مجموعة. كل الراديوهات بتاعة نفس السؤال لازم تشترك في نفس الـ name، وإلا المتصفح يسمح باختيار اتنين.</p>
+</div></div>
+<div class="crow">
+<code>type="checkbox"</code>
+<div>
+<p class="cw">Zero or more choices. Each box is independent; an unticked box sends nothing at all.</p>
+<p class="ca" lang="ar" dir="rtl">صفر أو أكتر. كل بوكس مستقل؛ والبوكس اللي مش متعلم مش بيبعت حاجة خالص.</p>
+</div></div>
+<div class="crow">
+<code>type="submit" value="Register"</code>
+<div>
+<p class="cw">The button that sends the whole form. Enter inside a text field submits too.</p>
+<p class="ca" lang="ar" dir="rtl">الزرار اللي بيبعت الفورم كله. و Enter جوه خانة نص بتبعت برضه.</p>
+</div></div>
+<div class="crow">
+<code>&lt;label for="email"&gt;</code>
+<div>
+<p class="cw">The field's name on screen. for must equal the input's id: clicking the text focuses the box and screen readers announce it.</p>
+<p class="ca" lang="ar" dir="rtl">اسم الخانة على الشاشة. الـ for لازم يساوي الـ id بتاع الخانة: الدوس على النص بيدخل جوه الخانة والقارئ الصوتي بيقولها.</p>
+</div></div>
+<div class="crow">
+<code>&lt;select&gt;&lt;option value="eg"&gt;Egypt&lt;/option&gt;&lt;/select&gt;</code>
+<div>
+<p class="cw">A dropdown. value is what is sent, the text is what is shown, selected pre-picks one.</p>
+<p class="ca" lang="ar" dir="rtl">قايمة منسدلة. الـ value هو اللي بيتبعت، والنص هو اللي بيظهر، و selected بيختار واحد مقدمًا.</p>
+</div></div>
+<div class="crow">
+<code>&lt;textarea rows="4" cols="40"&gt;</code>
+<div>
+<p class="cw">Multi-line text. Needs a closing tag, and anything between the tags becomes default content, indentation included.</p>
+<p class="ca" lang="ar" dir="rtl">نص متعدد السطور. محتاج تاج قفل، وأي حاجة بين التاجين بتبقى محتوى افتراضي، حتى المسافات.</p>
+</div></div>
+<div class="crow">
+<code>action="/register" method="post"</code>
+<div>
+<p class="cw">action is where the data goes, method is how. get puts it in the URL, post hides it in the request body.</p>
+<p class="ca" lang="ar" dir="rtl">action هو المكان اللي البيانات بتروحه، و method هي الطريقة. get بيحطها في اللينك، و post بيخبيها في جسم الطلب.</p>
+</div></div>
+</div>
+<div class="pick">
+<p class="cgt">متى تختار إيه؟ · which one</p>
+<p class="pl"><code>&lt;th&gt;</code> ولا <code>&lt;td&gt;</code>؟</p>
+<p class="cw">A cell that labels the column: th. A cell that holds a value: td. Bold is the side effect, not the reason.</p>
+<p class="ca" lang="ar" dir="rtl">خلية بتسمّي العمود → th. خلية فيها قيمة → td. العريض نتيجة مش سبب.</p>
+<p class="pl">radio ولا checkbox؟</p>
+<p class="cw">Exactly one answer (gender, payment method): radio with one shared name. Any number of answers (hobbies, toppings): checkbox.</p>
+<p class="ca" lang="ar" dir="rtl">إجابة واحدة بالظبط (النوع، طريقة الدفع) → radio بنفس الـ name. أي عدد (هوايات، إضافات) → checkbox.</p>
+<p class="pl">select ولا radio؟</p>
+<p class="cw">Four or five choices: radio, so they are all visible. Long lists like countries or years: select, it takes no space.</p>
+<p class="ca" lang="ar" dir="rtl">أربع أو خمس اختيارات → radio عشان كلها تبان. قوايم طويلة زي الدول أو السنوات → select بياخد مساحة أقل.</p>
+<p class="pl">get ولا post؟</p>
+<p class="cw">A search you want to bookmark or share: get. A login, a sign-up, anything private: post. Neither one encrypts, that is HTTPS.</p>
+<p class="ca" lang="ar" dir="rtl">بحث عايز تحفظه أو تشاركه → get. تسجيل دخول أو بيانات خاصة → post. ومفيش واحد فيهم بيشفّر، التشفير شغل HTTPS.</p>
+<p class="pl">placeholder ولا <code>&lt;label&gt;</code>؟</p>
+<p class="cw">placeholder hint disappears the moment typing starts. label stays. Every field needs a label; placeholder is extra.</p>
+<p class="ca" lang="ar" dir="rtl">الـ placeholder بيختفي أول ما تكتب، والـ label بيفضل. كل خانة محتاجة label، والـ placeholder زيادة.</p>
+</div>
+</section>
 <h2>قبل الامتحان · before the exam</h2>
 <ul class="chk">
 <li>أبني جدول فيه colspan و rowspan وأعدّ الأعمدة صح</li>

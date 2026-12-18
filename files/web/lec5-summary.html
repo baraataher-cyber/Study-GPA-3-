@@ -40,6 +40,22 @@ footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
 footer a.hub{background:#1d2b57;color:var(--txt)}
+
+.cheat{margin:4px 0 0}
+.cheat-intro{margin:0 0 4px;font-size:.9rem;color:var(--dim)}
+.cheat .cg{margin:13px 0 0}
+.cheat .cgt{margin:0 0 4px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.cheat .crow{display:grid;grid-template-columns:minmax(0,208px) minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid #1b2850}
+.cheat .crow:last-child{border-bottom:0}
+.cheat .crow code{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.79rem;line-height:1.35;background:#0e1730;border:1px solid #2b3b6b;border-radius:7px;padding:3px 7px;color:#c5d8ff;overflow-wrap:anywhere;justify-self:start}
+.cheat .cw{margin:0;font-size:.92rem}
+.cheat .ca{margin:3px 0 0;font-size:.9rem}
+.cheat .pick{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;background:var(--goldbg)}
+.cheat .pick .cgt{color:var(--gold);margin-bottom:2px}
+.cheat .pick p{margin:8px 0 0;font-size:.92rem}
+.cheat .pick .pl{color:var(--txt);font-weight:700}
+.cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
+@media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
 </style>
 </head>
 <body>
@@ -66,6 +82,164 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 border-box:            exactly 300px
 
 * { box-sizing: border-box; }  &lt;- put this at the top of every stylesheet</p></div>
+<section class="cheat" id="cheatsheet">
+<h2>شيت سريع · cheat sheet</h2>
+<p class="cheat-intro">Page structure, the box model and display: the four display values side by side, and the line that fixes every width.</p>
+<p class="cheat-intro ca" lang="ar" dir="rtl">هيكل الصفحة والـ box model والـ display: الأربع قيم جنب بعض، والسطر اللي بيحل مشكلة المقاسات.</p>
+<div class="cg">
+<p class="cgt">هيكل الصفحة · page structure</p>
+<div class="crow">
+<code>&lt;header&gt;</code>
+<div>
+<p class="cw">The top strip of the page: logo, site name. Behaves like a div, but says what it is.</p>
+<p class="ca" lang="ar" dir="rtl">الشريط اللي فوق: اللوجو واسم الموقع. بيتصرف زي div، بس اسمه بيقول هو إيه.</p>
+</div></div>
+<div class="crow">
+<code>&lt;nav&gt;</code>
+<div>
+<p class="cw">The block of navigation links. Screen readers can jump straight to it.</p>
+<p class="ca" lang="ar" dir="rtl">بلوك لينكات التنقل. القارئ الصوتي يقدر ينط عليه على طول.</p>
+</div></div>
+<div class="crow">
+<code>&lt;main&gt;</code>
+<div>
+<p class="cw">The one part of the page that is about this page's content. One per page.</p>
+<p class="ca" lang="ar" dir="rtl">الجزء اللي بيتكلم عن محتوى الصفحة دي. واحد بس في الصفحة.</p>
+</div></div>
+<div class="crow">
+<code>&lt;footer&gt;</code>
+<div>
+<p class="cw">The bottom strip: copyright, contact, small links.</p>
+<p class="ca" lang="ar" dir="rtl">الشريط اللي تحت: حقوق، تواصل، لينكات صغيرة.</p>
+</div></div>
+<div class="crow">
+<code>&lt;article&gt;</code>
+<div>
+<p class="cw">A complete thing that would still make sense on its own: a post, a card, a product.</p>
+<p class="ca" lang="ar" dir="rtl">حاجة كاملة تنفع لوحدها في مكان تاني: بوست، كارت، منتج.</p>
+</div></div>
+<div class="crow">
+<code>&lt;section&gt;</code>
+<div>
+<p class="cw">A themed part of this page, and it should carry a heading. Chapters of one topic.</p>
+<p class="ca" lang="ar" dir="rtl">جزء من موضوع الصفحة دي، ولازم يبقى ليه عنوان. فصول من نفس الموضوع.</p>
+</div></div>
+<div class="crow">
+<code>&lt;div&gt;</code>
+<div>
+<p class="cw">A box with no meaning at all, used only to group things for styling or layout.</p>
+<p class="ca" lang="ar" dir="rtl">صندوق ملهوش معنى، بيتستخدم بس لتجميع حاجات للستايل أو التخطيط.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">الـ box model</p>
+<div class="crow">
+<code>content → padding → border → margin</code>
+<div>
+<p class="cw">From the inside out. padding is inside the border and takes the background colour; margin is outside, always transparent, and can be negative.</p>
+<p class="ca" lang="ar" dir="rtl">من جوه لبره. الـ padding جوه الإطار وبياخد لون الخلفية؛ والـ margin برّه، شفاف دايمًا، وينفع يبقى سالب.</p>
+</div></div>
+<div class="crow">
+<code>padding: 10px 20px;</code>
+<div>
+<p class="cw">Two values: top/bottom then left/right. Four values run clockwise from the top: top right bottom left.</p>
+<p class="ca" lang="ar" dir="rtl">قيمتين: فوق/تحت ثم يمين/شمال. أربع قيم بتبدأ من فوق ومع عقارب الساعة: فوق يمين تحت شمال.</p>
+</div></div>
+<div class="crow">
+<code>margin: 0 auto;</code>
+<div>
+<p class="cw">Zero top and bottom, equal automatic sides: the classic way to centre a fixed-width box.</p>
+<p class="ca" lang="ar" dir="rtl">صفر فوق وتحت، والجوانب أوتوماتيك بالتساوي: الطريقة الكلاسيكية لتوسيط صندوق بعرض ثابت.</p>
+</div></div>
+<div class="crow">
+<code>width · height · max-width</code>
+<div>
+<p class="cw">width sets the content width only, height the content height. max-width caps it so it never gets wider than the screen.</p>
+<p class="ca" lang="ar" dir="rtl">الـ width بيحدد عرض المحتوى بس، والـ height طوله. والـ max-width بيحط سقف فمبيزيدش عن الشاشة.</p>
+</div></div>
+<div class="crow">
+<code>box-sizing: border-box;</code>
+<div>
+<p class="cw">Makes width mean the whole visible box, padding and border included. Put * { box-sizing: border-box; } at the top of every stylesheet.</p>
+<p class="ca" lang="ar" dir="rtl">بيخلّي الـ width هو عرض الصندوق الظاهر كله، بالـ padding والإطار. حط * { box-sizing: border-box; } أول أي ملف CSS.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">الـ display</p>
+<div class="crow">
+<code>display: block</code>
+<div>
+<p class="cw">Starts on a new line, takes the full width available, width/height and all margins work. Default for div, p, h1, ul, li, section.</p>
+<p class="ca" lang="ar" dir="rtl">بيبدأ سطر جديد، بياخد العرض كله، والـ width والـ height وكل المسافات شغالين. ده الافتراضي لـ div و p و h1 و ul و li.</p>
+</div></div>
+<div class="crow">
+<code>display: inline</code>
+<div>
+<p class="cw">Sits on the line with the text, only as wide as its content, and width/height are ignored. Default for span, a, strong, em, img.</p>
+<p class="ca" lang="ar" dir="rtl">بيقعد جنب النص في نفس السطر، عرضه على قد محتواه، والـ width والـ height بيتجاهلوا. ده الافتراضي لـ span و a و strong.</p>
+</div></div>
+<div class="crow">
+<code>display: inline-block</code>
+<div>
+<p class="cw">Sits on the same line like inline, but width, height and padding all work like block. The old way to put cards or buttons in a row.</p>
+<p class="ca" lang="ar" dir="rtl">بيقعد في نفس السطر زي inline، بس العرض والطول والـ padding شغالين زي block. الطريقة القديمة لصف كروت أو أزرار.</p>
+</div></div>
+<div class="crow">
+<code>display: none</code>
+<div>
+<p class="cw">Removed completely, and the gap closes as if it never existed. For menus, tabs, hiding on small screens.</p>
+<p class="ca" lang="ar" dir="rtl">بيتشال خالص، والفراغ بيتقفل كأنه مكانش. للمنيوهات والتابات وإخفاء حاجات على الشاشات الصغيرة.</p>
+</div></div>
+<div class="crow">
+<code>visibility: hidden</code>
+<div>
+<p class="cw">Still there and still taking its space, just invisible. You get a hole.</p>
+<p class="ca" lang="ar" dir="rtl">لسه موجود وبياخد مساحته، بس مش باين. يعني بيسيب فراغ.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">خلفيات · backgrounds</p>
+<div class="crow">
+<code>background-image: url("images/bg.jpg");</code>
+<div>
+<p class="cw">Puts a picture behind the element. The path follows the same rules as img src.</p>
+<p class="ca" lang="ar" dir="rtl">بيحط صورة ورا العنصر. المسار بنفس قواعد img src.</p>
+</div></div>
+<div class="crow">
+<code>background-size: cover | contain</code>
+<div>
+<p class="cw">cover fills the box and crops what does not fit; contain fits the whole image inside and may leave gaps. cover is the usual choice.</p>
+<p class="ca" lang="ar" dir="rtl">cover بيملأ الصندوق ويقص الزيادة؛ contain بيدخّل الصورة كلها جوه ويسيب فراغ. الغالب cover.</p>
+</div></div>
+<div class="crow">
+<code>background-repeat: no-repeat;</code>
+<div>
+<p class="cw">By default the image tiles over and over. no-repeat draws it once.</p>
+<p class="ca" lang="ar" dir="rtl">افتراضيًا الصورة بتتكرر وتترصف. no-repeat بيرسمها مرة واحدة.</p>
+</div></div>
+<div class="crow">
+<code>linear-gradient(135deg, #f97316, #ec4899)</code>
+<div>
+<p class="cw">A gradient counts as a background image, not a colour: direction first, then two or more colours. radial-gradient is the circular one.</p>
+<p class="ca" lang="ar" dir="rtl">الجراديانت بيتحسب صورة خلفية مش لون: الاتجاه الأول وبعده لونين أو أكتر. و radial-gradient هو الدايرة.</p>
+</div></div>
+</div>
+<div class="pick">
+<p class="cgt">متى تختار إيه؟ · which one</p>
+<p class="pl">block ولا inline ولا inline-block؟</p>
+<p class="cw">Full-width stacked section: block. Text-level thing inside a sentence: inline. A box that keeps its width but sits in a row: inline-block. And if you want that row to be properly laid out, flex (Lecture 7) does it better.</p>
+<p class="ca" lang="ar" dir="rtl">قسم واخد سطر كامل → block. حاجة جوه جملة → inline. صندوق بيحتفظ بعرضه ويقعد في صف → inline-block. ولو عايز الصف يتظبط بجد، flex في المحاضرة 7 أنضف.</p>
+<p class="pl">div ولا section ولا article؟</p>
+<p class="cw">Makes sense on its own elsewhere: article. A titled part of this page: section. No meaning, just styling: div.</p>
+<p class="ca" lang="ar" dir="rtl">تنفع لوحدها في مكان تاني → article. جزء من الصفحة دي وليه عنوان → section. مجرد تجميع للستايل → div.</p>
+<p class="pl">display:none ولا visibility:hidden؟</p>
+<p class="cw">The space should close up: display none. The space should stay reserved: visibility hidden.</p>
+<p class="ca" lang="ar" dir="rtl">المساحة تقفل → display: none. المساحة تفضل محجوزة → visibility: hidden.</p>
+<p class="pl">background-image ولا <code>&lt;img&gt;</code>؟</p>
+<p class="cw">Decoration (a hero banner, a texture): background. Content the user should see, or needs alt text: img.</p>
+<p class="ca" lang="ar" dir="rtl">ديكور (بانر، خلفية) → background. محتوى المفروض يتشاف أو محتاج alt → img.</p>
+</div>
+</section>
 <h2>قبل الامتحان · before the exam</h2>
 <ul class="chk">
 <li>أرسم الـ box model من جوه لبره وأفرّق padding من margin</li>

@@ -63,6 +63,22 @@ footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.go{background:var(--accent);border-color:var(--accent);color:#fff}
 footer a.hub{background:#1d2b57;color:var(--txt)}
+
+.cheat{margin:4px 0 0}
+.cheat-intro{margin:0 0 4px;font-size:.9rem;color:var(--dim)}
+.cheat .cg{margin:13px 0 0}
+.cheat .cgt{margin:0 0 4px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.cheat .crow{display:grid;grid-template-columns:minmax(0,208px) minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid #1b2850}
+.cheat .crow:last-child{border-bottom:0}
+.cheat .crow code{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.79rem;line-height:1.35;background:#0e1730;border:1px solid #2b3b6b;border-radius:7px;padding:3px 7px;color:#c5d8ff;overflow-wrap:anywhere;justify-self:start}
+.cheat .cw{margin:0;font-size:.92rem}
+.cheat .ca{margin:3px 0 0;font-size:.9rem}
+.cheat .pick{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;background:var(--goldbg)}
+.cheat .pick .cgt{color:var(--gold);margin-bottom:2px}
+.cheat .pick p{margin:8px 0 0;font-size:.92rem}
+.cheat .pick .pl{color:var(--txt);font-weight:700}
+.cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
+@media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
 </style>
 </head>
 <body>
@@ -171,6 +187,131 @@ btn.addEventListener("click", function () {
 });</p></div>
 <p class="ar" style="font-size:.92rem">الـ JS مقالش إزاي يخفي — قال بس "بدّل الكلاس"، والـ CSS هو اللي عارف display: none. نفس الفكرة في الدارك مود: <code>document.body.classList.toggle("dark")</code>.</p>
 
+<section class="cheat" id="cheatsheet">
+<h2>شيت سريع · cheat sheet</h2>
+<p class="cheat-intro">The JavaScript you need for the practical: where the code goes, how to grab an element, and the three steps every interaction follows.</p>
+<p class="cheat-intro ca" lang="ar" dir="rtl">الجافاسكريبت اللي محتاجه للعملي: الكود بيتحط فين، إزاي تمسك عنصر، والتلات خطوات اللي كل تفاعل بيمشي عليها.</p>
+<div class="cg">
+<p class="cgt">مكان الكود · where the code goes</p>
+<div class="crow">
+<code>&lt;script src="app.js"&gt;&lt;/script&gt;</code>
+<div>
+<p class="cw">External script, placed at the very end of body. The elements exist by then, so querySelector finds them.</p>
+<p class="ca" lang="ar" dir="rtl">سكريبت خارجي، بيتحط آخر الـ body بالظبط. وقتها العناصر موجودة، فـ querySelector بيلاقيها.</p>
+</div></div>
+<div class="crow">
+<code>&lt;script&gt; … &lt;/script&gt;</code>
+<div>
+<p class="cw">Internal script in the page. Fine for a quick test; the external file is what you hand in.</p>
+<p class="ca" lang="ar" dir="rtl">سكريبت جوه الصفحة. مقبول لتجربة سريعة، والملف الخارجي هو اللي بتسلّمه.</p>
+</div></div>
+<div class="crow">
+<code>onclick="doIt()"</code>
+<div>
+<p class="cw">Inline handler on the tag. It works and it mixes behaviour into the HTML; avoid it, use addEventListener.</p>
+<p class="ca" lang="ar" dir="rtl">هاندلر جوه التاج. شغال، بس بيخلط السلوك في الـ HTML؛ بلاش واستخدم addEventListener.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">القيم والدوال · values and functions</p>
+<div class="crow">
+<code>const name = "Ada";</code>
+<div>
+<p class="cw">A box whose value will not be reassigned. The default choice for everything.</p>
+<p class="ca" lang="ar" dir="rtl">صندوق قيمته مش هتتغير. الاختيار الافتراضي لكل حاجة.</p>
+</div></div>
+<div class="crow">
+<code>let score = 0;</code>
+<div>
+<p class="cw">A box that will change later: counters, totals, anything you reassign.</p>
+<p class="ca" lang="ar" dir="rtl">صندوق هيتغير بعدين: عدادات، مجاميع، أي حاجة هتعيد إسنادها.</p>
+</div></div>
+<div class="crow">
+<code>var</code>
+<div>
+<p class="cw">Old JavaScript. It still runs and you should not write new code with it.</p>
+<p class="ca" lang="ar" dir="rtl">جافاسكريبت قديمة. لسه شغالة، ومينفعش تكتب بيها كود جديد.</p>
+</div></div>
+<div class="crow">
+<code>`Hello ${name}`</code>
+<div>
+<p class="cw">Template literal with backticks: puts a variable inside a string without plus signs.</p>
+<p class="ca" lang="ar" dir="rtl">تمبليت لترال بالباك تيك: بيحط متغير جوه نص من غير علامات زائد.</p>
+</div></div>
+<div class="crow">
+<code>function greet(n) { … }</code>
+<div>
+<p class="cw">A named block of actions you run by name: greet("Adam").</p>
+<p class="ca" lang="ar" dir="rtl">بلوك أكشنات ليه اسم، بتشغله باسمه: greet("Adam").</p>
+</div></div>
+<div class="crow">
+<code>const greet = (n) =&gt; …</code>
+<div>
+<p class="cw">The arrow form. Same job, shorter, and the usual style in modern examples.</p>
+<p class="ca" lang="ar" dir="rtl">الشكل السهمي. نفس الشغل، أقصر، وهو الشكل الشائع في الأمثلة الحديثة.</p>
+</div></div>
+<div class="crow">
+<code>if (score &gt;= 50) { … } else { … }</code>
+<div>
+<p class="cw">A decision. Compare with ===, !==, &gt;, &lt;, never with a single =.</p>
+<p class="ca" lang="ar" dir="rtl">قرار. قارن بـ === و !== و &gt; و &lt;، ومينفعش بعلامة = واحدة.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">الـ DOM · find, listen, change</p>
+<div class="crow">
+<code>document.querySelector("#btn")</code>
+<div>
+<p class="cw">Finds the first match using the same selectors as CSS: # for id, . for class, the bare name for a tag.</p>
+<p class="ca" lang="ar" dir="rtl">بيلاقي أول عنصر مطابق بنفس محددات CSS: # للـ id، والنقطة للكلاس، والاسم لوحده للوسم.</p>
+</div></div>
+<div class="crow">
+<code>el.textContent</code>
+<div>
+<p class="cw">Reads or writes the text inside an element. Use it for h1, p, span, button.</p>
+<p class="ca" lang="ar" dir="rtl">بيقرا أو بيكتب النص اللي جوه العنصر. استخدمه مع h1 و p و span و button.</p>
+</div></div>
+<div class="crow">
+<code>input.value</code>
+<div>
+<p class="cw">The text the user typed into a form field. For inputs only, never on a heading.</p>
+<p class="ca" lang="ar" dir="rtl">النص اللي المستخدم كتبه في خانة الفورم. للـ inputs بس، ومينفعش على عنوان.</p>
+</div></div>
+<div class="crow">
+<code>el.classList.add / remove / toggle</code>
+<div>
+<p class="cw">Changes a class instead of writing styles from JS, so CSS keeps owning the look. toggle is show and hide in one call.</p>
+<p class="ca" lang="ar" dir="rtl">بيغيّر كلاس بدل ما تكتب ستايل من الـ JS، فالـ CSS يفضل ماسك الشكل. و toggle بيوري ويخفي في نداء واحد.</p>
+</div></div>
+<div class="crow">
+<code>el.addEventListener("click", fn)</code>
+<div>
+<p class="cw">Binds an event to a function: the element, the event name as a string, then what to run.</p>
+<p class="ca" lang="ar" dir="rtl">بيربط حدث بدالة: العنصر، واسم الحدث كنص، وبعده اللي يتنفذ.</p>
+</div></div>
+<div class="crow">
+<code>"click" · "input" · "submit" · "mouseover"</code>
+<div>
+<p class="cw">The four events you need: a click, every keystroke, a form sent, the mouse entering.</p>
+<p class="ca" lang="ar" dir="rtl">الأربع أحداث اللي محتاجهم: دوسة، كل حرف، إرسال فورم، دخول الماوس.</p>
+</div></div>
+</div>
+<div class="pick">
+<p class="cgt">متى تختار إيه؟ · which one</p>
+<p class="pl">const ولا let؟</p>
+<p class="cw">Ask one question: will this value be reassigned? No: const. Yes: let. When unsure, const, and the error will tell you.</p>
+<p class="ca" lang="ar" dir="rtl">اسأل سؤال واحد: القيمة دي هتتعاد كتابتها؟ لأ → const. أيوه → let. ولو مش متأكد، const، والخطأ هيقولك.</p>
+<p class="pl">textContent ولا .value؟</p>
+<p class="cw">The text inside an element: textContent. What the user typed in a field: value. Swap them and nothing appears.</p>
+<p class="ca" lang="ar" dir="rtl">النص اللي جوه العنصر → textContent. اللي المستخدم كتبه في خانة → value. لو بدّلتهم مش هيظهر حاجة.</p>
+<p class="pl">classList ولا style؟</p>
+<p class="cw">A look that CSS already describes: classList. A one-off number computed in code (a width from a calculation): style. Class first, always.</p>
+<p class="ca" lang="ar" dir="rtl">شكل موجود أصلًا في CSS → classList. رقم محسوب في الكود لحظة بلحظة (عرض من عملية حسابية) → style. والكلاس هو الأول دايمًا.</p>
+<p class="pl">السكريبت فين؟</p>
+<p class="cw">End of body, external file. In the head it runs before the elements exist, querySelector returns null, and the console says cannot read properties of null.</p>
+<p class="ca" lang="ar" dir="rtl">آخر الـ body، وملف خارجي. في الـ head بيشتغل قبل ما العناصر تتعمل، فـ querySelector بيرجع null والكونسول بيقول cannot read properties of null.</p>
+</div>
+</section>
 <h2>أسئلة زي الامتحان · exam-style check</h2>
 <div class="ex" dir="rtl"><p class="q">1) إيه اللي بيحصل لو حطيت <code>&lt;script src="app.js"&gt;</code> جوه <code>&lt;head&gt;</code>؟</p><p>الكود بيشتغل قبل ما الزر يتعمل، فـ querySelector بيرجّع null والكونسول بيقول <span dir="ltr">"Cannot read properties of null"</span>. الحل: السكريبت آخر الـ body.</p></div>
 <div class="ex" dir="rtl"><p class="q">2) <code>const score = 0;</code> بعدها <code>score = score + 10;</code> — إيه الغلط؟</p><p>const مينفعش يتغير بعد التعريف. لو القيمة هتتغير استخدم let.</p></div>

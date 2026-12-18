@@ -40,6 +40,22 @@ footer{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;text-decoration:none;font-size:.92rem;border:1px solid var(--line)}
 footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
 footer a.hub{background:#1d2b57;color:var(--txt)}
+
+.cheat{margin:4px 0 0}
+.cheat-intro{margin:0 0 4px;font-size:.9rem;color:var(--dim)}
+.cheat .cg{margin:13px 0 0}
+.cheat .cgt{margin:0 0 4px;font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.cheat .crow{display:grid;grid-template-columns:minmax(0,208px) minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid #1b2850}
+.cheat .crow:last-child{border-bottom:0}
+.cheat .crow code{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.79rem;line-height:1.35;background:#0e1730;border:1px solid #2b3b6b;border-radius:7px;padding:3px 7px;color:#c5d8ff;overflow-wrap:anywhere;justify-self:start}
+.cheat .cw{margin:0;font-size:.92rem}
+.cheat .ca{margin:3px 0 0;font-size:.9rem}
+.cheat .pick{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;background:var(--goldbg)}
+.cheat .pick .cgt{color:var(--gold);margin-bottom:2px}
+.cheat .pick p{margin:8px 0 0;font-size:.92rem}
+.cheat .pick .pl{color:var(--txt);font-weight:700}
+.cheat .pick code{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;background:#0e1730;border:1px solid #2b3b6b;border-radius:6px;padding:1px 5px;color:#ffe6b8}
+@media(max-width:560px){.cheat .crow{grid-template-columns:1fr;gap:5px}.cheat .crow code{justify-self:start}}
 </style>
 </head>
 <body>
@@ -67,6 +83,134 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 
 Without position: relative on the card, the badge
 positions itself against the page body instead.</p></div>
+<section class="cheat" id="cheatsheet">
+<h2>شيت سريع · cheat sheet</h2>
+<p class="cheat-intro">Float, the five position values and the table styling you need for the lab, with the rule for choosing between them.</p>
+<p class="cheat-intro ca" lang="ar" dir="rtl">الـ float والخمس قيم بتاعة position وتنسيق الجداول اللي محتاجه في اللاب، ومعاهم قاعدة الاختيار.</p>
+<div class="cg">
+<p class="cgt">خروج من الترتيب · leaving normal flow</p>
+<div class="crow">
+<code>li { display: inline; }</code>
+<div>
+<p class="cw">Overriding display turns a stacked list into a horizontal menu. It changes how the box behaves, not what the element is.</p>
+<p class="ca" lang="ar" dir="rtl">تغيير الـ display بيحوّل قايمة تحت بعضها لمنيو أفقي. بيغيّر تصرف الصندوق، مش نوع العنصر.</p>
+</div></div>
+<div class="crow">
+<code>float: left | right</code>
+<div>
+<p class="cw">Pushes the element to one side and lets the following content wrap around it, like a magazine picture. It leaves normal flow.</p>
+<p class="ca" lang="ar" dir="rtl">بيدفع العنصر لجنب والباقي بيلف حواليه، زي صورة في مجلة. وبيخرج من الترتيب الطبيعي.</p>
+</div></div>
+<div class="crow">
+<code>clear: both</code>
+<div>
+<p class="cw">Says this element may not sit beside anything floating, so it starts below it. The fix for a footer that wraps a floated image.</p>
+<p class="ca" lang="ar" dir="rtl">بيقول العنصر ده ميقعدش جنب أي حاجة عايمة، فبينزل تحتها. ده حل الفوتر اللي بيلف حوالين صورة عايمة.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">الـ position</p>
+<div class="crow">
+<code>position: static</code>
+<div>
+<p class="cw">The default. Normal flow decides the place, and top/left/right/bottom are ignored completely.</p>
+<p class="ca" lang="ar" dir="rtl">الافتراضي. الترتيب الطبيعي بيحدد المكان، و top و left و right و bottom بيتجاهلوا خالص.</p>
+</div></div>
+<div class="crow">
+<code>position: relative</code>
+<div>
+<p class="cw">Moved from where it would have been, and its original gap stays reserved. The usual job: being the anchor for an absolute child.</p>
+<p class="ca" lang="ar" dir="rtl">بيتحرك من مكانه الأصلي، وفراغه الأصلي بيفضل محجوز. أشهر استخدام: يكون هو المرجع لعنصر absolute جواه.</p>
+</div></div>
+<div class="crow">
+<code>position: absolute</code>
+<div>
+<p class="cw">Placed against the nearest ancestor that has any position except static. With none, it goes against the page body.</p>
+<p class="ca" lang="ar" dir="rtl">بيتحط بالنسبة لأقرب أب عنده position مش static. ولو مفيش، بيبقى بالنسبة لجسم الصفحة.</p>
+</div></div>
+<div class="crow">
+<code>position: fixed</code>
+<div>
+<p class="cw">Stuck to the viewport: it stays in the same spot while the page scrolls. A fixed header or a floating button.</p>
+<p class="ca" lang="ar" dir="rtl">ملزوق في الشاشة: بيفضل في نفس المكان وانت بتعمل سكرول. هيدر ثابت أو زرار عايم.</p>
+</div></div>
+<div class="crow">
+<code>position: sticky</code>
+<div>
+<p class="cw">Normal until the scroll reaches the offset you set, then it sticks. Needs a top value, or it never sticks.</p>
+<p class="ca" lang="ar" dir="rtl">عادي لحد ما السكرول يوصل للحد اللي انت محدده، وبعدها بيلزق. لازم تحدد top وإلا مش هيلزق.</p>
+</div></div>
+<div class="crow">
+<code>top · right · bottom · left</code>
+<div>
+<p class="cw">The offsets that move a positioned element. They do nothing at all while position is static.</p>
+<p class="ca" lang="ar" dir="rtl">الإزاحات اللي بتحرك العنصر المتموضع. مش بتعمل حاجة خالص طول ما الـ position لسه static.</p>
+</div></div>
+<div class="crow">
+<code>z-index: 2</code>
+<div>
+<p class="cw">Stack order for positioned elements. Bigger number in front. Without any z-index, the element later in the HTML is on top.</p>
+<p class="ca" lang="ar" dir="rtl">ترتيب الرص للعناصر المتموضعة. الرقم الأكبر قدام. ولو مفيش z-index، اللي مكتوب بعد في HTML بيبقى فوق.</p>
+</div></div>
+</div>
+<div class="cg">
+<p class="cgt">تنسيق الجداول · styling tables</p>
+<div class="crow">
+<code>border-collapse: collapse;</code>
+<div>
+<p class="cw">Merges the table and cell borders into single lines. Without it every border shows twice.</p>
+<p class="ca" lang="ar" dir="rtl">بيدمج إطار الجدول وإطار الخلايا في خط واحد. من غيره كل إطار بيبان مرتين.</p>
+</div></div>
+<div class="crow">
+<code>th, td { padding: 15px; text-align: left; }</code>
+<div>
+<p class="cw">Space between the cell border and its text, and the alignment inside the cell. Tables look cramped with no padding.</p>
+<p class="ca" lang="ar" dir="rtl">مسافة بين إطار الخلية ونصها، والمحاذاة جوه الخلية. الجدول من غير padding بيبقى مخنوق.</p>
+</div></div>
+<div class="crow">
+<code>th, td { border-bottom: 1px solid #ddd; }</code>
+<div>
+<p class="cw">A divider line under each row instead of a full grid. The modern clean look.</p>
+<p class="ca" lang="ar" dir="rtl">خط فاصل تحت كل صف بدل شبكة كاملة. ده الشكل النضيف الحديث.</p>
+</div></div>
+<div class="crow">
+<code>tr:hover { background-color: #f5f5f5; }</code>
+<div>
+<p class="cw">Highlights the row under the mouse, so the eye does not lose the line on a wide table.</p>
+<p class="ca" lang="ar" dir="rtl">بيلوّن الصف اللي تحت الماوس، فعينك متتوهش في جدول عريض.</p>
+</div></div>
+<div class="crow">
+<code>tr:nth-child(even) { … }</code>
+<div>
+<p class="cw">Zebra stripes: every second row. The header row counts as row 1, so even means the second data row onwards.</p>
+<p class="ca" lang="ar" dir="rtl">خطوط زيبرا: كل صف تاني. صف العناوين بيتحسب رقم 1، فـ even بيبدأ من تاني صف بيانات.</p>
+</div></div>
+<div class="crow">
+<code>&lt;caption&gt; + caption-side</code>
+<div>
+<p class="cw">A table title, top by default, caption-side: bottom moves it under the table.</p>
+<p class="ca" lang="ar" dir="rtl">عنوان للجدول، فوق افتراضيًا، و caption-side: bottom بينزّله تحت.</p>
+</div></div>
+<div class="crow">
+<code>&lt;div style="overflow-x: auto"&gt;…&lt;/div&gt;</code>
+<div>
+<p class="cw">Wraps a wide table so it scrolls sideways on a phone instead of breaking the page. Wrap it, do not shrink it.</p>
+<p class="ca" lang="ar" dir="rtl">بيلف الجدول العريض فيعمل سكرول أفقي على الموبايل بدل ما يكسر الصفحة. لفّه، متصغّرش الخط.</p>
+</div></div>
+</div>
+<div class="pick">
+<p class="cgt">متى تختار إيه؟ · which one</p>
+<p class="pl">relative ولا absolute ولا fixed ولا sticky؟</p>
+<p class="cw">Moving a thing a little and keeping its gap: relative. Placing a badge inside a card: absolute, with relative on the card. A bar that never leaves the screen: fixed. A nav that sticks after scrolling a bit: sticky.</p>
+<p class="ca" lang="ar" dir="rtl">تحريك بسيط مع الاحتفاظ بالفراغ → relative. بادج جوه كارت → absolute والأب relative. شريط مش بيسيب الشاشة → fixed. منيو بيلزق بعد سكرول → sticky.</p>
+<p class="pl">float ولا flex؟</p>
+<p class="cw">Text wrapping around a picture, magazine style: float. Laying out a row of cards or a navbar: flex (Lecture 7), because float was never built for that.</p>
+<p class="ca" lang="ar" dir="rtl">نص بيلف حوالين صورة زي المجلة → float. صف كروت أو نافبار → flex في المحاضرة 7، لأن float مش معمول لكده أصلًا.</p>
+<p class="pl">امتى nth-child وامتى hover؟</p>
+<p class="cw">nth-child for a permanent pattern (stripes). hover for feedback while the mouse is there. They work together on the same table.</p>
+<p class="ca" lang="ar" dir="rtl">nth-child لنمط ثابت (الزيبرا). hover لتغذية بصرية طول ما الماوس موجود. والاتنين بيشتغلوا مع بعض على نفس الجدول.</p>
+</div>
+</section>
 <h2>قبل الامتحان · before the exam</h2>
 <ul class="chk">
 <li>أشرح الفرق بين relative و absolute و fixed بمثال لكل واحد</li>
