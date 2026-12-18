@@ -29,6 +29,7 @@ body{background:radial-gradient(ellipse at 60% 0%,#392450 0%,transparent 47rem),
 [data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
   background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
   padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="rtl"]{direction:rtl;text-align:right;unicode-bidi:isolate}
 [data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
   letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
   font-family:"Segoe UI",Tahoma,Arial,sans-serif}
@@ -44,7 +45,7 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 @media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
 </style></head>
 <body>
-<header class="wrap top"><a class="brand" href="#home"><span aria-hidden="true" class="brand-icon">✦</span> Study Hub</a><a class="schedule" href="files/exams/exam-schedule.html"><span aria-hidden="true">▦</span> <span data-bil="ar" dir="rtl" lang="ar">جدول الامتحانات</span></a></header>
+<header class="wrap top"><a class="brand" href="#home"><span aria-hidden="true" class="brand-icon">✦</span> Study Hub</a><a class="schedule" href="files/exams/exam-schedule.html"><span aria-hidden="true">▦</span> <span data-bil="rtl" dir="rtl" lang="ar">جدول الامتحانات</span></a></header>
 <main class="wrap" id="home">
 <section aria-labelledby="title" class="hero">
 <p class="eyebrow">Study space</p><h1 id="title">Pick a topic. Get one thing done.</h1>
