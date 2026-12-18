@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a0f1e">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
 <title>Lecture 1: How the Web Works &amp; Your First HTML Page · Study Hub</title>
 <style>
 :root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
@@ -70,32 +71,54 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 .pv-frame{display:block;width:100%;border:0;height:210px;background:#fff;overflow:auto}
 @media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
 <div class="wrap">
 <a class="back" href="../../index.html">← Study Hub</a>
-<p class="sub">Programming 2 (Web) · برمجة 2 (ويب)</p>
-<h1>Lecture 1: How the Web Works &amp; Your First HTML Page<small>المحاضرة 1: إزاي الويب شغال وأول صفحة HTML</small></h1>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Programming 2 (Web) · </bdi>برمجة 2 (ويب)</p>
+<h1>Lecture 1<span class="bil-h-ar" dir="rtl" lang="ar">How the Web Works &amp; Your First HTML Page المحاضرة 1 · إزاي الويب شغال وأول صفحة HTML</span></h1>
 <section class="star">
 <span class="tag">أهم حاجة في المحاضرة · the one thing</span>
-<p class="en">The web is one conversation: the browser (client) sends a request, the server sends a response, and DNS turns the name you typed into the IP address it actually goes to.</p>
-<p class="ar">الويب كله محادثة واحدة: المتصفح (client) يبعت request، والسيرفر يرد response، والـ DNS بيحوّل الاسم اللي كتبته لعنوان IP. أي حاجة بعد كده تفاصيل فوق الفكرة دي.</p>
+<p class="en" data-bil="en" data-bil-lab="1">The web is one conversation: the browser (client) sends a request, the server sends a response, and DNS turns the name you typed into the IP address it actually goes to.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الويب كله محادثة واحدة: المتصفح<bdi class="bil-en bil-nw" dir="ltr"> (client) </bdi>يبعت<bdi class="bil-en bil-nw" dir="ltr"> request</bdi>، والسيرفر يرد<bdi class="bil-en bil-nw" dir="ltr"> response</bdi>، والـ<bdi class="bil-en bil-nw" dir="ltr"> DNS </bdi>بيحوّل الاسم اللي كتبته لعنوان<bdi class="bil-en bil-nw" dir="ltr"> IP. </bdi>أي حاجة بعد كده تفاصيل فوق الفكرة دي.</p>
 </section>
-<h2>أهم النقاط · key points</h2>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
 <ol class="pts">
-<li><b>Internet vs. the Web</b><p class="en">The Internet is the physical network: cables, routers, satellites. The Web is a service running on top of it: pages linked together. Email and WhatsApp calls use the Internet but are not the Web.</p><p class="ar">الإنترنت هي الشبكة نفسها (كابلات وراوترات)، والويب خدمة شغالة فوقها. الإيميل والواتساب بيستخدموا الإنترنت بس مش ويب.</p></li>
-<li><b>Client and server</b><p class="en">The client (your laptop or phone) asks for things, the server stores the site and answers. Request then response, every time.</p><p class="ar">الـ client بيطلب، والـ server بيرد. الطلب والرد هما أساس كل حاجة على الويب.</p></li>
-<li><b>URL = protocol + domain + path</b><p class="en">https://www.example.com/products/shoes.html — https is the protocol, www.example.com the server, /products/shoes.html the file on it.</p><p class="ar">اللينك تلات أجزاء: البروتوكول (https)، والدومين (اسم السيرفر)، والمسار (الملف). زي العنوان البريدي بالظبط.</p></li>
-<li><b>DNS</b><p class="en">Computers talk in IP addresses, people talk in names. DNS translates google.com into the server&#x27;s IP so the browser can connect.</p><p class="ar">الكمبيوتر بيفهم أرقام (IP) والبني آدم بيفهم أسماء. الـ DNS هو دفتر التليفونات اللي بيحوّل الاسم لرقم.</p></li>
-<li><b>HTTP verbs and status codes</b><p class="en">GET retrieves a page, POST sends data. 200 OK, 404 not found, 500 server error.</p><p class="ar">GET بيجيب صفحة، POST بيبعت بيانات. 200 تمام، 404 الملف مش موجود، 500 السيرفر نفسه وقع.</p></li>
-<li><b>The HTML skeleton</b><p class="en">&lt;!DOCTYPE html&gt; first, then &lt;html lang=&quot;en&quot;&gt;, then exactly one &lt;head&gt; (charset UTF-8 and &lt;title&gt;) and exactly one &lt;body&gt; with everything the user sees.</p><p class="ar">ابدأ بـ &lt;!DOCTYPE html&gt;، وبعدها &lt;html&gt;، وجوّاها head (اللي مش بيتشاف) و body (اللي بيتشاف). واحد بس من كل واحد.</p></li>
-<li><b>Tags, attributes, id and class</b><p class="en">Tags come in pairs. Attributes live inside the opening tag as name=&quot;value&quot;. id is unique on the page, class is shared by many elements.</p><p class="ar">التاج ليه فتح وقفل. الـ attribute جوه تاج الفتح بالشكل name=&quot;value&quot;. الـ id فريد، والـ class بيتكرر.</p></li>
+<li><b>Internet vs. the Web</b><p class="en" data-bil="en" data-bil-lab="1">The Internet is the physical network: cables, routers, satellites. The Web is a service running on top of it: pages linked together. Email and WhatsApp calls use the Internet but are not the Web.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الإنترنت هي الشبكة نفسها (كابلات وراوترات)، والويب خدمة شغالة فوقها. الإيميل والواتساب بيستخدموا الإنترنت بس مش ويب.</p></li>
+<li><b>Client and server</b><p class="en" data-bil="en" data-bil-lab="1">The client (your laptop or phone) asks for things, the server stores the site and answers. Request then response, every time.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> client </bdi>بيطلب، والـ<bdi class="bil-en bil-nw" dir="ltr"> server </bdi>بيرد. الطلب والرد هما أساس كل حاجة على الويب.</p></li>
+<li><b>URL = protocol + domain + path</b><p class="en" data-bil="en" data-bil-lab="1">https://www.example.com/products/shoes.html — https is the protocol, www.example.com the server, /products/shoes.html the file on it.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">اللينك تلات أجزاء: البروتوكول<bdi class="bil-en bil-nw" dir="ltr"> (https)</bdi>، والدومين (اسم السيرفر)، والمسار (الملف). زي العنوان البريدي بالظبط.</p></li>
+<li><b>DNS</b><p class="en" data-bil="en" data-bil-lab="1">Computers talk in IP addresses, people talk in names. DNS translates google.com into the server's IP so the browser can connect.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الكمبيوتر بيفهم أرقام<bdi class="bil-en bil-nw" dir="ltr"> (IP) </bdi>والبني آدم بيفهم أسماء. الـ<bdi class="bil-en bil-nw" dir="ltr"> DNS </bdi>هو دفتر التليفونات اللي بيحوّل الاسم لرقم.</p></li>
+<li><b>HTTP verbs and status codes</b><p class="en" data-bil="en" data-bil-lab="1">GET retrieves a page, POST sends data. 200 OK, 404 not found, 500 server error.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">GET </bdi>بيجيب صفحة،<bdi class="bil-en bil-nw" dir="ltr"> POST </bdi>بيبعت بيانات. 200 تمام، 404 الملف مش موجود، 500 السيرفر نفسه وقع.</p></li>
+<li><b>The HTML skeleton</b><p class="en" data-bil="en" data-bil-lab="1">&lt;!DOCTYPE html&gt; first, then &lt;html lang="en"&gt;, then exactly one &lt;head&gt; (charset UTF-8 and &lt;title&gt;) and exactly one &lt;body&gt; with everything the user sees.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">ابدأ بـ<bdi class="bil-en" dir="ltr"> &lt;!DOCTYPE html&gt;</bdi>، وبعدها<bdi class="bil-en bil-nw" dir="ltr"> &lt;html&gt;</bdi>، وجوّاها<bdi class="bil-en" dir="ltr"> head (</bdi>اللي مش بيتشاف) و<bdi class="bil-en" dir="ltr"> body (</bdi>اللي بيتشاف). واحد بس من كل واحد.</p></li>
+<li><b>Tags, attributes, id and class</b><p class="en" data-bil="en" data-bil-lab="1">Tags come in pairs. Attributes live inside the opening tag as name="value". id is unique on the page, class is shared by many elements.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">التاج ليه فتح وقفل. الـ<bdi class="bil-en bil-nw" dir="ltr"> attribute </bdi>جوه تاج الفتح بالشكل<bdi class="bil-en bil-nw" dir="ltr"> name="value". </bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> id </bdi>فريد، والـ<bdi class="bil-en bil-nw" dir="ltr"> class </bdi>بيتكرر.</p></li>
 </ol>
-<h2>مثال سريع · quick example</h2>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
 <div class="ex"><p class="q">The smallest correct page, and where each part goes</p><p class="a">&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;en&quot;&gt;
+&lt;html lang="en"&gt;
   &lt;head&gt;
-    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta charset="UTF-8"&gt;
     &lt;title&gt;My First Page&lt;/title&gt;
   &lt;/head&gt;
   &lt;body&gt;
@@ -104,120 +127,120 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
   &lt;/body&gt;
 &lt;/html&gt;</p></div>
 <section class="cheat" id="cheatsheet">
-<h2>شيت سريع · cheat sheet</h2>
+<h2>cheat sheet<span class="bil-h-ar" dir="rtl" lang="ar">شيت سريع</span></h2>
 <p class="cheat-intro">Every tag and attribute from this lecture: what it does, how to write it, and when to pick it over the other one.</p>
-<p class="cheat-intro ca" lang="ar" dir="rtl">كل تاج و attribute في المحاضرة دي: بيعمل إيه، بتكتبه إزاي، وامتى تختاره بدل التاني.</p><p class="cheat-intro" style="margin-top:6px"><b style="color:#fbbf24">Preview</b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
+<p class="cheat-intro ca" data-bil="ar" dir="rtl" lang="ar">كل تاج و<bdi class="bil-en bil-nw" dir="ltr"> attribute </bdi>في المحاضرة دي: بيعمل إيه، بتكتبه إزاي، وامتى تختاره بدل التاني.</p><p class="cheat-intro" data-bil="ar" dir="rtl" lang="ar" style="margin-top:6px"><b style="color:#fbbf24"><bdi class="bil-en bil-nw" dir="ltr">Preview</bdi></b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
-<p class="cgt">الهيكل · the skeleton</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">الهيكل<bdi class="bil-en" dir="ltr"> · the skeleton</bdi></p>
 <div class="crow">
 <code>&lt;!DOCTYPE html&gt;</code>
 <div>
-<p class="cw">First line of every page. Puts the browser in HTML5 mode instead of old quirks mode. Type it exactly.</p>
-<p class="ca" lang="ar" dir="rtl">أول سطر في أي صفحة. بيخلّي المتصفح يشتغل بقواعد HTML5 مش الوضع القديم. بيتكتب بالحرف كده.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="0">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">First line of every page. Puts the browser in HTML5 mode instead of old quirks mode. Type it exactly.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">أول سطر في أي صفحة. بيخلّي المتصفح يشتغل بقواعد<bdi class="bil-en bil-nw" dir="ltr"> HTML5 </bdi>مش الوضع القديم. بيتكتب بالحرف كده.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="0" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;html lang="en"&gt;</code>
 <div>
-<p class="cw">The root that holds everything, one per page. lang tells screen readers which language to pronounce; an Arabic page uses lang="ar" dir="rtl".</p>
-<p class="ca" lang="ar" dir="rtl">الجذر اللي شايل كل حاجة، واحد بس في الصفحة. lang بيقول للقارئ الصوتي اللغة، والصفحة العربي بتبقى lang="ar" dir="rtl".</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="1">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The root that holds everything, one per page. lang tells screen readers which language to pronounce; an Arabic page uses lang="ar" dir="rtl".</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الجذر اللي شايل كل حاجة، واحد بس في الصفحة<bdi class="bil-en" dir="ltr">. lang </bdi>بيقول للقارئ الصوتي اللغة، والصفحة العربي بتبقى<bdi class="bil-en" dir="ltr"> lang="ar" dir="rtl".</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="1" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;head&gt;</code>
 <div>
-<p class="cw">The invisible part: title, charset, links to CSS. First child of html, one per page, never shown on screen.</p>
-<p class="ca" lang="ar" dir="rtl">الجزء اللي مش بيتشاف: العنوان والترميز ولينكات الـ CSS. أول حاجة جوه html، وواحد بس، ومش بيظهر على الشاشة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="2">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The invisible part: title, charset, links to CSS. First child of html, one per page, never shown on screen.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الجزء اللي مش بيتشاف: العنوان والترميز ولينكات الـ<bdi class="bil-en bil-nw" dir="ltr"> CSS. </bdi>أول حاجة جوه<bdi class="bil-en bil-nw" dir="ltr"> html</bdi>، وواحد بس، ومش بيظهر على الشاشة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="2" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;meta charset="UTF-8"&gt;</code>
 <div>
-<p class="cw">Tells the browser how to read the letters. Without it Arabic and accents come out as garbage like Ã©.</p>
-<p class="ca" lang="ar" dir="rtl">بيقول للمتصفح يقرا الحروف إزاي. من غيره العربي والحروف المشددة بتطلع رموز غريبة زي Ã©.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="3">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Tells the browser how to read the letters. Without it Arabic and accents come out as garbage like Ã©.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيقول للمتصفح يقرا الحروف إزاي. من غيره العربي والحروف المشددة بتطلع رموز غريبة زي Ã©.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="3" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;title&gt;</code>
 <div>
-<p class="cw">The text on the browser tab and the name Google shows. One per page, and it is not the page heading.</p>
-<p class="ca" lang="ar" dir="rtl">النص اللي على تاب المتصفح والاسم اللي جوجل بيوريه. واحد في الصفحة، ومش بديل عن عنوان الصفحة اللي جواها.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="4">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The text on the browser tab and the name Google shows. One per page, and it is not the page heading.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">النص اللي على تاب المتصفح والاسم اللي جوجل بيوريه. واحد في الصفحة، ومش بديل عن عنوان الصفحة اللي جواها.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="4" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;body&gt;</code>
 <div>
-<p class="cw">Everything the user sees. Second child of html, one per page.</p>
-<p class="ca" lang="ar" dir="rtl">كل حاجة المستخدم بيشوفها. تاني حاجة جوه html، وواحد بس.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="5">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Everything the user sees. Second child of html, one per page.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">كل حاجة المستخدم بيشوفها. تاني حاجة جوه<bdi class="bil-en bil-nw" dir="ltr"> html</bdi>، وواحد بس.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="5" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">محتوى الصفحة · page content</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">محتوى الصفحة<bdi class="bil-en" dir="ltr"> · page content</bdi></p>
 <div class="crow">
 <code>&lt;h1&gt; … &lt;h6&gt;</code>
 <div>
-<p class="cw">Headings by importance level, not by size. One h1 for the page title, h2 for sections, h3 inside them. Size is CSS's job.</p>
-<p class="ca" lang="ar" dir="rtl">عناوين بمستوى الأهمية مش بالمقاس. h1 واحد لعنوان الصفحة، و h2 للأقسام، و h3 جواها. المقاس شغل CSS مش HTML.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="6">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Headings by importance level, not by size. One h1 for the page title, h2 for sections, h3 inside them. Size is CSS's job.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">عناوين بمستوى الأهمية مش بالمقاس<bdi class="bil-en" dir="ltr">. h1 </bdi>واحد لعنوان الصفحة، و<bdi class="bil-en bil-nw" dir="ltr"> h2 </bdi>للأقسام، و<bdi class="bil-en bil-nw" dir="ltr"> h3 </bdi>جواها. المقاس شغل<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>مش<bdi class="bil-en bil-nw" dir="ltr"> HTML.</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="6" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;p&gt;</code>
 <div>
-<p class="cw">One paragraph of text. Block: starts on a new line and gets space above and below by default.</p>
-<p class="ca" lang="ar" dir="rtl">فقرة نص واحدة. بلوك: بتبدأ سطر جديد وبيبقى فيه مسافة فوقها وتحت.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="7">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">One paragraph of text. Block: starts on a new line and gets space above and below by default.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">فقرة نص واحدة. بلوك: بتبدأ سطر جديد وبيبقى فيه مسافة فوقها وتحت.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="7" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;br&gt;</code>
 <div>
-<p class="cw">A single line break inside the same paragraph: an address, a poem, a signature.</p>
-<p class="ca" lang="ar" dir="rtl">نقلة سطر واحدة جوه نفس الفقرة: عنوان بريدي، بيت شعر، توقيع.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="8">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A single line break inside the same paragraph: an address, a poem, a signature.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">نقلة سطر واحدة جوه نفس الفقرة: عنوان بريدي، بيت شعر، توقيع.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="8" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;hr&gt;</code>
 <div>
-<p class="cw">A thematic break between two parts of the page. Draws a line and says the topic changed.</p>
-<p class="ca" lang="ar" dir="rtl">فاصل موضوعي بين جزئين في الصفحة. بيرسم خط ومعناه إن الموضوع اتغير.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="9">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A thematic break between two parts of the page. Draws a line and says the topic changed.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">فاصل موضوعي بين جزئين في الصفحة. بيرسم خط ومعناه إن الموضوع اتغير.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="9" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;!-- note --&gt;</code>
 <div>
-<p class="cw">A comment for humans. The browser ignores it completely, and visitors never see it.</p>
-<p class="ca" lang="ar" dir="rtl">ملاحظة للبني آدم. المتصفح بيتجاهلها تمامًا والزائر مش بيشوفها.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="10">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A comment for humans. The browser ignores it completely, and visitors never see it.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">ملاحظة للبني آدم. المتصفح بيتجاهلها تمامًا والزائر مش بيشوفها.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="10" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">الـ attributes · id و class</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">الـ<bdi class="bil-en" dir="ltr"> attributes · id </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> class</bdi></p>
 <div class="crow">
 <code>id="top"</code>
 <div>
-<p class="cw">A unique name for exactly one element. Used by #anchor links, label for=, and JavaScript. Never repeat it on a page.</p>
-<p class="ca" lang="ar" dir="rtl">اسم فريد لعنصر واحد بس. بيستخدمه لينك الـ # والـ label والـ JavaScript. ميتكررش في نفس الصفحة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="11">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A unique name for exactly one element. Used by #anchor links, label for=, and JavaScript. Never repeat it on a page.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">اسم فريد لعنصر واحد بس. بيستخدمه لينك الـ # والـ<bdi class="bil-en bil-nw" dir="ltr"> label </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> JavaScript. </bdi>ميتكررش في نفس الصفحة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="11" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>class="intro"</code>
 <div>
-<p class="cw">A shared label that many elements can carry, so one CSS rule styles them all at once.</p>
-<p class="ca" lang="ar" dir="rtl">لافتة مشتركة ممكن أكتر من عنصر ياخدها، فقاعدة CSS واحدة تظبطهم كلهم.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="12">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A shared label that many elements can carry, so one CSS rule styles them all at once.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لافتة مشتركة ممكن أكتر من عنصر ياخدها، فقاعدة<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>واحدة تظبطهم كلهم.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="12" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;!-- --&gt;</code>
 <div>
-<p class="cw">Wrap any part of the page to disable it while testing, without deleting it.</p>
-<p class="ca" lang="ar" dir="rtl">لو عايز تعطّل جزء وانت بتجرب من غير ما تمسحه، حطه بينهم.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="13">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Wrap any part of the page to disable it while testing, without deleting it.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لو عايز تعطّل جزء وانت بتجرب من غير ما تمسحه، حطه بينهم.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="13" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="pick">
-<p class="cgt">متى تختار إيه؟ · which one</p>
-<p class="pl"><code>&lt;br&gt;</code> ولا <code>&lt;p&gt;</code>؟</p>
-<p class="cw">Same idea needs one more line: br. A new idea needs its own paragraph: p. Spacing between blocks is margin, not a pile of br.</p>
-<p class="ca" lang="ar" dir="rtl">نفس الفكرة وعايز نقلة سطر → br. فكرة جديدة → p جديد. والمسافة بين البلوكات شغل margin مش سطر br ورا سطر.</p>
-<p class="pl">id ولا class؟</p>
-<p class="cw">One element that something points at (#link, label for, JS): id. Many elements sharing a look: class. When in doubt, class.</p>
-<p class="ca" lang="ar" dir="rtl">عنصر واحد في حاجة بتشاور عليه (#لينك، label، JS) → id. أكتر من عنصر بنفس الشكل → class. ولو مش متأكد، class.</p>
-<p class="pl"><code>&lt;title&gt;</code> ولا <code>&lt;h1&gt;</code>؟</p>
-<p class="cw">They are different jobs and a page needs both: title is the tab, h1 is the big heading the visitor reads.</p>
-<p class="ca" lang="ar" dir="rtl">اتنين شغل مختلف والصفحة محتاجة الاتنين: title اسم التاب، و h1 العنوان الكبير اللي الزائر بيقراه.</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">متى تختار إيه؟<bdi class="bil-en" dir="ltr"> · which one</bdi></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><code>&lt;br&gt;</code> ولا <code>&lt;p&gt;</code>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Same idea needs one more line: br. A new idea needs its own paragraph: p. Spacing between blocks is margin, not a pile of br.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">نفس الفكرة وعايز نقلة سطر<bdi class="bil-en" dir="ltr"> → br. </bdi>فكرة جديدة<bdi class="bil-en" dir="ltr"> → p </bdi>جديد. والمسافة بين البلوكات شغل<bdi class="bil-en bil-nw" dir="ltr"> margin </bdi>مش سطر<bdi class="bil-en bil-nw" dir="ltr"> br </bdi>ورا سطر.</p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">id </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> class</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">One element that something points at (#link, label for, JS): id. Many elements sharing a look: class. When in doubt, class.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">عنصر واحد في حاجة بتشاور عليه (#لينك،<bdi class="bil-en bil-nw" dir="ltr"> label</bdi>،<bdi class="bil-en" dir="ltr"> JS) → id. </bdi>أكتر من عنصر بنفس الشكل<bdi class="bil-en" dir="ltr"> → class. </bdi>ولو مش متأكد،<bdi class="bil-en bil-nw" dir="ltr"> class.</bdi></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><code>&lt;title&gt;</code> ولا <code>&lt;h1&gt;</code>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">They are different jobs and a page needs both: title is the tab, h1 is the big heading the visitor reads.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">اتنين شغل مختلف والصفحة محتاجة الاتنين<bdi class="bil-en" dir="ltr">: title </bdi>اسم التاب، و<bdi class="bil-en bil-nw" dir="ltr"> h1 </bdi>العنوان الكبير اللي الزائر بيقراه.</p>
 </div>
 </section>
-<h2>قبل الامتحان · before the exam</h2>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
-<li>أفرّق بين Internet و Web في سطر</li>
-<li>أفكك أي URL لتلات أجزاء وأقول كل جزء بيعمل إيه</li>
-<li>أكتب صفحة HTML كاملة من الذاكرة من غير ما أنسى DOCTYPE أو charset</li>
+<li data-bil="ar" dir="rtl" lang="ar">أفرّق بين<bdi class="bil-en bil-nw" dir="ltr"> Internet </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> Web </bdi>في سطر</li>
+<li data-bil="ar" dir="rtl" lang="ar">أفكك أي<bdi class="bil-en bil-nw" dir="ltr"> URL </bdi>لتلات أجزاء وأقول كل جزء بيعمل إيه</li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب صفحة<bdi class="bil-en bil-nw" dir="ltr"> HTML </bdi>كاملة من الذاكرة من غير ما أنسى<bdi class="bil-en bil-nw" dir="ltr"> DOCTYPE </bdi>أو<bdi class="bil-en bil-nw" dir="ltr"> charset</bdi></li>
 </ul>
 <footer>
 <a class="pdf" href="../../files/web/lec1.pdf">محاضرة PDF</a>

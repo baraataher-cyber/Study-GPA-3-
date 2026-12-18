@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a0f1e">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
 <title>Lecture 5: Page Structure, the Box Model and Basic Layout · Study Hub</title>
 <style>
 :root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
@@ -70,194 +71,216 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 .pv-frame{display:block;width:100%;border:0;height:210px;background:#fff;overflow:auto}
 @media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
 <div class="wrap">
 <a class="back" href="../../index.html">← Study Hub</a>
-<p class="sub">Programming 2 (Web) · برمجة 2 (ويب)</p>
-<h1>Lecture 5: Page Structure, the Box Model and Basic Layout<small>المحاضرة 5: بناء الصفحة والـ box model</small></h1>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Programming 2 (Web) · </bdi>برمجة 2 (ويب)</p>
+<h1>Lecture 5<span class="bil-h-ar" dir="rtl" lang="ar">Page Structure, the Box Model and Basic Layout المحاضرة 5 · بناء الصفحة والـ box model</span></h1>
 <section class="star">
 <span class="tag">أهم حاجة في المحاضرة · the one thing</span>
-<p class="en">Every element is a box: content, padding, border, margin. And the first line of every stylesheet you write is * { box-sizing: border-box } so width means the real width on screen.</p>
-<p class="ar">كل عنصر صندوق: content ثم padding ثم border ثم margin. وأول سطر في أي CSS تكتبه: * { box-sizing: border-box } عشان width تبقى العرض الحقيقي على الشاشة.</p>
+<p class="en" data-bil="en" data-bil-lab="1">Every element is a box: content, padding, border, margin. And the first line of every stylesheet you write is * { box-sizing: border-box } so width means the real width on screen.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">كل عنصر صندوق<bdi class="bil-en" dir="ltr">: content </bdi>ثم<bdi class="bil-en bil-nw" dir="ltr"> padding </bdi>ثم<bdi class="bil-en bil-nw" dir="ltr"> border </bdi>ثم<bdi class="bil-en bil-nw" dir="ltr"> margin. </bdi>وأول سطر في أي<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>تكتبه<bdi class="bil-en" dir="ltr">: * { box-sizing: border-box } </bdi>عشان<bdi class="bil-en bil-nw" dir="ltr"> width </bdi>تبقى العرض الحقيقي على الشاشة.</p>
 </section>
-<h2>أهم النقاط · key points</h2>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
 <ol class="pts">
-<li><b>Normal flow and page structure</b><p class="en">Elements appear in source order and block boxes stack. A page is header, nav, main, footer — each has its own HTML5 tag.</p><p class="ar">الترتيب الطبيعي: العناصر بتنزل بالترتيب اللي كتبتها بيه. الصفحة = header و nav و main و footer.</p></li>
-<li><b>div vs. section vs. article</b><p class="en">&lt;article&gt; makes sense on its own, &lt;section&gt; is a themed part of this page with a heading, &lt;div&gt; is a box with no meaning used only for styling.</p><p class="ar">لو الحاجة تنفع لوحدها في مكان تاني = article. لو جزء من موضوع الصفحة = section. لو مجرد تجميع للستايل = div.</p></li>
-<li><b>The box model</b><p class="en">From the inside out: content, padding (inside the border, takes the background colour), border, margin (outside, always transparent, can be negative).</p><p class="ar">من جوه لبره: المحتوى، padding (بياخد لون الخلفية)، الإطار، margin (شفاف ومسافته بره وبينفع يبقى سالب).</p></li>
-<li><b>Shorthand order</b><p class="en">padding: 5px 10px 15px 20px runs clockwise from the top: top, right, bottom, left. Two values mean top/bottom then left/right.</p><p class="ar">الأربع قيم بتبدأ من فوق وتمشي مع عقارب الساعة: فوق، يمين، تحت، شمال. وقيمتين = فوق/تحت ثم يمين/شمال.</p></li>
-<li><b>Width and box-sizing</b><p class="en">By default width sets the content only: width 300 + padding 40 + border 10 = 350 on screen. border-box makes width the whole visible box.</p><p class="ar">width الافتراضي للمحتوى بس، فالـ padding والإطار بيتزادوا عليه. مع border-box العرض بيبقى النهائي.</p></li>
-<li><b>max-width and display</b><p class="en">width: 100% with max-width: 960px and margin: 0 auto fills small screens and centres on big ones. display: block takes a line, inline ignores width, inline-block sits in a row with width, none removes it (visibility: hidden keeps the hole).</p><p class="ar">max-width بيمنع الصندوق إنه يزيد عن حد معين. و block سطر كامل، inline مش بيقبل width، inline-block بيقبل width ويقعد جنب غيره، none بيشيله خالص.</p></li>
+<li><b>Normal flow and page structure</b><p class="en" data-bil="en" data-bil-lab="1">Elements appear in source order and block boxes stack. A page is header, nav, main, footer — each has its own HTML5 tag.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الترتيب الطبيعي: العناصر بتنزل بالترتيب اللي كتبتها بيه. الصفحة<bdi class="bil-en" dir="ltr"> = header </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> nav </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> main </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> footer.</bdi></p></li>
+<li><b>div vs. section vs. article</b><p class="en" data-bil="en" data-bil-lab="1">&lt;article&gt; makes sense on its own, &lt;section&gt; is a themed part of this page with a heading, &lt;div&gt; is a box with no meaning used only for styling.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لو الحاجة تنفع لوحدها في مكان تاني<bdi class="bil-en" dir="ltr"> = article. </bdi>لو جزء من موضوع الصفحة<bdi class="bil-en" dir="ltr"> = section. </bdi>لو مجرد تجميع للستايل<bdi class="bil-en" dir="ltr"> = div.</bdi></p></li>
+<li><b>The box model</b><p class="en" data-bil="en" data-bil-lab="1">From the inside out: content, padding (inside the border, takes the background colour), border, margin (outside, always transparent, can be negative).</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">من جوه لبره: المحتوى،<bdi class="bil-en" dir="ltr"> padding (</bdi>بياخد لون الخلفية)، الإطار،<bdi class="bil-en" dir="ltr"> margin (</bdi>شفاف ومسافته بره وبينفع يبقى سالب).</p></li>
+<li><b>Shorthand order</b><p class="en" data-bil="en" data-bil-lab="1">padding: 5px 10px 15px 20px runs clockwise from the top: top, right, bottom, left. Two values mean top/bottom then left/right.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الأربع قيم بتبدأ من فوق وتمشي مع عقارب الساعة: فوق، يمين، تحت، شمال. وقيمتين = فوق/تحت ثم يمين/شمال.</p></li>
+<li><b>Width and box-sizing</b><p class="en" data-bil="en" data-bil-lab="1">By default width sets the content only: width 300 + padding 40 + border 10 = 350 on screen. border-box makes width the whole visible box.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">width </bdi>الافتراضي للمحتوى بس، فالـ<bdi class="bil-en bil-nw" dir="ltr"> padding </bdi>والإطار بيتزادوا عليه. مع<bdi class="bil-en bil-nw" dir="ltr"> border-box </bdi>العرض بيبقى النهائي.</p></li>
+<li><b>max-width and display</b><p class="en" data-bil="en" data-bil-lab="1">width: 100% with max-width: 960px and margin: 0 auto fills small screens and centres on big ones. display: block takes a line, inline ignores width, inline-block sits in a row with width, none removes it (visibility: hidden keeps the hole).</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">max-width </bdi>بيمنع الصندوق إنه يزيد عن حد معين. و<bdi class="bil-en bil-nw" dir="ltr"> block </bdi>سطر كامل،<bdi class="bil-en bil-nw" dir="ltr"> inline </bdi>مش بيقبل<bdi class="bil-en bil-nw" dir="ltr"> width</bdi>،<bdi class="bil-en bil-nw" dir="ltr"> inline-block </bdi>بيقبل<bdi class="bil-en bil-nw" dir="ltr"> width </bdi>ويقعد جنب غيره،<bdi class="bil-en bil-nw" dir="ltr"> none </bdi>بيشيله خالص.</p></li>
 </ol>
-<h2>مثال سريع · quick example</h2>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
 <div class="ex"><p class="q">width: 300px; padding: 20px; border: 5px solid. How wide on screen?</p><p class="a">content-box (default): 300 + 20+20 + 5+5 = 350px
 border-box:            exactly 300px
 
 * { box-sizing: border-box; }  &lt;- put this at the top of every stylesheet</p></div>
 <section class="cheat" id="cheatsheet">
-<h2>شيت سريع · cheat sheet</h2>
+<h2>cheat sheet<span class="bil-h-ar" dir="rtl" lang="ar">شيت سريع</span></h2>
 <p class="cheat-intro">Page structure, the box model and display: the four display values side by side, and the line that fixes every width.</p>
-<p class="cheat-intro ca" lang="ar" dir="rtl">هيكل الصفحة والـ box model والـ display: الأربع قيم جنب بعض، والسطر اللي بيحل مشكلة المقاسات.</p><p class="cheat-intro" style="margin-top:6px"><b style="color:#fbbf24">Preview</b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
+<p class="cheat-intro ca" data-bil="ar" dir="rtl" lang="ar">هيكل الصفحة والـ<bdi class="bil-en" dir="ltr"> box model </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> display: </bdi>الأربع قيم جنب بعض، والسطر اللي بيحل مشكلة المقاسات.</p><p class="cheat-intro" data-bil="ar" dir="rtl" lang="ar" style="margin-top:6px"><b style="color:#fbbf24"><bdi class="bil-en bil-nw" dir="ltr">Preview</bdi></b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
-<p class="cgt">هيكل الصفحة · page structure</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">هيكل الصفحة<bdi class="bil-en" dir="ltr"> · page structure</bdi></p>
 <div class="crow">
 <code>&lt;header&gt;</code>
 <div>
-<p class="cw">The top strip of the page: logo, site name. Behaves like a div, but says what it is.</p>
-<p class="ca" lang="ar" dir="rtl">الشريط اللي فوق: اللوجو واسم الموقع. بيتصرف زي div، بس اسمه بيقول هو إيه.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="0">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The top strip of the page: logo, site name. Behaves like a div, but says what it is.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الشريط اللي فوق: اللوجو واسم الموقع. بيتصرف زي<bdi class="bil-en bil-nw" dir="ltr"> div</bdi>، بس اسمه بيقول هو إيه.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="0" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;nav&gt;</code>
 <div>
-<p class="cw">The block of navigation links. Screen readers can jump straight to it.</p>
-<p class="ca" lang="ar" dir="rtl">بلوك لينكات التنقل. القارئ الصوتي يقدر ينط عليه على طول.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="1">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The block of navigation links. Screen readers can jump straight to it.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بلوك لينكات التنقل. القارئ الصوتي يقدر ينط عليه على طول.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="1" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;main&gt;</code>
 <div>
-<p class="cw">The one part of the page that is about this page's content. One per page.</p>
-<p class="ca" lang="ar" dir="rtl">الجزء اللي بيتكلم عن محتوى الصفحة دي. واحد بس في الصفحة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="2">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The one part of the page that is about this page's content. One per page.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الجزء اللي بيتكلم عن محتوى الصفحة دي. واحد بس في الصفحة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="2" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;footer&gt;</code>
 <div>
-<p class="cw">The bottom strip: copyright, contact, small links.</p>
-<p class="ca" lang="ar" dir="rtl">الشريط اللي تحت: حقوق، تواصل، لينكات صغيرة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="3">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The bottom strip: copyright, contact, small links.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الشريط اللي تحت: حقوق، تواصل، لينكات صغيرة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="3" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;article&gt;</code>
 <div>
-<p class="cw">A complete thing that would still make sense on its own: a post, a card, a product.</p>
-<p class="ca" lang="ar" dir="rtl">حاجة كاملة تنفع لوحدها في مكان تاني: بوست، كارت، منتج.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="4">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A complete thing that would still make sense on its own: a post, a card, a product.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">حاجة كاملة تنفع لوحدها في مكان تاني: بوست، كارت، منتج.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="4" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;section&gt;</code>
 <div>
-<p class="cw">A themed part of this page, and it should carry a heading. Chapters of one topic.</p>
-<p class="ca" lang="ar" dir="rtl">جزء من موضوع الصفحة دي، ولازم يبقى ليه عنوان. فصول من نفس الموضوع.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="5">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A themed part of this page, and it should carry a heading. Chapters of one topic.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">جزء من موضوع الصفحة دي، ولازم يبقى ليه عنوان. فصول من نفس الموضوع.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="5" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;div&gt;</code>
 <div>
-<p class="cw">A box with no meaning at all, used only to group things for styling or layout.</p>
-<p class="ca" lang="ar" dir="rtl">صندوق ملهوش معنى، بيتستخدم بس لتجميع حاجات للستايل أو التخطيط.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="6">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A box with no meaning at all, used only to group things for styling or layout.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">صندوق ملهوش معنى، بيتستخدم بس لتجميع حاجات للستايل أو التخطيط.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="6" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">الـ box model</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">الـ<bdi class="bil-en" dir="ltr"> box model</bdi></p>
 <div class="crow">
 <code>content → padding → border → margin</code>
 <div>
-<p class="cw">From the inside out. padding is inside the border and takes the background colour; margin is outside, always transparent, and can be negative.</p>
-<p class="ca" lang="ar" dir="rtl">من جوه لبره. الـ padding جوه الإطار وبياخد لون الخلفية؛ والـ margin برّه، شفاف دايمًا، وينفع يبقى سالب.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="7">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">From the inside out. padding is inside the border and takes the background colour; margin is outside, always transparent, and can be negative.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">من جوه لبره. الـ<bdi class="bil-en bil-nw" dir="ltr"> padding </bdi>جوه الإطار وبياخد لون الخلفية؛ والـ<bdi class="bil-en bil-nw" dir="ltr"> margin </bdi>برّه، شفاف دايمًا، وينفع يبقى سالب.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="7" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>padding: 10px 20px;</code>
 <div>
-<p class="cw">Two values: top/bottom then left/right. Four values run clockwise from the top: top right bottom left.</p>
-<p class="ca" lang="ar" dir="rtl">قيمتين: فوق/تحت ثم يمين/شمال. أربع قيم بتبدأ من فوق ومع عقارب الساعة: فوق يمين تحت شمال.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="8">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Two values: top/bottom then left/right. Four values run clockwise from the top: top right bottom left.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">قيمتين: فوق/تحت ثم يمين/شمال. أربع قيم بتبدأ من فوق ومع عقارب الساعة: فوق يمين تحت شمال.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="8" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>margin: 0 auto;</code>
 <div>
-<p class="cw">Zero top and bottom, equal automatic sides: the classic way to centre a fixed-width box.</p>
-<p class="ca" lang="ar" dir="rtl">صفر فوق وتحت، والجوانب أوتوماتيك بالتساوي: الطريقة الكلاسيكية لتوسيط صندوق بعرض ثابت.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="9">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Zero top and bottom, equal automatic sides: the classic way to centre a fixed-width box.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">صفر فوق وتحت، والجوانب أوتوماتيك بالتساوي: الطريقة الكلاسيكية لتوسيط صندوق بعرض ثابت.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="9" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>width · height · max-width</code>
 <div>
-<p class="cw">width sets the content width only, height the content height. max-width caps it so it never gets wider than the screen.</p>
-<p class="ca" lang="ar" dir="rtl">الـ width بيحدد عرض المحتوى بس، والـ height طوله. والـ max-width بيحط سقف فمبيزيدش عن الشاشة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="10">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">width sets the content width only, height the content height. max-width caps it so it never gets wider than the screen.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> width </bdi>بيحدد عرض المحتوى بس، والـ<bdi class="bil-en bil-nw" dir="ltr"> height </bdi>طوله. والـ<bdi class="bil-en bil-nw" dir="ltr"> max-width </bdi>بيحط سقف فمبيزيدش عن الشاشة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="10" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>box-sizing: border-box;</code>
 <div>
-<p class="cw">Makes width mean the whole visible box, padding and border included. Put * { box-sizing: border-box; } at the top of every stylesheet.</p>
-<p class="ca" lang="ar" dir="rtl">بيخلّي الـ width هو عرض الصندوق الظاهر كله، بالـ padding والإطار. حط * { box-sizing: border-box; } أول أي ملف CSS.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="11">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Makes width mean the whole visible box, padding and border included. Put * { box-sizing: border-box; } at the top of every stylesheet.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيخلّي الـ<bdi class="bil-en bil-nw" dir="ltr"> width </bdi>هو عرض الصندوق الظاهر كله، بالـ<bdi class="bil-en bil-nw" dir="ltr"> padding </bdi>والإطار. حط<bdi class="bil-en" dir="ltr"> * { box-sizing: border-box; } </bdi>أول أي ملف<bdi class="bil-en bil-nw" dir="ltr"> CSS.</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="11" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">الـ display</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> display</bdi></p>
 <div class="crow">
 <code>display: block</code>
 <div>
-<p class="cw">Starts on a new line, takes the full width available, width/height and all margins work. Default for div, p, h1, ul, li, section.</p>
-<p class="ca" lang="ar" dir="rtl">بيبدأ سطر جديد، بياخد العرض كله، والـ width والـ height وكل المسافات شغالين. ده الافتراضي لـ div و p و h1 و ul و li.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="12">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Starts on a new line, takes the full width available, width/height and all margins work. Default for div, p, h1, ul, li, section.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيبدأ سطر جديد، بياخد العرض كله، والـ<bdi class="bil-en bil-nw" dir="ltr"> width </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> height </bdi>وكل المسافات شغالين. ده الافتراضي لـ<bdi class="bil-en bil-nw" dir="ltr"> div </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> p </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> h1 </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> ul </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> li.</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="12" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>display: inline</code>
 <div>
-<p class="cw">Sits on the line with the text, only as wide as its content, and width/height are ignored. Default for span, a, strong, em, img.</p>
-<p class="ca" lang="ar" dir="rtl">بيقعد جنب النص في نفس السطر، عرضه على قد محتواه، والـ width والـ height بيتجاهلوا. ده الافتراضي لـ span و a و strong.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="13">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Sits on the line with the text, only as wide as its content, and width/height are ignored. Default for span, a, strong, em, img.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيقعد جنب النص في نفس السطر، عرضه على قد محتواه، والـ<bdi class="bil-en bil-nw" dir="ltr"> width </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> height </bdi>بيتجاهلوا. ده الافتراضي لـ<bdi class="bil-en bil-nw" dir="ltr"> span </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> a </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> strong.</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="13" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>display: inline-block</code>
 <div>
-<p class="cw">Sits on the same line like inline, but width, height and padding all work like block. The old way to put cards or buttons in a row.</p>
-<p class="ca" lang="ar" dir="rtl">بيقعد في نفس السطر زي inline، بس العرض والطول والـ padding شغالين زي block. الطريقة القديمة لصف كروت أو أزرار.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="14">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Sits on the same line like inline, but width, height and padding all work like block. The old way to put cards or buttons in a row.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيقعد في نفس السطر زي<bdi class="bil-en bil-nw" dir="ltr"> inline</bdi>، بس العرض والطول والـ<bdi class="bil-en bil-nw" dir="ltr"> padding </bdi>شغالين زي<bdi class="bil-en bil-nw" dir="ltr"> block. </bdi>الطريقة القديمة لصف كروت أو أزرار.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="14" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>display: none</code>
 <div>
-<p class="cw">Removed completely, and the gap closes as if it never existed. For menus, tabs, hiding on small screens.</p>
-<p class="ca" lang="ar" dir="rtl">بيتشال خالص، والفراغ بيتقفل كأنه مكانش. للمنيوهات والتابات وإخفاء حاجات على الشاشات الصغيرة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="15">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Removed completely, and the gap closes as if it never existed. For menus, tabs, hiding on small screens.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيتشال خالص، والفراغ بيتقفل كأنه مكانش. للمنيوهات والتابات وإخفاء حاجات على الشاشات الصغيرة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="15" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>visibility: hidden</code>
 <div>
-<p class="cw">Still there and still taking its space, just invisible. You get a hole.</p>
-<p class="ca" lang="ar" dir="rtl">لسه موجود وبياخد مساحته، بس مش باين. يعني بيسيب فراغ.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="16">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Still there and still taking its space, just invisible. You get a hole.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لسه موجود وبياخد مساحته، بس مش باين. يعني بيسيب فراغ.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="16" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">خلفيات · backgrounds</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">خلفيات<bdi class="bil-en" dir="ltr"> · backgrounds</bdi></p>
 <div class="crow">
 <code>background-image: url("images/bg.jpg");</code>
 <div>
-<p class="cw">Puts a picture behind the element. The path follows the same rules as img src.</p>
-<p class="ca" lang="ar" dir="rtl">بيحط صورة ورا العنصر. المسار بنفس قواعد img src.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="17">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Puts a picture behind the element. The path follows the same rules as img src.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيحط صورة ورا العنصر. المسار بنفس قواعد<bdi class="bil-en" dir="ltr"> img src.</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="17" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>background-size: cover | contain</code>
 <div>
-<p class="cw">cover fills the box and crops what does not fit; contain fits the whole image inside and may leave gaps. cover is the usual choice.</p>
-<p class="ca" lang="ar" dir="rtl">cover بيملأ الصندوق ويقص الزيادة؛ contain بيدخّل الصورة كلها جوه ويسيب فراغ. الغالب cover.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="18">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">cover fills the box and crops what does not fit; contain fits the whole image inside and may leave gaps. cover is the usual choice.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">cover </bdi>بيملأ الصندوق ويقص الزيادة؛<bdi class="bil-en bil-nw" dir="ltr"> contain </bdi>بيدخّل الصورة كلها جوه ويسيب فراغ. الغالب<bdi class="bil-en bil-nw" dir="ltr"> cover.</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="18" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>background-repeat: no-repeat;</code>
 <div>
-<p class="cw">By default the image tiles over and over. no-repeat draws it once.</p>
-<p class="ca" lang="ar" dir="rtl">افتراضيًا الصورة بتتكرر وتترصف. no-repeat بيرسمها مرة واحدة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="19">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">By default the image tiles over and over. no-repeat draws it once.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">افتراضيًا الصورة بتتكرر وتترصف<bdi class="bil-en" dir="ltr">. no-repeat </bdi>بيرسمها مرة واحدة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="19" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>linear-gradient(135deg, #f97316, #ec4899)</code>
 <div>
-<p class="cw">A gradient counts as a background image, not a colour: direction first, then two or more colours. radial-gradient is the circular one.</p>
-<p class="ca" lang="ar" dir="rtl">الجراديانت بيتحسب صورة خلفية مش لون: الاتجاه الأول وبعده لونين أو أكتر. و radial-gradient هو الدايرة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="20">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A gradient counts as a background image, not a colour: direction first, then two or more colours. radial-gradient is the circular one.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الجراديانت بيتحسب صورة خلفية مش لون: الاتجاه الأول وبعده لونين أو أكتر. و<bdi class="bil-en bil-nw" dir="ltr"> radial-gradient </bdi>هو الدايرة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="20" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="pick">
-<p class="cgt">متى تختار إيه؟ · which one</p>
-<p class="pl">block ولا inline ولا inline-block؟</p>
-<p class="cw">Full-width stacked section: block. Text-level thing inside a sentence: inline. A box that keeps its width but sits in a row: inline-block. And if you want that row to be properly laid out, flex (Lecture 7) does it better.</p>
-<p class="ca" lang="ar" dir="rtl">قسم واخد سطر كامل → block. حاجة جوه جملة → inline. صندوق بيحتفظ بعرضه ويقعد في صف → inline-block. ولو عايز الصف يتظبط بجد، flex في المحاضرة 7 أنضف.</p>
-<p class="pl">div ولا section ولا article؟</p>
-<p class="cw">Makes sense on its own elsewhere: article. A titled part of this page: section. No meaning, just styling: div.</p>
-<p class="ca" lang="ar" dir="rtl">تنفع لوحدها في مكان تاني → article. جزء من الصفحة دي وليه عنوان → section. مجرد تجميع للستايل → div.</p>
-<p class="pl">display:none ولا visibility:hidden؟</p>
-<p class="cw">The space should close up: display none. The space should stay reserved: visibility hidden.</p>
-<p class="ca" lang="ar" dir="rtl">المساحة تقفل → display: none. المساحة تفضل محجوزة → visibility: hidden.</p>
-<p class="pl">background-image ولا <code>&lt;img&gt;</code>؟</p>
-<p class="cw">Decoration (a hero banner, a texture): background. Content the user should see, or needs alt text: img.</p>
-<p class="ca" lang="ar" dir="rtl">ديكور (بانر، خلفية) → background. محتوى المفروض يتشاف أو محتاج alt → img.</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">متى تختار إيه؟<bdi class="bil-en" dir="ltr"> · which one</bdi></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">block </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> inline </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> inline-block</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Full-width stacked section: block. Text-level thing inside a sentence: inline. A box that keeps its width but sits in a row: inline-block. And if you want that row to be properly laid out, flex (Lecture 7) does it better.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">قسم واخد سطر كامل<bdi class="bil-en" dir="ltr"> → block. </bdi>حاجة جوه جملة<bdi class="bil-en" dir="ltr"> → inline. </bdi>صندوق بيحتفظ بعرضه ويقعد في صف<bdi class="bil-en" dir="ltr"> → inline-block. </bdi>ولو عايز الصف يتظبط بجد،<bdi class="bil-en bil-nw" dir="ltr"> flex </bdi>في المحاضرة 7 أنضف.</p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">div </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> section </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> article</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Makes sense on its own elsewhere: article. A titled part of this page: section. No meaning, just styling: div.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">تنفع لوحدها في مكان تاني<bdi class="bil-en" dir="ltr"> → article. </bdi>جزء من الصفحة دي وليه عنوان<bdi class="bil-en" dir="ltr"> → section. </bdi>مجرد تجميع للستايل<bdi class="bil-en" dir="ltr"> → div.</bdi></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">display:none </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> visibility:hidden</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">The space should close up: display none. The space should stay reserved: visibility hidden.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">المساحة تقفل<bdi class="bil-en" dir="ltr"> → display: none. </bdi>المساحة تفضل محجوزة<bdi class="bil-en" dir="ltr"> → visibility: hidden.</bdi></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">background-image </bdi>ولا <code>&lt;img&gt;</code>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Decoration (a hero banner, a texture): background. Content the user should see, or needs alt text: img.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">ديكور (بانر، خلفية<bdi class="bil-en" dir="ltr">) → background. </bdi>محتوى المفروض يتشاف أو محتاج<bdi class="bil-en" dir="ltr"> alt → img.</bdi></p>
 </div>
 </section>
-<h2>قبل الامتحان · before the exam</h2>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
-<li>أرسم الـ box model من جوه لبره وأفرّق padding من margin</li>
-<li>أحسب عرض الصندوق بالـ content-box وبالـ border-box</li>
-<li>أختار بين div و section و article لمحتوى معين</li>
+<li data-bil="ar" dir="rtl" lang="ar">أرسم الـ<bdi class="bil-en" dir="ltr"> box model </bdi>من جوه لبره وأفرّق<bdi class="bil-en bil-nw" dir="ltr"> padding </bdi>من<bdi class="bil-en bil-nw" dir="ltr"> margin</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أحسب عرض الصندوق بالـ<bdi class="bil-en bil-nw" dir="ltr"> content-box </bdi>وبالـ<bdi class="bil-en bil-nw" dir="ltr"> border-box</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أختار بين<bdi class="bil-en bil-nw" dir="ltr"> div </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> section </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> article </bdi>لمحتوى معين</li>
 </ul>
 <footer>
 <a class="pdf" href="../../files/web/lec5.pdf">محاضرة PDF</a>

@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a0f1e">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
 <title>Lecture 7: Flexbox Layout · Study Hub</title>
 <style>
 :root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
@@ -70,26 +71,48 @@ code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#c5d8ff} .e
 .pv-frame{display:block;width:100%;border:0;height:210px;background:#fff;overflow:auto}
 @media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
 <main class="wrap">
 <a class="back" href="../../#web">← Study Hub</a>
-<p class="sub">Programming 2 (Web) · برمجة 2 (ويب)</p>
-<h1>Lecture 7: Flexbox Layout<small lang="ar" dir="rtl" style="text-align:left">المحاضرة 7: ترتيب العناصر بالـ Flexbox</small></h1>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Programming 2 (Web) · </bdi>برمجة 2 (ويب)</p>
+<h1>Lecture 7<span class="bil-h-ar" dir="rtl" lang="ar">Flexbox Layout المحاضرة 7 · ترتيب العناصر بالـ Flexbox</span></h1>
 <section class="star">
 <span class="tag">أهم حاجة في المحاضرة · the one thing</span>
-<p class="en">Flex on the parent. Justify on the main axis. Align on the cross axis.</p>
-<p class="ar" lang="ar">حط <code>display: flex</code> على الأب عشان ترتّب الأبناء المباشرين. حدّد الاتجاه الأول: <code>justify-content</code> على المحور الرئيسي، و<code>align-items</code> على المحور التاني. لو بدّلت من <code>row</code> لـ <code>column</code>، المحورين بيتبدّلوا.</p>
+<p class="en" data-bil="en" data-bil-lab="1">Flex on the parent. Justify on the main axis. Align on the cross axis.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">حط <code>display: flex</code> على الأب عشان ترتّب الأبناء المباشرين. حدّد الاتجاه الأول: <code>justify-content</code> على المحور الرئيسي، و<code>align-items</code> على المحور التاني. لو بدّلت من <code>row</code> لـ <code>column</code>، المحورين بيتبدّلوا.</p>
 </section>
-<h2>أهم النقاط · key points</h2>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
 <ol class="pts">
-<li><b>Container &amp; direct children</b><p class="ar" lang="ar"><code>display: flex</code> بيخلّي العناصر المباشرة Flex items. <code>inline-flex</code> بيخلّي الـ container نفسه inline وياخد عرض على قد المحتوى لو مفيش عرض محدد.</p></li>
-<li><b>Direction &amp; wrapping</b><p class="ar" lang="ar"><code>row</code> هو الافتراضي ومحوره الرئيسي أفقي، و<code>column</code> محوره رأسي. اتجاه الـ <code>row</code> بيتبع اتجاه الصفحة، و<code>-reverse</code> بيعكسه. الافتراضي <code>nowrap</code>؛ استخدم <code>flex-wrap: wrap</code> عشان العناصر اللي مش سايعة تنزل لسطر جديد. <code>flex-flow: row wrap</code> اختصار للاتنين.</p></li>
-<li><b>Items vs. lines</b><p class="ar" lang="ar"><code>justify-content</code> بيوزّع المساحة الفاضية على المحور الرئيسي، زي <code>center</code> أو <code>space-between</code>. <code>align-items</code> بيرتّب العناصر جوّه كل سطر على المحور التاني، والافتراضي <code>stretch</code>. <code>align-content</code> بيرتّب سطور الـ wrap نفسها لما يبقى فيه أكتر من سطر ومساحة فاضية. <code>gap</code> مسافة بين العناصر أو السطور، مش على الحواف.</p></li>
-<li><b>One item: align-self &amp; order</b><p class="ar" lang="ar"><code>align-self</code> بيغيّر محاذاة عنصر واحد بدل قاعدة الأب. <code>order</code> الافتراضي <code>0</code>؛ الرقم الأصغر يظهر الأول، بس ترتيب الـ HTML والتنقّل بالـ Tab ما بيتغيّروش.</p></li>
-<li><b>Size: grow · shrink · basis</b><p class="ar" lang="ar"><code>flex-basis</code> هو المقاس المبدئي على المحور الرئيسي. <code>flex-grow</code> بيوزّع المساحة الزيادة (الافتراضي <code>0</code>)، و<code>flex-shrink</code> بيتعامل مع نقص المساحة (الافتراضي <code>1</code>، و<code>0</code> يمنع التصغير). <code>flex: 1 0 200px</code> يعني يبدأ بـ <code>200px</code>، يتمدّد لو فيه مساحة، وما يتصغّرش.</p></li>
+<li><b>Container &amp; direct children</b><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><code>display: flex</code> بيخلّي العناصر المباشرة<bdi class="bil-en" dir="ltr"> Flex items. </bdi><code>inline-flex</code> بيخلّي الـ<bdi class="bil-en bil-nw" dir="ltr"> container </bdi>نفسه<bdi class="bil-en bil-nw" dir="ltr"> inline </bdi>وياخد عرض على قد المحتوى لو مفيش عرض محدد.</p></li>
+<li><b>Direction &amp; wrapping</b><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><code>row</code> هو الافتراضي ومحوره الرئيسي أفقي، و<code>column</code> محوره رأسي. اتجاه الـ <code>row</code> بيتبع اتجاه الصفحة، و<code>-reverse</code> بيعكسه. الافتراضي <code>nowrap</code>؛ استخدم <code>flex-wrap: wrap</code> عشان العناصر اللي مش سايعة تنزل لسطر جديد. <code>flex-flow: row wrap</code> اختصار للاتنين.</p></li>
+<li><b>Items vs. lines</b><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><code>justify-content</code> بيوزّع المساحة الفاضية على المحور الرئيسي، زي <code>center</code> أو <code>space-between</code>. <code>align-items</code> بيرتّب العناصر جوّه كل سطر على المحور التاني، والافتراضي <code>stretch</code>. <code>align-content</code> بيرتّب سطور الـ<bdi class="bil-en bil-nw" dir="ltr"> wrap </bdi>نفسها لما يبقى فيه أكتر من سطر ومساحة فاضية. <code>gap</code> مسافة بين العناصر أو السطور، مش على الحواف.</p></li>
+<li><b>One item: align-self &amp; order</b><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><code>align-self</code> بيغيّر محاذاة عنصر واحد بدل قاعدة الأب. <code>order</code> الافتراضي <code>0</code>؛ الرقم الأصغر يظهر الأول، بس ترتيب الـ<bdi class="bil-en bil-nw" dir="ltr"> HTML </bdi>والتنقّل بالـ<bdi class="bil-en bil-nw" dir="ltr"> Tab </bdi>ما بيتغيّروش.</p></li>
+<li><b>Size: grow · shrink · basis</b><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><code>flex-basis</code> هو المقاس المبدئي على المحور الرئيسي. <code>flex-grow</code> بيوزّع المساحة الزيادة (الافتراضي <code>0</code>)، و<code>flex-shrink</code> بيتعامل مع نقص المساحة (الافتراضي <code>1</code>، و<code>0</code> يمنع التصغير). <code>flex: 1 0 200px</code> يعني يبدأ بـ <code>200px</code>، يتمدّد لو فيه مساحة، وما يتصغّرش.</p></li>
 </ol>
-<h2>مثال سريع · navbar</h2>
+<h2>navbar<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
 <div class="ex">
 <p class="q">Logo on one side, four links on the other.</p>
 <pre class="a"><code>.nav {
@@ -99,143 +122,143 @@ code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#c5d8ff} .e
   gap: 12px;
 }
 .links { display: flex; gap: 8px; }</code></pre>
-<div class="preview" aria-label="Navbar preview"><strong>ShopNow</strong><span><em>Home</em><em>Deals</em><em>About</em><em>Cart</em></span></div>
+<div aria-label="Navbar preview" class="preview"><strong>ShopNow</strong><span><em>Home</em><em>Deals</em><em>About</em><em>Cart</em></span></div>
 </div>
 <section class="cheat" id="cheatsheet">
-<h2>شيت سريع · cheat sheet</h2>
+<h2>cheat sheet<span class="bil-h-ar" dir="rtl" lang="ar">شيت سريع</span></h2>
 <p class="cheat-intro">Every flex property, plus the comparison that actually gets asked: inline-block vs inline-flex, and which axis each property moves.</p>
-<p class="cheat-intro ca" lang="ar" dir="rtl">كل خصائص الـ flex، ومعاها المقارنة اللي بتتسأل فعلًا: inline-block مقابل inline-flex، وكل خاصية بتتحرك على أنهي محور.</p><p class="cheat-intro" style="margin-top:6px"><b style="color:#fbbf24">Preview</b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
+<p class="cheat-intro ca" data-bil="ar" dir="rtl" lang="ar">كل خصائص الـ<bdi class="bil-en bil-nw" dir="ltr"> flex</bdi>، ومعاها المقارنة اللي بتتسأل فعلًا<bdi class="bil-en" dir="ltr">: inline-block </bdi>مقابل<bdi class="bil-en bil-nw" dir="ltr"> inline-flex</bdi>، وكل خاصية بتتحرك على أنهي محور.</p><p class="cheat-intro" data-bil="ar" dir="rtl" lang="ar" style="margin-top:6px"><b style="color:#fbbf24"><bdi class="bil-en bil-nw" dir="ltr">Preview</bdi></b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
-<p class="cgt">الكونتينر · the container</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">الكونتينر<bdi class="bil-en" dir="ltr"> · the container</bdi></p>
 <div class="crow">
 <code>display: flex</code>
 <div>
-<p class="cw">Turns the element into a flex container and its direct children into flex items. Block-level: it takes the full width of its line.</p>
-<p class="ca" lang="ar" dir="rtl">بيحوّل العنصر لـ flex container وأولاده المباشرين لـ flex items. وهو بلوك: بياخد عرض السطر كله.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="0">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Turns the element into a flex container and its direct children into flex items. Block-level: it takes the full width of its line.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيحوّل العنصر لـ<bdi class="bil-en" dir="ltr"> flex container </bdi>وأولاده المباشرين لـ<bdi class="bil-en" dir="ltr"> flex items. </bdi>وهو بلوك: بياخد عرض السطر كله.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="0" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>display: inline-flex</code>
 <div>
-<p class="cw">Same flex behaviour inside, but the container itself sits in the line like an inline element and shrinks to its content.</p>
-<p class="ca" lang="ar" dir="rtl">نفس سلوك الفليكس جوه، بس الكونتينر نفسه بيقعد في السطر زي عنصر inline وبياخد عرض على قد محتواه.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="1">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Same flex behaviour inside, but the container itself sits in the line like an inline element and shrinks to its content.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">نفس سلوك الفليكس جوه، بس الكونتينر نفسه بيقعد في السطر زي عنصر<bdi class="bil-en bil-nw" dir="ltr"> inline </bdi>وبياخد عرض على قد محتواه.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="1" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>flex-direction: row | column</code>
 <div>
-<p class="cw">Which way the main axis runs. row is the default (horizontal), column stacks vertically, and -reverse flips the order.</p>
-<p class="ca" lang="ar" dir="rtl">المحور الرئيسي بيمشي في أنهي اتجاه. row هو الافتراضي (أفقي)، و column بيرص رأسي، و -reverse بيعكس الترتيب.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="2">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Which way the main axis runs. row is the default (horizontal), column stacks vertically, and -reverse flips the order.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">المحور الرئيسي بيمشي في أنهي اتجاه<bdi class="bil-en" dir="ltr">. row </bdi>هو الافتراضي (أفقي)، و<bdi class="bil-en bil-nw" dir="ltr"> column </bdi>بيرص رأسي، و<bdi class="bil-en bil-nw" dir="ltr"> -reverse </bdi>بيعكس الترتيب.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="2" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>flex-wrap: wrap</code>
 <div>
-<p class="cw">Lets items that do not fit drop to a new line. Default is nowrap, which squeezes or overflows them.</p>
-<p class="ca" lang="ar" dir="rtl">بيخلّي العناصر اللي مش سايعة تنزل سطر جديد. الافتراضي nowrap، اللي بيضغطهم أو بيطلّعهم برّه.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="3">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Lets items that do not fit drop to a new line. Default is nowrap, which squeezes or overflows them.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيخلّي العناصر اللي مش سايعة تنزل سطر جديد. الافتراضي<bdi class="bil-en bil-nw" dir="ltr"> nowrap</bdi>، اللي بيضغطهم أو بيطلّعهم برّه.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="3" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>flex-flow: row wrap</code>
 <div>
-<p class="cw">Shorthand for direction plus wrap in one line.</p>
-<p class="ca" lang="ar" dir="rtl">اختصار للاتجاه واللف في سطر واحد.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="4">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Shorthand for direction plus wrap in one line.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">اختصار للاتجاه واللف في سطر واحد.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="4" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">توزيع العناصر · placing items</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">توزيع العناصر<bdi class="bil-en" dir="ltr"> · placing items</bdi></p>
 <div class="crow">
 <code>justify-content</code>
 <div>
-<p class="cw">Spreads the free space along the MAIN axis: center, space-between, space-around, flex-start. In a column it moves things up and down.</p>
-<p class="ca" lang="ar" dir="rtl">بيوزّع المساحة الفاضية على المحور الرئيسي: center أو space-between أو space-around. في الـ column بيحرّك لفوق وتحت.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="5">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Spreads the free space along the MAIN axis: center, space-between, space-around, flex-start. In a column it moves things up and down.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيوزّع المساحة الفاضية على المحور الرئيسي<bdi class="bil-en" dir="ltr">: center </bdi>أو<bdi class="bil-en bil-nw" dir="ltr"> space-between </bdi>أو<bdi class="bil-en bil-nw" dir="ltr"> space-around. </bdi>في الـ<bdi class="bil-en bil-nw" dir="ltr"> column </bdi>بيحرّك لفوق وتحت.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="5" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>align-items</code>
 <div>
-<p class="cw">Aligns the items on the CROSS axis, inside their own line. Default stretch, so items fill the height. center is the navbar classic.</p>
-<p class="ca" lang="ar" dir="rtl">بيحاذي العناصر على المحور التاني، جوه سطرهم. الافتراضي stretch فالعناصر بتملأ الطول. و center هو الكلاسيك في النافبار.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="6">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Aligns the items on the CROSS axis, inside their own line. Default stretch, so items fill the height. center is the navbar classic.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيحاذي العناصر على المحور التاني، جوه سطرهم. الافتراضي<bdi class="bil-en bil-nw" dir="ltr"> stretch </bdi>فالعناصر بتملأ الطول. و<bdi class="bil-en bil-nw" dir="ltr"> center </bdi>هو الكلاسيك في النافبار.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="6" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>align-content</code>
 <div>
-<p class="cw">Spaces the wrapped LINES themselves, and only matters with wrap plus more than one line plus free space.</p>
-<p class="ca" lang="ar" dir="rtl">بيوزّع سطور الـ wrap نفسها، وملهوش لازمة إلا لو فيه wrap وأكتر من سطر ومساحة فاضية.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="7">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Spaces the wrapped LINES themselves, and only matters with wrap plus more than one line plus free space.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيوزّع سطور الـ<bdi class="bil-en bil-nw" dir="ltr"> wrap </bdi>نفسها، وملهوش لازمة إلا لو فيه<bdi class="bil-en bil-nw" dir="ltr"> wrap </bdi>وأكتر من سطر ومساحة فاضية.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="7" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>align-self: center</code>
 <div>
-<p class="cw">Overrides align-items for one item only. The odd card in the row.</p>
-<p class="ca" lang="ar" dir="rtl">بيغلب align-items لعنصر واحد بس. الكارت الشاذ في الصف.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="8">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Overrides align-items for one item only. The odd card in the row.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيغلب<bdi class="bil-en bil-nw" dir="ltr"> align-items </bdi>لعنصر واحد بس. الكارت الشاذ في الصف.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="8" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>gap: 12px</code>
 <div>
-<p class="cw">Space between items, and between lines when wrapped. Never on the outer edges, so no leftover margin to clean up.</p>
-<p class="ca" lang="ar" dir="rtl">مسافة بين العناصر، وبين السطور لو فيه wrap. ومش على الحواف، فمفيش margin زايد تنضفه.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="9">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Space between items, and between lines when wrapped. Never on the outer edges, so no leftover margin to clean up.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">مسافة بين العناصر، وبين السطور لو فيه<bdi class="bil-en bil-nw" dir="ltr"> wrap. </bdi>ومش على الحواف، فمفيش<bdi class="bil-en bil-nw" dir="ltr"> margin </bdi>زايد تنضفه.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="9" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>order: -1</code>
 <div>
-<p class="cw">Moves one item earlier or later visually. Default 0, smaller number first. The HTML and the Tab order do not change.</p>
-<p class="ca" lang="ar" dir="rtl">بيحرّك عنصر قبل أو بعد بصريًا. الافتراضي 0، والرقم الأصغر بيظهر الأول. لكن ترتيب الـ HTML والـ Tab مش بيتغير.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="10">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Moves one item earlier or later visually. Default 0, smaller number first. The HTML and the Tab order do not change.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيحرّك عنصر قبل أو بعد بصريًا. الافتراضي 0، والرقم الأصغر بيظهر الأول. لكن ترتيب الـ<bdi class="bil-en bil-nw" dir="ltr"> HTML </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> Tab </bdi>مش بيتغير.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="10" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">مقاس العناصر · sizing the items</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">مقاس العناصر<bdi class="bil-en" dir="ltr"> · sizing the items</bdi></p>
 <div class="crow">
 <code>flex-basis: 200px</code>
 <div>
-<p class="cw">The starting size on the main axis, before growing or shrinking. Like width, but for the flex direction.</p>
-<p class="ca" lang="ar" dir="rtl">المقاس المبدئي على المحور الرئيسي قبل التمدد أو التصغير. زي الـ width بس باتجاه الفليكس.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="11">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The starting size on the main axis, before growing or shrinking. Like width, but for the flex direction.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">المقاس المبدئي على المحور الرئيسي قبل التمدد أو التصغير. زي الـ<bdi class="bil-en bil-nw" dir="ltr"> width </bdi>بس باتجاه الفليكس.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="11" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>flex-grow: 1</code>
 <div>
-<p class="cw">How much of the extra space this item takes. Default 0 means it does not grow at all.</p>
-<p class="ca" lang="ar" dir="rtl">قد إيه من المساحة الزيادة العنصر ده بياخدها. الافتراضي 0 يعني مش بيتمدد.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="12">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">How much of the extra space this item takes. Default 0 means it does not grow at all.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">قد إيه من المساحة الزيادة العنصر ده بياخدها. الافتراضي 0 يعني مش بيتمدد.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="12" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>flex-shrink: 0</code>
 <div>
-<p class="cw">Whether the item may shrink when space runs out. Default 1 shrinks; 0 refuses to.</p>
-<p class="ca" lang="ar" dir="rtl">هل العنصر ينفع يتصغّر لما المساحة تقل. الافتراضي 1 بيصغّر، و 0 بيرفض.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="13">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Whether the item may shrink when space runs out. Default 1 shrinks; 0 refuses to.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">هل العنصر ينفع يتصغّر لما المساحة تقل. الافتراضي 1 بيصغّر، و 0 بيرفض.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="13" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>flex: 1 0 200px</code>
 <div>
-<p class="cw">Shorthand for grow, shrink, basis in that order: start at 200px, grow into spare space, never shrink.</p>
-<p class="ca" lang="ar" dir="rtl">اختصار للتمدد والتصغير والأساس بالترتيب ده: يبدأ 200px، يتمدد في الفاضي، وميتصغّرش.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="14">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Shorthand for grow, shrink, basis in that order: start at 200px, grow into spare space, never shrink.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">اختصار للتمدد والتصغير والأساس بالترتيب ده: يبدأ<bdi class="bil-en bil-nw" dir="ltr"> 200px</bdi>، يتمدد في الفاضي، وميتصغّرش.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="14" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>flex: 1</code>
 <div>
-<p class="cw">The everyday shorthand: grow and shrink evenly, basis 0. Equal columns that share the row.</p>
-<p class="ca" lang="ar" dir="rtl">الاختصار اليومي: تمدد وتصغير بالتساوي وأساس صفر. أعمدة متساوية بتتقسم الصف.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="15">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The everyday shorthand: grow and shrink evenly, basis 0. Equal columns that share the row.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الاختصار اليومي: تمدد وتصغير بالتساوي وأساس صفر. أعمدة متساوية بتتقسم الصف.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="15" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="pick">
-<p class="cgt">المقارنة اللي بتتسأل · the one that gets asked</p>
-<p class="pl">inline-block ولا inline-flex؟</p>
-<p class="cw">Both are display values, not position values. inline-block makes the ELEMENT sit in the line and keeps its width, but the things inside it still lay out the normal way. inline-flex makes the element sit in the line AND makes its children flex items, so they line up, centre and space with gap. A button with an icon and a label that must line up: inline-flex. A single badge or tag with padding: either, inline-block is enough.</p>
-<p class="ca" lang="ar" dir="rtl">الاتنين قيم لـ display مش لـ position. inline-block بيخلّي العنصر نفسه يقعد في السطر ويحتفظ بعرضه، لكن اللي جواه بيتصرف طبيعي. inline-flex بيقعد العنصر في السطر وكمان بيحوّل أولاده لـ flex items، فيصطفوا ويتوسّطوا والمسافة بينهم بـ gap. زرار فيه أيقونة ونص لازم يتظبطوا: inline-flex. بادج أو تاج لوحده فيه padding: inline-block يكفي.</p>
-<p class="pl">flex ولا inline-flex؟</p>
-<p class="cw">Same inside. The difference is outside: flex is block-level and takes the whole line, inline-flex shrinks to its content and sits beside other things. A navbar: flex. A small chip in the middle of a paragraph: inline-flex.</p>
-<p class="ca" lang="ar" dir="rtl">الجوه واحد. الفرق برّه: flex بلوك وبياخد السطر كله، و inline-flex بياخد على قد محتواه ويقعد جنب غيره. نافبار → flex. شيب صغير في وسط جملة → inline-flex.</p>
-<p class="pl">justify-content ولا align-items؟</p>
-<p class="cw">Main axis versus cross axis, nothing else. Row: justify moves left and right, align moves up and down. Switch to column and the two swap jobs.</p>
-<p class="ca" lang="ar" dir="rtl">المحور الرئيسي مقابل المحور التاني، وخلاص. في الـ row: justify بيحرّك يمين وشمال، و align بيحرّك فوق وتحت. ولو بدّلت column بيتبادلوا.</p>
-<p class="pl">gap ولا margin؟</p>
-<p class="cw">Space between items: gap, once, on the parent. margin keeps getting added at the edges and needs :last-child clean-up.</p>
-<p class="ca" lang="ar" dir="rtl">المسافة بين العناصر → gap مرة واحدة على الأب. الـ margin بيزيد على الحواف كمان ومحتاج تشيله من الآخر بـ :last-child.</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">المقارنة اللي بتتسأل<bdi class="bil-en" dir="ltr"> · the one that gets asked</bdi></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">inline-block </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> inline-flex</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Both are display values, not position values. inline-block makes the ELEMENT sit in the line and keeps its width, but the things inside it still lay out the normal way. inline-flex makes the element sit in the line AND makes its children flex items, so they line up, centre and space with gap. A button with an icon and a label that must line up: inline-flex. A single badge or tag with padding: either, inline-block is enough.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الاتنين قيم لـ<bdi class="bil-en bil-nw" dir="ltr"> display </bdi>مش لـ<bdi class="bil-en" dir="ltr"> position. inline-block </bdi>بيخلّي العنصر نفسه يقعد في السطر ويحتفظ بعرضه، لكن اللي جواه بيتصرف طبيعي<bdi class="bil-en" dir="ltr">. inline-flex </bdi>بيقعد العنصر في السطر وكمان بيحوّل أولاده لـ<bdi class="bil-en" dir="ltr"> flex items</bdi>، فيصطفوا ويتوسّطوا والمسافة بينهم بـ<bdi class="bil-en bil-nw" dir="ltr"> gap. </bdi>زرار فيه أيقونة ونص لازم يتظبطوا<bdi class="bil-en" dir="ltr">: inline-flex. </bdi>بادج أو تاج لوحده فيه<bdi class="bil-en" dir="ltr"> padding: inline-block </bdi>يكفي.</p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">flex </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> inline-flex</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Same inside. The difference is outside: flex is block-level and takes the whole line, inline-flex shrinks to its content and sits beside other things. A navbar: flex. A small chip in the middle of a paragraph: inline-flex.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الجوه واحد. الفرق برّه<bdi class="bil-en" dir="ltr">: flex </bdi>بلوك وبياخد السطر كله، و<bdi class="bil-en bil-nw" dir="ltr"> inline-flex </bdi>بياخد على قد محتواه ويقعد جنب غيره. نافبار<bdi class="bil-en" dir="ltr"> → flex. </bdi>شيب صغير في وسط جملة<bdi class="bil-en" dir="ltr"> → inline-flex.</bdi></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">justify-content </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> align-items</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Main axis versus cross axis, nothing else. Row: justify moves left and right, align moves up and down. Switch to column and the two swap jobs.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">المحور الرئيسي مقابل المحور التاني، وخلاص. في الـ<bdi class="bil-en" dir="ltr"> row: justify </bdi>بيحرّك يمين وشمال، و<bdi class="bil-en bil-nw" dir="ltr"> align </bdi>بيحرّك فوق وتحت. ولو بدّلت<bdi class="bil-en bil-nw" dir="ltr"> column </bdi>بيتبادلوا.</p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">gap </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> margin</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Space between items: gap, once, on the parent. margin keeps getting added at the edges and needs :last-child clean-up.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">المسافة بين العناصر<bdi class="bil-en" dir="ltr"> → gap </bdi>مرة واحدة على الأب. الـ<bdi class="bil-en bil-nw" dir="ltr"> margin </bdi>بيزيد على الحواف كمان ومحتاج تشيله من الآخر بـ<bdi class="bil-en bil-nw" dir="ltr"> :last-child.</bdi></p>
 </div>
 </section>
-<h2>قبل العملي · lab checklist</h2>
+<h2>lab checklist<span class="bil-h-ar" dir="rtl" lang="ar">قبل العملي</span></h2>
 <ul class="chk" lang="ar">
-<li>اعمل <code>nav.html</code> فيه لوجو و٤ لينكات على الأقل. استخدم <code>space-between</code> و<code>align-items: center</code> و<code>gap</code> بين اللينكات بدل الـ margins.</li>
-<li>في <code>cards.html</code> اعمل ٦ كروت على الأقل. خلّيها تلفّ على شاشة صغيرة بـ <code>flex-wrap: wrap</code>، وحط مسافة واحدة بـ <code>gap</code>، وطلّع كارت الـ featured الأول بـ <code>order: -1</code>. استخدم ملف CSS خارجي.</li>
-<li>احتفظ بسكرينشوت لآخر مستوى وصلت له في لعبة الـ Flexbox، زي ما مطلوب في سلايد تسليم اللاب.</li>
+<li data-bil="ar" dir="rtl" lang="ar">اعمل <code>nav.html</code> فيه لوجو و٤ لينكات على الأقل. استخدم <code>space-between</code> و<code>align-items: center</code> و<code>gap</code> بين اللينكات بدل الـ<bdi class="bil-en bil-nw" dir="ltr"> margins.</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">في <code>cards.html</code> اعمل ٦ كروت على الأقل. خلّيها تلفّ على شاشة صغيرة بـ <code>flex-wrap: wrap</code>، وحط مسافة واحدة بـ <code>gap</code>، وطلّع كارت الـ<bdi class="bil-en bil-nw" dir="ltr"> featured </bdi>الأول بـ <code>order: -1</code>. استخدم ملف<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>خارجي.</li>
+<li data-bil="ar" dir="rtl" lang="ar">احتفظ بسكرينشوت لآخر مستوى وصلت له في لعبة الـ<bdi class="bil-en bil-nw" dir="ltr"> Flexbox</bdi>، زي ما مطلوب في سلايد تسليم اللاب.</li>
 </ul>
-<h2>اختبر نفسك · quick check</h2>
-<div class="ex quiz" lang="ar" dir="rtl">
-<details><summary>لو الاتجاه <code>column</code>، إيه اللي يحرّك العناصر فوق وتحت؟</summary><p><code>justify-content</code>، لأن المحور الرئيسي بقى رأسي. لازم يبقى فيه مساحة فاضية عشان تشوف فرق.</p></details>
-<details><summary>ليه <code>align-content</code> ممكن ما يبانش ليه تأثير؟</summary><p>لو الـ <code>wrap</code> مش متفعّل، أو العناصر مش عاملة أكتر من سطر، أو مفيش مساحة فاضية على المحور التاني.</p></details>
+<h2>quick check<span class="bil-h-ar" dir="rtl" lang="ar">اختبر نفسك</span></h2>
+<div class="ex quiz" data-bil="ar" dir="rtl" lang="ar">
+<details><summary>لو الاتجاه <code>column</code>، إيه اللي يحرّك العناصر فوق وتحت؟</summary><p data-bil="ar" dir="rtl" lang="ar"><code>justify-content</code>، لأن المحور الرئيسي بقى رأسي. لازم يبقى فيه مساحة فاضية عشان تشوف فرق.</p></details>
+<details><summary>ليه <code>align-content</code> ممكن ما يبانش ليه تأثير؟</summary><p data-bil="ar" dir="rtl" lang="ar">لو الـ <code>wrap</code> مش متفعّل، أو العناصر مش عاملة أكتر من سطر، أو مفيش مساحة فاضية على المحور التاني.</p></details>
 </div>
 <p class="source">Based on the Lecture 7 slides · Dr. Asmaa Elsify &amp; Dr. Fatima Azzam</p>
 <footer>

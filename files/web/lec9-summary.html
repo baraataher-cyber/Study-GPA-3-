@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a0f1e">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
 <title>Lecture 9: JavaScript · Study Hub</title>
 <style>
 :root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110;--ok:#22c55e;--bad:#f87171;--info:#3b5bb5}
@@ -93,80 +94,98 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 .pv-frame{display:block;width:100%;border:0;height:210px;background:#fff;overflow:auto}
 @media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
 <div class="wrap">
 <a class="back" href="../../index.html">← Study Hub</a>
-<p class="sub">Programming 2 (Web) · برمجة 2 (ويب)</p>
-<h1>Lecture 9: JavaScript<small>المحاضرة 9: جافاسكريبت — تخلي الصفحة تتفاعل</small></h1>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Programming 2 (Web) · </bdi>برمجة 2 (ويب)</p>
+<h1>Lecture 9<span class="bil-h-ar" dir="rtl" lang="ar">JavaScript المحاضرة 9 · جافاسكريبت · تخلي الصفحة تتفاعل</span></h1>
 <section class="star">
 <span class="tag">أهم حاجة في المحاضرة · the one thing</span>
-<p class="en">Every interaction is the same three steps: find the element, listen for an event, then change it. And the script goes at the end of &lt;body&gt;, so the elements exist before the code looks for them.</p>
-<p class="ar">أي تفاعل هو نفس التلات خطوات: لاقي العنصر، اسمع للحدث، وبعدين غيّره. والسكريبت بيتحط آخر الـ body عشان العناصر تكون موجودة قبل ما الكود يدوّر عليها.</p>
+<p class="en" data-bil="en" data-bil-lab="1">Every interaction is the same three steps: find the element, listen for an event, then change it. And the script goes at the end of &lt;body&gt;, so the elements exist before the code looks for them.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">أي تفاعل هو نفس التلات خطوات: لاقي العنصر، اسمع للحدث، وبعدين غيّره. والسكريبت بيتحط آخر الـ<bdi class="bil-en bil-nw" dir="ltr"> body </bdi>عشان العناصر تكون موجودة قبل ما الكود يدوّر عليها.</p>
 </section>
-
 <div class="scope">
 <b>مدى المنهج · scope</b>
-<p style="margin:0;font-size:.92rem">المحاضرة 9 موجودة في المحاضرات اللي بعتها وفي ملف المراجعة. اللي مش مؤكد: هل الـ JavaScript داخل في العملي ولا لأ. كويز الدكتورة اللي عندنا 80 سؤال على المحاضرات <span dir="ltr">1–8</span>، وأسئلة الـ JS هنا تدريب مش من الكويز. ذاكرها بعد ما تخلص <span dir="ltr">1–8</span>.</p>
-<p class="ar">الخلاصة: المحاضرة نفسها مادة حقيقية، لكن أسئلة الكويز الرسمي اللي عندنا مش فيها JS — فالجزء ده مراجعة إضافية.</p>
+<p data-bil="ar" dir="rtl" lang="ar" style="margin:0;font-size:.92rem">المحاضرة 9 موجودة في المحاضرات اللي بعتها وفي ملف المراجعة. اللي مش مؤكد: هل الـ<bdi class="bil-en bil-nw" dir="ltr"> JavaScript </bdi>داخل في العملي ولا لأ. كويز الدكتورة اللي عندنا 80 سؤال على المحاضرات <span dir="ltr">1–8</span>، وأسئلة الـ<bdi class="bil-en bil-nw" dir="ltr"> JS </bdi>هنا تدريب مش من الكويز. ذاكرها بعد ما تخلص <span dir="ltr">1–8</span>.</p>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">الخلاصة: المحاضرة نفسها مادة حقيقية، لكن أسئلة الكويز الرسمي اللي عندنا مش فيها<bdi class="bil-en" dir="ltr"> JS — </bdi>فالجزء ده مراجعة إضافية.</p>
 </div>
-
-<h2>أهم النقاط · key points</h2>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
 <ol class="pts">
 <li><b>Three layers, three jobs</b>
-<p class="en">HTML is the skeleton (structure), CSS is the clothes (style), JavaScript is the muscles (behavior). A page with HTML and CSS can look finished and still be dead: it cannot react to anything.</p>
-<p class="ar">HTML الهيكل، CSS الشكل، JavaScript الحركة والتفاعل. صفحة بـ HTML و CSS بس ممكن تبقى حلوة وميتة: مش بتتفاعل مع أي حاجة.</p></li>
+<p class="en" data-bil="en" data-bil-lab="1">HTML is the skeleton (structure), CSS is the clothes (style), JavaScript is the muscles (behavior). A page with HTML and CSS can look finished and still be dead: it cannot react to anything.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">HTML </bdi>الهيكل،<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>الشكل،<bdi class="bil-en bil-nw" dir="ltr"> JavaScript </bdi>الحركة والتفاعل. صفحة بـ<bdi class="bil-en bil-nw" dir="ltr"> HTML </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>بس ممكن تبقى حلوة وميتة: مش بتتفاعل مع أي حاجة.</p></li>
 <li><b>Where the code goes</b>
-<p class="en">Three ways: inline <code>onclick</code> (avoid), internal <code>&lt;script&gt;…&lt;/script&gt;</code>, or external <code>&lt;script src="app.js"&gt;&lt;/script&gt;</code> — use the external one, placed at the end of <code>&lt;body&gt;</code>. JS runs top to bottom, so in <code>&lt;head&gt;</code> the elements do not exist yet: <code>querySelector</code> returns null and the console says "Cannot read properties of null".</p>
-<p class="ar">التلات طرق: inline (بلاش)، جوه script، أو ملف خارجي — والأخير هو الصح، وآخر الـ body. الكود بيشتغل من فوق لتحت، فلو في الـ head العناصر لسه مش موجودة و querySelector بيرجّع null.</p></li>
+<p class="en" data-bil="en" data-bil-lab="1">Three ways: inline <code>onclick</code> (avoid), internal <code>&lt;script&gt;…&lt;/script&gt;</code>, or external <code>&lt;script src="app.js"&gt;&lt;/script&gt;</code> — use the external one, placed at the end of <code>&lt;body&gt;</code>. JS runs top to bottom, so in <code>&lt;head&gt;</code> the elements do not exist yet: <code>querySelector</code> returns null and the console says "Cannot read properties of null".</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">التلات طرق<bdi class="bil-en" dir="ltr">: inline (</bdi>بلاش)، جوه<bdi class="bil-en bil-nw" dir="ltr"> script</bdi>، أو ملف خارجي — والأخير هو الصح، وآخر الـ<bdi class="bil-en bil-nw" dir="ltr"> body. </bdi>الكود بيشتغل من فوق لتحت، فلو في الـ<bdi class="bil-en bil-nw" dir="ltr"> head </bdi>العناصر لسه مش موجودة و<bdi class="bil-en bil-nw" dir="ltr"> querySelector </bdi>بيرجّع<bdi class="bil-en bil-nw" dir="ltr"> null.</bdi></p></li>
 <li><b>Variables: const by default</b>
-<p class="en">A variable is a labeled box: <code>let name = "Ada";</code> (string), <code>let age = 36;</code> (number), <code>let isOn = true;</code> (boolean). <code>const</code> cannot be reassigned, so use it by default; <code>let</code> only when the value changes; <code>var</code> is old code, don't use it. Template literal: <code>`Hello ${name}`</code> with backticks.</p>
-<p class="ar">المتغير صندوق ليه اسم. const للقيمة اللي مش هتتغير (ده الأساس)، و let لما القيمة بتتغير، و var قديم بلاش. والـ template literal بالباك تيك بيحط المتغير جوه النص.</p></li>
+<p class="en" data-bil="en" data-bil-lab="1">A variable is a labeled box: <code>let name = "Ada";</code> (string), <code>let age = 36;</code> (number), <code>let isOn = true;</code> (boolean). <code>const</code> cannot be reassigned, so use it by default; <code>let</code> only when the value changes; <code>var</code> is old code, don't use it. Template literal: <code>`Hello ${name}`</code> with backticks.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">المتغير صندوق ليه اسم<bdi class="bil-en" dir="ltr">. const </bdi>للقيمة اللي مش هتتغير (ده الأساس)، و<bdi class="bil-en bil-nw" dir="ltr"> let </bdi>لما القيمة بتتغير، و<bdi class="bil-en bil-nw" dir="ltr"> var </bdi>قديم بلاش. والـ<bdi class="bil-en" dir="ltr"> template literal </bdi>بالباك تيك بيحط المتغير جوه النص.</p></li>
 <li><b>Functions and decisions</b>
-<p class="en"><code>function greet(name) { … }</code> groups actions, then <code>greet("Adam")</code> runs them. The arrow form <code>const greet2 = (name) =&gt; …</code> is the same thing. <code>if / else</code> decides, comparing with <code>===</code>, <code>!==</code>, <code>&gt;</code>, <code>&lt;</code>. Use <code>===</code> (three equals): <code>==</code> converts types and surprises you, and <code>=</code> assigns, it does not compare.</p>
-<p class="ar">الدالة بتجمع أكشنات وتستخدمها باسمها. الـ arrow نفس الحاجة بشكل أقصر. والـ if بياخد قرار بـ <span dir="ltr">===</span> — مش <span dir="ltr">==</span> (بيحوّل النوع) ومش <span dir="ltr">=</span> (ده إسناد).</p></li>
+<p class="en" data-bil="en" data-bil-lab="1"><code>function greet(name) { … }</code> groups actions, then <code>greet("Adam")</code> runs them. The arrow form <code>const greet2 = (name) =&gt; …</code> is the same thing. <code>if / else</code> decides, comparing with <code>===</code>, <code>!==</code>, <code>&gt;</code>, <code>&lt;</code>. Use <code>===</code> (three equals): <code>==</code> converts types and surprises you, and <code>=</code> assigns, it does not compare.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الدالة بتجمع أكشنات وتستخدمها باسمها. الـ<bdi class="bil-en bil-nw" dir="ltr"> arrow </bdi>نفس الحاجة بشكل أقصر. والـ<bdi class="bil-en bil-nw" dir="ltr"> if </bdi>بياخد قرار بـ <span dir="ltr">===</span> — مش <span dir="ltr">==</span> (بيحوّل النوع) ومش <span dir="ltr">=</span> (ده إسناد).</p></li>
 <li><b>The DOM and querySelector</b>
-<p class="en">The DOM is the tree the browser builds from your HTML, and JS can reach into it. <code>document.querySelector()</code> takes the same selectors as CSS: <code>"h1"</code> by tag, <code>"#btn"</code> by id, <code>".card"</code> by class. It returns the first match.</p>
-<p class="ar">الـ DOM هو الشجرة اللي المتصفح بيعملها من الـ HTML. querySelector بياخد نفس محددات CSS: <span dir="ltr">#</span> للـ id، والنقطة <span dir="ltr">.</span> للكلاس، والاسم لوحده للوسم، وبيرجّع أول عنصر لاقاه.</p></li>
+<p class="en" data-bil="en" data-bil-lab="1">The DOM is the tree the browser builds from your HTML, and JS can reach into it. <code>document.querySelector()</code> takes the same selectors as CSS: <code>"h1"</code> by tag, <code>"#btn"</code> by id, <code>".card"</code> by class. It returns the first match.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> DOM </bdi>هو الشجرة اللي المتصفح بيعملها من الـ<bdi class="bil-en" dir="ltr"> HTML. querySelector </bdi>بياخد نفس محددات<bdi class="bil-en bil-nw" dir="ltr"> CSS: </bdi><span dir="ltr">#</span> للـ<bdi class="bil-en bil-nw" dir="ltr"> id</bdi>، والنقطة <span dir="ltr">.</span> للكلاس، والاسم لوحده للوسم، وبيرجّع أول عنصر لاقاه.</p></li>
 <li><b>textContent, .value, classList</b>
-<p class="en"><code>textContent</code> reads or sets the text inside an element; <code>.value</code> is for form inputs only. You <i>can</i> set styles from JS but don't: change a class with <code>classList.add / remove / toggle</code> and let CSS own the look.</p>
-<p class="ar">textContent للنص جوه العنصر، و .value للـ inputs بس. تقدر تغيّر الستايل من JS بس متعملش كده: غيّر الكلاس بـ classList وسيب الشكل لـ CSS.</p></li>
+<p class="en" data-bil="en" data-bil-lab="1"><code>textContent</code> reads or sets the text inside an element; <code>.value</code> is for form inputs only. You <i>can</i> set styles from JS but don't: change a class with <code>classList.add / remove / toggle</code> and let CSS own the look.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">textContent </bdi>للنص جوه العنصر، و<bdi class="bil-en bil-nw" dir="ltr"> .value </bdi>للـ<bdi class="bil-en bil-nw" dir="ltr"> inputs </bdi>بس. تقدر تغيّر الستايل من<bdi class="bil-en bil-nw" dir="ltr"> JS </bdi>بس متعملش كده: غيّر الكلاس بـ<bdi class="bil-en bil-nw" dir="ltr"> classList </bdi>وسيب الشكل لـ<bdi class="bil-en bil-nw" dir="ltr"> CSS.</bdi></p></li>
 <li><b>Events: find, listen, act</b>
-<p class="en">You bind an event to a function with <code>addEventListener</code>: the element, the event name as a string, then the function to run when it happens. The four events you need: <code>"click"</code>, <code>"input"</code> (every keystroke), <code>"submit"</code> (form sent), <code>"mouseover"</code>. This is how a page stops being a picture and starts reacting.</p>
-<p class="ar">addEventListener بيربط حدث بدالة. الأربع اللي محتاجهم: click، input (مع كل حرف)، submit (الفورم اتبعت)، mouseover. ده اللي بيحوّل الصفحة من صورة لحاجة بتتفاعل.</p></li>
+<p class="en" data-bil="en" data-bil-lab="1">You bind an event to a function with <code>addEventListener</code>: the element, the event name as a string, then the function to run when it happens. The four events you need: <code>"click"</code>, <code>"input"</code> (every keystroke), <code>"submit"</code> (form sent), <code>"mouseover"</code>. This is how a page stops being a picture and starts reacting.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">addEventListener </bdi>بيربط حدث بدالة. الأربع اللي محتاجهم<bdi class="bil-en" dir="ltr">: click</bdi>،<bdi class="bil-en" dir="ltr"> input (</bdi>مع كل حرف)،<bdi class="bil-en" dir="ltr"> submit (</bdi>الفورم اتبعت)،<bdi class="bil-en bil-nw" dir="ltr"> mouseover. </bdi>ده اللي بيحوّل الصفحة من صورة لحاجة بتتفاعل.</p></li>
 </ol>
-
-<h2>مثال 1 · find it and change it (live)</h2>
+<h2>find it and change it (live)<span class="bil-h-ar" dir="rtl" lang="ar">مثال 1</span></h2>
 <div class="demo">
-<p class="lbl">👁 المعاينة — دوس الزرار</p>
-<iframe title="click demo" sandbox="allow-scripts" height="96" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:#222}button{font:inherit;padding:8px 14px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-&lt;button id=&quot;btn&quot;&gt;Click me&lt;/button&gt;
+<p class="lbl" data-bil="ar" dir="rtl" lang="ar">👁 المعاينة — دوس الزرار</p>
+<iframe height="96" sandbox="allow-scripts" srcdoc='&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:#222}button{font:inherit;padding:8px 14px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;button id="btn"&gt;Click me&lt;/button&gt;
 &lt;script&gt;
-const btn = document.querySelector(&quot;#btn&quot;);
-btn.addEventListener(&quot;click&quot;, function () {
-  btn.textContent = &quot;You clicked me!&quot;;
+const btn = document.querySelector("#btn");
+btn.addEventListener("click", function () {
+  btn.textContent = "You clicked me!";
 });
-&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;' title="click demo"></iframe>
 </div>
 <div class="ex"><p class="q">app.js — find → listen → act</p><p class="a">const btn = document.querySelector("#btn");
 
 btn.addEventListener("click", function () {
   btn.textContent = "You clicked me!";
 });</p></div>
-
-<h2>مثال 2 · live typing: .value in, textContent out (live)</h2>
+<h2>live typing · .value in, textContent out (live)<span class="bil-h-ar" dir="rtl" lang="ar">مثال 2</span></h2>
 <div class="demo">
-<p class="lbl">👁 المعاينة — اكتب اسمك</p>
-<iframe title="typing demo" sandbox="allow-scripts" height="118" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:#222}input{font:inherit;padding:6px 8px;width:70%}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-&lt;input id=&quot;nameInput&quot; placeholder=&quot;Type your name&quot;&gt;
-&lt;p id=&quot;output&quot;&gt;&lt;/p&gt;
+<p class="lbl" data-bil="ar" dir="rtl" lang="ar">👁 المعاينة — اكتب اسمك</p>
+<iframe height="118" sandbox="allow-scripts" srcdoc='&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:#222}input{font:inherit;padding:6px 8px;width:70%}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;input id="nameInput" placeholder="Type your name"&gt;
+&lt;p id="output"&gt;&lt;/p&gt;
 &lt;script&gt;
-const input = document.querySelector(&quot;#nameInput&quot;);
-const out = document.querySelector(&quot;#output&quot;);
-input.addEventListener(&quot;input&quot;, function () {
-  out.textContent = &quot;Hello, &quot; + input.value;
+const input = document.querySelector("#nameInput");
+const out = document.querySelector("#output");
+input.addEventListener("input", function () {
+  out.textContent = "Hello, " + input.value;
 });
-&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;' title="typing demo"></iframe>
 </div>
 <div class="ex"><p class="q">app.js</p><p class="a">const input = document.querySelector("#nameInput");
 const out   = document.querySelector("#output");
@@ -174,21 +193,20 @@ const out   = document.querySelector("#output");
 input.addEventListener("input", function () {
   out.textContent = "Hello, " + input.value;
 });</p></div>
-<p class="ar" style="font-size:.92rem">حدث input بيشتغل مع كل حرف. لو عكستهم — value على h1 أو textContent على input — مفيش حاجة هتظهر.</p>
-
-<h2>مثال 3 · show and hide with one class (live)</h2>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar" style="font-size:.92rem">حدث<bdi class="bil-en bil-nw" dir="ltr"> input </bdi>بيشتغل مع كل حرف. لو عكستهم<bdi class="bil-en" dir="ltr"> — value </bdi>على<bdi class="bil-en bil-nw" dir="ltr"> h1 </bdi>أو<bdi class="bil-en bil-nw" dir="ltr"> textContent </bdi>على<bdi class="bil-en" dir="ltr"> input — </bdi>مفيش حاجة هتظهر.</p>
+<h2>show and hide with one class (live)<span class="bil-h-ar" dir="rtl" lang="ar">مثال 3</span></h2>
 <div class="demo">
-<p class="lbl">👁 المعاينة — دوس للتبديل</p>
-<iframe title="toggle demo" sandbox="allow-scripts" height="130" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:#222}button{font:inherit;padding:8px 14px}.hidden{display:none}.panel{background:#f0f0f0;padding:10px;border-radius:6px;margin-top:10px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-&lt;button id=&quot;toggle&quot;&gt;Show / hide&lt;/button&gt;
-&lt;div class=&quot;panel&quot;&gt;This panel is hidden by one class.&lt;/div&gt;
+<p class="lbl" data-bil="ar" dir="rtl" lang="ar">👁 المعاينة — دوس للتبديل</p>
+<iframe height="130" sandbox="allow-scripts" srcdoc='&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset="utf-8"&gt;&lt;style&gt;body{font-family:system-ui,Arial;padding:12px;margin:0;color:#222}button{font:inherit;padding:8px 14px}.hidden{display:none}.panel{background:#f0f0f0;padding:10px;border-radius:6px;margin-top:10px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;button id="toggle"&gt;Show / hide&lt;/button&gt;
+&lt;div class="panel"&gt;This panel is hidden by one class.&lt;/div&gt;
 &lt;script&gt;
-const btn = document.querySelector(&quot;#toggle&quot;);
-const panel = document.querySelector(&quot;.panel&quot;);
-btn.addEventListener(&quot;click&quot;, function () {
-  panel.classList.toggle(&quot;hidden&quot;);
+const btn = document.querySelector("#toggle");
+const panel = document.querySelector(".panel");
+btn.addEventListener("click", function () {
+  panel.classList.toggle("hidden");
 });
-&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;' title="toggle demo"></iframe>
 </div>
 <div class="ex"><p class="q">style.css + app.js</p><p class="a">.hidden { display: none; }
 
@@ -198,192 +216,189 @@ const panel = document.querySelector(".panel");
 btn.addEventListener("click", function () {
   panel.classList.toggle("hidden");
 });</p></div>
-<p class="ar" style="font-size:.92rem">الـ JS مقالش إزاي يخفي — قال بس "بدّل الكلاس"، والـ CSS هو اللي عارف display: none. نفس الفكرة في الدارك مود: <code>document.body.classList.toggle("dark")</code>.</p>
-
+<p class="ar" data-bil="ar" dir="rtl" lang="ar" style="font-size:.92rem">الـ<bdi class="bil-en bil-nw" dir="ltr"> JS </bdi>مقالش إزاي يخفي — قال بس "بدّل الكلاس"، والـ<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>هو اللي عارف<bdi class="bil-en" dir="ltr"> display: none. </bdi>نفس الفكرة في الدارك مود: <code>document.body.classList.toggle("dark")</code>.</p>
 <section class="cheat" id="cheatsheet">
-<h2>شيت سريع · cheat sheet</h2>
+<h2>cheat sheet<span class="bil-h-ar" dir="rtl" lang="ar">شيت سريع</span></h2>
 <p class="cheat-intro">The JavaScript you need for the practical: where the code goes, how to grab an element, and the three steps every interaction follows.</p>
-<p class="cheat-intro ca" lang="ar" dir="rtl">الجافاسكريبت اللي محتاجه للعملي: الكود بيتحط فين، إزاي تمسك عنصر، والتلات خطوات اللي كل تفاعل بيمشي عليها.</p><p class="cheat-intro" style="margin-top:6px"><b style="color:#fbbf24">Preview</b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
+<p class="cheat-intro ca" data-bil="ar" dir="rtl" lang="ar">الجافاسكريبت اللي محتاجه للعملي: الكود بيتحط فين، إزاي تمسك عنصر، والتلات خطوات اللي كل تفاعل بيمشي عليها.</p><p class="cheat-intro" data-bil="ar" dir="rtl" lang="ar" style="margin-top:6px"><b style="color:#fbbf24"><bdi class="bil-en bil-nw" dir="ltr">Preview</bdi></b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
-<p class="cgt">مكان الكود · where the code goes</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">مكان الكود<bdi class="bil-en" dir="ltr"> · where the code goes</bdi></p>
 <div class="crow">
 <code>&lt;script src="app.js"&gt;&lt;/script&gt;</code>
 <div>
-<p class="cw">External script, placed at the very end of body. The elements exist by then, so querySelector finds them.</p>
-<p class="ca" lang="ar" dir="rtl">سكريبت خارجي، بيتحط آخر الـ body بالظبط. وقتها العناصر موجودة، فـ querySelector بيلاقيها.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="0">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">External script, placed at the very end of body. The elements exist by then, so querySelector finds them.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">سكريبت خارجي، بيتحط آخر الـ<bdi class="bil-en bil-nw" dir="ltr"> body </bdi>بالظبط. وقتها العناصر موجودة، فـ<bdi class="bil-en bil-nw" dir="ltr"> querySelector </bdi>بيلاقيها.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="0" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;script&gt; … &lt;/script&gt;</code>
 <div>
-<p class="cw">Internal script in the page. Fine for a quick test; the external file is what you hand in.</p>
-<p class="ca" lang="ar" dir="rtl">سكريبت جوه الصفحة. مقبول لتجربة سريعة، والملف الخارجي هو اللي بتسلّمه.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="1">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Internal script in the page. Fine for a quick test; the external file is what you hand in.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">سكريبت جوه الصفحة. مقبول لتجربة سريعة، والملف الخارجي هو اللي بتسلّمه.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="1" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>onclick="doIt()"</code>
 <div>
-<p class="cw">Inline handler on the tag. It works and it mixes behaviour into the HTML; avoid it, use addEventListener.</p>
-<p class="ca" lang="ar" dir="rtl">هاندلر جوه التاج. شغال، بس بيخلط السلوك في الـ HTML؛ بلاش واستخدم addEventListener.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="2">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Inline handler on the tag. It works and it mixes behaviour into the HTML; avoid it, use addEventListener.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">هاندلر جوه التاج. شغال، بس بيخلط السلوك في الـ<bdi class="bil-en bil-nw" dir="ltr"> HTML</bdi>؛ بلاش واستخدم<bdi class="bil-en bil-nw" dir="ltr"> addEventListener.</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="2" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">القيم والدوال · values and functions</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">القيم والدوال<bdi class="bil-en" dir="ltr"> · values and functions</bdi></p>
 <div class="crow">
 <code>const name = "Ada";</code>
 <div>
-<p class="cw">A box whose value will not be reassigned. The default choice for everything.</p>
-<p class="ca" lang="ar" dir="rtl">صندوق قيمته مش هتتغير. الاختيار الافتراضي لكل حاجة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="3">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A box whose value will not be reassigned. The default choice for everything.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">صندوق قيمته مش هتتغير. الاختيار الافتراضي لكل حاجة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="3" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>let score = 0;</code>
 <div>
-<p class="cw">A box that will change later: counters, totals, anything you reassign.</p>
-<p class="ca" lang="ar" dir="rtl">صندوق هيتغير بعدين: عدادات، مجاميع، أي حاجة هتعيد إسنادها.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="4">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A box that will change later: counters, totals, anything you reassign.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">صندوق هيتغير بعدين: عدادات، مجاميع، أي حاجة هتعيد إسنادها.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="4" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>var</code>
 <div>
-<p class="cw">Old JavaScript. It still runs and you should not write new code with it.</p>
-<p class="ca" lang="ar" dir="rtl">جافاسكريبت قديمة. لسه شغالة، ومينفعش تكتب بيها كود جديد.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="5">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Old JavaScript. It still runs and you should not write new code with it.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">جافاسكريبت قديمة. لسه شغالة، ومينفعش تكتب بيها كود جديد.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="5" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>`Hello ${name}`</code>
 <div>
-<p class="cw">Template literal with backticks: puts a variable inside a string without plus signs.</p>
-<p class="ca" lang="ar" dir="rtl">تمبليت لترال بالباك تيك: بيحط متغير جوه نص من غير علامات زائد.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="6">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Template literal with backticks: puts a variable inside a string without plus signs.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">تمبليت لترال بالباك تيك: بيحط متغير جوه نص من غير علامات زائد.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="6" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>function greet(n) { … }</code>
 <div>
-<p class="cw">A named block of actions you run by name: greet("Adam").</p>
-<p class="ca" lang="ar" dir="rtl">بلوك أكشنات ليه اسم، بتشغله باسمه: greet("Adam").</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="7">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A named block of actions you run by name: greet("Adam").</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بلوك أكشنات ليه اسم، بتشغله باسمه<bdi class="bil-en" dir="ltr">: greet("Adam").</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="7" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>const greet = (n) =&gt; …</code>
 <div>
-<p class="cw">The arrow form. Same job, shorter, and the usual style in modern examples.</p>
-<p class="ca" lang="ar" dir="rtl">الشكل السهمي. نفس الشغل، أقصر، وهو الشكل الشائع في الأمثلة الحديثة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="8">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The arrow form. Same job, shorter, and the usual style in modern examples.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الشكل السهمي. نفس الشغل، أقصر، وهو الشكل الشائع في الأمثلة الحديثة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="8" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>if (score &gt;= 50) { … } else { … }</code>
 <div>
-<p class="cw">A decision. Compare with ===, !==, &gt;, &lt;, never with a single =.</p>
-<p class="ca" lang="ar" dir="rtl">قرار. قارن بـ === و !== و &gt; و &lt;، ومينفعش بعلامة = واحدة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="9">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A decision. Compare with ===, !==, &gt;, &lt;, never with a single =.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">قرار. قارن بـ === و !== و &gt; و &lt;، ومينفعش بعلامة = واحدة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="9" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">الـ DOM · find, listen, change</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">الـ<bdi class="bil-en" dir="ltr"> DOM · find, listen, change</bdi></p>
 <div class="crow">
 <code>document.querySelector("#btn")</code>
 <div>
-<p class="cw">Finds the first match using the same selectors as CSS: # for id, . for class, the bare name for a tag.</p>
-<p class="ca" lang="ar" dir="rtl">بيلاقي أول عنصر مطابق بنفس محددات CSS: # للـ id، والنقطة للكلاس، والاسم لوحده للوسم.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="10">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Finds the first match using the same selectors as CSS: # for id, . for class, the bare name for a tag.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيلاقي أول عنصر مطابق بنفس محددات<bdi class="bil-en" dir="ltr"> CSS: # </bdi>للـ<bdi class="bil-en bil-nw" dir="ltr"> id</bdi>، والنقطة للكلاس، والاسم لوحده للوسم.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="10" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>el.textContent</code>
 <div>
-<p class="cw">Reads or writes the text inside an element. Use it for h1, p, span, button.</p>
-<p class="ca" lang="ar" dir="rtl">بيقرا أو بيكتب النص اللي جوه العنصر. استخدمه مع h1 و p و span و button.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="11">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Reads or writes the text inside an element. Use it for h1, p, span, button.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيقرا أو بيكتب النص اللي جوه العنصر. استخدمه مع<bdi class="bil-en bil-nw" dir="ltr"> h1 </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> p </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> span </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> button.</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="11" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>input.value</code>
 <div>
-<p class="cw">The text the user typed into a form field. For inputs only, never on a heading.</p>
-<p class="ca" lang="ar" dir="rtl">النص اللي المستخدم كتبه في خانة الفورم. للـ inputs بس، ومينفعش على عنوان.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="12">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The text the user typed into a form field. For inputs only, never on a heading.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">النص اللي المستخدم كتبه في خانة الفورم. للـ<bdi class="bil-en bil-nw" dir="ltr"> inputs </bdi>بس، ومينفعش على عنوان.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="12" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>el.classList.add / remove / toggle</code>
 <div>
-<p class="cw">Changes a class instead of writing styles from JS, so CSS keeps owning the look. toggle is show and hide in one call.</p>
-<p class="ca" lang="ar" dir="rtl">بيغيّر كلاس بدل ما تكتب ستايل من الـ JS، فالـ CSS يفضل ماسك الشكل. و toggle بيوري ويخفي في نداء واحد.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="13">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Changes a class instead of writing styles from JS, so CSS keeps owning the look. toggle is show and hide in one call.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيغيّر كلاس بدل ما تكتب ستايل من الـ<bdi class="bil-en bil-nw" dir="ltr"> JS</bdi>، فالـ<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>يفضل ماسك الشكل. و<bdi class="bil-en bil-nw" dir="ltr"> toggle </bdi>بيوري ويخفي في نداء واحد.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="13" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>el.addEventListener("click", fn)</code>
 <div>
-<p class="cw">Binds an event to a function: the element, the event name as a string, then what to run.</p>
-<p class="ca" lang="ar" dir="rtl">بيربط حدث بدالة: العنصر، واسم الحدث كنص، وبعده اللي يتنفذ.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="14">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Binds an event to a function: the element, the event name as a string, then what to run.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيربط حدث بدالة: العنصر، واسم الحدث كنص، وبعده اللي يتنفذ.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="14" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>"click" · "input" · "submit" · "mouseover"</code>
 <div>
-<p class="cw">The four events you need: a click, every keystroke, a form sent, the mouse entering.</p>
-<p class="ca" lang="ar" dir="rtl">الأربع أحداث اللي محتاجهم: دوسة، كل حرف، إرسال فورم، دخول الماوس.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="15">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The four events you need: a click, every keystroke, a form sent, the mouse entering.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الأربع أحداث اللي محتاجهم: دوسة، كل حرف، إرسال فورم، دخول الماوس.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="15" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="pick">
-<p class="cgt">متى تختار إيه؟ · which one</p>
-<p class="pl">const ولا let؟</p>
-<p class="cw">Ask one question: will this value be reassigned? No: const. Yes: let. When unsure, const, and the error will tell you.</p>
-<p class="ca" lang="ar" dir="rtl">اسأل سؤال واحد: القيمة دي هتتعاد كتابتها؟ لأ → const. أيوه → let. ولو مش متأكد، const، والخطأ هيقولك.</p>
-<p class="pl">textContent ولا .value؟</p>
-<p class="cw">The text inside an element: textContent. What the user typed in a field: value. Swap them and nothing appears.</p>
-<p class="ca" lang="ar" dir="rtl">النص اللي جوه العنصر → textContent. اللي المستخدم كتبه في خانة → value. لو بدّلتهم مش هيظهر حاجة.</p>
-<p class="pl">classList ولا style؟</p>
-<p class="cw">A look that CSS already describes: classList. A one-off number computed in code (a width from a calculation): style. Class first, always.</p>
-<p class="ca" lang="ar" dir="rtl">شكل موجود أصلًا في CSS → classList. رقم محسوب في الكود لحظة بلحظة (عرض من عملية حسابية) → style. والكلاس هو الأول دايمًا.</p>
-<p class="pl">السكريبت فين؟</p>
-<p class="cw">End of body, external file. In the head it runs before the elements exist, querySelector returns null, and the console says cannot read properties of null.</p>
-<p class="ca" lang="ar" dir="rtl">آخر الـ body، وملف خارجي. في الـ head بيشتغل قبل ما العناصر تتعمل، فـ querySelector بيرجع null والكونسول بيقول cannot read properties of null.</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">متى تختار إيه؟<bdi class="bil-en" dir="ltr"> · which one</bdi></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">const </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> let</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Ask one question: will this value be reassigned? No: const. Yes: let. When unsure, const, and the error will tell you.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">اسأل سؤال واحد: القيمة دي هتتعاد كتابتها؟ لأ<bdi class="bil-en" dir="ltr"> → const. </bdi>أيوه<bdi class="bil-en" dir="ltr"> → let. </bdi>ولو مش متأكد،<bdi class="bil-en bil-nw" dir="ltr"> const</bdi>، والخطأ هيقولك.</p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">textContent </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> .value</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">The text inside an element: textContent. What the user typed in a field: value. Swap them and nothing appears.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">النص اللي جوه العنصر<bdi class="bil-en" dir="ltr"> → textContent. </bdi>اللي المستخدم كتبه في خانة<bdi class="bil-en" dir="ltr"> → value. </bdi>لو بدّلتهم مش هيظهر حاجة.</p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">classList </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> style</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">A look that CSS already describes: classList. A one-off number computed in code (a width from a calculation): style. Class first, always.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">شكل موجود أصلًا في<bdi class="bil-en" dir="ltr"> CSS → classList. </bdi>رقم محسوب في الكود لحظة بلحظة (عرض من عملية حسابية<bdi class="bil-en" dir="ltr">) → style. </bdi>والكلاس هو الأول دايمًا.</p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">السكريبت فين؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">End of body, external file. In the head it runs before the elements exist, querySelector returns null, and the console says cannot read properties of null.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">آخر الـ<bdi class="bil-en bil-nw" dir="ltr"> body</bdi>، وملف خارجي. في الـ<bdi class="bil-en bil-nw" dir="ltr"> head </bdi>بيشتغل قبل ما العناصر تتعمل، فـ<bdi class="bil-en bil-nw" dir="ltr"> querySelector </bdi>بيرجع<bdi class="bil-en bil-nw" dir="ltr"> null </bdi>والكونسول بيقول<bdi class="bil-en" dir="ltr"> cannot read properties of null.</bdi></p>
 </div>
 </section>
-<h2>أسئلة زي الامتحان · exam-style check</h2>
-<div class="ex" dir="rtl"><p class="q">1) إيه اللي بيحصل لو حطيت <code>&lt;script src="app.js"&gt;</code> جوه <code>&lt;head&gt;</code>؟</p><p>الكود بيشتغل قبل ما الزر يتعمل، فـ querySelector بيرجّع null والكونسول بيقول <span dir="ltr">"Cannot read properties of null"</span>. الحل: السكريبت آخر الـ body.</p></div>
-<div class="ex" dir="rtl"><p class="q">2) <code>const score = 0;</code> بعدها <code>score = score + 10;</code> — إيه الغلط؟</p><p>const مينفعش يتغير بعد التعريف. لو القيمة هتتغير استخدم let.</p></div>
-<div class="ex" dir="rtl"><p class="q">3) إزاي تختار الـ <span dir="ltr">#btn</span>؟</p><p><code>document.querySelector("#btn")</code> — الـ <span dir="ltr">#</span> للـ id، والنقطة للكلاس، والاسم لوحده للوسم.</p></div>
-<div class="ex" dir="rtl"><p class="q">4) إيه الفرق بين <code>textContent</code> و <code>.value</code>؟</p><p><code>textContent</code> للنص جوه أي عنصر (زي <code>h1</code>)، و <code>.value</code> للـ inputs — اللي المستخدم كتبه في الخانة.</p></div>
-
-<h2>إزاي تذاكرها وتفتكرها · how to study and remember</h2>
+<h2>exam-style check<span class="bil-h-ar" dir="rtl" lang="ar">أسئلة زي الامتحان</span></h2>
+<div class="ex" data-bil="ar" dir="rtl" lang="ar"><p class="q" data-bil="ar" dir="rtl" lang="ar">1) إيه اللي بيحصل لو حطيت <code>&lt;script src="app.js"&gt;</code> جوه <code>&lt;head&gt;</code>؟</p><p data-bil="ar" dir="rtl" lang="ar">الكود بيشتغل قبل ما الزر يتعمل، فـ<bdi class="bil-en bil-nw" dir="ltr"> querySelector </bdi>بيرجّع<bdi class="bil-en bil-nw" dir="ltr"> null </bdi>والكونسول بيقول <span dir="ltr"><bdi class="bil-en" dir="ltr">"Cannot read properties of null"</bdi></span>. الحل: السكريبت آخر الـ<bdi class="bil-en bil-nw" dir="ltr"> body.</bdi></p></div>
+<div class="ex" data-bil="ar" dir="rtl" lang="ar"><p class="q" data-bil="ar" dir="rtl" lang="ar">2) <code>const score = 0;</code> بعدها <code>score = score + 10;</code> — إيه الغلط؟</p><p data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">const </bdi>مينفعش يتغير بعد التعريف. لو القيمة هتتغير استخدم<bdi class="bil-en bil-nw" dir="ltr"> let.</bdi></p></div>
+<div class="ex" data-bil="ar" dir="rtl" lang="ar"><p class="q" data-bil="ar" dir="rtl" lang="ar">3) إزاي تختار الـ <span dir="ltr"><bdi class="bil-en bil-nw" dir="ltr">#btn</bdi></span>؟</p><p data-bil="ar" dir="rtl" lang="ar"><code>document.querySelector("#btn")</code> — الـ <span dir="ltr">#</span> للـ<bdi class="bil-en bil-nw" dir="ltr"> id</bdi>، والنقطة للكلاس، والاسم لوحده للوسم.</p></div>
+<div class="ex" data-bil="ar" dir="rtl" lang="ar"><p class="q" data-bil="ar" dir="rtl" lang="ar">4) إيه الفرق بين <code>textContent</code> و <code>.value</code>؟</p><p data-bil="ar" dir="rtl" lang="ar"><code>textContent</code> للنص جوه أي عنصر (زي <code>h1</code>)، و <code>.value</code> للـ<bdi class="bil-en" dir="ltr"> inputs — </bdi>اللي المستخدم كتبه في الخانة.</p></div>
+<h2>how to study and remember<span class="bil-h-ar" dir="rtl" lang="ar">إزاي تذاكرها وتفتكرها</span></h2>
 <div class="box">
 <h3>خطة 30 دقيقة</h3>
 <ol class="steps">
-<li><b>5 دقايق قراية:</b> النقط السبعة مرة واحدة، وافهم التلات خطوات: لاقي، اسمع، غيّر.</li>
-<li><b>10 دقايق كتابة من الدماغ:</b> اكتب من غير ما تبص: (1) سطر script الصح ومكانه، (2) سطر querySelector لـ id وكلاس، (3) مثال كامل: زرار بيغيّر النص بتاعه، (4) مثال input بيعرض اللي بيتكتب، (5) toggle لكلاس. لو عرفت تكتبهم، خلاص.</li>
-<li><b>10 دقايق تجربة حقيقية:</b> افتح أي صفحة عندك، F12، واكتب في الكونسول: <code>document.body.classList.toggle("x")</code> وشوف الصفحة بتترعش. جرّب <code>document.querySelector("h1").textContent</code> الأول، وبعدها غيّره.</li>
-<li><b>5 دقايق أسئلة:</b> حل أسئلة JS العشرة في صفحة المراجعة، وبعدين اقرا سبب كل إجابة.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>5 دقايق قراية:</b> النقط السبعة مرة واحدة، وافهم التلات خطوات: لاقي، اسمع، غيّر.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>10 دقايق كتابة من الدماغ:</b> اكتب من غير ما تبص: (1) سطر<bdi class="bil-en bil-nw" dir="ltr"> script </bdi>الصح ومكانه، (2) سطر<bdi class="bil-en bil-nw" dir="ltr"> querySelector </bdi>لـ<bdi class="bil-en bil-nw" dir="ltr"> id </bdi>وكلاس، (3) مثال كامل: زرار بيغيّر النص بتاعه، (4) مثال<bdi class="bil-en bil-nw" dir="ltr"> input </bdi>بيعرض اللي بيتكتب،<bdi class="bil-en" dir="ltr"> (5) toggle </bdi>لكلاس. لو عرفت تكتبهم، خلاص.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>10 دقايق تجربة حقيقية:</b> افتح أي صفحة عندك،<bdi class="bil-en bil-nw" dir="ltr"> F12</bdi>، واكتب في الكونسول: <code>document.body.classList.toggle("x")</code> وشوف الصفحة بتترعش. جرّب <code>document.querySelector("h1").textContent</code> الأول، وبعدها غيّره.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>5 دقايق أسئلة:</b> حل أسئلة<bdi class="bil-en bil-nw" dir="ltr"> JS </bdi>العشرة في صفحة المراجعة، وبعدين اقرا سبب كل إجابة.</li>
 </ol>
 </div>
 <div class="box">
-<h3>حاجات تتحفظ صم · memorize verbatim</h3>
+<h3>memorize verbatim<span class="bil-h-ar" dir="rtl" lang="ar">حاجات تتحفظ صم</span></h3>
 <ul class="mem">
-<li><code>&lt;script src="app.js"&gt;&lt;/script&gt;</code> — آخر الـ body</li>
+<li data-bil="ar" dir="rtl" lang="ar"><code>&lt;script src="app.js"&gt;&lt;/script&gt;</code> — آخر الـ<bdi class="bil-en bil-nw" dir="ltr"> body</bdi></li>
 <li><code>const el = document.querySelector("#btn");</code></li>
 <li><code>el.addEventListener("click", function () { … });</code></li>
-<li><code>el.textContent = "…";</code> — و <code>input.value</code> للـ inputs</li>
+<li data-bil="ar" dir="rtl" lang="ar"><code>el.textContent = "…";</code> — و <code>input.value</code> للـ<bdi class="bil-en bil-nw" dir="ltr"> inputs</bdi></li>
 <li><code>el.classList.toggle("dark");</code></li>
-<li><code>const</code> للثابت، <code>let</code> للمتغير، و <code>===</code> للمقارنة</li>
+<li data-bil="ar" dir="rtl" lang="ar"><code>const</code> للثابت، <code>let</code> للمتغير، و <code>===</code> للمقارنة</li>
 </ul>
 </div>
 <div class="box">
-<h3>روابط للفهم · memory hooks</h3>
+<h3>memory hooks<span class="bil-h-ar" dir="rtl" lang="ar">روابط للفهم</span></h3>
 <ul class="mem">
-<li><b>لاقي، اسمع، غيّر:</b> نفس التلات خطوات في كل مثال. أي كود JS تفاعلي = الجملة دي.</li>
-<li><b># = id و . = class:</b> نفس اللي في CSS بالظبط. لو عرفت تكتب selector في CSS، عرفت في JS.</li>
-<li><b>textContent = اللي جوه العنصر، value = اللي مكتوب في الخانة:</b> العنصر مالوش خانة، والخانة مالهاش "جوه".</li>
-<li><b>const = مقفول، let = بيتغير:</b> السؤال اللي في دماغك: هل القيمة دي هتتغير بعدين؟ لو أيوه let.</li>
-<li><b>JS يقلب المفتاح، CSS ماسك الشكل:</b> إحنا بنضيف كلاس مش بنحط لون.</li>
-<li><b>آخر الـ body = الصفحة اتبنت:</b> الكود بيشتغل بعد ما العناصر تبقى موجودة.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>لاقي، اسمع، غيّر:</b> نفس التلات خطوات في كل مثال. أي كود<bdi class="bil-en bil-nw" dir="ltr"> JS </bdi>تفاعلي = الجملة دي.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b><bdi class="bil-en" dir="ltr"># = id </bdi>و<bdi class="bil-en" dir="ltr"> . = class:</bdi></b> نفس اللي في<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>بالظبط. لو عرفت تكتب<bdi class="bil-en bil-nw" dir="ltr"> selector </bdi>في<bdi class="bil-en bil-nw" dir="ltr"> CSS</bdi>، عرفت في<bdi class="bil-en bil-nw" dir="ltr"> JS.</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar"><b><bdi class="bil-en" dir="ltr">textContent = </bdi>اللي جوه العنصر،<bdi class="bil-en" dir="ltr"> value = </bdi>اللي مكتوب في الخانة:</b> العنصر مالوش خانة، والخانة مالهاش "جوه".</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b><bdi class="bil-en" dir="ltr">const = </bdi>مقفول،<bdi class="bil-en" dir="ltr"> let = </bdi>بيتغير:</b> السؤال اللي في دماغك: هل القيمة دي هتتغير بعدين؟ لو أيوه<bdi class="bil-en bil-nw" dir="ltr"> let.</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar"><b><bdi class="bil-en bil-nw" dir="ltr">JS </bdi>يقلب المفتاح،<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>ماسك الشكل:</b> إحنا بنضيف كلاس مش بنحط لون.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>آخر الـ<bdi class="bil-en" dir="ltr"> body = </bdi>الصفحة اتبنت:</b> الكود بيشتغل بعد ما العناصر تبقى موجودة.</li>
 </ul>
 </div>
 <div class="box">
-<h3>أخطاء بتتكرر · common mistakes</h3>
+<h3>common mistakes<span class="bil-h-ar" dir="rtl" lang="ar">أخطاء بتتكرر</span></h3>
 <ul class="err">
-<li>السكريبت في الـ head → "Cannot read properties of null"</li>
-<li>إعادة إسناد قيمة لـ const</li>
-<li>استخدام == بدل ===</li>
-<li>querySelector("btn") من غير # — مش هيلاقي حاجة</li>
-<li>.value على h1 أو textContent على input</li>
-<li>تغيير الستايل مباشرة بدل تبديل كلاس</li>
-<li>نسيان إن الدالة بتتنفذ وقت الحدث، مش وقت التحميل</li>
+<li data-bil="ar" dir="rtl" lang="ar">السكريبت في الـ<bdi class="bil-en" dir="ltr"> head → "Cannot read properties of null"</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">إعادة إسناد قيمة لـ<bdi class="bil-en bil-nw" dir="ltr"> const</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">استخدام == بدل ===</li>
+<li data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">querySelector("btn") </bdi>من غير # — مش هيلاقي حاجة</li>
+<li data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">.value </bdi>على<bdi class="bil-en bil-nw" dir="ltr"> h1 </bdi>أو<bdi class="bil-en bil-nw" dir="ltr"> textContent </bdi>على<bdi class="bil-en bil-nw" dir="ltr"> input</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">تغيير الستايل مباشرة بدل تبديل كلاس</li>
+<li data-bil="ar" dir="rtl" lang="ar">نسيان إن الدالة بتتنفذ وقت الحدث، مش وقت التحميل</li>
 </ul>
 </div>
-
-<h2>قبل الامتحان · before the exam</h2>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
-<li>أكتب من الذاكرة مثال الزرار كامل (find → listen → act)</li>
-<li>أعرف أشرح ليه السكريبت آخر الـ body</li>
-<li>أفرّق بين const و let في جملة</li>
-<li>أكتب selector بالـ id وبالكلاس من غير ما أفكر</li>
-<li>أقول الفرق بين textContent و .value</li>
-<li>أعرف الأربع أحداث: click, input, submit, mouseover</li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب من الذاكرة مثال الزرار كامل<bdi class="bil-en" dir="ltr"> (find → listen → act)</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أعرف أشرح ليه السكريبت آخر الـ<bdi class="bil-en bil-nw" dir="ltr"> body</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أفرّق بين<bdi class="bil-en bil-nw" dir="ltr"> const </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> let </bdi>في جملة</li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب<bdi class="bil-en bil-nw" dir="ltr"> selector </bdi>بالـ<bdi class="bil-en bil-nw" dir="ltr"> id </bdi>وبالكلاس من غير ما أفكر</li>
+<li data-bil="ar" dir="rtl" lang="ar">أقول الفرق بين<bdi class="bil-en bil-nw" dir="ltr"> textContent </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> .value</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أعرف الأربع أحداث<bdi class="bil-en" dir="ltr">: click, input, submit, mouseover</bdi></li>
 </ul>
 <footer>
 <a class="go" href="2-pl2-practical-prep.html">صفحة المراجعة الكاملة (L1–L9)</a>

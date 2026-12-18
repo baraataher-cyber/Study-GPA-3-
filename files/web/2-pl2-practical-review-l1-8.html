@@ -84,16 +84,38 @@
   @media print{.preview iframe{height:120px}}
 .eyebrow{font-size:.72rem;letter-spacing:.15em;font-weight:700}.subhead{font-weight:650}.badge#totalScore{display:inline-block;margin-top:12px}.tabs button,.ansbtn,.opt,.mockbar button,.labdemo summary{min-height:44px}.opt:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.qitem{overflow-wrap:anywhere;min-width:0}.qitem pre,.lec>pre{overflow-x:auto;overflow-wrap:normal}.ansbox .preview{margin-top:12px}.prev-label{font-weight:650}.labdemo{margin:4px 0 14px}.labdemo summary{display:flex;align-items:center;color:var(--green);cursor:pointer;padding:6px 8px}.labdemo summary::before{content:'▸';margin-inline-end:7px}.labdemo[open] summary::before{content:'▾'}.question-link{display:inline-flex;align-items:center;min-height:44px;color:var(--green)}.lec{scroll-margin-top:10px}@media(max-width:480px){body{padding:10px}.lec{padding:12px}.qitem{padding:10px}.qhead{flex-wrap:wrap}.tabs{justify-content:flex-start;gap:6px}.tabs button{padding:6px 9px}.preview{padding:6px}}
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
 <header>
 <p class="eyebrow">STUDY HUB / PROGRAMMING 2</p>
 <h1>Web Practical Review</h1>
 <p class="subhead">Lectures 1–8 · HTML &amp; CSS</p>
-<p dir="rtl" lang="ar-EG">٨٠ سؤال من ورقة المراجعة، مع الحل والكود ومعاينة بعد كل سؤال كود.</p>
+<p data-bil="ar" dir="rtl" lang="ar">٨٠ سؤال من ورقة المراجعة، مع الحل والكود ومعاينة بعد كل سؤال كود.</p>
 <p aria-live="polite" class="badge" id="totalScore">0/40 correct</p>
 </header>
-<div class="note" dir="rtl" lang="ar-EG"><b>ابدأ من السؤال.</b> اختار محاضرة وجرّب تحل من غير ما تبص. افتح الحل عشان تقارن الكود وتشوف النتيجة. المحاضرة التاسعة مش في مراجعة العملي دي.</div>
+<div class="note" data-bil="ar" dir="rtl" lang="ar"><b>ابدأ من السؤال.</b> اختار محاضرة وجرّب تحل من غير ما تبص. افتح الحل عشان تقارن الكود وتشوف النتيجة. المحاضرة التاسعة مش في مراجعة العملي دي.</div>
 <div class="tabs" id="tabs"></div>
 <!-- ==================== LECTURE 1 ==================== -->
 <div class="lec" data-name="L1 · First Page">
@@ -108,7 +130,7 @@
 <li><b>Attributes</b> live inside the opening tag as name="value": <code>id</code> (unique), <code>class</code> (shared group), <code>lang</code> (page language).</li>
 <li>Tags come in pairs; the last opened is the first closed.</li>
 </ul>
-<div class="ar" lang="ar-EG"><b>الشرح:</b> الإنترنت هو الطريق، والويب هو الخدمة اللي شغالة عليه. لما تكتب لينك في المتصفح: المتصفح (client) يبعت request للسيرفر، والسيرفر يرد بالملفات. DNS بيحوّل اسم الموقع لرقم السيرفر (IP)، وHTTP هو نظام الطلب والرد نفسه. أي صفحة بتتكتب بنفس الهيكل: DOCTYPE وبعدين html جواها head (معلومات مش بتظهر) و body (اللي المستخدم يشوفه). الوسوم بتتقفل بالعكس: آخر واحد اتفتح أول واحد يتقفل.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar"><b>الشرح:</b> الإنترنت هو الطريق، والويب هو الخدمة اللي شغالة عليه. لما تكتب لينك في المتصفح: المتصفح<bdi class="bil-en bil-nw" dir="ltr"> (client) </bdi>يبعت<bdi class="bil-en bil-nw" dir="ltr"> request </bdi>للسيرفر، والسيرفر يرد بالملفات<bdi class="bil-en" dir="ltr">. DNS </bdi>بيحوّل اسم الموقع لرقم السيرفر<bdi class="bil-en bil-nw" dir="ltr"> (IP)</bdi>، و<bdi class="bil-en bil-nw" dir="ltr">HTTP </bdi>هو نظام الطلب والرد نفسه. أي صفحة بتتكتب بنفس الهيكل<bdi class="bil-en" dir="ltr">: DOCTYPE </bdi>وبعدين<bdi class="bil-en bil-nw" dir="ltr"> html </bdi>جواها<bdi class="bil-en" dir="ltr"> head (</bdi>معلومات مش بتظهر) و<bdi class="bil-en" dir="ltr"> body (</bdi>اللي المستخدم يشوفه). الوسوم بتتقفل بالعكس: آخر واحد اتفتح أول واحد يتقفل.</div>
 <h3>Lab solution · "My Favorite Book" page <span class="file-tag">book.html</span></h3>
 <pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
@@ -155,7 +177,7 @@
 <li><code>&lt;hr&gt;</code> and <code>&lt;br&gt;</code> have no closing tag.</li>
 <li><code>&lt;br&gt;</code> makes the line breaks inside the address.</li>
 </ul>
-<div class="ar" lang="ar-EG">بالعربي: عنوان التاب بيجي من title اللي في الـ head. hr بيرسم الخط الأفقي بين الأقسام، وbr بينزّل سطر جوه نفس العنصر، والاتنين ملهمش قفلة. جرّب تغيّر المحتوى لكتابك المفضل — دي Task 3 بتاعة اللاب.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar">بالعربي: عنوان التاب بيجي من<bdi class="bil-en bil-nw" dir="ltr"> title </bdi>اللي في الـ<bdi class="bil-en" dir="ltr"> head. hr </bdi>بيرسم الخط الأفقي بين الأقسام، و<bdi class="bil-en bil-nw" dir="ltr">br </bdi>بينزّل سطر جوه نفس العنصر، والاتنين ملهمش قفلة. جرّب تغيّر المحتوى لكتابك المفضل — دي<bdi class="bil-en" dir="ltr"> Task 3 </bdi>بتاعة اللاب.</div>
 <div class="qwrap" data-lec="1"></div>
 </div>
 <!-- ==================== LECTURE 2 ==================== -->
@@ -170,7 +192,7 @@
 <li>Lists: <code>&lt;ol&gt;</code> (ordered — <code>start</code>, <code>reversed</code>), <code>&lt;ul&gt;</code> (unordered). A nested list goes <b>inside</b> the parent <code>&lt;li&gt;</code>, before its closing tag.</li>
 <li>Comments: <code>&lt;!-- ... --&gt;</code> — never rendered.</li>
 </ul>
-<div class="ar" lang="ar-EG"><b>الشرح:</b> اللينك وجهته في href. لو الملف جنبك اكتب اسمه بس، لو في فولدر تحت اكتب اسم الفولدر/الملف، ولو فوق استخدم ../ لكل فولدر تطلعه. الصورة alt بتاعها بيوصفها لقارئ الشاشة ولو الصورة مشتغلتش. القايمة المتداخلة مكانها جوه الـ li الأب قبل ما يتقفل. الكومنت بيوضحلك الكود ومبيظهرش في الصفحة.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar"><b>الشرح:</b> اللينك وجهته في<bdi class="bil-en bil-nw" dir="ltr"> href. </bdi>لو الملف جنبك اكتب اسمه بس، لو في فولدر تحت اكتب اسم الفولدر/الملف، ولو فوق استخدم ../ لكل فولدر تطلعه. الصورة<bdi class="bil-en bil-nw" dir="ltr"> alt </bdi>بتاعها بيوصفها لقارئ الشاشة ولو الصورة مشتغلتش. القايمة المتداخلة مكانها جوه الـ<bdi class="bil-en bil-nw" dir="ltr"> li </bdi>الأب قبل ما يتقفل. الكومنت بيوضحلك الكود ومبيظهرش في الصفحة.</div>
 <h3>Lab solution 1 · My Favourite Things <span class="file-tag">index.html</span></h3>
 <pre><code>&lt;!-- My Favourite Things page --&gt;
 &lt;!DOCTYPE html&gt;
@@ -286,7 +308,7 @@
 <li>External links are absolute URLs with <code>target="_blank"</code>; the two pages link to each other with relative URLs (just the file name — they are in the same folder).</li>
 <li>The nested <code>&lt;ul&gt;</code> sits inside YouTube's <code>&lt;li&gt;</code>, giving the two reasons.</li>
 </ul>
-<div class="ar" lang="ar-EG">بالعربي: الصفحتين لينكاتهم بعض باسم الملف بس عشان هما في نفس الفولدر، واللينكات الخارجية بعنوان كامل وتفتح في تاب جديدة. القايمة اللي فيها سببين بتحب يوتيوب متعششة جوه الـ li بتاع يوتيوب نفسه.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar">بالعربي: الصفحتين لينكاتهم بعض باسم الملف بس عشان هما في نفس الفولدر، واللينكات الخارجية بعنوان كامل وتفتح في تاب جديدة. القايمة اللي فيها سببين بتحب يوتيوب متعششة جوه الـ<bdi class="bil-en bil-nw" dir="ltr"> li </bdi>بتاع يوتيوب نفسه.</div>
 <div class="qwrap" data-lec="2"></div>
 </div>
 <!-- ==================== LECTURE 3 ==================== -->
@@ -301,7 +323,7 @@
 <li>Inputs: <code>text</code>, <code>email</code>, <code>password</code>, <code>radio</code> (one choice — share one <code>name</code>), <code>checkbox</code> (many choices), <code>submit</code>; plus <code>&lt;select&gt;</code> + <code>&lt;option&gt;</code> for dropdowns and <code>&lt;textarea&gt;</code> for multi-line text.</li>
 <li><code>id</code> is for the page (label, CSS, JS); <code>name</code> is the label the server receives. The label's <code>for</code> must match the input's <code>id</code>. Placeholder is not a label.</li>
 </ul>
-<div class="ar" lang="ar-EG"><b>الشرح:</b> الجدول بيتبني صف صف، ومفيش وسم للعمود. الـ th للخلايا اللي بتوضح البيانات سواء فوق أو على الجنب. لما خلية تاخد rowspan بتاكل مكان خلايا في الصفوف اللي تحتها فعدد الـ td فيهم بيقل. في الفورم: الـ id بيربط الـ label بالـ input (لازم for = id بالظبط)، والـ name هو اللي بيوصل للسيرفر. الـ radio buttons لازم كلهم نفس الـ name عشان تختار واحد بس منهم.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar"><b>الشرح:</b> الجدول بيتبني صف صف، ومفيش وسم للعمود. الـ<bdi class="bil-en bil-nw" dir="ltr"> th </bdi>للخلايا اللي بتوضح البيانات سواء فوق أو على الجنب. لما خلية تاخد<bdi class="bil-en bil-nw" dir="ltr"> rowspan </bdi>بتاكل مكان خلايا في الصفوف اللي تحتها فعدد الـ<bdi class="bil-en bil-nw" dir="ltr"> td </bdi>فيهم بيقل. في الفورم: الـ<bdi class="bil-en bil-nw" dir="ltr"> id </bdi>بيربط الـ<bdi class="bil-en bil-nw" dir="ltr"> label </bdi>بالـ<bdi class="bil-en" dir="ltr"> input (</bdi>لازم<bdi class="bil-en" dir="ltr"> for = id </bdi>بالظبط)، والـ<bdi class="bil-en bil-nw" dir="ltr"> name </bdi>هو اللي بيوصل للسيرفر. الـ<bdi class="bil-en" dir="ltr"> radio buttons </bdi>لازم كلهم نفس الـ<bdi class="bil-en bil-nw" dir="ltr"> name </bdi>عشان تختار واحد بس منهم.</div>
 <h3>Lab solution 1 · Class Schedule <span class="file-tag">schedule.html</span></h3>
 <pre><code>&lt;!-- schedule.html — my class schedule --&gt;
 &lt;table border="1"&gt;
@@ -365,7 +387,7 @@
 <li><code>rowspan="2"</code>: the Lab covers Sunday and Monday, so Monday's row has one <code>&lt;td&gt;</code> less.</li>
 <li><code>&lt;th&gt;</code> for every heading cell — the time row across the top and the days down the side.</li>
 </ul>
-<div class="ar" lang="ar-EG">بالعربي: ارسم الجدول على ورقة الأول زي ما الدكتورة قالت. كل صف لازم يحسب الأعمدة صح: اللي فيه colspan خلية واحدة بتحسب كعمودين، واللي فوقه rowspan الخلية جاية من الصف اللي فوق فمتحسبهاش تاني.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar">بالعربي: ارسم الجدول على ورقة الأول زي ما الدكتورة قالت. كل صف لازم يحسب الأعمدة صح: اللي فيه<bdi class="bil-en bil-nw" dir="ltr"> colspan </bdi>خلية واحدة بتحسب كعمودين، واللي فوقه<bdi class="bil-en bil-nw" dir="ltr"> rowspan </bdi>الخلية جاية من الصف اللي فوق فمتحسبهاش تاني.</div>
 <h3>Lab solution 2 · Registration Form <span class="file-tag">register.html</span></h3>
 <pre><code>&lt;!-- register.html — registration form --&gt;
 &lt;form action="register.php" method="post"&gt;
@@ -449,7 +471,7 @@
 <li>Both gender radios share <code>name="gender"</code>, so only one can be picked; checkboxes allow many.</li>
 <li>The submit button need not work — there is no server in the lab.</li>
 </ul>
-<div class="ar" lang="ar-EG">بالعربي: القاعدة الذهبية: for بتاع الـ label يساوي id بتاع الـ input حرف بحرف. الـ type="email" كلمة ثابتة في HTML مش حاجة من عندك. الفورم method="post" لأن فيها باسورد، والـ action ممكن أي اسم صفحة لأن مش مطلوب يشتغل فعلاً.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar">بالعربي: القاعدة الذهبية<bdi class="bil-en" dir="ltr">: for </bdi>بتاع الـ<bdi class="bil-en bil-nw" dir="ltr"> label </bdi>يساوي<bdi class="bil-en bil-nw" dir="ltr"> id </bdi>بتاع الـ<bdi class="bil-en bil-nw" dir="ltr"> input </bdi>حرف بحرف. الـ<bdi class="bil-en bil-nw" dir="ltr"> type="email" </bdi>كلمة ثابتة في<bdi class="bil-en bil-nw" dir="ltr"> HTML </bdi>مش حاجة من عندك. الفورم<bdi class="bil-en bil-nw" dir="ltr"> method="post" </bdi>لأن فيها باسورد، والـ<bdi class="bil-en bil-nw" dir="ltr"> action </bdi>ممكن أي اسم صفحة لأن مش مطلوب يشتغل فعلاً.</div>
 <div class="qwrap" data-lec="3"></div>
 </div>
 <!-- ==================== LECTURE 4 ==================== -->
@@ -464,7 +486,7 @@
 <li>Toolkit: <code>color</code>, <code>background-color</code>, <code>font-family</code>, <code>font-size</code>, <code>text-align</code>.</li>
 <li><b>Cascade &amp; specificity:</b> when rules fight, the more specific selector wins (id &gt; class &gt; element); at the same specificity the later rule wins; inline beats both.</li>
 </ul>
-<div class="ar" lang="ar-EG"><b>الشرح:</b> HTML بيبني الصفحة وCSS بيلوّنها ويظبط شكلها، وعشان كده الأفضل يبقى في ملف لوحده. القاعدة بتتكتب: المحدد وبعدين أقواس فيها خاصية: قيمة; وكل سطر بيخلص بفاصلة منقوطة. لو قاعدتين على نفس العنصر بيتعارضوا: الـ id أقوى من الـ class والـ class أقوى من اسم العنصر، ولو نفس القوة يكسب اللي مكتوب تحت، والـ inline بيكسب الكل.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar"><b>الشرح:</b><bdi class="bil-en bil-nw" dir="ltr"> HTML </bdi>بيبني الصفحة و<bdi class="bil-en bil-nw" dir="ltr">CSS </bdi>بيلوّنها ويظبط شكلها، وعشان كده الأفضل يبقى في ملف لوحده. القاعدة بتتكتب: المحدد وبعدين أقواس فيها خاصية: قيمة; وكل سطر بيخلص بفاصلة منقوطة. لو قاعدتين على نفس العنصر بيتعارضوا: الـ<bdi class="bil-en bil-nw" dir="ltr"> id </bdi>أقوى من الـ<bdi class="bil-en bil-nw" dir="ltr"> class </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> class </bdi>أقوى من اسم العنصر، ولو نفس القوة يكسب اللي مكتوب تحت، والـ<bdi class="bil-en bil-nw" dir="ltr"> inline </bdi>بيكسب الكل.</div>
 <h3>Lab solution · external stylesheet + classes/IDs + cascade <span class="file-tag">style.css + index.html</span></h3>
 <pre><code>&lt;!-- index.html --&gt;
 &lt;!DOCTYPE html&gt;
@@ -545,7 +567,7 @@ p { color: blue; }     /* element selector */&lt;/style&gt;&lt;/head&gt;&lt;body
 <li><b>Task 2:</b> <code>#main-title</code> targets one element, <code>.note</code> targets a group, and an element can carry two classes (<code>class="note highlight"</code>).</li>
 <li><b>Task 3 — the cascade:</b> the external <code>p{color:blue}</code> and internal <code>p{color:green}</code> have the same specificity, so the later one (internal) wins; the inline <code>style="color:red"</code> beats both on its paragraph.</li>
 </ul>
-<div class="ar" lang="ar-EG">بالعربي: الربط بسطر link واحد في الـ head. الـ class بنقطة والـ id بشباك. جرّب التجربة بنفسك: نفس العنصر عليه external وinternal وinline — هتلاقي الـ inline كسب، وبين الاتنين التانيين يكسب اللي تحت لأن نفس القوة. دي تجربة Task 3 بالظبط.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar">بالعربي: الربط بسطر<bdi class="bil-en bil-nw" dir="ltr"> link </bdi>واحد في الـ<bdi class="bil-en bil-nw" dir="ltr"> head. </bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> class </bdi>بنقطة والـ<bdi class="bil-en bil-nw" dir="ltr"> id </bdi>بشباك. جرّب التجربة بنفسك: نفس العنصر عليه<bdi class="bil-en bil-nw" dir="ltr"> external </bdi>و<bdi class="bil-en bil-nw" dir="ltr">internal </bdi>و<bdi class="bil-en" dir="ltr">inline — </bdi>هتلاقي الـ<bdi class="bil-en bil-nw" dir="ltr"> inline </bdi>كسب، وبين الاتنين التانيين يكسب اللي تحت لأن نفس القوة. دي تجربة<bdi class="bil-en" dir="ltr"> Task 3 </bdi>بالظبط.</div>
 <div class="qwrap" data-lec="4"></div>
 </div>
 <!-- ==================== LECTURE 5 ==================== -->
@@ -559,7 +581,7 @@ p { color: blue; }     /* element selector */&lt;/style&gt;&lt;/head&gt;&lt;body
 <li><code>display</code>: <code>block</code> (full width, new line), <code>inline</code> (only as wide as content, no width/height), <code>inline-block</code> (sits in a line but takes width/height), <code>none</code> (removed).</li>
 <li>Backgrounds: <code>background-image</code>, and gradients with <code>linear-gradient(...)</code>.</li>
 </ul>
-<div class="ar" lang="ar-EG"><b>الشرح:</b> أي عنصر هو بوكس: المحتوى، حواليه padding جوه الحدود، وبعدين الحدود نفسها، وبعدين margin بره البوكس بينه وبين غيره. أهم سطر box-sizing: border-box بيخلي العرض اللي تكتبه شامل الـ padding والحدود فالمقاسات متهربش منك. الـ block بياخد السطر كله، والـ inline-block بيوقف جنب غيره وفي نفس الوقت تقدر تديله عرض وطول — وهو الحل لما عايز كروت جنب بعض من غير flex.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar"><b>الشرح:</b> أي عنصر هو بوكس: المحتوى، حواليه<bdi class="bil-en bil-nw" dir="ltr"> padding </bdi>جوه الحدود، وبعدين الحدود نفسها، وبعدين<bdi class="bil-en bil-nw" dir="ltr"> margin </bdi>بره البوكس بينه وبين غيره. أهم سطر<bdi class="bil-en" dir="ltr"> box-sizing: border-box </bdi>بيخلي العرض اللي تكتبه شامل الـ<bdi class="bil-en bil-nw" dir="ltr"> padding </bdi>والحدود فالمقاسات متهربش منك. الـ<bdi class="bil-en bil-nw" dir="ltr"> block </bdi>بياخد السطر كله، والـ<bdi class="bil-en bil-nw" dir="ltr"> inline-block </bdi>بيوقف جنب غيره وفي نفس الوقت تقدر تديله عرض وطول — وهو الحل لما عايز كروت جنب بعض من غير<bdi class="bil-en bil-nw" dir="ltr"> flex.</bdi></div>
 <h3>Lab solution 1 · Boxes <span class="file-tag">boxes.html</span></h3>
 <pre><code>&lt;!-- boxes.html — box model experiments --&gt;
 &lt;!DOCTYPE html&gt;
@@ -648,7 +670,7 @@ p { color: blue; }     /* element selector */&lt;/style&gt;&lt;/head&gt;&lt;body
     &lt;section class=&quot;hero&quot;&gt;
       &lt;h2&gt;A section with a gradient background&lt;/h2&gt;
     &lt;/section&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
-<div class="ar" lang="ar-EG">بالعربي: هتلاحظ إن Box 1 لونه اتمدد حوالين الكلام (ده الـ padding)، وBox 2 اتباعد عن اللي حواليه من غير ما لونه يتغير (ده الـ margin)، وBox 3 الاتنين مع بعض والحدود بينهم. افتح dev tools وهوفر على أي بوكس يطلعلك الـ box model مرسوم.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar">بالعربي: هتلاحظ إن<bdi class="bil-en" dir="ltr"> Box 1 </bdi>لونه اتمدد حوالين الكلام (ده الـ<bdi class="bil-en bil-nw" dir="ltr"> padding)</bdi>، و<bdi class="bil-en" dir="ltr">Box 2 </bdi>اتباعد عن اللي حواليه من غير ما لونه يتغير (ده الـ<bdi class="bil-en bil-nw" dir="ltr"> margin)</bdi>، و<bdi class="bil-en" dir="ltr">Box 3 </bdi>الاتنين مع بعض والحدود بينهم. افتح<bdi class="bil-en" dir="ltr"> dev tools </bdi>وهوفر على أي بوكس يطلعلك الـ<bdi class="bil-en" dir="ltr"> box model </bdi>مرسوم.</div>
 <h3>Lab solution 2 · Product Card <span class="file-tag">card.html</span></h3>
 <pre><code>&lt;!-- card.html — product cards --&gt;
 &lt;!DOCTYPE html&gt;
@@ -753,7 +775,7 @@ p { color: blue; }     /* element selector */&lt;/style&gt;&lt;/head&gt;&lt;body
 <li><code>display: inline-block</code> puts the cards side by side; <code>width: 100%</code> on the image makes it fit the card.</li>
 <li>No <code>style</code> attributes anywhere — everything is in the external stylesheet.</li>
 </ul>
-<div class="ar" lang="ar-EG">بالعربي: الكارت بوكس له عرض ثابت وحدود مدوّرة، جواه padding والمسافة بين الكروت margin. الصورة width:100% عشان تملى الكارت من غير ما تخرج بره. وinline-block هو اللي خلى الكارتين جنب بعض.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar">بالعربي: الكارت بوكس له عرض ثابت وحدود مدوّرة، جواه<bdi class="bil-en bil-nw" dir="ltr"> padding </bdi>والمسافة بين الكروت<bdi class="bil-en bil-nw" dir="ltr"> margin. </bdi>الصورة<bdi class="bil-en bil-nw" dir="ltr"> width:100% </bdi>عشان تملى الكارت من غير ما تخرج بره. و<bdi class="bil-en bil-nw" dir="ltr">inline-block </bdi>هو اللي خلى الكارتين جنب بعض.</div>
 <div class="qwrap" data-lec="5"></div>
 </div>
 <!-- ==================== LECTURE 6 ==================== -->
@@ -766,7 +788,7 @@ p { color: blue; }     /* element selector */&lt;/style&gt;&lt;/head&gt;&lt;body
 <li><code>z-index</code> controls which overlapping element is on top.</li>
 <li>CSS tables: <code>border-collapse: collapse</code> for single borders, padding on cells, colored header row, zebra stripes with <code>tr:nth-child(even)</code>, row highlight with <code>tr:hover</code>, and <code>overflow-x: auto</code> on a wrapper for small screens.</li>
 </ul>
-<div class="ar" lang="ar-EG"><b>الشرح:</b> الـ float بيطلع العنصر من التدفق العادي والكلام بيلف حواليه، ولو اللي تحته اتخبط تحطله clear. أهم فكرة في position: الـ absolute بيتظبط بالنسبة لأقرب أب متظبط (relative مثلاً)، عشان كده الكارت بيبقى relative والبادج absolute. الـ fixed بيفضل ثابت مكانه مهما نزلت، والـ sticky بيلزق لما توصل لنقطة ولازم تديله قيمة زي top: 0.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar"><b>الشرح:</b> الـ<bdi class="bil-en bil-nw" dir="ltr"> float </bdi>بيطلع العنصر من التدفق العادي والكلام بيلف حواليه، ولو اللي تحته اتخبط تحطله<bdi class="bil-en bil-nw" dir="ltr"> clear. </bdi>أهم فكرة في<bdi class="bil-en bil-nw" dir="ltr"> position: </bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> absolute </bdi>بيتظبط بالنسبة لأقرب أب متظبط<bdi class="bil-en bil-nw" dir="ltr"> (relative </bdi>مثلاً)، عشان كده الكارت بيبقى<bdi class="bil-en bil-nw" dir="ltr"> relative </bdi>والبادج<bdi class="bil-en bil-nw" dir="ltr"> absolute. </bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> fixed </bdi>بيفضل ثابت مكانه مهما نزلت، والـ<bdi class="bil-en bil-nw" dir="ltr"> sticky </bdi>بيلزق لما توصل لنقطة ولازم تديله قيمة زي<bdi class="bil-en" dir="ltr"> top: 0.</bdi></div>
 <h3>Lab solution 1 · Layout page <span class="file-tag">layout.html</span></h3>
 <pre><code>&lt;!-- layout.html — float + positioning --&gt;
 &lt;!DOCTYPE html&gt;
@@ -907,7 +929,7 @@ p { color: blue; }     /* element selector */&lt;/style&gt;&lt;/head&gt;&lt;body
 <li>The menu is a <code>&lt;ul&gt;</code> shown horizontally with <code>display: inline</code> on the <code>li</code>s.</li>
 <li>The SALE badge is <code>absolute</code> inside a <code>relative</code> card; the button is <code>fixed</code> in the corner; the nav is <code>sticky</code> with <code>top: 0</code>.</li>
 </ul>
-<div class="ar" lang="ar-EG">بالعربي: المينيو عبارة عن ul وعناصرها display:inline فبقت سطر واحد. البادج absolute وجده المباشر (الكارت) relative فاتظبط على ركنه. زرار back to top ثابت fixed في الركن مهما تعمل سكرول. والفوتر clear:both عشان ينزل تحت الصورة الـ floated.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar">بالعربي: المينيو عبارة عن<bdi class="bil-en bil-nw" dir="ltr"> ul </bdi>وعناصرها<bdi class="bil-en bil-nw" dir="ltr"> display:inline </bdi>فبقت سطر واحد. البادج<bdi class="bil-en bil-nw" dir="ltr"> absolute </bdi>وجده المباشر (الكارت<bdi class="bil-en" dir="ltr">) relative </bdi>فاتظبط على ركنه. زرار<bdi class="bil-en" dir="ltr"> back to top </bdi>ثابت<bdi class="bil-en bil-nw" dir="ltr"> fixed </bdi>في الركن مهما تعمل سكرول. والفوتر<bdi class="bil-en bil-nw" dir="ltr"> clear:both </bdi>عشان ينزل تحت الصورة الـ<bdi class="bil-en bil-nw" dir="ltr"> floated.</bdi></div>
 <h3>Lab solution 2 · Styled table <span class="file-tag">table.html</span></h3>
 <pre><code>&lt;!-- table.html — styled table --&gt;
 &lt;!DOCTYPE html&gt;
@@ -995,7 +1017,7 @@ tr:hover { background: #ffe8a3; }           /* hover row */&lt;/style&gt;&lt;/he
         &lt;tr&gt;&lt;td&gt;Ali&lt;/td&gt;&lt;td&gt;Web&lt;/td&gt;&lt;td&gt;C+&lt;/td&gt;&lt;/tr&gt;
       &lt;/table&gt;
     &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
-<div class="ar" lang="ar-EG">بالعربي: border-collapse بيخلي حدود الخلايا خط واحد مش خطين متلاصقين. الـ zebra stripes بتتعمل بـ nth-child(even) على الصفوف الزوجية، والـ hover بيلوّن الصف اللي واقف عليه الماوس. الـ div اللي حوالين الجدول بـ overflow-x:auto بيخليه يعمل سكرول على الموبايل بدل ما يبوظ الصفحة.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar">بالعربي<bdi class="bil-en" dir="ltr">: border-collapse </bdi>بيخلي حدود الخلايا خط واحد مش خطين متلاصقين. الـ<bdi class="bil-en" dir="ltr"> zebra stripes </bdi>بتتعمل بـ<bdi class="bil-en bil-nw" dir="ltr"> nth-child(even) </bdi>على الصفوف الزوجية، والـ<bdi class="bil-en bil-nw" dir="ltr"> hover </bdi>بيلوّن الصف اللي واقف عليه الماوس. الـ<bdi class="bil-en bil-nw" dir="ltr"> div </bdi>اللي حوالين الجدول بـ<bdi class="bil-en bil-nw" dir="ltr"> overflow-x:auto </bdi>بيخليه يعمل سكرول على الموبايل بدل ما يبوظ الصفحة.</div>
 <div class="qwrap" data-lec="6"></div>
 </div>
 <!-- ==================== LECTURE 7 ==================== -->
@@ -1009,7 +1031,7 @@ tr:hover { background: #ffe8a3; }           /* hover row */&lt;/style&gt;&lt;/he
 <li>One child can override: <code>align-self</code>, and <code>order</code> changes visual order (default 0).</li>
 <li>Sizing: <code>flex-grow</code> (take free space), <code>flex-shrink</code>, <code>flex-basis</code>; shorthand <code>flex: 1</code>.</li>
 </ul>
-<div class="ar" lang="ar-EG"><b>الشرح:</b> الفليكس كله بيتكتب على الأب مش على العيال. احفظها كده: justify-content بيظبط على المحور الرئيسي (عرضي في الحالة العادية) وalign-items على المحور التاني (رأسي). عشان كده ناف بار فيه اللوجو شمال واللينكات يمين = justify-content: space-between، وتوسيط رأسي = align-items: center. الـ gap بيعمل مسافات متساوية من غير ولا margin.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar"><b>الشرح:</b> الفليكس كله بيتكتب على الأب مش على العيال. احفظها كده<bdi class="bil-en" dir="ltr">: justify-content </bdi>بيظبط على المحور الرئيسي (عرضي في الحالة العادية) و<bdi class="bil-en bil-nw" dir="ltr">align-items </bdi>على المحور التاني (رأسي). عشان كده ناف بار فيه اللوجو شمال واللينكات يمين<bdi class="bil-en" dir="ltr"> = justify-content: space-between</bdi>، وتوسيط رأسي<bdi class="bil-en" dir="ltr"> = align-items: center. </bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> gap </bdi>بيعمل مسافات متساوية من غير ولا<bdi class="bil-en bil-nw" dir="ltr"> margin.</bdi></div>
 <h3>Lab solution 1 · Flex nav <span class="file-tag">nav.html</span></h3>
 <pre><code>&lt;!-- nav.html — flexbox navigation bar --&gt;
 &lt;!DOCTYPE html&gt;
@@ -1081,7 +1103,7 @@ nav {
         &lt;a href=&quot;#&quot;&gt;Contact&lt;/a&gt;
       &lt;/div&gt;
     &lt;/nav&gt;&lt;/body&gt;&lt;/html&gt;" style="height:120px" title="Browser preview"></iframe></template></details>
-<div class="ar" lang="ar-EG">بالعربي: الـ nav هو الأب وعليه flex. اللوجو واللينكات ولاده، فـ space-between حطهم في الطرفين. واللينكات نفسها flex تاني عليه gap عشان المسافات تطلع مظبوطة من غير margins.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar">بالعربي: الـ<bdi class="bil-en bil-nw" dir="ltr"> nav </bdi>هو الأب وعليه<bdi class="bil-en bil-nw" dir="ltr"> flex. </bdi>اللوجو واللينكات ولاده، فـ<bdi class="bil-en bil-nw" dir="ltr"> space-between </bdi>حطهم في الطرفين. واللينكات نفسها<bdi class="bil-en bil-nw" dir="ltr"> flex </bdi>تاني عليه<bdi class="bil-en bil-nw" dir="ltr"> gap </bdi>عشان المسافات تطلع مظبوطة من غير<bdi class="bil-en bil-nw" dir="ltr"> margins.</bdi></div>
 <h3>Lab solution 2 · Wrapping cards <span class="file-tag">cards.html</span></h3>
 <pre><code>&lt;!-- cards.html — wrapping product cards --&gt;
 &lt;!DOCTYPE html&gt;
@@ -1159,7 +1181,7 @@ nav {
 <li>Without <code>flex-wrap: wrap</code> the cards squeeze into one line.</li>
 <li><code>order: -1</code> moves the featured card to the front — every item's default order is 0.</li>
 </ul>
-<div class="ar" lang="ar-EG">بالعربي: من غير wrap الكروت بتتعصر في سطر واحد مهما ضاقت الشاشة. الـ order الافتراضي بتاع كل كارت صفر، فأي رقم أقل من صفر بيطلع الأول. جرّب لعبة الفليكس من المحاضرة (nouvil.net/flex-box-game) عشان تثبت الخواص دي في دماغك.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar">بالعربي: من غير<bdi class="bil-en bil-nw" dir="ltr"> wrap </bdi>الكروت بتتعصر في سطر واحد مهما ضاقت الشاشة. الـ<bdi class="bil-en bil-nw" dir="ltr"> order </bdi>الافتراضي بتاع كل كارت صفر، فأي رقم أقل من صفر بيطلع الأول. جرّب لعبة الفليكس من المحاضرة<bdi class="bil-en" dir="ltr"> (nouvil.net/flex-box-game) </bdi>عشان تثبت الخواص دي في دماغك.</div>
 <div class="qwrap" data-lec="7"></div>
 </div>
 <!-- ==================== LECTURE 8 ==================== -->
@@ -1173,7 +1195,7 @@ nav {
 <li>Placing by lines: <code>grid-column: 1 / 3</code> (from line 1 to line 3). The last line number = number of columns + 1.</li>
 <li>Naming the layout: <code>grid-template-areas</code> draws the page with names; a dot <code>.</code> is an empty cell; each part gets <code>grid-area: name</code>.</li>
 </ul>
-<div class="ar" lang="ar-EG"><b>الشرح:</b> الفليكس بيظبط اتجاه واحد، أما الجريد بيظبط صفوف وأعمدة مع بعض — عشان كده بيبني هيكل صفحة كامل. وحدة الـ fr معناها "نصيب من المساحة الفاضية" فتلات أعمدة متساوية = repeat(3, 1fr). السطر repeat(auto-fill, minmax(150px, 1fr)) بيخلي عدد الأعمدة يتغير لوحده مع عرض الشاشة. التظبيط بطريقتين: بأرقام الخطوط (grid-column: 1 / 3) أو بالأسماء (grid-template-areas) والنقطة معناها خلية فاضية.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar"><b>الشرح:</b> الفليكس بيظبط اتجاه واحد، أما الجريد بيظبط صفوف وأعمدة مع بعض — عشان كده بيبني هيكل صفحة كامل. وحدة الـ<bdi class="bil-en bil-nw" dir="ltr"> fr </bdi>معناها "نصيب من المساحة الفاضية" فتلات أعمدة متساوية<bdi class="bil-en" dir="ltr"> = repeat(3, 1fr). </bdi>السطر<bdi class="bil-en" dir="ltr"> repeat(auto-fill, minmax(150px, 1fr)) </bdi>بيخلي عدد الأعمدة يتغير لوحده مع عرض الشاشة. التظبيط بطريقتين: بأرقام الخطوط<bdi class="bil-en" dir="ltr"> (grid-column: 1 / 3) </bdi>أو بالأسماء<bdi class="bil-en" dir="ltr"> (grid-template-areas) </bdi>والنقطة معناها خلية فاضية.</div>
 <h3>Lab solution 1 · Photo gallery <span class="file-tag">gallery.html</span></h3>
 <pre><code>&lt;!-- gallery.html — responsive photo grid --&gt;
 &lt;!DOCTYPE html&gt;
@@ -1230,7 +1252,7 @@ nav {
       &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;Photo 7&quot;&gt;
       &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22100%22%3E%3Crect width=%22160%22 height=%22100%22 fill=%22%23dde4e1%22/%3E%3Ctext x=%2280%22 y=%2254%22 text-anchor=%22middle%22 font-size=%2213%22 font-family=%22sans-serif%22 fill=%22%23384945%22%3EImage placeholder%3C/text%3E%3C/svg%3E&quot; alt=&quot;Photo 8&quot;&gt;
     &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
-<div class="ar" lang="ar-EG">بالعربي: السطر السحري repeat(auto-fill, minmax(150px, 1fr)) معناه: اعمل أكبر عدد أعمدة يستحمله العرض، كل عمود عرضه بين 150px ونصيب متساوي. صغّر وكبّر المتصفح وهتشوف الأعمدة بتتعدل لوحدها — واكتب في كومنت عدد الأعمدة عند 3 مقاسات زي ما اللاب طالب.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar">بالعربي: السطر السحري<bdi class="bil-en" dir="ltr"> repeat(auto-fill, minmax(150px, 1fr)) </bdi>معناه: اعمل أكبر عدد أعمدة يستحمله العرض، كل عمود عرضه بين<bdi class="bil-en bil-nw" dir="ltr"> 150px </bdi>ونصيب متساوي. صغّر وكبّر المتصفح وهتشوف الأعمدة بتتعدل لوحدها — واكتب في كومنت عدد الأعمدة عند 3 مقاسات زي ما اللاب طالب.</div>
 <h3>Lab solution 2 · Page skeleton, both ways <span class="file-tag">layout.html</span></h3>
 <pre><code>&lt;!-- Version A: grid lines --&gt;
 &lt;style&gt;
@@ -1314,7 +1336,7 @@ nav {
 <li>Version A: two columns, so lines are numbered 1, 2, 3 — <code>grid-column: 1 / 3</code> spans the whole width.</li>
 <li>Version B draws the same skeleton with names; a dot in the string would leave that cell empty.</li>
 </ul>
-<div class="ar" lang="ar-EG">بالعربي: في نسخة الأرقام، عمودين يعني 3 خطوط، فأي جزء عايزه ياخد العرض كله بيكتب grid-column: 1 / 3. وفي نسخة الأسماء بترسم شكل الصفحة بالكلمات سطر سطر، وكل جزء بياخد grid-area بنفس اسمه. لو عايز خلية فاضية حط نقطة مكانها.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar">بالعربي: في نسخة الأرقام، عمودين يعني 3 خطوط، فأي جزء عايزه ياخد العرض كله بيكتب<bdi class="bil-en" dir="ltr"> grid-column: 1 / 3. </bdi>وفي نسخة الأسماء بترسم شكل الصفحة بالكلمات سطر سطر، وكل جزء بياخد<bdi class="bil-en bil-nw" dir="ltr"> grid-area </bdi>بنفس اسمه. لو عايز خلية فاضية حط نقطة مكانها.</div>
 <h3>Lab solution 3 · Pricing section</h3>
 <pre><code>&lt;style&gt;
   .pricing {
@@ -1349,16 +1371,16 @@ nav {
   &lt;div class=&quot;plan&quot;&gt;Basic&lt;/div&gt;
   &lt;div class=&quot;plan&quot;&gt;Team&lt;/div&gt;
 &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;" style="height:280px" title="Browser preview"></iframe></template></details>
-<div class="ar" lang="ar-EG">بالعربي: تلات أعمدة متساوية بـ repeat(3, 1fr)، والكارت المميز بياخد صفين بـ grid-row: span 2. كلمة span معناها "يمتد" عدد صفوف أو أعمدة.</div>
+<div class="ar" data-bil="ar" dir="rtl" lang="ar">بالعربي: تلات أعمدة متساوية بـ<bdi class="bil-en" dir="ltr"> repeat(3, 1fr)</bdi>، والكارت المميز بياخد صفين بـ<bdi class="bil-en" dir="ltr"> grid-row: span 2. </bdi>كلمة<bdi class="bil-en bil-nw" dir="ltr"> span </bdi>معناها "يمتد" عدد صفوف أو أعمدة.</div>
 <div class="qwrap" data-lec="8"></div>
 </div>
 <!-- ==================== FINAL QUIZ ==================== -->
 <div class="lec" data-name="Final Quiz · 80">
 <h2>Final Review Quiz · 80 questions</h2>
-<p class="qsub">أسئلة ورقة المراجعة (Lectures 1–8): 40 اختيار من متعدد + 16 Find the Error + 16 What Is the Output + 8 Complete the Program. كل سؤال كمان موجود جوه محاضرته فوق، عشان تراجعه مع موضوعه.</p>
-<div class="mockbar">
-<button class="primary" id="mockStart">ابدأ Mock (١٠ اختيار من متعدد)</button>
-<button id="mockReset">مسح الـ Mock</button>
+<p class="qsub" data-bil="ar" dir="rtl" lang="ar">أسئلة ورقة المراجعة<bdi class="bil-en" dir="ltr"> (Lectures 1–8): 40 </bdi>اختيار من متعدد<bdi class="bil-en" dir="ltr"> + 16 Find the Error + 16 What Is the Output + 8 Complete the Program. </bdi>كل سؤال كمان موجود جوه محاضرته فوق، عشان تراجعه مع موضوعه.</p>
+<div class="mockbar" data-bil="ar" dir="rtl" lang="ar">
+<button class="primary" id="mockStart">ابدأ<bdi class="bil-en" dir="ltr"> Mock (</bdi>١٠ اختيار من متعدد)</button>
+<button id="mockReset">مسح الـ<bdi class="bil-en bil-nw" dir="ltr"> Mock</bdi></button>
 <span class="mockscore" id="mockScore"></span>
 </div>
 <div id="mockArea"></div>
@@ -1543,4 +1565,4 @@ document.querySelectorAll('.labdemo').forEach(d=>d.addEventListener('toggle',()=
 const initial=location.hash.match(/^#lecture-([1-8])$/); tabs.children[initial?Number(initial[1])-1:0].click();
 </script>
 </body>
-  </html>
+</html>

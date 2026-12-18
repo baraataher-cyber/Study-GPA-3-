@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+
+<html dir="rtl" lang="ar">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Web Programming - ملخص تفاعلي (Lectures 1-7)</title>
 <style>
 :root{--bg:#fbf6ec;--card:#fffdf8;--ink:#2d3b3a;--mute:#6b7a78;--line:#e9e0cf;--accent:#2a9d8f;--soft:#e3f3ef;--code:#26302f;--codeink:#e8f1ef;--good:#2f9e63;--bad:#d9534f}
@@ -87,12 +88,34 @@ table.mt td:nth-child(3){color:var(--good);direction:ltr;text-align:left;font-fa
 @media(max-width:600px){body{font-size:16px}.hero h2{font-size:21px}}
 @media print{nav.tabs,.bar,.runrow,.toolbar{display:none}details.topic{break-inside:avoid}}
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
 <header class="top">
 <div style="max-width:980px;margin:0 auto">
-<h1>Web Programming: ملخص تفاعلي</h1>
-<p>المحاضرات 1 → 7 بالترتيب · Dr. Asmaa Elsify | Dr. Fatima Azzam</p>
+<h1>Web Programming<span class="bil-h-ar" dir="rtl" lang="ar">ملخص تفاعلي</span></h1>
+<p data-bil="ar" dir="rtl" lang="ar">المحاضرات 1 → 7 بالترتيب<bdi class="bil-en" dir="ltr"> · Dr. Asmaa Elsify | Dr. Fatima Azzam</bdi></p>
 <div class="bar">
 <div class="pbar"><i id="pfill"></i></div><span id="ptxt">0%</span>
 <button class="btn" id="dk">🌙 Dark</button>
@@ -101,7 +124,7 @@ table.mt td:nth-child(3){color:var(--good);direction:ltr;text-align:left;font-fa
 </header>
 <nav class="tabs" id="tabs"></nav>
 <main id="main"></main>
-<div class="foot">الملخص ده مبني على ملفات المحاضرات 1 لـ7 بس. تقدمك محفوظ في المتصفح.</div>
+<div class="foot" data-bil="ar" dir="rtl" lang="ar">الملخص ده مبني على ملفات المحاضرات 1 لـ7 بس. تقدمك محفوظ في المتصفح.</div>
 <script>
 const LECTURES = [
 {id:1,title:"How the Web Works & Your First HTML Page",ar:"الويب بيشتغل إزاي + أول صفحة HTML",color:"#2a9d8f",

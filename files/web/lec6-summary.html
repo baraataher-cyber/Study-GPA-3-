@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a0f1e">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
 <title>Lecture 6: Float, Positioning and CSS Tables · Study Hub</title>
 <style>
 :root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
@@ -70,165 +71,187 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 .pv-frame{display:block;width:100%;border:0;height:210px;background:#fff;overflow:auto}
 @media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
 <div class="wrap">
 <a class="back" href="../../index.html">← Study Hub</a>
-<p class="sub">Programming 2 (Web) · برمجة 2 (ويب)</p>
-<h1>Lecture 6: Float, Positioning and CSS Tables<small>المحاضرة 6: float والـ position وتنسيق الجداول</small></h1>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Programming 2 (Web) · </bdi>برمجة 2 (ويب)</p>
+<h1>Lecture 6<span class="bil-h-ar" dir="rtl" lang="ar">Float, Positioning and CSS Tables المحاضرة 6 · float والـ position وتنسيق الجداول</span></h1>
 <section class="star">
 <span class="tag">أهم حاجة في المحاضرة · the one thing</span>
-<p class="en">position: absolute moves an element relative to the nearest positioned ancestor, fixed relative to the screen — and top/left do nothing until position is set.</p>
-<p class="ar">absolute بياخد مكانه بالنسبة لأقرب أب عنده position مش static، و fixed بالنسبة للشاشة نفسها. و top / left مش شغالين خالص لو position لسه static.</p>
+<p class="en" data-bil="en" data-bil-lab="1">position: absolute moves an element relative to the nearest positioned ancestor, fixed relative to the screen — and top/left do nothing until position is set.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">absolute </bdi>بياخد مكانه بالنسبة لأقرب أب عنده<bdi class="bil-en bil-nw" dir="ltr"> position </bdi>مش<bdi class="bil-en bil-nw" dir="ltr"> static</bdi>، و<bdi class="bil-en bil-nw" dir="ltr"> fixed </bdi>بالنسبة للشاشة نفسها. و<bdi class="bil-en" dir="ltr"> top / left </bdi>مش شغالين خالص لو<bdi class="bil-en bil-nw" dir="ltr"> position </bdi>لسه<bdi class="bil-en bil-nw" dir="ltr"> static.</bdi></p>
 </section>
-<h2>أهم النقاط · key points</h2>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
 <ol class="pts">
-<li><b>Overriding display</b><p class="en">Every element has a default display you can change: li { display: inline } turns a vertical list into a horizontal menu. Changing display does not change what the element is.</p><p class="ar">display بيتغير من غير ما يغير نوع العنصر: li inline = منيو أفقي، بس لسه مش مسموح تحط جواه block.</p></li>
-<li><b>float and clear</b><p class="en">float: left pushes an element to one side and the content after it wraps around it. clear: both starts below anything floating. The element leaves normal flow.</p><p class="ar">float بيطلّع العنصر من الترتيب الطبيعي والباقي بيلف حواليه. clear: both بينزل تحت أي عنصر عايم.</p></li>
-<li><b>The five position values</b><p class="en">static (default, offsets ignored), relative (moved from its normal spot, the gap stays), fixed (stuck to the viewport), absolute (relative to the nearest positioned ancestor), sticky (normal until the offset is reached, then sticks).</p><p class="ar">relative بيتحرك ويسيب مكانه، fixed ثابت على الشاشة، absolute جوه أقرب أب متحدد، sticky بيعلق لما توصل لحد معين.</p></li>
-<li><b>z-index</b><p class="en">Only positioned elements use z-index. Bigger number is in front. With no z-index, the element later in the HTML is on top.</p><p class="ar">الرقم الأكبر قدام. ولو مفيش z-index، اللي مكتوب بعد التاني في الـ HTML هو اللي فوق.</p></li>
-<li><b>Table borders</b><p class="en">Border on table, th and td gives double lines. border-collapse: collapse merges them into single lines. Border on the table alone gives only an outer frame.</p><p class="ar">من غير border-collapse هتشوف خطين. ولو حطيت الإطار على الجدول بس، هيبان برواز من بره فقط.</p></li>
-<li><b>Styling tables</b><p class="en">padding: 15px inside cells, border-bottom for dividers, tr:hover to highlight a row, tr:nth-child(even) for zebra stripes, and a wrapper with overflow-x: auto so a wide table scrolls on a phone.</p><p class="ar">التمييز بين الصفوف بـ nth-child، والـ hover بيلون الصف اللي تحته الماوس، والجدول العريض بيتحط جوه div فيه overflow-x: auto.</p></li>
+<li><b>Overriding display</b><p class="en" data-bil="en" data-bil-lab="1">Every element has a default display you can change: li { display: inline } turns a vertical list into a horizontal menu. Changing display does not change what the element is.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">display </bdi>بيتغير من غير ما يغير نوع العنصر<bdi class="bil-en" dir="ltr">: li inline = </bdi>منيو أفقي، بس لسه مش مسموح تحط جواه<bdi class="bil-en bil-nw" dir="ltr"> block.</bdi></p></li>
+<li><b>float and clear</b><p class="en" data-bil="en" data-bil-lab="1">float: left pushes an element to one side and the content after it wraps around it. clear: both starts below anything floating. The element leaves normal flow.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">float </bdi>بيطلّع العنصر من الترتيب الطبيعي والباقي بيلف حواليه<bdi class="bil-en" dir="ltr">. clear: both </bdi>بينزل تحت أي عنصر عايم.</p></li>
+<li><b>The five position values</b><p class="en" data-bil="en" data-bil-lab="1">static (default, offsets ignored), relative (moved from its normal spot, the gap stays), fixed (stuck to the viewport), absolute (relative to the nearest positioned ancestor), sticky (normal until the offset is reached, then sticks).</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">relative </bdi>بيتحرك ويسيب مكانه،<bdi class="bil-en bil-nw" dir="ltr"> fixed </bdi>ثابت على الشاشة،<bdi class="bil-en bil-nw" dir="ltr"> absolute </bdi>جوه أقرب أب متحدد،<bdi class="bil-en bil-nw" dir="ltr"> sticky </bdi>بيعلق لما توصل لحد معين.</p></li>
+<li><b>z-index</b><p class="en" data-bil="en" data-bil-lab="1">Only positioned elements use z-index. Bigger number is in front. With no z-index, the element later in the HTML is on top.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الرقم الأكبر قدام. ولو مفيش<bdi class="bil-en bil-nw" dir="ltr"> z-index</bdi>، اللي مكتوب بعد التاني في الـ<bdi class="bil-en bil-nw" dir="ltr"> HTML </bdi>هو اللي فوق.</p></li>
+<li><b>Table borders</b><p class="en" data-bil="en" data-bil-lab="1">Border on table, th and td gives double lines. border-collapse: collapse merges them into single lines. Border on the table alone gives only an outer frame.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">من غير<bdi class="bil-en bil-nw" dir="ltr"> border-collapse </bdi>هتشوف خطين. ولو حطيت الإطار على الجدول بس، هيبان برواز من بره فقط.</p></li>
+<li><b>Styling tables</b><p class="en" data-bil="en" data-bil-lab="1">padding: 15px inside cells, border-bottom for dividers, tr:hover to highlight a row, tr:nth-child(even) for zebra stripes, and a wrapper with overflow-x: auto so a wide table scrolls on a phone.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">التمييز بين الصفوف بـ<bdi class="bil-en bil-nw" dir="ltr"> nth-child</bdi>، والـ<bdi class="bil-en bil-nw" dir="ltr"> hover </bdi>بيلون الصف اللي تحته الماوس، والجدول العريض بيتحط جوه<bdi class="bil-en bil-nw" dir="ltr"> div </bdi>فيه<bdi class="bil-en" dir="ltr"> overflow-x: auto.</bdi></p></li>
 </ol>
-<h2>مثال سريع · quick example</h2>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
 <div class="ex"><p class="q">A badge in the corner of a card</p><p class="a">.card   { position: relative; }
 .badge  { position: absolute; top: 0; right: 0; }
 
 Without position: relative on the card, the badge
 positions itself against the page body instead.</p></div>
 <section class="cheat" id="cheatsheet">
-<h2>شيت سريع · cheat sheet</h2>
+<h2>cheat sheet<span class="bil-h-ar" dir="rtl" lang="ar">شيت سريع</span></h2>
 <p class="cheat-intro">Float, the five position values and the table styling you need for the lab, with the rule for choosing between them.</p>
-<p class="cheat-intro ca" lang="ar" dir="rtl">الـ float والخمس قيم بتاعة position وتنسيق الجداول اللي محتاجه في اللاب، ومعاهم قاعدة الاختيار.</p><p class="cheat-intro" style="margin-top:6px"><b style="color:#fbbf24">Preview</b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
+<p class="cheat-intro ca" data-bil="ar" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> float </bdi>والخمس قيم بتاعة<bdi class="bil-en bil-nw" dir="ltr"> position </bdi>وتنسيق الجداول اللي محتاجه في اللاب، ومعاهم قاعدة الاختيار.</p><p class="cheat-intro" data-bil="ar" dir="rtl" lang="ar" style="margin-top:6px"><b style="color:#fbbf24"><bdi class="bil-en bil-nw" dir="ltr">Preview</bdi></b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
-<p class="cgt">خروج من الترتيب · leaving normal flow</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">خروج من الترتيب<bdi class="bil-en" dir="ltr"> · leaving normal flow</bdi></p>
 <div class="crow">
 <code>li { display: inline; }</code>
 <div>
-<p class="cw">Overriding display turns a stacked list into a horizontal menu. It changes how the box behaves, not what the element is.</p>
-<p class="ca" lang="ar" dir="rtl">تغيير الـ display بيحوّل قايمة تحت بعضها لمنيو أفقي. بيغيّر تصرف الصندوق، مش نوع العنصر.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="0">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Overriding display turns a stacked list into a horizontal menu. It changes how the box behaves, not what the element is.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">تغيير الـ<bdi class="bil-en bil-nw" dir="ltr"> display </bdi>بيحوّل قايمة تحت بعضها لمنيو أفقي. بيغيّر تصرف الصندوق، مش نوع العنصر.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="0" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>float: left | right</code>
 <div>
-<p class="cw">Pushes the element to one side and lets the following content wrap around it, like a magazine picture. It leaves normal flow.</p>
-<p class="ca" lang="ar" dir="rtl">بيدفع العنصر لجنب والباقي بيلف حواليه، زي صورة في مجلة. وبيخرج من الترتيب الطبيعي.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="1">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Pushes the element to one side and lets the following content wrap around it, like a magazine picture. It leaves normal flow.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيدفع العنصر لجنب والباقي بيلف حواليه، زي صورة في مجلة. وبيخرج من الترتيب الطبيعي.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="1" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>clear: both</code>
 <div>
-<p class="cw">Says this element may not sit beside anything floating, so it starts below it. The fix for a footer that wraps a floated image.</p>
-<p class="ca" lang="ar" dir="rtl">بيقول العنصر ده ميقعدش جنب أي حاجة عايمة، فبينزل تحتها. ده حل الفوتر اللي بيلف حوالين صورة عايمة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="2">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Says this element may not sit beside anything floating, so it starts below it. The fix for a footer that wraps a floated image.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيقول العنصر ده ميقعدش جنب أي حاجة عايمة، فبينزل تحتها. ده حل الفوتر اللي بيلف حوالين صورة عايمة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="2" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">الـ position</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> position</bdi></p>
 <div class="crow">
 <code>position: static</code>
 <div>
-<p class="cw">The default. Normal flow decides the place, and top/left/right/bottom are ignored completely.</p>
-<p class="ca" lang="ar" dir="rtl">الافتراضي. الترتيب الطبيعي بيحدد المكان، و top و left و right و bottom بيتجاهلوا خالص.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="3">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The default. Normal flow decides the place, and top/left/right/bottom are ignored completely.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الافتراضي. الترتيب الطبيعي بيحدد المكان، و<bdi class="bil-en bil-nw" dir="ltr"> top </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> left </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> right </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> bottom </bdi>بيتجاهلوا خالص.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="3" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>position: relative</code>
 <div>
-<p class="cw">Moved from where it would have been, and its original gap stays reserved. The usual job: being the anchor for an absolute child.</p>
-<p class="ca" lang="ar" dir="rtl">بيتحرك من مكانه الأصلي، وفراغه الأصلي بيفضل محجوز. أشهر استخدام: يكون هو المرجع لعنصر absolute جواه.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="4">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Moved from where it would have been, and its original gap stays reserved. The usual job: being the anchor for an absolute child.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيتحرك من مكانه الأصلي، وفراغه الأصلي بيفضل محجوز. أشهر استخدام: يكون هو المرجع لعنصر<bdi class="bil-en bil-nw" dir="ltr"> absolute </bdi>جواه.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="4" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>position: absolute</code>
 <div>
-<p class="cw">Placed against the nearest ancestor that has any position except static. With none, it goes against the page body.</p>
-<p class="ca" lang="ar" dir="rtl">بيتحط بالنسبة لأقرب أب عنده position مش static. ولو مفيش، بيبقى بالنسبة لجسم الصفحة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="5">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Placed against the nearest ancestor that has any position except static. With none, it goes against the page body.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيتحط بالنسبة لأقرب أب عنده<bdi class="bil-en bil-nw" dir="ltr"> position </bdi>مش<bdi class="bil-en bil-nw" dir="ltr"> static. </bdi>ولو مفيش، بيبقى بالنسبة لجسم الصفحة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="5" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>position: fixed</code>
 <div>
-<p class="cw">Stuck to the viewport: it stays in the same spot while the page scrolls. A fixed header or a floating button.</p>
-<p class="ca" lang="ar" dir="rtl">ملزوق في الشاشة: بيفضل في نفس المكان وانت بتعمل سكرول. هيدر ثابت أو زرار عايم.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="6">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Stuck to the viewport: it stays in the same spot while the page scrolls. A fixed header or a floating button.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">ملزوق في الشاشة: بيفضل في نفس المكان وانت بتعمل سكرول. هيدر ثابت أو زرار عايم.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="6" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>position: sticky</code>
 <div>
-<p class="cw">Normal until the scroll reaches the offset you set, then it sticks. Needs a top value, or it never sticks.</p>
-<p class="ca" lang="ar" dir="rtl">عادي لحد ما السكرول يوصل للحد اللي انت محدده، وبعدها بيلزق. لازم تحدد top وإلا مش هيلزق.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="7">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Normal until the scroll reaches the offset you set, then it sticks. Needs a top value, or it never sticks.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">عادي لحد ما السكرول يوصل للحد اللي انت محدده، وبعدها بيلزق. لازم تحدد<bdi class="bil-en bil-nw" dir="ltr"> top </bdi>وإلا مش هيلزق.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="7" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>top · right · bottom · left</code>
 <div>
-<p class="cw">The offsets that move a positioned element. They do nothing at all while position is static.</p>
-<p class="ca" lang="ar" dir="rtl">الإزاحات اللي بتحرك العنصر المتموضع. مش بتعمل حاجة خالص طول ما الـ position لسه static.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="8">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The offsets that move a positioned element. They do nothing at all while position is static.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الإزاحات اللي بتحرك العنصر المتموضع. مش بتعمل حاجة خالص طول ما الـ<bdi class="bil-en bil-nw" dir="ltr"> position </bdi>لسه<bdi class="bil-en bil-nw" dir="ltr"> static.</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="8" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>z-index: 2</code>
 <div>
-<p class="cw">Stack order for positioned elements. Bigger number in front. Without any z-index, the element later in the HTML is on top.</p>
-<p class="ca" lang="ar" dir="rtl">ترتيب الرص للعناصر المتموضعة. الرقم الأكبر قدام. ولو مفيش z-index، اللي مكتوب بعد في HTML بيبقى فوق.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="9">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Stack order for positioned elements. Bigger number in front. Without any z-index, the element later in the HTML is on top.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">ترتيب الرص للعناصر المتموضعة. الرقم الأكبر قدام. ولو مفيش<bdi class="bil-en bil-nw" dir="ltr"> z-index</bdi>، اللي مكتوب بعد في<bdi class="bil-en bil-nw" dir="ltr"> HTML </bdi>بيبقى فوق.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="9" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">تنسيق الجداول · styling tables</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">تنسيق الجداول<bdi class="bil-en" dir="ltr"> · styling tables</bdi></p>
 <div class="crow">
 <code>border-collapse: collapse;</code>
 <div>
-<p class="cw">Merges the table and cell borders into single lines. Without it every border shows twice.</p>
-<p class="ca" lang="ar" dir="rtl">بيدمج إطار الجدول وإطار الخلايا في خط واحد. من غيره كل إطار بيبان مرتين.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="10">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Merges the table and cell borders into single lines. Without it every border shows twice.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيدمج إطار الجدول وإطار الخلايا في خط واحد. من غيره كل إطار بيبان مرتين.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="10" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>th, td { padding: 15px; text-align: left; }</code>
 <div>
-<p class="cw">Space between the cell border and its text, and the alignment inside the cell. Tables look cramped with no padding.</p>
-<p class="ca" lang="ar" dir="rtl">مسافة بين إطار الخلية ونصها، والمحاذاة جوه الخلية. الجدول من غير padding بيبقى مخنوق.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="11">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Space between the cell border and its text, and the alignment inside the cell. Tables look cramped with no padding.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">مسافة بين إطار الخلية ونصها، والمحاذاة جوه الخلية. الجدول من غير<bdi class="bil-en bil-nw" dir="ltr"> padding </bdi>بيبقى مخنوق.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="11" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>th, td { border-bottom: 1px solid #ddd; }</code>
 <div>
-<p class="cw">A divider line under each row instead of a full grid. The modern clean look.</p>
-<p class="ca" lang="ar" dir="rtl">خط فاصل تحت كل صف بدل شبكة كاملة. ده الشكل النضيف الحديث.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="12">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A divider line under each row instead of a full grid. The modern clean look.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">خط فاصل تحت كل صف بدل شبكة كاملة. ده الشكل النضيف الحديث.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="12" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>tr:hover { background-color: #f5f5f5; }</code>
 <div>
-<p class="cw">Highlights the row under the mouse, so the eye does not lose the line on a wide table.</p>
-<p class="ca" lang="ar" dir="rtl">بيلوّن الصف اللي تحت الماوس، فعينك متتوهش في جدول عريض.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="13">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Highlights the row under the mouse, so the eye does not lose the line on a wide table.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيلوّن الصف اللي تحت الماوس، فعينك متتوهش في جدول عريض.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="13" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>tr:nth-child(even) { … }</code>
 <div>
-<p class="cw">Zebra stripes: every second row. The header row counts as row 1, so even means the second data row onwards.</p>
-<p class="ca" lang="ar" dir="rtl">خطوط زيبرا: كل صف تاني. صف العناوين بيتحسب رقم 1، فـ even بيبدأ من تاني صف بيانات.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="14">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Zebra stripes: every second row. The header row counts as row 1, so even means the second data row onwards.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">خطوط زيبرا: كل صف تاني. صف العناوين بيتحسب رقم 1، فـ<bdi class="bil-en bil-nw" dir="ltr"> even </bdi>بيبدأ من تاني صف بيانات.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="14" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;caption&gt; + caption-side</code>
 <div>
-<p class="cw">A table title, top by default, caption-side: bottom moves it under the table.</p>
-<p class="ca" lang="ar" dir="rtl">عنوان للجدول، فوق افتراضيًا، و caption-side: bottom بينزّله تحت.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="15">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A table title, top by default, caption-side: bottom moves it under the table.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">عنوان للجدول، فوق افتراضيًا، و<bdi class="bil-en" dir="ltr"> caption-side: bottom </bdi>بينزّله تحت.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="15" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;div style="overflow-x: auto"&gt;…&lt;/div&gt;</code>
 <div>
-<p class="cw">Wraps a wide table so it scrolls sideways on a phone instead of breaking the page. Wrap it, do not shrink it.</p>
-<p class="ca" lang="ar" dir="rtl">بيلف الجدول العريض فيعمل سكرول أفقي على الموبايل بدل ما يكسر الصفحة. لفّه، متصغّرش الخط.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="16">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Wraps a wide table so it scrolls sideways on a phone instead of breaking the page. Wrap it, do not shrink it.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيلف الجدول العريض فيعمل سكرول أفقي على الموبايل بدل ما يكسر الصفحة. لفّه، متصغّرش الخط.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="16" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="pick">
-<p class="cgt">متى تختار إيه؟ · which one</p>
-<p class="pl">relative ولا absolute ولا fixed ولا sticky؟</p>
-<p class="cw">Moving a thing a little and keeping its gap: relative. Placing a badge inside a card: absolute, with relative on the card. A bar that never leaves the screen: fixed. A nav that sticks after scrolling a bit: sticky.</p>
-<p class="ca" lang="ar" dir="rtl">تحريك بسيط مع الاحتفاظ بالفراغ → relative. بادج جوه كارت → absolute والأب relative. شريط مش بيسيب الشاشة → fixed. منيو بيلزق بعد سكرول → sticky.</p>
-<p class="pl">float ولا flex؟</p>
-<p class="cw">Text wrapping around a picture, magazine style: float. Laying out a row of cards or a navbar: flex (Lecture 7), because float was never built for that.</p>
-<p class="ca" lang="ar" dir="rtl">نص بيلف حوالين صورة زي المجلة → float. صف كروت أو نافبار → flex في المحاضرة 7، لأن float مش معمول لكده أصلًا.</p>
-<p class="pl">امتى nth-child وامتى hover؟</p>
-<p class="cw">nth-child for a permanent pattern (stripes). hover for feedback while the mouse is there. They work together on the same table.</p>
-<p class="ca" lang="ar" dir="rtl">nth-child لنمط ثابت (الزيبرا). hover لتغذية بصرية طول ما الماوس موجود. والاتنين بيشتغلوا مع بعض على نفس الجدول.</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">متى تختار إيه؟<bdi class="bil-en" dir="ltr"> · which one</bdi></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">relative </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> absolute </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> fixed </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> sticky</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Moving a thing a little and keeping its gap: relative. Placing a badge inside a card: absolute, with relative on the card. A bar that never leaves the screen: fixed. A nav that sticks after scrolling a bit: sticky.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">تحريك بسيط مع الاحتفاظ بالفراغ<bdi class="bil-en" dir="ltr"> → relative. </bdi>بادج جوه كارت<bdi class="bil-en" dir="ltr"> → absolute </bdi>والأب<bdi class="bil-en bil-nw" dir="ltr"> relative. </bdi>شريط مش بيسيب الشاشة<bdi class="bil-en" dir="ltr"> → fixed. </bdi>منيو بيلزق بعد سكرول<bdi class="bil-en" dir="ltr"> → sticky.</bdi></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">float </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> flex</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Text wrapping around a picture, magazine style: float. Laying out a row of cards or a navbar: flex (Lecture 7), because float was never built for that.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">نص بيلف حوالين صورة زي المجلة<bdi class="bil-en" dir="ltr"> → float. </bdi>صف كروت أو نافبار<bdi class="bil-en" dir="ltr"> → flex </bdi>في المحاضرة 7، لأن<bdi class="bil-en bil-nw" dir="ltr"> float </bdi>مش معمول لكده أصلًا.</p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">امتى<bdi class="bil-en bil-nw" dir="ltr"> nth-child </bdi>وامتى<bdi class="bil-en bil-nw" dir="ltr"> hover</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">nth-child for a permanent pattern (stripes). hover for feedback while the mouse is there. They work together on the same table.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">nth-child </bdi>لنمط ثابت (الزيبرا<bdi class="bil-en" dir="ltr">). hover </bdi>لتغذية بصرية طول ما الماوس موجود. والاتنين بيشتغلوا مع بعض على نفس الجدول.</p>
 </div>
 </section>
-<h2>قبل الامتحان · before the exam</h2>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
-<li>أشرح الفرق بين relative و absolute و fixed بمثال لكل واحد</li>
-<li>أخلي منيو أفقي من قائمة ul/li</li>
-<li>أعمل جدول بحدود مفردة وصفوف مخططة</li>
+<li data-bil="ar" dir="rtl" lang="ar">أشرح الفرق بين<bdi class="bil-en bil-nw" dir="ltr"> relative </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> absolute </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> fixed </bdi>بمثال لكل واحد</li>
+<li data-bil="ar" dir="rtl" lang="ar">أخلي منيو أفقي من قائمة<bdi class="bil-en bil-nw" dir="ltr"> ul/li</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أعمل جدول بحدود مفردة وصفوف مخططة</li>
 </ul>
 <footer>
 <a class="pdf" href="../../files/web/lec6.pdf">محاضرة PDF</a>

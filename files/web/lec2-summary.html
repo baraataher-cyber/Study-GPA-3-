@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a0f1e">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
 <title>Lecture 2: Links, Images &amp; Lists · Study Hub</title>
 <style>
 :root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
@@ -70,166 +71,188 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 .pv-frame{display:block;width:100%;border:0;height:210px;background:#fff;overflow:auto}
 @media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
 <div class="wrap">
 <a class="back" href="../../index.html">← Study Hub</a>
-<p class="sub">Programming 2 (Web) · برمجة 2 (ويب)</p>
-<h1>Lecture 2: Links, Images &amp; Lists<small>المحاضرة 2: اللينكات والصور والقوائم</small></h1>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Programming 2 (Web) · </bdi>برمجة 2 (ويب)</p>
+<h1>Lecture 2<span class="bil-h-ar" dir="rtl" lang="ar">Links, Images &amp; Lists المحاضرة 2 · اللينكات والصور والقوائم</span></h1>
 <section class="star">
 <span class="tag">أهم حاجة في المحاضرة · the one thing</span>
-<p class="en">href is where a link goes, src is where a file comes from, and a relative path is what you use inside your own site: ../ climbs one folder.</p>
-<p class="ar">href للمكان اللي اللينك بيروحه، و src للمكان اللي الملف بيتجيب منه. جوه موقعك استخدم مسار نسبي، و .. معناها اطلَع فولدر واحد لفوق.</p>
+<p class="en" data-bil="en" data-bil-lab="1">href is where a link goes, src is where a file comes from, and a relative path is what you use inside your own site: ../ climbs one folder.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">href </bdi>للمكان اللي اللينك بيروحه، و<bdi class="bil-en bil-nw" dir="ltr"> src </bdi>للمكان اللي الملف بيتجيب منه. جوه موقعك استخدم مسار نسبي، و .. معناها اطلَع فولدر واحد لفوق.</p>
 </section>
-<h2>أهم النقاط · key points</h2>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
 <ol class="pts">
-<li><b>The &lt;a&gt; tag</b><p class="en">&lt;a href=&quot;page2.html&quot;&gt;Click me&lt;/a&gt; — the href is for the browser, the text between the tags is what the user clicks.</p><p class="ar">الـ href مكان الرحلة، والنص اللي بين التاجين هو اللي بيتضغط. من غير href مفيش لينك.</p></li>
-<li><b>Absolute vs. relative URLs</b><p class="en">Absolute names the server (https://google.com) and works from anywhere. Relative (about.html) means from where I am now, and is what you use for your own pages.</p><p class="ar">المطلق فيه السيرفر كامل، والنسبي بيقول «من هنا». مواقعك إنت = نسبي، مواقع غيرك = مطلق.</p></li>
-<li><b>Three relative paths</b><p class="en">about.html same folder, pages/contact.html into a folder, ../index.html up one level. Every .. climbs one folder.</p><p class="ar">نفس الفولدر: الاسم بس. جوّه فولدر: اسم الفولدر/الملف. لفوق: .. وكل .. بترجع فولدر.</p></li>
-<li><b>The &lt;img&gt; tag</b><p class="en">&lt;img src=&quot;cat.jpg&quot; alt=&quot;A sleeping cat&quot;&gt; — self-closing, no &lt;/img&gt;. src is the path, alt describes the picture for screen readers, broken images and search engines.</p><p class="ar">الصورة مش جوه الملف، التاج بيشاور عليها. مفيش &lt;/img&gt;، والـ alt مش اختياري: بيوصف الصورة للـ screen reader ولما الصورة تبوظ.</p></li>
-<li><b>Links around images and other targets</b><p class="en">Wrapping an &lt;img&gt; in an &lt;a&gt; makes it clickable. href can also be mailto:, tel:, #section, or a file with download.</p><p class="ar">لو حطيت الصورة جوه &lt;a&gt; بقت لينك. والـ href ينفع mailto و tel و #id ينقلك لنفس الصفحة.</p></li>
-<li><b>Lists</b><p class="en">&lt;ul&gt; when order does not matter, &lt;ol&gt; when it does, and every item in its own &lt;li&gt;. Lists can be nested inside an &lt;li&gt;.</p><p class="ar">ul للعناصر اللي ترتيبها مش مهم، ol للخطوات، وكل عنصر في li. القوائم بتتداخل جوه li.</p></li>
+<li><b>The &lt;a&gt; tag</b><p class="en" data-bil="en" data-bil-lab="1">&lt;a href="page2.html"&gt;Click me&lt;/a&gt; — the href is for the browser, the text between the tags is what the user clicks.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> href </bdi>مكان الرحلة، والنص اللي بين التاجين هو اللي بيتضغط. من غير<bdi class="bil-en bil-nw" dir="ltr"> href </bdi>مفيش لينك.</p></li>
+<li><b>Absolute vs. relative URLs</b><p class="en" data-bil="en" data-bil-lab="1">Absolute names the server (https://google.com) and works from anywhere. Relative (about.html) means from where I am now, and is what you use for your own pages.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">المطلق فيه السيرفر كامل، والنسبي بيقول «من هنا». مواقعك إنت = نسبي، مواقع غيرك = مطلق.</p></li>
+<li><b>Three relative paths</b><p class="en" data-bil="en" data-bil-lab="1">about.html same folder, pages/contact.html into a folder, ../index.html up one level. Every .. climbs one folder.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">نفس الفولدر: الاسم بس. جوّه فولدر: اسم الفولدر/الملف. لفوق: .. وكل .. بترجع فولدر.</p></li>
+<li><b>The &lt;img&gt; tag</b><p class="en" data-bil="en" data-bil-lab="1">&lt;img src="cat.jpg" alt="A sleeping cat"&gt; — self-closing, no &lt;/img&gt;. src is the path, alt describes the picture for screen readers, broken images and search engines.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الصورة مش جوه الملف، التاج بيشاور عليها. مفيش<bdi class="bil-en bil-nw" dir="ltr"> &lt;/img&gt;</bdi>، والـ<bdi class="bil-en bil-nw" dir="ltr"> alt </bdi>مش اختياري: بيوصف الصورة للـ<bdi class="bil-en" dir="ltr"> screen reader </bdi>ولما الصورة تبوظ.</p></li>
+<li><b>Links around images and other targets</b><p class="en" data-bil="en" data-bil-lab="1">Wrapping an &lt;img&gt; in an &lt;a&gt; makes it clickable. href can also be mailto:, tel:, #section, or a file with download.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لو حطيت الصورة جوه<bdi class="bil-en bil-nw" dir="ltr"> &lt;a&gt; </bdi>بقت لينك. والـ<bdi class="bil-en bil-nw" dir="ltr"> href </bdi>ينفع<bdi class="bil-en bil-nw" dir="ltr"> mailto </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> tel </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> #id </bdi>ينقلك لنفس الصفحة.</p></li>
+<li><b>Lists</b><p class="en" data-bil="en" data-bil-lab="1">&lt;ul&gt; when order does not matter, &lt;ol&gt; when it does, and every item in its own &lt;li&gt;. Lists can be nested inside an &lt;li&gt;.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">ul </bdi>للعناصر اللي ترتيبها مش مهم،<bdi class="bil-en bil-nw" dir="ltr"> ol </bdi>للخطوات، وكل عنصر في<bdi class="bil-en bil-nw" dir="ltr"> li. </bdi>القوائم بتتداخل جوه<bdi class="bil-en bil-nw" dir="ltr"> li.</bdi></p></li>
 </ol>
-<h2>مثال سريع · quick example</h2>
-<div class="ex"><p class="q">From index.html, link to a page inside pages/ and show an image from images/</p><p class="a">&lt;a href=&quot;pages/contact.html&quot;&gt;Contact&lt;/a&gt;
-&lt;img src=&quot;images/logo.png&quot; alt=&quot;Minia University logo&quot; width=&quot;300&quot;&gt;
-&lt;a href=&quot;../index.html&quot;&gt;Up one level&lt;/a&gt;</p></div>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
+<div class="ex"><p class="q">From index.html, link to a page inside pages/ and show an image from images/</p><p class="a">&lt;a href="pages/contact.html"&gt;Contact&lt;/a&gt;
+&lt;img src="images/logo.png" alt="Minia University logo" width="300"&gt;
+&lt;a href="../index.html"&gt;Up one level&lt;/a&gt;</p></div>
 <section class="cheat" id="cheatsheet">
-<h2>شيت سريع · cheat sheet</h2>
+<h2>cheat sheet<span class="bil-h-ar" dir="rtl" lang="ar">شيت سريع</span></h2>
 <p class="cheat-intro">Links, images, lists and paths from this lecture, with the rule for picking each one.</p>
-<p class="cheat-intro ca" lang="ar" dir="rtl">اللينكات والصور والقوايم والمسارات في المحاضرة دي، ومعاها قاعدة الاختيار بين كل واحد والتاني.</p><p class="cheat-intro" style="margin-top:6px"><b style="color:#fbbf24">Preview</b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
+<p class="cheat-intro ca" data-bil="ar" dir="rtl" lang="ar">اللينكات والصور والقوايم والمسارات في المحاضرة دي، ومعاها قاعدة الاختيار بين كل واحد والتاني.</p><p class="cheat-intro" data-bil="ar" dir="rtl" lang="ar" style="margin-top:6px"><b style="color:#fbbf24"><bdi class="bil-en bil-nw" dir="ltr">Preview</bdi></b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
-<p class="cgt">اللينكات · links</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">اللينكات<bdi class="bil-en" dir="ltr"> · links</bdi></p>
 <div class="crow">
 <code>&lt;a href="page.html"&gt;text&lt;/a&gt;</code>
 <div>
-<p class="cw">The anchor. href is where the browser goes, the text between the tags is what the user clicks. Both matter.</p>
-<p class="ca" lang="ar" dir="rtl">اللينك. href هو المكان اللي المتصفح بيروحه، والنص اللي بين التاجين هو اللي المستخدم بيدوس عليه. الاتنين مهمين.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="0">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The anchor. href is where the browser goes, the text between the tags is what the user clicks. Both matter.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">اللينك<bdi class="bil-en" dir="ltr">. href </bdi>هو المكان اللي المتصفح بيروحه، والنص اللي بين التاجين هو اللي المستخدم بيدوس عليه. الاتنين مهمين.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="0" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;a href="https://site.com/a.html"&gt;</code>
 <div>
-<p class="cw">Absolute URL: protocol + domain + path. Works from any page on the internet, and breaks if that site moves.</p>
-<p class="ca" lang="ar" dir="rtl">لينك مطلق: بروتوكول ودومين ومسار. بيشتغل من أي صفحة على الإنترنت، وبيبوظ لو الموقع التاني غيّر مكانه.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="1">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Absolute URL: protocol + domain + path. Works from any page on the internet, and breaks if that site moves.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لينك مطلق: بروتوكول ودومين ومسار. بيشتغل من أي صفحة على الإنترنت، وبيبوظ لو الموقع التاني غيّر مكانه.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="1" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;a href="pages/contact.html"&gt;</code>
 <div>
-<p class="cw">Relative URL: a path from the page you are on. Same folder needs no slash, a subfolder needs one, ../ climbs one folder.</p>
-<p class="ca" lang="ar" dir="rtl">لينك نسبي: مسار من الصفحة اللي انت فيها. نفس الفولدر من غير سلاش، فولدر جواه بسلاش، و ../ بيطلع فولدر لفوق.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="2">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Relative URL: a path from the page you are on. Same folder needs no slash, a subfolder needs one, ../ climbs one folder.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لينك نسبي: مسار من الصفحة اللي انت فيها. نفس الفولدر من غير سلاش، فولدر جواه بسلاش، و ../ بيطلع فولدر لفوق.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="2" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>target="_blank" rel="noopener"</code>
 <div>
-<p class="cw">Opens the link in a new tab so the visitor keeps your page. rel="noopener" stops the new page from touching yours. External links only.</p>
-<p class="ca" lang="ar" dir="rtl">بيفتح اللينك في تاب جديد عشان الزائر ميضيعش صفحتك. و rel="noopener" بيمنع الصفحة الجديدة إنها تتحكم في صفحتك. للينكات الخارجية بس.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="3">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Opens the link in a new tab so the visitor keeps your page. rel="noopener" stops the new page from touching yours. External links only.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيفتح اللينك في تاب جديد عشان الزائر ميضيعش صفحتك. و<bdi class="bil-en bil-nw" dir="ltr"> rel="noopener" </bdi>بيمنع الصفحة الجديدة إنها تتحكم في صفحتك. للينكات الخارجية بس.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="3" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>href="mailto:me@mu.edu.eg"</code>
 <div>
-<p class="cw">Opens the mail app with the address already filled in.</p>
-<p class="ca" lang="ar" dir="rtl">بيفتح برنامج الإيميل والعنوان متكتب جاهز.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="4">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Opens the mail app with the address already filled in.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيفتح برنامج الإيميل والعنوان متكتب جاهز.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="4" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>href="tel:+201234567890"</code>
 <div>
-<p class="cw">Starts a phone call on a phone. Useless on a laptop.</p>
-<p class="ca" lang="ar" dir="rtl">بيبدأ مكالمة على الموبايل. على الكمبيوتر ملهوش لازمة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="5">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Starts a phone call on a phone. Useless on a laptop.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيبدأ مكالمة على الموبايل. على الكمبيوتر ملهوش لازمة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="5" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>href="#section2"</code>
 <div>
-<p class="cw">Jumps to the element that carries id="section2" on the same page. The id must exist and be spelled the same.</p>
-<p class="ca" lang="ar" dir="rtl">بينط للعنصر اللي عنده id="section2" في نفس الصفحة. لازم الـ id يكون موجود ومكتوب بنفس الحروف.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="6">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Jumps to the element that carries id="section2" on the same page. The id must exist and be spelled the same.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بينط للعنصر اللي عنده<bdi class="bil-en bil-nw" dir="ltr"> id="section2" </bdi>في نفس الصفحة. لازم الـ<bdi class="bil-en bil-nw" dir="ltr"> id </bdi>يكون موجود ومكتوب بنفس الحروف.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="6" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>href="cv.pdf" download</code>
 <div>
-<p class="cw">Downloads the file instead of opening it in the browser.</p>
-<p class="ca" lang="ar" dir="rtl">بينزّل الملف بدل ما يفتحه في المتصفح.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="7">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Downloads the file instead of opening it in the browser.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بينزّل الملف بدل ما يفتحه في المتصفح.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="7" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">الصور · images</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">الصور<bdi class="bil-en" dir="ltr"> · images</bdi></p>
 <div class="crow">
 <code>&lt;img src="cat.jpg" alt="A sleeping cat"&gt;</code>
 <div>
-<p class="cw">Self-closing, no &lt;/img&gt;. src points at the file, alt describes it. The image is not inside the HTML; the tag only points at it.</p>
-<p class="ca" lang="ar" dir="rtl">بيتقفل لوحده، مفيش &lt;/img&gt;. الـ src بيشاور على الملف والـ alt بيوصفه. الصورة مش جوه الـ HTML، التاج بيشاور عليها بس.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="8">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Self-closing, no &lt;/img&gt;. src points at the file, alt describes it. The image is not inside the HTML; the tag only points at it.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيتقفل لوحده، مفيش<bdi class="bil-en bil-nw" dir="ltr"> &lt;/img&gt;. </bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> src </bdi>بيشاور على الملف والـ<bdi class="bil-en bil-nw" dir="ltr"> alt </bdi>بيوصفه. الصورة مش جوه الـ<bdi class="bil-en bil-nw" dir="ltr"> HTML</bdi>، التاج بيشاور عليها بس.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="8" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>src="images/cat.jpg"</code>
 <div>
-<p class="cw">Exactly the same path rules as href: same folder, a subfolder, or ../ to go up. Forward slash only, never a backslash.</p>
-<p class="ca" lang="ar" dir="rtl">نفس قواعد مسار الـ href بالظبط: نفس الفولدر، فولدر جواه، أو ../ لفوق. السلاش للأمام بس، مش باك سلاش.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="9">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Exactly the same path rules as href: same folder, a subfolder, or ../ to go up. Forward slash only, never a backslash.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">نفس قواعد مسار الـ<bdi class="bil-en bil-nw" dir="ltr"> href </bdi>بالظبط: نفس الفولدر، فولدر جواه، أو ../ لفوق. السلاش للأمام بس، مش باك سلاش.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="9" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>alt="A grey cat asleep on a keyboard"</code>
 <div>
-<p class="cw">Read aloud by screen readers, shown when the image fails, and read by Google. Describe what the picture shows, not the filename.</p>
-<p class="ca" lang="ar" dir="rtl">القارئ الصوتي بيقراه، وبيظهر لو الصورة باظت، وجوجل بيقراه. اوصف اللي في الصورة مش اسم الملف.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="10">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Read aloud by screen readers, shown when the image fails, and read by Google. Describe what the picture shows, not the filename.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">القارئ الصوتي بيقراه، وبيظهر لو الصورة باظت، وجوجل بيقراه. اوصف اللي في الصورة مش اسم الملف.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="10" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>width="150"</code>
 <div>
-<p class="cw">A quick size on the tag. Works, but real sizing is CSS; use it only for a fast fix in a lab.</p>
-<p class="ca" lang="ar" dir="rtl">مقاس سريع على التاج. شغال، بس المقاسات الحقيقية شغل CSS؛ استخدمه في اللاب لما تحتاج حل سريع.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="11">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A quick size on the tag. Works, but real sizing is CSS; use it only for a fast fix in a lab.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">مقاس سريع على التاج. شغال، بس المقاسات الحقيقية شغل<bdi class="bil-en bil-nw" dir="ltr"> CSS</bdi>؛ استخدمه في اللاب لما تحتاج حل سريع.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="11" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">القوايم · lists</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">القوايم<bdi class="bil-en" dir="ltr"> · lists</bdi></p>
 <div class="crow">
 <code>&lt;ul&gt;</code>
 <div>
-<p class="cw">Unordered list: the order does not matter, so each item gets a bullet. Hobbies, links, ingredients.</p>
-<p class="ca" lang="ar" dir="rtl">قايمة مش مرتبة: الترتيب مش مهم، فكل عنصر بياخد نقطة. هوايات، لينكات، مكونات.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="12">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Unordered list: the order does not matter, so each item gets a bullet. Hobbies, links, ingredients.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">قايمة مش مرتبة: الترتيب مش مهم، فكل عنصر بياخد نقطة. هوايات، لينكات، مكونات.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="12" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;ol&gt;</code>
 <div>
-<p class="cw">Ordered list: the order is the point, so items get numbers. Steps, top five, instructions.</p>
-<p class="ca" lang="ar" dir="rtl">قايمة مرتبة: الترتيب هو المعنى، فالعناصر بتاخد أرقام. خطوات، أفضل خمسة، تعليمات.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="13">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Ordered list: the order is the point, so items get numbers. Steps, top five, instructions.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">قايمة مرتبة: الترتيب هو المعنى، فالعناصر بتاخد أرقام. خطوات، أفضل خمسة، تعليمات.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="13" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;li&gt;</code>
 <div>
-<p class="cw">One item. Every item sits inside li, and li sits directly inside ul or ol. Never text loose inside ul.</p>
-<p class="ca" lang="ar" dir="rtl">عنصر واحد. كل عنصر جوه li، و li جوه ul أو ol مباشرة. ومفيش نص سايب جوه ul لوحده.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="14">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">One item. Every item sits inside li, and li sits directly inside ul or ol. Never text loose inside ul.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">عنصر واحد. كل عنصر جوه<bdi class="bil-en bil-nw" dir="ltr"> li</bdi>، و<bdi class="bil-en bil-nw" dir="ltr"> li </bdi>جوه<bdi class="bil-en bil-nw" dir="ltr"> ul </bdi>أو<bdi class="bil-en bil-nw" dir="ltr"> ol </bdi>مباشرة. ومفيش نص سايب جوه<bdi class="bil-en bil-nw" dir="ltr"> ul </bdi>لوحده.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="14" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;li&gt;A &lt;ul&gt;&lt;li&gt;A1&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;</code>
 <div>
-<p class="cw">A nested list goes inside the li it belongs to, after the item text. Outside the li it breaks the list.</p>
-<p class="ca" lang="ar" dir="rtl">القايمة المتداخلة بتتحط جوه الـ li اللي بتخصها، بعد نص العنصر. برّه الـ li بتكسر القايمة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="15">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A nested list goes inside the li it belongs to, after the item text. Outside the li it breaks the list.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">القايمة المتداخلة بتتحط جوه الـ<bdi class="bil-en bil-nw" dir="ltr"> li </bdi>اللي بتخصها، بعد نص العنصر. برّه الـ<bdi class="bil-en bil-nw" dir="ltr"> li </bdi>بتكسر القايمة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="15" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;!-- note --&gt;</code>
 <div>
-<p class="cw">A comment: invisible to visitors, useful to label which file this is or to park a line while testing.</p>
-<p class="ca" lang="ar" dir="rtl">كومنت: مش بيتشاف للزائر، ومفيد تقول فيه الملف ده إيه أو تعطّل سطر وانت بتجرب.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="16">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A comment: invisible to visitors, useful to label which file this is or to park a line while testing.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">كومنت: مش بيتشاف للزائر، ومفيد تقول فيه الملف ده إيه أو تعطّل سطر وانت بتجرب.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="16" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="pick">
-<p class="cgt">متى تختار إيه؟ · which one</p>
-<p class="pl">absolute ولا relative؟</p>
-<p class="cw">Your own pages: relative, always. Another site: absolute, because you cannot know its folders from here.</p>
-<p class="ca" lang="ar" dir="rtl">صفحاتك انت: relative دايمًا. موقع تاني: absolute، لأنك مش عارف فولدراته من هنا.</p>
-<p class="pl"><code>&lt;ul&gt;</code> ولا <code>&lt;ol&gt;</code>؟</p>
-<p class="cw">Does the number carry meaning? A recipe order, a ranking: ol. A set of hobbies or links: ul.</p>
-<p class="ca" lang="ar" dir="rtl">الرقم نفسه ليه معنى؟ ترتيب خطوات أو ترتيب مراكز → ol. مجموعة هوايات أو لينكات → ul.</p>
-<p class="pl">alt فاضي ولا مكتوب؟</p>
-<p class="cw">Content image: write real alt. Pure decoration (a background flourish): alt="" so screen readers skip it. Never leave alt out.</p>
-<p class="ca" lang="ar" dir="rtl">صورة محتوى → alt حقيقي. صورة ديكور بس → alt="" عشان القارئ الصوتي يتخطاها. ومينفعش تسيب alt ناقص أصلًا.</p>
-<p class="pl">target="_blank" امتى؟</p>
-<p class="cw">Only when the link takes the visitor off your site. Between your own pages it just piles up tabs.</p>
-<p class="ca" lang="ar" dir="rtl">بس لما اللينك يطلّع الزائر بره موقعك. بين صفحاتك انت بيعمل زحمة تابات على الفاضي.</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">متى تختار إيه؟<bdi class="bil-en" dir="ltr"> · which one</bdi></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">absolute </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> relative</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Your own pages: relative, always. Another site: absolute, because you cannot know its folders from here.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">صفحاتك انت<bdi class="bil-en" dir="ltr">: relative </bdi>دايمًا. موقع تاني<bdi class="bil-en" dir="ltr">: absolute</bdi>، لأنك مش عارف فولدراته من هنا.</p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><code>&lt;ul&gt;</code> ولا <code>&lt;ol&gt;</code>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Does the number carry meaning? A recipe order, a ranking: ol. A set of hobbies or links: ul.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الرقم نفسه ليه معنى؟ ترتيب خطوات أو ترتيب مراكز<bdi class="bil-en" dir="ltr"> → ol. </bdi>مجموعة هوايات أو لينكات<bdi class="bil-en" dir="ltr"> → ul.</bdi></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">alt </bdi>فاضي ولا مكتوب؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Content image: write real alt. Pure decoration (a background flourish): alt="" so screen readers skip it. Never leave alt out.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">صورة محتوى<bdi class="bil-en" dir="ltr"> → alt </bdi>حقيقي. صورة ديكور بس<bdi class="bil-en" dir="ltr"> → alt="" </bdi>عشان القارئ الصوتي يتخطاها. ومينفعش تسيب<bdi class="bil-en bil-nw" dir="ltr"> alt </bdi>ناقص أصلًا.</p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">target="_blank" </bdi>امتى؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Only when the link takes the visitor off your site. Between your own pages it just piles up tabs.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بس لما اللينك يطلّع الزائر بره موقعك. بين صفحاتك انت بيعمل زحمة تابات على الفاضي.</p>
 </div>
 </section>
-<h2>قبل الامتحان · before the exam</h2>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
-<li>أكتب مسار نسبي لملف جوّه فولدر وللفولدر اللي فوق</li>
-<li>أشرح ليه alt مهم (تلات أسباب)</li>
-<li>أعرف إمتى ul وإمتى ol</li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب مسار نسبي لملف جوّه فولدر وللفولدر اللي فوق</li>
+<li data-bil="ar" dir="rtl" lang="ar">أشرح ليه<bdi class="bil-en bil-nw" dir="ltr"> alt </bdi>مهم (تلات أسباب)</li>
+<li data-bil="ar" dir="rtl" lang="ar">أعرف إمتى<bdi class="bil-en bil-nw" dir="ltr"> ul </bdi>وإمتى<bdi class="bil-en bil-nw" dir="ltr"> ol</bdi></li>
 </ul>
 <footer>
 <a class="pdf" href="../../files/web/lec2.pdf">محاضرة PDF</a>

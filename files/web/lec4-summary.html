@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a0f1e">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
 <title>Lecture 4: Introduction to CSS · Study Hub</title>
 <style>
 :root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
@@ -70,28 +71,50 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 .pv-frame{display:block;width:100%;border:0;height:210px;background:#fff;overflow:auto}
 @media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
 <div class="wrap">
 <a class="back" href="../../index.html">← Study Hub</a>
-<p class="sub">Programming 2 (Web) · برمجة 2 (ويب)</p>
-<h1>Lecture 4: Introduction to CSS<small>المحاضرة 4: مقدمة CSS</small></h1>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Programming 2 (Web) · </bdi>برمجة 2 (ويب)</p>
+<h1>Lecture 4<span class="bil-h-ar" dir="rtl" lang="ar">Introduction to CSS المحاضرة 4 · مقدمة CSS</span></h1>
 <section class="star">
 <span class="tag">أهم حاجة في المحاضرة · the one thing</span>
-<p class="en">A CSS rule is selector { property: value }, and when two rules fight the winner is decided by specificity: id beats class beats element.</p>
-<p class="ar">القاعدة = selector { property: value }. ولما قاعدتين يتخانقوا، اللي بيكسب هو الأكثر تحديدًا: id أقوى من class، و class أقوى من اسم التاج.</p>
+<p class="en" data-bil="en" data-bil-lab="1">A CSS rule is selector { property: value }, and when two rules fight the winner is decided by specificity: id beats class beats element.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">القاعدة<bdi class="bil-en" dir="ltr"> = selector { property: value }. </bdi>ولما قاعدتين يتخانقوا، اللي بيكسب هو الأكثر تحديدًا<bdi class="bil-en" dir="ltr">: id </bdi>أقوى من<bdi class="bil-en bil-nw" dir="ltr"> class</bdi>، و<bdi class="bil-en bil-nw" dir="ltr"> class </bdi>أقوى من اسم التاج.</p>
 </section>
-<h2>أهم النقاط · key points</h2>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
 <ol class="pts">
-<li><b>HTML vs. CSS</b><p class="en">HTML is structure and meaning, CSS is presentation. Keep them apart: content in the .html, look in the .css.</p><p class="ar">HTML للمعنى والبنية، وCSS للشكل. خلطهم بيصعّب أي تعديل بعدين.</p></li>
-<li><b>Three ways to add CSS</b><p class="en">Inline (style=&quot;&quot;), internal (&lt;style&gt; in the head), external (&lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;). External is the standard: one file styles the whole site.</p><p class="ar">inline للحالة الواحدة السريعة، internal لصفحة واحدة، external هو الصح: ملف واحد بيظبط الموقع كله.</p></li>
-<li><b>Selectors</b><p class="en">p targets every paragraph, .card targets a class (reusable), #main-header targets one id (unique). You can group with commas and combine like section.card p.</p><p class="ar">التاج عام، والكلاس بيتكرر، والـ id واحد بس. الفاصلة تجمع أكتر من selector على نفس القاعدة.</p></li>
-<li><b>Pseudo-classes</b><p class="en">:hover, :active, :focus change style on interaction. Link states are written in the order L-V-H-A: :link, :visited, :hover, :active.</p><p class="ar">الترتيب في اللينكات إجباري: link ثم visited ثم hover ثم active. لو غلطت الترتيب بعض الحالات مش هتشتغل.</p></li>
-<li><b>The cascade</b><p class="en">From weakest to strongest: browser default, then stylesheets, then inline styles, then !important. At the same level, the rule written last wins.</p><p class="ar">الترتيب: المتصفح، بعدين الستايل شيت، بعدين inline، بعدين !important. وفي نفس المستوى اللي مكتوب الآخر بيكسب.</p></li>
-<li><b>Specificity</b><p class="en">Score each selector as (ids, classes, elements). #unique is (1,0,0) and always beats .special (0,1,0), which beats p (0,0,1).</p><p class="ar">عُدّ (ids، classes، tags). أي id واحد بيغلب أي عدد من الكلاسات. والحساب من الشمال لليمين.</p></li>
+<li><b>HTML vs. CSS</b><p class="en" data-bil="en" data-bil-lab="1">HTML is structure and meaning, CSS is presentation. Keep them apart: content in the .html, look in the .css.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">HTML </bdi>للمعنى والبنية، و<bdi class="bil-en bil-nw" dir="ltr">CSS </bdi>للشكل. خلطهم بيصعّب أي تعديل بعدين.</p></li>
+<li><b>Three ways to add CSS</b><p class="en" data-bil="en" data-bil-lab="1">Inline (style=""), internal (&lt;style&gt; in the head), external (&lt;link rel="stylesheet" href="styles.css"&gt;). External is the standard: one file styles the whole site.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">inline </bdi>للحالة الواحدة السريعة،<bdi class="bil-en bil-nw" dir="ltr"> internal </bdi>لصفحة واحدة،<bdi class="bil-en bil-nw" dir="ltr"> external </bdi>هو الصح: ملف واحد بيظبط الموقع كله.</p></li>
+<li><b>Selectors</b><p class="en" data-bil="en" data-bil-lab="1">p targets every paragraph, .card targets a class (reusable), #main-header targets one id (unique). You can group with commas and combine like section.card p.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">التاج عام، والكلاس بيتكرر، والـ<bdi class="bil-en bil-nw" dir="ltr"> id </bdi>واحد بس. الفاصلة تجمع أكتر من<bdi class="bil-en bil-nw" dir="ltr"> selector </bdi>على نفس القاعدة.</p></li>
+<li><b>Pseudo-classes</b><p class="en" data-bil="en" data-bil-lab="1">:hover, :active, :focus change style on interaction. Link states are written in the order L-V-H-A: :link, :visited, :hover, :active.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الترتيب في اللينكات إجباري<bdi class="bil-en" dir="ltr">: link </bdi>ثم<bdi class="bil-en bil-nw" dir="ltr"> visited </bdi>ثم<bdi class="bil-en bil-nw" dir="ltr"> hover </bdi>ثم<bdi class="bil-en bil-nw" dir="ltr"> active. </bdi>لو غلطت الترتيب بعض الحالات مش هتشتغل.</p></li>
+<li><b>The cascade</b><p class="en" data-bil="en" data-bil-lab="1">From weakest to strongest: browser default, then stylesheets, then inline styles, then !important. At the same level, the rule written last wins.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الترتيب: المتصفح، بعدين الستايل شيت، بعدين<bdi class="bil-en bil-nw" dir="ltr"> inline</bdi>، بعدين<bdi class="bil-en bil-nw" dir="ltr"> !important. </bdi>وفي نفس المستوى اللي مكتوب الآخر بيكسب.</p></li>
+<li><b>Specificity</b><p class="en" data-bil="en" data-bil-lab="1">Score each selector as (ids, classes, elements). #unique is (1,0,0) and always beats .special (0,1,0), which beats p (0,0,1).</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">عُدّ<bdi class="bil-en bil-nw" dir="ltr"> (ids</bdi>،<bdi class="bil-en bil-nw" dir="ltr"> classes</bdi>،<bdi class="bil-en bil-nw" dir="ltr"> tags). </bdi>أي<bdi class="bil-en bil-nw" dir="ltr"> id </bdi>واحد بيغلب أي عدد من الكلاسات. والحساب من الشمال لليمين.</p></li>
 </ol>
-<h2>مثال سريع · quick example</h2>
-<div class="ex"><p class="q">What colour is the text, and why?</p><p class="a">&lt;p id=&quot;unique&quot; class=&quot;special&quot;&gt;What colour am I?&lt;/p&gt;
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
+<div class="ex"><p class="q">What colour is the text, and why?</p><p class="a">&lt;p id="unique" class="special"&gt;What colour am I?&lt;/p&gt;
 
 p        { color: blue;  }   (0,0,1)
 .special { color: green; }   (0,1,0)
@@ -99,177 +122,177 @@ p        { color: blue;  }   (0,0,1)
 
 Answer: RED — the id wins.</p></div>
 <section class="cheat" id="cheatsheet">
-<h2>شيت سريع · cheat sheet</h2>
+<h2>cheat sheet<span class="bil-h-ar" dir="rtl" lang="ar">شيت سريع</span></h2>
 <p class="cheat-intro">CSS in one page: the three ways to attach it, every selector, and the rule that decides who wins.</p>
-<p class="cheat-intro ca" lang="ar" dir="rtl">الـ CSS في صفحة واحدة: التلات طرق لإضافته، كل المحددات، والقاعدة اللي بتحدد مين بيكسب.</p><p class="cheat-intro" style="margin-top:6px"><b style="color:#fbbf24">Preview</b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
+<p class="cheat-intro ca" data-bil="ar" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>في صفحة واحدة: التلات طرق لإضافته، كل المحددات، والقاعدة اللي بتحدد مين بيكسب.</p><p class="cheat-intro" data-bil="ar" dir="rtl" lang="ar" style="margin-top:6px"><b style="color:#fbbf24"><bdi class="bil-en bil-nw" dir="ltr">Preview</bdi></b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
-<p class="cgt">تضيف الـ CSS إزاي · how to attach it</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">تضيف الـ<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>إزاي<bdi class="bil-en" dir="ltr"> · how to attach it</bdi></p>
 <div class="crow">
 <code>style="color:red"</code>
 <div>
-<p class="cw">Inline: on one element only, beats everything except !important. For a quick one-off, never for a whole page.</p>
-<p class="ca" lang="ar" dir="rtl">إنلاين: على عنصر واحد بس، وبيغلب كل حاجة ما عدا !important. لحل سريع لعنصر واحد، مش لصفحة كاملة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="0">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Inline: on one element only, beats everything except !important. For a quick one-off, never for a whole page.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">إنلاين: على عنصر واحد بس، وبيغلب كل حاجة ما عدا<bdi class="bil-en bil-nw" dir="ltr"> !important. </bdi>لحل سريع لعنصر واحد، مش لصفحة كاملة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="0" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;style&gt; … &lt;/style&gt;</code>
 <div>
-<p class="cw">Internal: a style block in the head. Styles this page only. Fine while learning, not reusable.</p>
-<p class="ca" lang="ar" dir="rtl">إنترنال: بلوك ستايل جوه الـ head. بيظبط الصفحة دي بس. مقبول وانت بتتعلم، بس مش قابل لإعادة الاستخدام.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="1">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Internal: a style block in the head. Styles this page only. Fine while learning, not reusable.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">إنترنال: بلوك ستايل جوه الـ<bdi class="bil-en bil-nw" dir="ltr"> head. </bdi>بيظبط الصفحة دي بس. مقبول وانت بتتعلم، بس مش قابل لإعادة الاستخدام.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="1" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code>
 <div>
-<p class="cw">External: one .css file linked from the head. The standard: one edit updates every page.</p>
-<p class="ca" lang="ar" dir="rtl">إكسترنال: ملف .css واحد بيتوصل من الـ head. ده الأصل: تعديل واحد بيظبط كل الصفحات.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="2">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">External: one .css file linked from the head. The standard: one edit updates every page.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">إكسترنال: ملف<bdi class="bil-en bil-nw" dir="ltr"> .css </bdi>واحد بيتوصل من الـ<bdi class="bil-en bil-nw" dir="ltr"> head. </bdi>ده الأصل: تعديل واحد بيظبط كل الصفحات.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="2" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">المحددات · selectors</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">المحددات<bdi class="bil-en" dir="ltr"> · selectors</bdi></p>
 <div class="crow">
 <code>p { color: blue; }</code>
 <div>
-<p class="cw">Element selector: every p on the page. Good for a baseline, dangerous for one exception.</p>
-<p class="ca" lang="ar" dir="rtl">محدد بالوسم: كل الـ p في الصفحة. كويس كأساس، خطر لو عندك استثناء واحد.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="3">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Element selector: every p on the page. Good for a baseline, dangerous for one exception.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">محدد بالوسم: كل الـ<bdi class="bil-en bil-nw" dir="ltr"> p </bdi>في الصفحة. كويس كأساس، خطر لو عندك استثناء واحد.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="3" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>.card { … }</code>
 <div>
-<p class="cw">Class selector, starts with a dot: every element with class="card". The workhorse, reusable.</p>
-<p class="ca" lang="ar" dir="rtl">محدد بالكلاس، بيبدأ بنقطة: كل عنصر عنده class="card". ده الحصان الشغال، وبيتكرر.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="4">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Class selector, starts with a dot: every element with class="card". The workhorse, reusable.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">محدد بالكلاس، بيبدأ بنقطة: كل عنصر عنده<bdi class="bil-en bil-nw" dir="ltr"> class="card". </bdi>ده الحصان الشغال، وبيتكرر.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="4" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>#header { … }</code>
 <div>
-<p class="cw">ID selector, starts with #: one unique element. Highest specificity of the three, so it is hard to override later.</p>
-<p class="ca" lang="ar" dir="rtl">محدد بالـ id، بيبدأ بـ #: عنصر واحد فريد. أعلى أولوية من التلاتة، فصعب تغلبه بعدين.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="5">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">ID selector, starts with #: one unique element. Highest specificity of the three, so it is hard to override later.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">محدد بالـ<bdi class="bil-en bil-nw" dir="ltr"> id</bdi>، بيبدأ بـ #: عنصر واحد فريد. أعلى أولوية من التلاتة، فصعب تغلبه بعدين.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="5" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>h1, h2, h3 { … }</code>
 <div>
-<p class="cw">Grouping with a comma: one rule, several selectors. Each keeps its own specificity.</p>
-<p class="ca" lang="ar" dir="rtl">تجميع بفاصلة: قاعدة واحدة لأكتر من محدد. وكل محدد بيحتفظ بأولويته لوحده.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="6">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Grouping with a comma: one rule, several selectors. Each keeps its own specificity.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">تجميع بفاصلة: قاعدة واحدة لأكتر من محدد. وكل محدد بيحتفظ بأولويته لوحده.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="6" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>section.card p { … }</code>
 <div>
-<p class="cw">Descendant: a p anywhere inside section.card. More precise, and it does not leak to the rest of the page.</p>
-<p class="ca" lang="ar" dir="rtl">محدد بالتتابع: أي p جوه section.card. أدق، ومش بيتسرب لباقي الصفحة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="7">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Descendant: a p anywhere inside section.card. More precise, and it does not leak to the rest of the page.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">محدد بالتتابع: أي<bdi class="bil-en bil-nw" dir="ltr"> p </bdi>جوه<bdi class="bil-en bil-nw" dir="ltr"> section.card. </bdi>أدق، ومش بيتسرب لباقي الصفحة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="7" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>:hover</code>
 <div>
-<p class="cw">While the mouse is over the element. Buttons, rows, cards.</p>
-<p class="ca" lang="ar" dir="rtl">طول ما الماوس فوق العنصر. أزرار، صفوف، كروت.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="8">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">While the mouse is over the element. Buttons, rows, cards.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">طول ما الماوس فوق العنصر. أزرار، صفوف، كروت.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="8" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>:focus</code>
 <div>
-<p class="cw">While the element is selected by keyboard or click, like an input field. Also the visible ring for Tab users.</p>
-<p class="ca" lang="ar" dir="rtl">طول ما العنصر متحدد بالكيبورد أو بالدوس، زي خانة الإدخال. وكمان الإطار اللي بيبان لمستخدم الـ Tab.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="9">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">While the element is selected by keyboard or click, like an input field. Also the visible ring for Tab users.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">طول ما العنصر متحدد بالكيبورد أو بالدوس، زي خانة الإدخال. وكمان الإطار اللي بيبان لمستخدم الـ<bdi class="bil-en bil-nw" dir="ltr"> Tab.</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="9" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>:active</code>
 <div>
-<p class="cw">The split second of the click itself. Put it after :hover.</p>
-<p class="ca" lang="ar" dir="rtl">لحظة الدوس نفسها. بيتكتب بعد :hover.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="10">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The split second of the click itself. Put it after :hover.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لحظة الدوس نفسها. بيتكتب بعد<bdi class="bil-en bil-nw" dir="ltr"> :hover.</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="10" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>:link و :visited</code>
 <div>
-<p class="cw">A link not opened yet and one already in the browser history. Order matters: link, visited, hover, active.</p>
-<p class="ca" lang="ar" dir="rtl">لينك لسه ما اتفتحش ولينك موجود في تاريخ المتصفح. الترتيب مهم: link ثم visited ثم hover ثم active.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="11">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A link not opened yet and one already in the browser history. Order matters: link, visited, hover, active.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لينك لسه ما اتفتحش ولينك موجود في تاريخ المتصفح. الترتيب مهم<bdi class="bil-en" dir="ltr">: link </bdi>ثم<bdi class="bil-en bil-nw" dir="ltr"> visited </bdi>ثم<bdi class="bil-en bil-nw" dir="ltr"> hover </bdi>ثم<bdi class="bil-en bil-nw" dir="ltr"> active.</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="11" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">مين بيكسب · cascade و specificity</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">مين بيكسب<bdi class="bil-en" dir="ltr"> · cascade </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> specificity</bdi></p>
 <div class="crow">
 <code>!important</code>
 <div>
-<p class="cw">Overrides everything. Works, and then nobody can override you. Emergency only.</p>
-<p class="ca" lang="ar" dir="rtl">بيغلب كل حاجة. شغال، وبعدها محدش يقدر يغلبك. للحالات الطارئة بس.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="12">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Overrides everything. Works, and then nobody can override you. Emergency only.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">بيغلب كل حاجة. شغال، وبعدها محدش يقدر يغلبك. للحالات الطارئة بس.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="12" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>ID &gt; class &gt; element</code>
 <div>
-<p class="cw">The specificity score. When two rules hit the same element, the more specific one wins.</p>
-<p class="ca" lang="ar" dir="rtl">ترتيب الأولوية. لما قاعدتين يلمسوا نفس العنصر، الأكثر تحديدًا بيكسب.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="13">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">The specificity score. When two rules hit the same element, the more specific one wins.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">ترتيب الأولوية. لما قاعدتين يلمسوا نفس العنصر، الأكثر تحديدًا بيكسب.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="13" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>same level → last wins</code>
 <div>
-<p class="cw">Two rules with equal specificity: the one written later in the file wins. Same for external vs internal.</p>
-<p class="ca" lang="ar" dir="rtl">قاعدتين بنفس الأولوية: اللي مكتوبة بعد كده في الملف بتكسب. ونفس الحكاية بين الخارجي والداخلي.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="14">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Two rules with equal specificity: the one written later in the file wins. Same for external vs internal.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">قاعدتين بنفس الأولوية: اللي مكتوبة بعد كده في الملف بتكسب. ونفس الحكاية بين الخارجي والداخلي.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="14" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt">خصائص بتتكرر · properties you will use</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">خصائص بتتكرر<bdi class="bil-en" dir="ltr"> · properties you will use</bdi></p>
 <div class="crow">
 <code>color · background-color</code>
 <div>
-<p class="cw">Text colour and the colour behind it. Names, #hex, rgb().</p>
-<p class="ca" lang="ar" dir="rtl">لون النص واللون اللي وراه. أسماء أو #hex أو rgb().</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="15">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Text colour and the colour behind it. Names, #hex, rgb().</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لون النص واللون اللي وراه. أسماء أو<bdi class="bil-en bil-nw" dir="ltr"> #hex </bdi>أو<bdi class="bil-en bil-nw" dir="ltr"> rgb().</bdi></p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="15" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>font-family · font-size · font-weight</code>
 <div>
-<p class="cw">Typeface, size (px or rem) and thickness (400 normal, 700 bold).</p>
-<p class="ca" lang="ar" dir="rtl">نوع الخط، مقاسه (px أو rem) وسماكته (400 عادي، 700 عريض).</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="16">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Typeface, size (px or rem) and thickness (400 normal, 700 bold).</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">نوع الخط، مقاسه<bdi class="bil-en bil-nw" dir="ltr"> (px </bdi>أو<bdi class="bil-en bil-nw" dir="ltr"> rem) </bdi>وسماكته (400 عادي، 700 عريض).</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="16" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>text-align · line-height</code>
 <div>
-<p class="cw">Horizontal alignment, and the breathing room between lines. 1.5 to 1.6 reads well.</p>
-<p class="ca" lang="ar" dir="rtl">محاذاة النص أفقيًا، والمسافة بين السطور. من 1.5 لـ 1.6 مريحة للقراية.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="17">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Horizontal alignment, and the breathing room between lines. 1.5 to 1.6 reads well.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">محاذاة النص أفقيًا، والمسافة بين السطور. من 1.5 لـ 1.6 مريحة للقراية.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="17" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>margin · padding</code>
 <div>
-<p class="cw">Space outside the element versus space inside it. Same shorthand order in both.</p>
-<p class="ca" lang="ar" dir="rtl">مسافة برّه العنصر مقابل مسافة جواه. ونفس ترتيب الاختصار في الاتنين.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="18">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Space outside the element versus space inside it. Same shorthand order in both.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">مسافة برّه العنصر مقابل مسافة جواه. ونفس ترتيب الاختصار في الاتنين.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="18" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>border · border-radius</code>
 <div>
-<p class="cw">A line around the box, and how round its corners are. border-radius: 50% makes a circle.</p>
-<p class="ca" lang="ar" dir="rtl">خط حوالين الصندوق، وقد إيه الكورنرات مدورة. border-radius: 50% بيعمل دايرة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="19">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">A line around the box, and how round its corners are. border-radius: 50% makes a circle.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">خط حوالين الصندوق، وقد إيه الكورنرات مدورة<bdi class="bil-en" dir="ltr">. border-radius: 50% </bdi>بيعمل دايرة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="19" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>width · height · max-width</code>
 <div>
-<p class="cw">Fixed size versus a ceiling. max-width is what keeps a page from stretching on a big screen.</p>
-<p class="ca" lang="ar" dir="rtl">مقاس ثابت مقابل حد أقصى. max-width هو اللي بيمنع الصفحة تتمطط على شاشة كبيرة.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="20">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Fixed size versus a ceiling. max-width is what keeps a page from stretching on a big screen.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">مقاس ثابت مقابل حد أقصى<bdi class="bil-en" dir="ltr">. max-width </bdi>هو اللي بيمنع الصفحة تتمطط على شاشة كبيرة.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="20" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>box-shadow · transition · transform</code>
 <div>
-<p class="cw">Shadow, smooth change between states, and move/scale/rotate. transition needs a start and an end state.</p>
-<p class="ca" lang="ar" dir="rtl">ظل، وتغيير ناعم بين حالتين، وتحريك أو تكبير أو لف. الـ transition محتاج حالة قبل وحالة بعد.</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="21">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Shadow, smooth change between states, and move/scale/rotate. transition needs a start and an end state.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">ظل، وتغيير ناعم بين حالتين، وتحريك أو تكبير أو لف. الـ<bdi class="bil-en bil-nw" dir="ltr"> transition </bdi>محتاج حالة قبل وحالة بعد.</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="21" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 <div class="crow">
 <code>text-decoration · object-fit</code>
 <div>
-<p class="cw">Underline or none; and how an image fills its box (cover crops, contain fits).</p>
-<p class="ca" lang="ar" dir="rtl">خط تحت النص أو من غيره؛ وإزاي الصورة تملأ الصندوق (cover بتقص، contain بتظبط جوه).</p>
-</div><div class="pv"><button class="pv-btn" type="button" aria-expanded="false" data-pv="22">&#9654; Preview</button><div class="pv-slot" hidden></div></div></div>
+<p class="cw" data-bil="en" data-bil-lab="1">Underline or none; and how an image fills its box (cover crops, contain fits).</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">خط تحت النص أو من غيره؛ وإزاي الصورة تملأ الصندوق<bdi class="bil-en bil-nw" dir="ltr"> (cover </bdi>بتقص،<bdi class="bil-en bil-nw" dir="ltr"> contain </bdi>بتظبط جوه).</p>
+</div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="22" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="pick">
-<p class="cgt">متى تختار إيه؟ · which one</p>
-<p class="pl">inline ولا internal ولا external؟</p>
-<p class="cw">Real pages: external, always. One page with a few rules: internal. One element, one exception, right now: inline.</p>
-<p class="ca" lang="ar" dir="rtl">صفحات حقيقية → external دايمًا. صفحة واحدة وقواعد قليلة → internal. عنصر واحد واستثناء سريع → inline.</p>
-<p class="pl">class ولا id؟</p>
-<p class="cw">Anything you will style: class, even if there is only one today. id is for anchors, label for and JavaScript, and it outranks everything you write later.</p>
-<p class="ca" lang="ar" dir="rtl">أي حاجة هتستايلها → class، حتى لو واحدة دلوقتي. الـ id للأنكور والـ label والـ JS، وبيغلب أي حاجة تكتبها بعده.</p>
-<p class="pl">مين بيكسب؟ الطريقة اللي أتذكرها</p>
-<p class="cw">Inline beats id beats class beats element; between equals, the last one written wins; !important beats all of it.</p>
-<p class="ca" lang="ar" dir="rtl">inline يغلب id يغلب class يغلب الوسم؛ ولو الاتنين زي بعض اللي مكتوب بعد بيكسب؛ و !important بيغلب الكل.</p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">متى تختار إيه؟<bdi class="bil-en" dir="ltr"> · which one</bdi></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">inline </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> internal </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> external</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Real pages: external, always. One page with a few rules: internal. One element, one exception, right now: inline.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">صفحات حقيقية<bdi class="bil-en" dir="ltr"> → external </bdi>دايمًا. صفحة واحدة وقواعد قليلة<bdi class="bil-en" dir="ltr"> → internal. </bdi>عنصر واحد واستثناء سريع<bdi class="bil-en" dir="ltr"> → inline.</bdi></p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">class </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> id</bdi>؟</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Anything you will style: class, even if there is only one today. id is for anchors, label for and JavaScript, and it outranks everything you write later.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">أي حاجة هتستايلها<bdi class="bil-en" dir="ltr"> → class</bdi>، حتى لو واحدة دلوقتي. الـ<bdi class="bil-en bil-nw" dir="ltr"> id </bdi>للأنكور والـ<bdi class="bil-en bil-nw" dir="ltr"> label </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> JS</bdi>، وبيغلب أي حاجة تكتبها بعده.</p>
+<p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">مين بيكسب؟ الطريقة اللي أتذكرها</p>
+<p class="cw" data-bil="en" data-bil-lab="1">Inline beats id beats class beats element; between equals, the last one written wins; !important beats all of it.</p>
+<p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">inline </bdi>يغلب<bdi class="bil-en bil-nw" dir="ltr"> id </bdi>يغلب<bdi class="bil-en bil-nw" dir="ltr"> class </bdi>يغلب الوسم؛ ولو الاتنين زي بعض اللي مكتوب بعد بيكسب؛ و<bdi class="bil-en bil-nw" dir="ltr"> !important </bdi>بيغلب الكل.</p>
 </div>
 </section>
-<h2>قبل الامتحان · before the exam</h2>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
-<li>أحسب specificity لأي selector بالشكل (a,b,c)</li>
-<li>أربط ملف CSS خارجي بـ link في الـ head</li>
-<li>أرتب pseudo-classes بتاعة اللينك L-V-H-A</li>
+<li data-bil="ar" dir="rtl" lang="ar">أحسب<bdi class="bil-en bil-nw" dir="ltr"> specificity </bdi>لأي<bdi class="bil-en bil-nw" dir="ltr"> selector </bdi>بالشكل<bdi class="bil-en bil-nw" dir="ltr"> (a,b,c)</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أربط ملف<bdi class="bil-en bil-nw" dir="ltr"> CSS </bdi>خارجي بـ<bdi class="bil-en bil-nw" dir="ltr"> link </bdi>في الـ<bdi class="bil-en bil-nw" dir="ltr"> head</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أرتب<bdi class="bil-en bil-nw" dir="ltr"> pseudo-classes </bdi>بتاعة اللينك<bdi class="bil-en bil-nw" dir="ltr"> L-V-H-A</bdi></li>
 </ul>
 <footer>
 <a class="pdf" href="../../files/web/lec4.pdf">محاضرة PDF</a>
