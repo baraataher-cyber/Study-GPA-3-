@@ -4,98 +4,113 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a0f1e">
+<meta name="theme-color" content="#101525">
 <title>Study Hub</title>
 <style>
-:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--ok:#22c55e}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{padding:20px 16px 8px;max-width:760px;margin:0 auto}
-h1{margin:0;font-size:1.6rem}
-h1 small{display:block;font-size:.95rem;color:var(--dim);font-weight:400;margin-top:2px}
-.bar{display:flex;gap:8px;margin-top:14px}
-input{flex:1;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px 14px;font-size:1rem;min-width:0}
-input:focus{outline:2px solid var(--accent)}
-main{max-width:760px;margin:0 auto;padding:8px 12px 60px}
-.subj{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
-.subj>button{all:unset;display:flex;width:100%;box-sizing:border-box;align-items:center;gap:10px;padding:16px;cursor:pointer;min-height:56px}
-.subj>button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.sn{flex:1 1 auto;min-width:0}.sn b{font-size:1.05rem;display:block;line-height:1.25}.sn span{color:var(--dim);font-size:.9rem}
-.badge{font-size:.72rem;color:#fff;background:var(--accent);border-radius:999px;padding:2px 9px;white-space:nowrap;flex:0 0 auto}
-.cnt{color:var(--dim);font-size:.8rem;white-space:nowrap}
-.chev{transition:transform .2s;color:var(--dim)}
-.subj.open .chev{transform:rotate(90deg)}
-.body{display:none;border-top:1px solid var(--line);padding:6px 12px 14px}
-.subj.open .body{display:block}
-h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:14px 4px 4px}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 4px;border-bottom:1px solid #1b2850}
-.row:last-child{border-bottom:0}
-.t{flex:1 1 150px;min-width:0}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-a.chip,span.chip{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:64px;padding:0 14px;border-radius:10px;font-size:.9rem;text-decoration:none;border:1px solid var(--line)}
-a.chip.html{background:var(--accent);border-color:var(--accent);color:#fff}
-a.chip.pdf{background:#1d2b57;color:var(--txt)}
-a.chip.txt{background:#1d2b57;color:var(--txt)}
-span.chip.empty{border-style:dashed;color:#6a7aa5}
-.hide{display:none!important}
-footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--dim);font-size:.8rem}
-#err{color:#fca5a5;padding:16px}
-.pin{max-width:760px;margin:6px auto 0;padding:0 12px}
-.pin a{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#172443,#131c38);border:1px solid #3b5bb5;border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--txt);min-height:56px}
-.pin a:active{transform:translateY(1px)}
-.pin a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.pi{font-size:1.4rem;flex:0 0 auto}
-.pt{flex:1 1 auto;min-width:0;display:block}
-.pt b{display:block;font-size:1.02rem}
-.pt span{display:block;color:var(--dim);font-size:.85rem}
-.pa{color:var(--dim);font-size:1.5rem;flex:0 0 auto;line-height:1}
+:root{color-scheme:dark;--base:#101525;--surface:#181f33;--inset:#131a2c;--line:#303b55;--ink:#f4f6fc;--muted:#b1bfd8;--accent:#a8ead9;--gold:#f3cc8f;--radius:17px}
+*{box-sizing:border-box} [hidden]{display:none!important} html{scroll-padding-top:18px} body{margin:0;background:radial-gradient(ellipse at 80% 0%,#202d4a 0%,transparent 37rem),var(--base);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif} a{color:inherit} a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px} button,input{font:inherit} .wrap{width:min(100% - 32px,1040px);margin-inline:auto} .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:14px}.brand{font-weight:730;display:flex;align-items:center;gap:9px;text-decoration:none}.brand-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#142b28;background:var(--accent)} .schedule{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--gold);font-weight:650;font-size:.88rem}.schedule:hover{background:#282c3c;border-color:var(--gold)}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-width:0;border-radius:24px;border:1px solid #385b60;background:linear-gradient(113deg,#1a292f 11%,#203a41 64%,#293a59 100%);padding:clamp(23px,5vw,52px)} .hero::after{content:"";position:absolute;z-index:-1;inset:-100px -160px -100px 51%;opacity:.24;background:repeating-radial-gradient(ellipse at 57% 50%,transparent 0 25px,#83c4c3 26px 27px,transparent 28px 38px);transform:rotate(-21deg);mask-image:linear-gradient(90deg,transparent 13%,#000 55%)} .eyebrow{margin:0;color:var(--accent);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:770}.hero h1{font-size:clamp(1.85rem,5.2vw,3.2rem);line-height:1.05;letter-spacing:-.042em;margin:8px 0 12px;max-width:18ch}.hero p:not(.eyebrow){color:#e1edea;margin:0;max-width:46ch}.hero .arabic{font-size:.88rem;margin-top:8px!important;text-align:start;color:#bcddda!important}.hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}.start,.resume{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:12px;text-decoration:none;font-size:.9rem;font-weight:700}.start{background:var(--accent);color:#122b29}.start:hover{background:#ccf8ec}.resume{border:1px solid #7caba8;background:#172c35;color:#ecfffb;max-width:100%;overflow-wrap:anywhere}.resume:hover{border-color:var(--accent)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-top:29px;margin-bottom:12px}.section-head h2,.course h2{letter-spacing:-.025em;margin:0;font-size:clamp(1.28rem,3vw,1.7rem);line-height:1.18}.section-head p:not(.eyebrow){color:var(--muted);margin:3px 0 0;font-size:.9rem}.search{position:relative;flex:0 1 320px}.search input{min-height:44px;width:100%;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 13px 9px 39px}.search input::placeholder{color:var(--muted);opacity:1}.search span{position:absolute;inset-inline-start:14px;top:7px;color:var(--accent);font-size:1.22rem;pointer-events:none}.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.subject{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:11px;min-height:78px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);text-decoration:none}.subject:hover,.subject.active{border-color:var(--tone);background:#20293f}.subject .mark{display:grid;place-items:center;font-size:.78rem;font-weight:770;width:37px;height:37px;border-radius:10px;color:var(--tone);background:color-mix(in srgb,var(--tone) 15%,var(--inset))}.subject strong,.subject small{display:block;overflow-wrap:anywhere}.subject strong{font-size:.94rem;line-height:1.25}.subject small{margin-top:3px;font-size:.8rem;color:var(--muted)} .subject .arrow{color:var(--muted)}
+#courses{display:grid;gap:16px;margin-top:18px}.course{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);min-width:0;padding:clamp(12px,3vw,24px);outline:none}.course-top{display:flex;align-items:start;justify-content:space-between;gap:10px;margin-bottom:13px}.course-top .eyebrow{margin-bottom:4px;color:var(--tone)}.back{display:inline-flex;align-items:center;min-height:44px;flex-shrink:0;font-size:.82rem;color:var(--muted)} .back:hover{color:var(--ink)}.groups{display:grid;gap:8px}.group{background:var(--inset);border:1px solid var(--line);border-radius:13px;overflow:hidden}.group summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:50px;padding:8px 13px;cursor:pointer;list-style:none}.group summary::-webkit-details-marker{display:none}.group summary:focus-visible{outline-offset:-3px}.group summary:hover{background:#20283f}.group summary strong{font-size:.94rem}.group[open] summary{border-bottom:1px solid var(--line)}.group[open] .chev{transform:rotate(90deg)}.count,.chev{color:var(--muted);font-size:.78rem}.chev{display:inline-block}.rows{padding-inline:13px}.row{display:flex;align-items:center;gap:8px 12px;justify-content:space-between;min-width:0;padding:9px 0}.row+.row{border-top:1px solid #273149}.item-title{font-size:.92rem;font-weight:620;overflow-wrap:anywhere;min-width:0}.links{display:flex;flex:0 0 auto;align-items:center;flex-wrap:wrap;gap:6px;max-width:57%}.resource{min-height:44px;display:inline-flex;align-items:center;padding:6px 11px;border-radius:9px;border:1px solid #485572;background:#222d45;text-decoration:none;font-size:.82rem;overflow-wrap:anywhere;max-width:100%}.resource.primary{border-color:#476e6e;color:#c4f5e8;background:#233a41;font-weight:680}.resource:hover{border-color:var(--accent);color:var(--accent)}.missing{font-size:.78rem;color:var(--muted)}.message{padding:14px;margin:12px 0;border:1px solid var(--line);border-radius:12px;color:var(--muted);background:var(--surface)}footer{padding:14px 0 30px;color:var(--muted);font-size:.8rem}
+@media(max-width:770px){.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.row{flex-wrap:wrap;justify-content:start}.item-title{flex:1 0 100%}.links{max-width:100%}} @media(max-width:475px){.section-head{align-items:stretch;flex-direction:column;gap:9px;margin-top:22px}.search{flex:auto}.subject{grid-template-columns:auto minmax(0,1fr);padding:9px;gap:8px}.subject .arrow{display:none}.subject .mark{width:31px;height:31px;font-size:.68rem}.subject strong{font-size:.83rem}.subject small{font-size:.72rem}.hero::after{opacity:.15;inset-inline-start:43%}.top{padding-block:9px}.schedule{font-size:.8rem}.count{white-space:nowrap}} @media(max-width:345px){.subject .mark{display:none}.subject{grid-template-columns:1fr;min-height:70px}}
+
+:root{--base:#181228;--surface:#281f3c;--inset:#201831;--line:#514162;--ink:#fbf5ff;--muted:#cfc1df;--accent:#e7c2ff;--gold:#ffd49f;--radius:19px}
+body{background:radial-gradient(ellipse at 60% 0%,#392450 0%,transparent 47rem),var(--base)}.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:8px 34px;border-color:#775a91;background:linear-gradient(132deg,#49316b,#301f4e 80%);padding-block:clamp(20px,4vw,42px)}.hero::after{inset:-88px -116px -105px 39%;opacity:.28;background:repeating-radial-gradient(ellipse at 65% 50%,transparent 0 16px,#e4b6fe 17px 18px,transparent 19px 31px)}.hero h1{margin:0;line-height:1.03;padding-bottom:3px}.hero p,.hero h1{grid-column:1}.hero p:not(.eyebrow){color:#f9efff}.hero .arabic{color:#eccef6!important;margin-top:0!important}.hero-actions{grid-column:2;grid-row:1/5;align-content:center;align-items:center;justify-content:start;margin:0}.start,.brand-icon{background:#f5cc99;color:#361e39}.start:hover{background:#ffe3c1}.resume{background:#35234c;border-color:#b594c8;color:#f9eaff}.subject .mark{color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,#2f2248)}.subject:hover,.subject.active,.group summary:hover{background:#37274c}.schedule:hover{background:#3d2b4d}.row+.row{border-top-color:#443654}.resource{background:#36264d;border-color:#6f5387}.resource.primary{color:#f5dbff;background:#493364;border-color:#8865a5}.resource:hover{color:var(--accent);border-color:var(--accent)}.section-head .eyebrow,.course-top .eyebrow{color:#e7c2ff}.search span{color:#e7c2ff}.subject{min-height:88px}.group summary{min-height:54px}@media(max-width:590px){.hero{grid-template-columns:1fr}.hero-actions{grid-column:1;grid-row:auto;margin-top:8px}.subject{min-height:78px}}
 
 </style>
 </head>
 <body>
-<header>
-<h1>Study Hub <small>مركز المذاكرة</small></h1>
-<div class="bar"><input id="q" type="search" placeholder="Search / ابحث" aria-label="Search"></div>
-</header>
-<div class="pin" dir="rtl">
-<a href="files/exams/exam-schedule.html">
-<span class="pi">&#128197;</span>
-<span class="pt"><b>جدول الامتحانات</b><span>العملي (ديسمبر) والفاينل (يناير) — مع عدّ تنازلي بالأيام</span></span>
-<span class="pa">&#8250;</span>
-</a>
-</div>
-<main id="app"><p style="padding:16px;color:var(--dim)">Loading...</p></main>
-<footer id="foot"></footer>
+<header class="wrap top"><a class="brand" href="#home"><span class="brand-icon" aria-hidden="true">✦</span> Study Hub</a><a class="schedule" href="files/exams/exam-schedule.html"><span aria-hidden="true">▦</span> <span dir="rtl" lang="ar">جدول الامتحانات</span></a></header>
+<main class="wrap" id="home">
+<section class="hero" aria-labelledby="title">
+  <p class="eyebrow">Study space</p><h1 id="title">Pick a topic. Get one thing done.</h1>
+  <p>Pick one subject. Read a summary, then try a question without looking at the answer.</p>
+  <p class="arabic" lang="ar" dir="rtl">ابدأ بملخص واحد، وبعده جرّب تحل سؤال لوحدك.</p>
+  <div class="hero-actions"><a class="start" href="#subjects">Choose a subject <span aria-hidden="true">↓</span></a><a class="resume" id="recent" hidden target="_blank" rel="noopener"></a></div>
+</section>
+<div class="section-head" id="subjects"><div><p class="eyebrow">Your library</p><h2>Subjects</h2><p>Open a subject to see its lectures, practice, and review.</p></div>
+<label class="search"><span aria-hidden="true">⌕</span><span class="sr">Search all study materials</span><input type="search" id="query" placeholder="Search chapters, labs, exams…" disabled></label></div>
+<nav class="subjects" id="subject-links" aria-label="Subjects"></nav>
+<p class="message" id="message" role="status">Loading study materials…</p>
+<div id="courses"></div>
+<noscript><p>Turn on JavaScript to browse the library. The <a href="files/exams/exam-schedule.html">exam schedule</a> is still available.</p></noscript>
+</main>
+<footer class="wrap" id="foot"></footer>
 <script>
-fetch('manifest.json',{cache:'no-cache'}).then(r=>r.json()).then(render).catch(e=>{document.getElementById('app').innerHTML='<p id="err">Could not load manifest.json. Open this page from the website link, not from a downloaded file.</p>'});
-const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+'use strict';
+const byId=id=>document.getElementById(id);
+const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const enc=u=>u.split('/').map(encodeURIComponent).join('/');
-function chips(list,cls){
-  if(!list||!list.length) return '<span class="chip empty">'+(cls==='html'?'HTML: soon':'PDF: soon')+'</span>';
-  return list.map(x=>'<a class="chip '+(/txt/i.test(x.url)?'txt':cls)+'" href="'+enc(x.url)+'" target="_blank" rel="noopener">'+E(x.label)+'</a>').join('');
+const style={oop:['C++','#f2ce91'],web:['WEB','#9fe5d2'],discrete:['∴','#d9bcfb'],os:['OS','#a8caff'],db:['SQL','#ffbaad'],network:['NET','#b8de9f']};
+const labels={lecture:'Lectures & summaries',review:'Review guides',practice:'Practice & labs',exam:'Exam prep',other:'Other study files'};
+const filed={
+ 'oop-review-lec1-11.html':'review', 'checklist-30-programs.html':'practice','six-questions.html':'practice','oop-programs.pdf':'practice',
+ 'Web-Practical-Exam-Model-8-Team-Flexbox.pdf':'exam','Web-Practical-Exam-Model-9-Services-Grid.pdf':'exam','interactive-summary.html':'review','revision-solutions-with-previews.html':'practice','practical-checklist.html':'practice','2-pl2-practical-review-l1-8.html':'exam','web-revision-quiz-explained.html':'exam',
+ 'oral-full-review-ch1-2.html':'exam','oral-practice.html':'exam','ch1-ch2-questions.html':'practice','ch1-ch2-100q-bank.html':'practice',
+ 'os-practical-exam-prep.html':'exam','os-practical-six-shapes.html':'exam','os-practical-sample-print-queue.html':'exam','pacer-offline.html':'review','full-review-l1-l6.html':'review','Lab07_OS_Paging.pdf':'practice','OS_Labs_Functions_and_Codes.pdf':'practice',
+ 'story-l5-l6.html':'review'
+};
+const resources=r=>[...(r.html||[]).map(x=>({...x,primary:true})),...(r.pdf||[])];
+const category=r=>Object.hasOwn(labels,r.category)&&r.category!=='lecture'?r.category:resources(r).map(x=>filed[x.url.split('/').at(-1)]).find(Boolean)||(/exam|mock|oral|practical|revision (questions|quiz)|امتحان|شفوي|عملي/i.test(r.title)?'exam':/practice|quiz|question|\blabs?\b|section|exercise|أسئلة|تمارين/i.test(r.title)?'practice':/review|summary|revision|مراجعة|ملخص/i.test(r.title)?'review':'other');
+function groups(s){
+  const g={lecture:[],review:[],practice:[],exam:[],other:[]};
+  for(const r of s.lectures){
+    const all=resources(r), labs=all.filter(x=>/^(lab\b|section\b)/i.test(x.label));
+    const lecture=all.filter(x=>!labs.includes(x));
+    if(lecture.length||!labs.length)g.lecture.push({...r,items:lecture});
+    if(labs.length)g.practice.push({...r,items:labs});
+  }
+  for(const r of s.extras||[])g[category(r)].push({...r,items:resources(r)});
+  return g;
 }
-function render(m){
-  const app=document.getElementById('app');
-  app.innerHTML=m.subjects.map(s=>{
-    const lecs=s.lectures.map(l=>'<div class="row" data-t="'+E((l.title+' '+l.n).toLowerCase())+'"><div class="t">'+E(l.title)+'</div><div class="chips">'+chips(l.html,'html')+chips(l.pdf,'pdf')+'</div></div>').join('');
-    const ex=(s.extras||[]).map(x=>'<div class="row" data-t="'+E(x.title.toLowerCase())+'"><div class="t">'+E(x.title)+'</div><div class="chips">'+(x.html.length?chips(x.html,'html'):'')+(x.pdf.length?chips(x.pdf,'pdf'):'')+'</div></div>').join('');
-    const n=s.lectures.filter(l=>(l.html&&l.html.length)||(l.pdf&&l.pdf.length)).length;
-    return '<section class="subj" data-s="'+E((s.en+' '+s.ar).toLowerCase())+'" id="'+E(s.id)+'"><button aria-expanded="false"><div class="sn"><b>'+E(s.en)+'</b><span>'+E(s.ar)+'</span></div>'+(s.note?'<span class="badge">'+E(s.note)+'</span>':'')+'<span class="cnt">'+n+'/'+s.lectures.length+'</span><span class="chev">&#9656;</span></button><div class="body"><h3>Lectures</h3>'+lecs+(ex?'<h3>Study files</h3>'+ex:'')+'</div></section>';
-  }).join('');
-  app.querySelectorAll('.subj>button').forEach(b=>b.onclick=()=>{const s=b.parentNode;const o=s.classList.toggle('open');b.setAttribute('aria-expanded',o)});
-  const hs=location.hash.slice(1).split(',').filter(Boolean); hs.forEach(h=>{const e=document.getElementById(h); if(e)e.classList.add('open')});
-  document.getElementById('foot').textContent='Updated '+(m.updated||'')+'. Dashed chips are empty slots, not added yet.';
-  document.getElementById('q').addEventListener('input',e=>{
-    const q=e.target.value.trim().toLowerCase();
-    app.querySelectorAll('.subj').forEach(s=>{
-      let any=!q||s.dataset.s.includes(q);
-      s.querySelectorAll('.row').forEach(r=>{const hit=!q||any&&s.dataset.s.includes(q)||r.dataset.t.includes(q);r.classList.toggle('hide',!hit)});
-      const rowsVisible=[...s.querySelectorAll('.row')].some(r=>!r.classList.contains('hide'));
-      s.classList.toggle('hide',!rowsVisible);
-      if(q&&rowsVisible)s.classList.add('open');
+function resourceLink(x){const label=x.label==='HTML'?'Open page':x.label;return `<a class="resource${x.primary?' primary':''}" href="${E(enc(x.url))}" target="_blank" rel="noopener" data-resource="${E(x.url)}">${E(label)}</a>`;}
+const fold=s=>String(s).normalize('NFKD').toLowerCase().replace(/[\u064b-\u065f\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/[^\p{L}\p{N}+]+/gu,' ').trim();
+const searchString=(s,g,r)=>fold([s.en,s.ar,s.id,labels[g],r.title,r.n,...r.items.flatMap(x=>[x.label,x.url])].join(' '));
+const lastKey='study-hub.last-resource.v1';
+const urlLabels=new Map();
+let subjects=[];
+let restoreGroups=null;
+function refreshRecent(){try{const key=localStorage.getItem(lastKey);const last=urlLabels.get(key);if(!last)return;const a=byId('recent');a.href=enc(key);a.textContent=`Continue: ${last.label}`;a.title=last.title;a.hidden=false;}catch{}}
+function render(data){
+  subjects=data.subjects;
+  byId('subject-links').innerHTML=subjects.map(s=>{const [mark,color]=style[s.id]||['✦','var(--accent)'];return `<a href="#${E(s.id)}" class="subject" data-subject="${E(s.id)}" style="--tone:${color}"><span class="mark" aria-hidden="true">${mark}</span><span><strong>${E(s.en)}</strong><small lang="ar" dir="auto">${E(s.ar)}</small></span><span class="arrow" aria-hidden="true">↗</span></a>`;}).join('');
+  byId('courses').innerHTML=subjects.map(s=>{const color=(style[s.id]||[])[1]||'var(--accent)';return `<section class="course" id="${E(s.id)}" tabindex="-1" aria-labelledby="title-${E(s.id)}" hidden style="--tone:${color}"><div class="course-top"><div><p class="eyebrow">Study materials</p><h2 id="title-${E(s.id)}">${E(s.en)}</h2></div><a class="back" href="#subjects">↑ Subjects</a></div><div class="groups">${Object.entries(groups(s)).filter(([,rs])=>rs.length).map(([key,rs])=>`<details class="group"><summary><strong>${labels[key]}</strong><span class="count">${rs.length}</span><span class="chev" aria-hidden="true">›</span></summary><div class="rows">${rs.map(r=>{
+    for(const x of r.items)if(!urlLabels.has(x.url))urlLabels.set(x.url,{label:`${r.title} · ${x.label==='HTML'?'Page':x.label}`,title:`${s.en}: ${r.title}`});
+    return `<div class="row" data-search="${E(searchString(s,key,r))}"><span class="item-title">${E(r.title)}</span><div class="links">${r.items.length?r.items.map(resourceLink).join(''):'<span class="missing">Files not added yet</span>'}</div></div>`;
+  }).join('')}</div></details>`).join('')}</div></section>`;}).join('');
+  byId('query').disabled=false; byId('message').hidden=true;
+  if(data.updated)byId('foot').textContent='Library manifest updated '+data.updated+'.';
+  refreshRecent(); filter(true);
+}
+function filter(jump=false){
+  const terms=fold(byId('query').value).split(' ').filter(Boolean);
+  const search=terms.length>0;
+  const ids=location.hash.slice(1).split(',').filter(id=>subjects.some(s=>s.id===id));
+  const detailEls=Array.from(document.querySelectorAll('.group'));
+  if(search&&!restoreGroups)restoreGroups=detailEls.map(d=>d.open);
+  if(!search&&restoreGroups){detailEls.forEach((d,i)=>d.open=restoreGroups[i]);restoreGroups=null;}
+  let total=0;
+  subjects.forEach(s=>{
+    const el=byId(s.id); let count=0;
+    el.querySelectorAll('.group').forEach(g=>{
+      let n=0;
+      g.querySelectorAll('.row').forEach(r=>{const hit=terms.every(t=>r.dataset.search.includes(t));r.hidden=!hit;if(hit)n++;});
+      g.hidden=!n;g.querySelector('.count').textContent=n;
+      if(search)g.open=n>0;
+      count+=n;
     });
+    el.hidden=search?!count:!ids.includes(s.id);total+=count;
   });
+  byId('subject-links').querySelectorAll('.subject').forEach(a=>{const current=!search&&ids.includes(a.dataset.subject);a.classList.toggle('active',current);if(current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+  const msg=byId('message'); msg.hidden=!search; if(search)msg.textContent=total?`${total} matching ${total===1?'item':'items'}`:'No matching study materials. Try a subject, a chapter number, or a shorter search.';
+  if(jump&&!search&&ids.length){const dest=byId(ids[0]);requestAnimationFrame(()=>{dest.scrollIntoView({block:'start'});dest.focus({preventScroll:true});});}
 }
+byId('query').addEventListener('input',()=>filter());
+byId('subject-links').addEventListener('click',e=>{const a=e.target.closest('.subject');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;byId('query').value='';if(location.hash===a.hash){e.preventDefault();filter(true);}});
+byId('courses').addEventListener('click',e=>{const a=e.target.closest('a[data-resource]');if(!a)return;try{localStorage.setItem(lastKey,a.dataset.resource);refreshRecent();}catch{}});
+window.addEventListener('hashchange',()=>filter(true));
+fetch('manifest.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('manifest');return r.json();}).then(render).catch(()=>{const msg=byId('message');msg.hidden=false;msg.textContent='Could not load the study library. Refresh the page to try again.';});
 </script>
 </body>
 </html>
