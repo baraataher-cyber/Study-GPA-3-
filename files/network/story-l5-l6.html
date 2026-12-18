@@ -1,5 +1,6 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Network Story · Lec 5 + Lec 6 · From "what is a network" to Subnetting</title>
 <style>
 :root{--bg:#0e1116;--card:#171c24;--card2:#1e2530;--tx:#e8edf3;--mut:#9aa7b6;--ac:#5eead4;--ac2:#fbbf24;--bad:#f87171;--ok:#4ade80;--line:#2a3340}
@@ -43,6 +44,28 @@ input,select{background:#0a0d12;color:var(--tx);border:1px solid var(--line);bor
 .key{display:none}
 .n{color:var(--ac)} .h{color:var(--ac2)}
 @media print{#s5 .eq{font-size:10.5px;padding:6px 8px}#s5 p{margin:4px 0}#s5 .ar{padding:4px 10px;font-size:14px}h2{break-after:avoid}#quiz .card{break-inside:avoid}.key{display:block!important;border:1px solid #999;padding:4px 8px;margin-top:4px;font-size:13px}table{break-inside:avoid;font-size:11px}th,td{white-space:normal!important;padding:4px 5px}.tw{overflow:visible}h3,.n,.h{color:#064e46!important}h1,h2{color:#000}.sub{color:#333}header{padding:0 0 6px}section{page-break-before:avoid}#s0{page-break-before:avoid!important}.keep,.eq,.ar{break-inside:avoid}h3{break-after:avoid}.eq{white-space:pre-wrap!important}th{background:#ddd!important}nav,.score,button.sol,.calc{display:none}.hid{display:block!important}section{display:block!important;page-break-before:always}#s0{page-break-before:avoid}body{background:#fff;color:#000}.card,.ar,.eq,code{background:#fff!important;color:#000!important;border-color:#999!important}th{color:#000!important}.opt{border:1px solid #999;color:#000;background:#fff}}
+</style><style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
 </style></head><body>
 <header>
 <h1>The Network Story · Lec 5 + Lec 6</h1>
@@ -51,83 +74,78 @@ input,select{background:#0a0d12;color:var(--tx);border:1px solid var(--line);bor
 <nav><div id="tabs"></div></nav>
 <div class="score" id="score">Quiz: 0 / 0</div>
 <main>
-
 <section id="s0">
 <div class="card story">
-<p class="en"><b class="t">Chapter 1 · The city.</b> Imagine a new city called <b>Minya Tech City</b>. It has many streets. On each street there are houses. A courier needs two things to deliver a parcel: <b>which street</b>, and <b>which house on that street</b>.</p>
-<p class="ar">تخيل مدينة اسمها Minya Tech City. فيها شوارع كتير، وكل شارع فيه بيوت. الساعي عشان يسلّم طرد محتاج حاجتين: أنهي شارع، وأنهي بيت في الشارع ده.</p>
+<p class="en" data-bil="en" data-bil-lab="1"><b class="t">Chapter 1 · The city.</b> Imagine a new city called <b>Minya Tech City</b>. It has many streets. On each street there are houses. A courier needs two things to deliver a parcel: <b>which street</b>, and <b>which house on that street</b>.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">تخيل مدينة اسمها<bdi class="bil-en" dir="ltr"> Minya Tech City. </bdi>فيها شوارع كتير، وكل شارع فيه بيوت. الساعي عشان يسلّم طرد محتاج حاجتين: أنهي شارع، وأنهي بيت في الشارع ده.</p>
 </div>
-
 <div class="card"><h2>What is a network?</h2>
-<p class="en">A <b>network</b> is a group of devices (computers, phones, printers) that can talk to each other directly. In the city story, one network = one street. A <b>router</b> is the gate that connects one street to other streets.</p>
-<p class="ar">الـ Network هي مجموعة أجهزة (كمبيوترات، موبايلات، طابعات) تقدر تتكلم مع بعض مباشرة. في الحكاية، الـ Network = شارع واحد. والـ Router هو البوابة اللي بتوصّل شارع بالشوارع التانية.</p>
+<p class="en" data-bil="en" data-bil-lab="1">A <b>network</b> is a group of devices (computers, phones, printers) that can talk to each other directly. In the city story, one network = one street. A <b>router</b> is the gate that connects one street to other streets.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> Network </bdi>هي مجموعة أجهزة (كمبيوترات، موبايلات، طابعات) تقدر تتكلم مع بعض مباشرة. في الحكاية، الـ<bdi class="bil-en" dir="ltr"> Network = </bdi>شارع واحد. والـ<bdi class="bil-en bil-nw" dir="ltr"> Router </bdi>هو البوابة اللي بتوصّل شارع بالشوارع التانية.</p>
 <h3>What is an IP address? (Lec 5)</h3>
-<p class="en"><b>IP</b> = Internet Protocol. An IP address is a unique numerical label for each device on a network. Like the postal service: every house needs its own address, and a letter carries a destination and a return address. IP addresses belong to the Network Layer. They are given out in a chain: <b>IANA</b> (Internet Assigned Numbers Authority) → <b>RIRs</b> (Regional Internet Registries, e.g. AFRINIC for Africa) → ISPs → customers, usually assigned automatically by <b>DHCP</b> (Dynamic Host Configuration Protocol).</p>
-<p class="ar">الـ IP address هو عنوان رقمي مميز لكل جهاز على الشبكة، زي عنوان البيت في البريد: الجواب فيه عنوان المرسل إليه وعنوان الراجع. الـ IP شغل الـ Network Layer. وبيتوزع في سلسلة: IANA ثم الـ RIRs (في أفريقيا AFRINIC) ثم الـ ISPs ثم العملاء، وغالباً بيتعطى أوتوماتيك عن طريق DHCP.</p>
-<p class="en">There are two versions. <b>IPv6</b> is 128 bits in hexadecimal and is not covered in these lectures' subnetting. Everything below is <b>IPv4</b>: <b>32 bits = 4 octets</b> of 8 bits, written in dotted decimal, for example <code>192.168.1.10</code>. Each octet is 0 to 255.</p>
-<p class="ar">فيه نسختين: IPv6 (128 bit بالـ hexadecimal) وده برا موضوعنا. كل اللي جاي هو IPv4: 32 bit = 4 octets، كل octet = 8 bits ومن 0 لـ 255.</p>
+<p class="en" data-bil="en"><b>IP</b> = Internet Protocol. An IP address is a unique numerical label for each device on a network. Like the postal service: every house needs its own address, and a letter carries a destination and a return address. IP addresses belong to the Network Layer. They are given out in a chain: <b>IANA</b> (Internet Assigned Numbers Authority) → <b>RIRs</b> (Regional Internet Registries, e.g. AFRINIC for Africa) → ISPs → customers, usually assigned automatically by <b>DHCP</b> (Dynamic Host Configuration Protocol).</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en" dir="ltr"> IP address </bdi>هو عنوان رقمي مميز لكل جهاز على الشبكة، زي عنوان البيت في البريد: الجواب فيه عنوان المرسل إليه وعنوان الراجع. الـ<bdi class="bil-en bil-nw" dir="ltr"> IP </bdi>شغل الـ<bdi class="bil-en" dir="ltr"> Network Layer. </bdi>وبيتوزع في سلسلة<bdi class="bil-en" dir="ltr">: IANA </bdi>ثم الـ<bdi class="bil-en" dir="ltr"> RIRs (</bdi>في أفريقيا<bdi class="bil-en bil-nw" dir="ltr"> AFRINIC) </bdi>ثم الـ<bdi class="bil-en bil-nw" dir="ltr"> ISPs </bdi>ثم العملاء، وغالباً بيتعطى أوتوماتيك عن طريق<bdi class="bil-en bil-nw" dir="ltr"> DHCP.</bdi></p>
+<p class="en" data-bil="en" data-bil-lab="1">There are two versions. <b>IPv6</b> is 128 bits in hexadecimal and is not covered in these lectures' subnetting. Everything below is <b>IPv4</b>: <b>32 bits = 4 octets</b> of 8 bits, written in dotted decimal, for example <code>192.168.1.10</code>. Each octet is 0 to 255.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">فيه نسختين<bdi class="bil-en" dir="ltr">: IPv6 (128 bit </bdi>بالـ<bdi class="bil-en bil-nw" dir="ltr"> hexadecimal) </bdi>وده برا موضوعنا. كل اللي جاي هو<bdi class="bil-en" dir="ltr"> IPv4: 32 bit = 4 octets</bdi>، كل<bdi class="bil-en" dir="ltr"> octet = 8 bits </bdi>ومن 0 لـ 255.</p>
 <div class="eq">192   .   168   .    1    .   10
 11000000.10101000.00000001.00001010</div>
 <div class="keep"><h3>The IPv4 address has two parts</h3>
-<p class="en">Like a real address, an IPv4 address = <span class="n"><b>Network part</b></span> (the street) + <span class="h"><b>Host part</b></span> (the house). <b>Host</b> = any device on the network. Every device on the same street shares the same network part and has a different host part.</p>
-<p class="ar">زي العنوان الحقيقي، الـ IP = جزء الـ Network (الشارع) + جزء الـ Host (البيت). كل الأجهزة في نفس الشارع ليها نفس جزء الـ Network، وكل جهاز له Host مختلف.</p>
+<p class="en" data-bil="en" data-bil-lab="1">Like a real address, an IPv4 address = <span class="n"><b>Network part</b></span> (the street) + <span class="h"><b>Host part</b></span> (the house). <b>Host</b> = any device on the network. Every device on the same street shares the same network part and has a different host part.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">زي العنوان الحقيقي، الـ<bdi class="bil-en" dir="ltr"> IP = </bdi>جزء الـ<bdi class="bil-en" dir="ltr"> Network (</bdi>الشارع) + جزء الـ<bdi class="bil-en" dir="ltr"> Host (</bdi>البيت). كل الأجهزة في نفس الشارع ليها نفس جزء الـ<bdi class="bil-en bil-nw" dir="ltr"> Network</bdi>، وكل جهاز له<bdi class="bil-en bil-nw" dir="ltr"> Host </bdi>مختلف.</p>
 <div class="eq">Example with mask 255.255.255.0 (/24):
 192.168.1 . 10
 \_______/   \_/
  Network ID  Host ID
  (street)   (house)</div>
-<p class="en">The split moves with the mask. With /24 it is 3 octets network + 1 octet host. With another mask the line moves, and in Class A or B it is in a different place.</p></div>
+<p class="en" data-bil="en">The split moves with the mask. With /24 it is 3 octets network + 1 octet host. With another mask the line moves, and in Class A or B it is in a different place.</p></div>
 </div>
-
 <div class="card"><h2>The Subnet Mask: where does the street name end?</h2>
-<p class="en">How does a device know which part is the street and which is the house? The <b>subnet mask</b> tells it. It is 32 bits: <b>1</b> = this bit belongs to the network, <b>0</b> = this bit belongs to the host.</p>
-<p class="ar">إزاي الجهاز يعرف إيه الشارع وإيه البيت؟ الـ subnet mask بيقوله. هو 32 bit: الـ 1 يعني البت دي تبع الـ Network، والـ 0 يعني تبع الـ Host.</p>
+<p class="en" data-bil="en" data-bil-lab="1">How does a device know which part is the street and which is the house? The <b>subnet mask</b> tells it. It is 32 bits: <b>1</b> = this bit belongs to the network, <b>0</b> = this bit belongs to the host.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">إزاي الجهاز يعرف إيه الشارع وإيه البيت؟ الـ<bdi class="bil-en" dir="ltr"> subnet mask </bdi>بيقوله. هو<bdi class="bil-en" dir="ltr"> 32 bit: </bdi>الـ 1 يعني البت دي تبع الـ<bdi class="bil-en bil-nw" dir="ltr"> Network</bdi>، والـ 0 يعني تبع الـ<bdi class="bil-en bil-nw" dir="ltr"> Host.</bdi></p>
 <div class="eq">IP   : 192.168.1.10   = 11000000.10101000.00000001.00001010
 Mask : 255.255.255.0  = 11111111.11111111.11111111.00000000
                          |------- network -------||- host -|</div>
-<p class="en">So <code>255.255.255.0</code> means: the first three octets must be identical for two devices to be on the same network (255 = must match, 0 = can be anything). The mask can be written short as <b>CIDR</b> (Classless Inter-Domain Routing): <code>/24</code> = "24 ones". So <code>192.168.1.0 /24</code> = <code>192.168.1.0</code> with mask <code>255.255.255.0</code>.</p>
-<p class="ar">يعني 255.255.255.0 معناها: لازم أول 3 octets يتطابقوا عشان جهازين يبقوا في نفس الـ network (255 = لازم يتطابق، 0 = أي قيمة). وبنكتبه مختصر بالـ CIDR: /24 = 24 واحد.</p>
+<p class="en" data-bil="en" data-bil-lab="1">So <code>255.255.255.0</code> means: the first three octets must be identical for two devices to be on the same network (255 = must match, 0 = can be anything). The mask can be written short as <b>CIDR</b> (Classless Inter-Domain Routing): <code>/24</code> = "24 ones". So <code>192.168.1.0 /24</code> = <code>192.168.1.0</code> with mask <code>255.255.255.0</code>.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">يعني 255.255.255.0 معناها: لازم أول<bdi class="bil-en" dir="ltr"> 3 octets </bdi>يتطابقوا عشان جهازين يبقوا في نفس الـ<bdi class="bil-en" dir="ltr"> network (255 = </bdi>لازم يتطابق، 0 = أي قيمة). وبنكتبه مختصر بالـ<bdi class="bil-en" dir="ltr"> CIDR: /24 = 24 </bdi>واحد.</p>
 </div>
-
 <div class="card"><h2>Classful addressing vs CIDR (do not mix them)</h2>
-<p class="en"><b>Classful</b> (Lec 5): the first octet decides the class, and each class has a fixed default mask: A = /8, B = /16, C = /24. <b>CIDR</b> (Lec 6): the mask can be any length, written <code>/n</code> (n = number of network 1s). Subnetting starts from the classful default mask, then moves the line to a longer CIDR prefix. A slash always means a mask length. In this file a phrase like "500 hosts" is a host requirement and never a prefix.</p>
-<p class="ar">الـ Classful (Lec 5): أول octet بيحدد الـ Class وكل class له mask افتراضي ثابت: A = /8، B = /16، C = /24. الـ CIDR (Lec 6): الـ mask ممكن يبقى أي طول ونكتبه /n. الـ Subnetting بيبدأ من الـ mask الافتراضي وبعدين نطوّل الـ prefix. الـ slash معناه دايماً طول mask، وأي رقم زي 500 hosts ده عدد أجهزة مش prefix.</p></div>
+<p class="en" data-bil="en" data-bil-lab="1"><b>Classful</b> (Lec 5): the first octet decides the class, and each class has a fixed default mask: A = /8, B = /16, C = /24. <b>CIDR</b> (Lec 6): the mask can be any length, written <code>/n</code> (n = number of network 1s). Subnetting starts from the classful default mask, then moves the line to a longer CIDR prefix. A slash always means a mask length. In this file a phrase like "500 hosts" is a host requirement and never a prefix.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en" dir="ltr"> Classful (Lec 5): </bdi>أول<bdi class="bil-en bil-nw" dir="ltr"> octet </bdi>بيحدد الـ<bdi class="bil-en bil-nw" dir="ltr"> Class </bdi>وكل<bdi class="bil-en bil-nw" dir="ltr"> class </bdi>له<bdi class="bil-en bil-nw" dir="ltr"> mask </bdi>افتراضي ثابت<bdi class="bil-en" dir="ltr">: A = /8</bdi>،<bdi class="bil-en" dir="ltr"> B = /16</bdi>،<bdi class="bil-en" dir="ltr"> C = /24. </bdi>الـ<bdi class="bil-en" dir="ltr"> CIDR (Lec 6): </bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> mask </bdi>ممكن يبقى أي طول ونكتبه<bdi class="bil-en bil-nw" dir="ltr"> /n. </bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> Subnetting </bdi>بيبدأ من الـ<bdi class="bil-en bil-nw" dir="ltr"> mask </bdi>الافتراضي وبعدين نطوّل الـ<bdi class="bil-en bil-nw" dir="ltr"> prefix. </bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> slash </bdi>معناه دايماً طول<bdi class="bil-en bil-nw" dir="ltr"> mask</bdi>، وأي رقم زي<bdi class="bil-en" dir="ltr"> 500 hosts </bdi>ده عدد أجهزة مش<bdi class="bil-en bil-nw" dir="ltr"> prefix.</bdi></p></div>
 <div class="card"><h2>Three city sizes: Class A, B, C (plus D and E)</h2>
-<p class="en">The first octet decides the class. Think of three city sizes. The more host bits, the more houses per street.</p>
+<p class="en" data-bil="en">The first octet decides the class. Think of three city sizes. The more host bits, the more houses per street.</p>
 <div class="tw"><table><tr><th>Class</th><th>First octet</th><th>Default mask</th><th>CIDR</th><th>N / H bits</th><th>Hosts per network</th></tr>
 <tr><td>A</td><td>1 – 126 usable (0XXXXXXX)</td><td>255.0.0.0</td><td>/8</td><td>N H H H</td><td>2<sup>24</sup> − 2 = 16,777,214</td></tr>
 <tr><td>B</td><td>128 – 191 (10XXXXXX)</td><td>255.255.0.0</td><td>/16</td><td>N N H H</td><td>2<sup>16</sup> − 2 = 65,534</td></tr>
 <tr><td>C</td><td>192 – 223 (110XXXXX)</td><td>255.255.255.0</td><td>/24</td><td>N N N H</td><td>2<sup>8</sup> − 2 = 254</td></tr></table></div>
-<p class="en"><b>Class D</b> (224–239) is Multicast and <b>Class E</b> (240–254) is Reserved. We only subnet A, B and C. <b>127.x.x.x</b> is the loopback address (your own machine, <code>127.0.0.1</code>), so Class A usable networks are 1 to 126. The slides also write Class A as 0 to 127 in one table: 0 and 127 are special, so 126 usable networks.</p>
-<p class="ar">Class D (224–239) للـ Multicast وClass E (240–254) محجوز. بنقسّم A وB وC بس. الـ 127.x.x.x هو الـ loopback (جهازك نفسه)، عشان كده Class A المستخدم من 1 لـ 126 (السلايدات كاتباه مرة 0–127، والـ 0 و127 مخصوصين).</p>
+<p class="en" data-bil="en" data-bil-lab="1"><b>Class D</b> (224–239) is Multicast and <b>Class E</b> (240–254) is Reserved. We only subnet A, B and C. <b>127.x.x.x</b> is the loopback address (your own machine, <code>127.0.0.1</code>), so Class A usable networks are 1 to 126. The slides also write Class A as 0 to 127 in one table: 0 and 127 are special, so 126 usable networks.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Class D (224–239) </bdi>للـ<bdi class="bil-en bil-nw" dir="ltr"> Multicast </bdi>و<bdi class="bil-en" dir="ltr">Class E (240–254) </bdi>محجوز. بنقسّم<bdi class="bil-en bil-nw" dir="ltr"> A </bdi>و<bdi class="bil-en bil-nw" dir="ltr">B </bdi>و<bdi class="bil-en bil-nw" dir="ltr">C </bdi>بس. الـ<bdi class="bil-en bil-nw" dir="ltr"> 127.x.x.x </bdi>هو الـ<bdi class="bil-en" dir="ltr"> loopback (</bdi>جهازك نفسه)، عشان كده<bdi class="bil-en" dir="ltr"> Class A </bdi>المستخدم من 1 لـ 126 (السلايدات كاتباه مرة 0–127، والـ 0 و127 مخصوصين).</p>
 <h3>Public vs private addresses (Lec 5)</h3>
-<p class="en"><b>Private</b> addresses work only inside a local network (home, office): <code>10.0.0.0 – 10.255.255.255</code> (A), <code>172.16.0.0 – 172.31.255.255</code> (B), <code>192.168.0.0 – 192.168.255.255</code> (C). <b>Public</b> addresses are unique on the Internet, given by the ISP (static or dynamic). That is why the examples with 192.168.x.x in Lec 6 are private networks.</p>
-<p class="ar">الـ Private بتشتغل جوه الشبكة المحلية بس (النطاقات فوق). والـ Public فريدة على الإنترنت وبيدّيها الـ ISP. عشان كده أمثلة 192.168.x.x في Lec 6 هي شبكات private.</p>
-<p class="ar">أول octet بيحدد الـ Class. فكّر فيها كأنها 3 أحجام مدن: كل ما الـ host bits زادت، عدد البيوت في الشارع زاد. Class A شارع ضخم، Class C شارع صغير (254 بيت).</p>
+<p class="en" data-bil="en" data-bil-lab="1"><b>Private</b> addresses work only inside a local network (home, office): <code>10.0.0.0 – 10.255.255.255</code> (A), <code>172.16.0.0 – 172.31.255.255</code> (B), <code>192.168.0.0 – 192.168.255.255</code> (C). <b>Public</b> addresses are unique on the Internet, given by the ISP (static or dynamic). That is why the examples with 192.168.x.x in Lec 6 are private networks.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> Private </bdi>بتشتغل جوه الشبكة المحلية بس (النطاقات فوق). والـ<bdi class="bil-en bil-nw" dir="ltr"> Public </bdi>فريدة على الإنترنت وبيدّيها الـ<bdi class="bil-en bil-nw" dir="ltr"> ISP. </bdi>عشان كده أمثلة<bdi class="bil-en bil-nw" dir="ltr"> 192.168.x.x </bdi>في<bdi class="bil-en" dir="ltr"> Lec 6 </bdi>هي شبكات<bdi class="bil-en bil-nw" dir="ltr"> private.</bdi></p>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">أول<bdi class="bil-en bil-nw" dir="ltr"> octet </bdi>بيحدد الـ<bdi class="bil-en bil-nw" dir="ltr"> Class. </bdi>فكّر فيها كأنها 3 أحجام مدن: كل ما الـ<bdi class="bil-en" dir="ltr"> host bits </bdi>زادت، عدد البيوت في الشارع زاد<bdi class="bil-en" dir="ltr">. Class A </bdi>شارع ضخم،<bdi class="bil-en" dir="ltr"> Class C </bdi>شارع صغير (254 بيت).</p>
 <h3>Why "− 2"?</h3>
-<p class="en">In the ordinary IPv4 subnets of these lectures, two addresses are reserved. The <b>first</b> address is the <b>Network ID</b> (the name of the street). The <b>last</b> address is the <b>Broadcast ID</b> (shouting to everyone on the street). Neither can be given to a device. For <code>192.168.1.0 /24</code>:</p>
+<p class="en" data-bil="en">In the ordinary IPv4 subnets of these lectures, two addresses are reserved. The <b>first</b> address is the <b>Network ID</b> (the name of the street). The <b>last</b> address is the <b>Broadcast ID</b> (shouting to everyone on the street). Neither can be given to a device. For <code>192.168.1.0 /24</code>:</p>
 <div class="eq">Network ID  : 192.168.1.0
 Hosts       : 192.168.1.1  →  192.168.1.254   (254 houses)
 Broadcast ID: 192.168.1.255</div>
-<p class="ar">في الـ subnets العادية بتاعة IPv4 اللي في المحاضرات عنوانين محجوزين: أول عنوان = Network ID (اسم الشارع)، وآخر عنوان = Broadcast ID (النداء على كل اللي في الشارع). الاتنين ما ينفعش تديهم لجهاز. عشان كده عدد الـ hosts = 2<sup>h</sup> − 2.</p>
-<div class="card tip"><p class="en"><b>Lec 5 → Lec 6 link:</b> everything in Lec 5 (bits, octets, classes, mask) is the tool kit. Lec 6 uses the same tools to <b>cut one street into smaller streets</b>.</p><p class="ar">كل اللي في Lec 5 (الـ bits والـ octets والـ classes والـ mask) هي العدّة. الـ Lec 6 بيستخدم نفس العدّة عشان <b>يقسّم شارع كبير لشوارع أصغر</b>.</p></div>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">في الـ<bdi class="bil-en bil-nw" dir="ltr"> subnets </bdi>العادية بتاعة<bdi class="bil-en bil-nw" dir="ltr"> IPv4 </bdi>اللي في المحاضرات عنوانين محجوزين: أول عنوان<bdi class="bil-en" dir="ltr"> = Network ID (</bdi>اسم الشارع)، وآخر عنوان<bdi class="bil-en" dir="ltr"> = Broadcast ID (</bdi>النداء على كل اللي في الشارع). الاتنين ما ينفعش تديهم لجهاز. عشان كده عدد الـ<bdi class="bil-en" dir="ltr"> hosts = 2</bdi><sup><bdi class="bil-en bil-nw" dir="ltr">h</bdi></sup> − 2.</p>
+<div class="card tip"><p class="en" data-bil="en" data-bil-lab="1"><b>Lec 5 → Lec 6 link:</b> everything in Lec 5 (bits, octets, classes, mask) is the tool kit. Lec 6 uses the same tools to <b>cut one street into smaller streets</b>.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">كل اللي في<bdi class="bil-en" dir="ltr"> Lec 5 (</bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> bits </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> octets </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> classes </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> mask) </bdi>هي العدّة. الـ<bdi class="bil-en" dir="ltr"> Lec 6 </bdi>بيستخدم نفس العدّة عشان <b>يقسّم شارع كبير لشوارع أصغر</b>.</p></div>
 </div>
 </section>
-
 <section id="s1">
 <div class="card story">
-<p class="en"><b class="t">Chapter 2 · The problem.</b> A company rents one street: <code>192.168.1.0 /24</code> (254 houses). It has 4 departments: Sales, Dev, HR, Support. Everyone is on one street. Every broadcast ("shout") reaches all 254 devices. Traffic is noisy, and it is hard to separate departments. The company wants <b>4 separate streets</b>.</p>
-<p class="ar">شركة استأجرت شارع واحد: 192.168.1.0 /24 (254 بيت). عندها 4 أقسام: Sales وDev وHR وSupport. الكل في شارع واحد، وكل "نداء" بيوصل لـ 254 جهاز. زحمة وصعب نفصل الأقسام. الشركة عايزة 4 شوارع منفصلة.</p>
+<p class="en" data-bil="en" data-bil-lab="1"><b class="t">Chapter 2 · The problem.</b> A company rents one street: <code>192.168.1.0 /24</code> (254 houses). It has 4 departments: Sales, Dev, HR, Support. Everyone is on one street. Every broadcast ("shout") reaches all 254 devices. Traffic is noisy, and it is hard to separate departments. The company wants <b>4 separate streets</b>.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">شركة استأجرت شارع واحد: 192.168.1.0 /24 (254 بيت). عندها 4 أقسام<bdi class="bil-en" dir="ltr">: Sales </bdi>و<bdi class="bil-en bil-nw" dir="ltr">Dev </bdi>و<bdi class="bil-en bil-nw" dir="ltr">HR </bdi>و<bdi class="bil-en bil-nw" dir="ltr">Support. </bdi>الكل في شارع واحد، وكل "نداء" بيوصل لـ 254 جهاز. زحمة وصعب نفصل الأقسام. الشركة عايزة 4 شوارع منفصلة.</p>
 </div>
 <div class="card"><h2>What is subnetting?</h2>
-<p class="en"><b>Subnetting</b> = dividing one single network into several smaller networks called <b>subnets</b>. The lecture's picture is the Euro Rail: one rail system, split into Spain, France, Germany, Italy. Each country (subnet) has its own number of devices (A, B, C, D).</p>
-<p class="ar">الـ Subnetting = تقسيم network واحدة كبيرة لـ networks أصغر اسمها subnets. صورة المحاضرة: Euro Rail، سكة واحدة مقسومة لإسبانيا وفرنسا وألمانيا وإيطاليا، وكل دولة (subnet) ليها عدد أجهزة مختلف.</p>
+<p class="en" data-bil="en" data-bil-lab="1"><b>Subnetting</b> = dividing one single network into several smaller networks called <b>subnets</b>. The lecture's picture is the Euro Rail: one rail system, split into Spain, France, Germany, Italy. Each country (subnet) has its own number of devices (A, B, C, D).</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en" dir="ltr"> Subnetting = </bdi>تقسيم<bdi class="bil-en bil-nw" dir="ltr"> network </bdi>واحدة كبيرة لـ<bdi class="bil-en bil-nw" dir="ltr"> networks </bdi>أصغر اسمها<bdi class="bil-en bil-nw" dir="ltr"> subnets. </bdi>صورة المحاضرة<bdi class="bil-en" dir="ltr">: Euro Rail</bdi>، سكة واحدة مقسومة لإسبانيا وفرنسا وألمانيا وإيطاليا، وكل دولة<bdi class="bil-en bil-nw" dir="ltr"> (subnet) </bdi>ليها عدد أجهزة مختلف.</p>
 <h3>Why do it? (the lecture's two advantages)</h3>
-<p class="en">1) It uses network bandwidth more intelligently (smaller broadcast area). 2) It reduces wasted IP addresses (each subnet gets about what it needs).</p>
-<p class="ar">1) استخدام أذكى للـ bandwidth (النداء بيوصل لعدد أقل). 2) تقليل إهدار العناوين (كل subnet بتاخد قد احتياجها تقريباً).</p>
+<p class="en" data-bil="en" data-bil-lab="1">1) It uses network bandwidth more intelligently (smaller broadcast area). 2) It reduces wasted IP addresses (each subnet gets about what it needs).</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">1) استخدام أذكى للـ<bdi class="bil-en" dir="ltr"> bandwidth (</bdi>النداء بيوصل لعدد أقل). 2) تقليل إهدار العناوين (كل<bdi class="bil-en bil-nw" dir="ltr"> subnet </bdi>بتاخد قد احتياجها تقريباً).</p>
 <h3>The big idea: borrow bits from the host part</h3>
-<p class="en">To make more streets, we <b>borrow bits from the host side</b> and turn them into network bits. Each borrowed bit turns a 0 in the mask into a 1. More network bits = more subnets, but fewer houses per subnet. It is always a trade.</p>
-<p class="ar">الفكرة الكبيرة: عشان نعمل شوارع أكتر، بنستلف bits من جزء الـ host ونحوّلها لـ network bits (يعني بنقلب 0 في الـ mask لـ 1). كل bit مستلف = ضعف عدد الـ subnets، ونص عدد البيوت. دايماً مقايضة.</p>
+<p class="en" data-bil="en" data-bil-lab="1">To make more streets, we <b>borrow bits from the host side</b> and turn them into network bits. Each borrowed bit turns a 0 in the mask into a 1. More network bits = more subnets, but fewer houses per subnet. It is always a trade.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الفكرة الكبيرة: عشان نعمل شوارع أكتر، بنستلف<bdi class="bil-en bil-nw" dir="ltr"> bits </bdi>من جزء الـ<bdi class="bil-en bil-nw" dir="ltr"> host </bdi>ونحوّلها لـ<bdi class="bil-en" dir="ltr"> network bits (</bdi>يعني بنقلب 0 في الـ<bdi class="bil-en bil-nw" dir="ltr"> mask </bdi>لـ 1). كل<bdi class="bil-en bil-nw" dir="ltr"> bit </bdi>مستلف = ضعف عدد الـ<bdi class="bil-en bil-nw" dir="ltr"> subnets</bdi>، ونص عدد البيوت. دايماً مقايضة.</p>
 <div class="eq">/24 : 11111111.11111111.11111111.00000000   1 street  , 254 hosts
 /25 : 11111111.11111111.11111111.10000000   2 streets , 126 hosts each
 /26 : 11111111.11111111.11111111.11000000   4 streets ,  62 hosts each
@@ -137,14 +155,13 @@ Broadcast ID: 192.168.1.255</div>
 <div class="eq">2^1=2  2^2=4  2^3=8  2^4=16  2^5=32  2^6=64  2^7=128  2^8=256
 2^9=512  2^10=1024  2^11=2048  2^12=4096  2^16=65536</div></div>
 </section>
-
 <section id="s2">
 <div class="card story">
-<p class="en"><b class="t">Chapter 3 · The company asks for subnets.</b> "Cut my street into <b>4</b> streets." We know <b>how many subnets</b> are needed.</p>
-<p class="ar">الشركة بتقول: "قسّملي الشارع لـ 4 شوارع". هنا إحنا عارفين عدد الـ subnets المطلوب.</p>
+<p class="en" data-bil="en" data-bil-lab="1"><b class="t">Chapter 3 · The company asks for subnets.</b> "Cut my street into <b>4</b> streets." We know <b>how many subnets</b> are needed.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الشركة بتقول: "قسّملي الشارع لـ 4 شوارع". هنا إحنا عارفين عدد الـ<bdi class="bil-en bil-nw" dir="ltr"> subnets </bdi>المطلوب.</p>
 </div>
 <div class="card"><h2>Method 1: Subnetting by number of subnets</h2>
-<p class="en"><b>Example (lecture):</b> divide <code>192.168.1.0</code> into <b>4 subnets</b>.</p>
+<p class="en" data-bil="en"><b>Example (lecture):</b> divide <code>192.168.1.0</code> into <b>4 subnets</b>.</p>
 <div class="eq">1) Class C → mask 255.255.255.0 = /24
    11111111.11111111.11111111.00000000
 2) Number of subnets = 2^n   (find n so that 2^n ≥ 4)  → n = 2
@@ -153,23 +170,22 @@ Broadcast ID: 192.168.1.255</div>
 4) New mask = 255.255.255.192  → new CIDR /26
 5) Subnet generator (jump) = 2^6 = 64   (the remaining host bits = 6)
 6) Networks start at 0, 64, 128, 192</div>
-<p class="ar">الخطوات: (1) نعرف الـ Class والـ mask الافتراضي. (2) نلاقي n بحيث 2<sup>n</sup> ≥ عدد الـ subnets. (3) نستلف n bits من الـ host فنقلبهم 1. (4) نكتب الـ mask الجديد والـ CIDR الجديد. (5) الـ jump = 2<sup>عدد bits الـ host الباقية</sup>. (6) نبدأ من 0 ونزوّد بالـ jump.</p>
-<div class='tw'><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>192.168.1.0</td><td>192.168.1.1</td><td>192.168.1.62</td><td>192.168.1.63</td></tr><tr><td>2</td><td>192.168.1.64</td><td>192.168.1.65</td><td>192.168.1.126</td><td>192.168.1.127</td></tr><tr><td>3</td><td>192.168.1.128</td><td>192.168.1.129</td><td>192.168.1.190</td><td>192.168.1.191</td></tr><tr><td>4</td><td>192.168.1.192</td><td>192.168.1.193</td><td>192.168.1.254</td><td>192.168.1.255</td></tr></table></div>
-<p class="en">Rule for each row (here the jump is 2<sup>g</sup> with g = 6 host bits, all in octet 4): <b>Broadcast = (next Network ID) − 1</b>, <b>First host = Network ID + 1</b>, <b>Last host = Broadcast − 1</b>. Each subnet has 2<sup>6</sup> − 2 = 62 hosts.</p>
-<p class="ar">القاعدة: الـ Broadcast = الـ Network ID اللي بعده − 1، وأول host = Network ID + 1، وآخر host = Broadcast − 1. كل subnet فيها 62 جهاز.</p>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">الخطوات: (1) نعرف الـ<bdi class="bil-en bil-nw" dir="ltr"> Class </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> mask </bdi>الافتراضي. (2) نلاقي<bdi class="bil-en bil-nw" dir="ltr"> n </bdi>بحيث 2<sup><bdi class="bil-en bil-nw" dir="ltr">n</bdi></sup> ≥ عدد الـ<bdi class="bil-en" dir="ltr"> subnets. (3) </bdi>نستلف<bdi class="bil-en" dir="ltr"> n bits </bdi>من الـ<bdi class="bil-en bil-nw" dir="ltr"> host </bdi>فنقلبهم 1. (4) نكتب الـ<bdi class="bil-en bil-nw" dir="ltr"> mask </bdi>الجديد والـ<bdi class="bil-en bil-nw" dir="ltr"> CIDR </bdi>الجديد. (5) الـ<bdi class="bil-en" dir="ltr"> jump = 2</bdi><sup>عدد<bdi class="bil-en bil-nw" dir="ltr"> bits </bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> host </bdi>الباقية</sup>. (6) نبدأ من 0 ونزوّد بالـ<bdi class="bil-en bil-nw" dir="ltr"> jump.</bdi></p>
+<div class="tw"><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>192.168.1.0</td><td>192.168.1.1</td><td>192.168.1.62</td><td>192.168.1.63</td></tr><tr><td>2</td><td>192.168.1.64</td><td>192.168.1.65</td><td>192.168.1.126</td><td>192.168.1.127</td></tr><tr><td>3</td><td>192.168.1.128</td><td>192.168.1.129</td><td>192.168.1.190</td><td>192.168.1.191</td></tr><tr><td>4</td><td>192.168.1.192</td><td>192.168.1.193</td><td>192.168.1.254</td><td>192.168.1.255</td></tr></table></div>
+<p class="en" data-bil="en" data-bil-lab="1">Rule for each row (here the jump is 2<sup>g</sup> with g = 6 host bits, all in octet 4): <b>Broadcast = (next Network ID) − 1</b>, <b>First host = Network ID + 1</b>, <b>Last host = Broadcast − 1</b>. Each subnet has 2<sup>6</sup> − 2 = 62 hosts.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">القاعدة: الـ<bdi class="bil-en" dir="ltr"> Broadcast = </bdi>الـ<bdi class="bil-en" dir="ltr"> Network ID </bdi>اللي بعده − 1، وأول<bdi class="bil-en" dir="ltr"> host = Network ID + 1</bdi>، وآخر<bdi class="bil-en" dir="ltr"> host = Broadcast − 1. </bdi>كل<bdi class="bil-en bil-nw" dir="ltr"> subnet </bdi>فيها 62 جهاز.</p>
 </div>
 <div class="card"><h2>Example 2: 7 subnets (a trap: 7 is not a power of 2)</h2>
-<p class="en">Need 2<sup>n</sup> ≥ 7 → n = 3 (8 subnets, one spare). New mask <code>255.255.255.224</code> = <b>/27</b>. Jump = 2<sup>5</sup> = 32. Each subnet has 2<sup>5</sup> − 2 = 30 hosts.</p>
-<p class="ar">لازم 2<sup>n</sup> ≥ 7 فـ n = 3 (يطلعوا 8 subnets، واحدة زيادة). الـ mask الجديد 255.255.255.224 يعني /27، والـ jump = 32، وكل subnet فيها 30 جهاز.</p>
-<div class='tw'><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>192.168.1.0</td><td>192.168.1.1</td><td>192.168.1.30</td><td>192.168.1.31</td></tr><tr><td>2</td><td>192.168.1.32</td><td>192.168.1.33</td><td>192.168.1.62</td><td>192.168.1.63</td></tr><tr><td>3</td><td>192.168.1.64</td><td>192.168.1.65</td><td>192.168.1.94</td><td>192.168.1.95</td></tr><tr><td>4</td><td>192.168.1.96</td><td>192.168.1.97</td><td>192.168.1.126</td><td>192.168.1.127</td></tr><tr><td>5</td><td>192.168.1.128</td><td>192.168.1.129</td><td>192.168.1.158</td><td>192.168.1.159</td></tr><tr><td>6</td><td>192.168.1.160</td><td>192.168.1.161</td><td>192.168.1.190</td><td>192.168.1.191</td></tr><tr><td>7</td><td>192.168.1.192</td><td>192.168.1.193</td><td>192.168.1.222</td><td>192.168.1.223</td></tr><tr><td>8</td><td>192.168.1.224</td><td>192.168.1.225</td><td>192.168.1.254</td><td>192.168.1.255</td></tr></table></div>
-<div class="card warn"><p class="en"><b>Slide mistakes to ignore:</b> the slide writes the mask as <code>255.255.255.244</code>. The correct mask is <b>255.255.255.224</b> (11100000 = 128+64+32 = 224). The slide also ends with <code>192.168.1.256 ✗</code>: an octet cannot exceed 255, so the last subnet is .224 and there is no .256.</p><p class="ar">أخطاء في السلايد: كاتب الـ mask 255.255.255.244 والصح 255.255.255.224 (128+64+32). وكمان بيكتب 192.168.1.256 ✗ لأن الـ octet أقصاه 255، فآخر subnet هي .224.</p></div>
+<p class="en" data-bil="en" data-bil-lab="1">Need 2<sup>n</sup> ≥ 7 → n = 3 (8 subnets, one spare). New mask <code>255.255.255.224</code> = <b>/27</b>. Jump = 2<sup>5</sup> = 32. Each subnet has 2<sup>5</sup> − 2 = 30 hosts.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لازم 2<sup><bdi class="bil-en bil-nw" dir="ltr">n</bdi></sup> ≥ 7 فـ<bdi class="bil-en" dir="ltr"> n = 3 (</bdi>يطلعوا<bdi class="bil-en" dir="ltr"> 8 subnets</bdi>، واحدة زيادة). الـ<bdi class="bil-en bil-nw" dir="ltr"> mask </bdi>الجديد 255.255.255.224 يعني /27، والـ<bdi class="bil-en" dir="ltr"> jump = 32</bdi>، وكل<bdi class="bil-en bil-nw" dir="ltr"> subnet </bdi>فيها 30 جهاز.</p>
+<div class="tw"><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>192.168.1.0</td><td>192.168.1.1</td><td>192.168.1.30</td><td>192.168.1.31</td></tr><tr><td>2</td><td>192.168.1.32</td><td>192.168.1.33</td><td>192.168.1.62</td><td>192.168.1.63</td></tr><tr><td>3</td><td>192.168.1.64</td><td>192.168.1.65</td><td>192.168.1.94</td><td>192.168.1.95</td></tr><tr><td>4</td><td>192.168.1.96</td><td>192.168.1.97</td><td>192.168.1.126</td><td>192.168.1.127</td></tr><tr><td>5</td><td>192.168.1.128</td><td>192.168.1.129</td><td>192.168.1.158</td><td>192.168.1.159</td></tr><tr><td>6</td><td>192.168.1.160</td><td>192.168.1.161</td><td>192.168.1.190</td><td>192.168.1.191</td></tr><tr><td>7</td><td>192.168.1.192</td><td>192.168.1.193</td><td>192.168.1.222</td><td>192.168.1.223</td></tr><tr><td>8</td><td>192.168.1.224</td><td>192.168.1.225</td><td>192.168.1.254</td><td>192.168.1.255</td></tr></table></div>
+<div class="card warn"><p class="en" data-bil="en" data-bil-lab="1"><b>Slide mistakes to ignore:</b> the slide writes the mask as <code>255.255.255.244</code>. The correct mask is <b>255.255.255.224</b> (11100000 = 128+64+32 = 224). The slide also ends with <code>192.168.1.256 ✗</code>: an octet cannot exceed 255, so the last subnet is .224 and there is no .256.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">أخطاء في السلايد: كاتب الـ<bdi class="bil-en" dir="ltr"> mask 255.255.255.244 </bdi>والصح 255.255.255.224 (128+64+32). وكمان بيكتب 192.168.1.256 ✗ لأن الـ<bdi class="bil-en bil-nw" dir="ltr"> octet </bdi>أقصاه 255، فآخر<bdi class="bil-en bil-nw" dir="ltr"> subnet </bdi>هي .224.</p></div>
 </div>
 </section>
-
 <section id="s3">
 <div class="card story">
-<p class="en"><b class="t">Chapter 4 · The company asks for hosts.</b> "My Dev department has <b>30</b> computers. Give me a street that fits them." Now we know <b>how many hosts</b> each subnet needs. We work backwards: count the host bits first.</p>
-<p class="ar">دلوقتي الشركة بتقول: "قسم الـ Dev عنده 30 كمبيوتر، اديني شارع يكفيهم". هنا إحنا عارفين عدد الـ hosts في كل subnet، فبنشتغل بالعكس: نحسب الـ host bits الأول.</p>
+<p class="en" data-bil="en" data-bil-lab="1"><b class="t">Chapter 4 · The company asks for hosts.</b> "My Dev department has <b>30</b> computers. Give me a street that fits them." Now we know <b>how many hosts</b> each subnet needs. We work backwards: count the host bits first.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">دلوقتي الشركة بتقول: "قسم الـ<bdi class="bil-en bil-nw" dir="ltr"> Dev </bdi>عنده 30 كمبيوتر، اديني شارع يكفيهم". هنا إحنا عارفين عدد الـ<bdi class="bil-en bil-nw" dir="ltr"> hosts </bdi>في كل<bdi class="bil-en bil-nw" dir="ltr"> subnet</bdi>، فبنشتغل بالعكس: نحسب الـ<bdi class="bil-en" dir="ltr"> host bits </bdi>الأول.</p>
 </div>
 <div class="card"><h2>Method 2: Subnetting by number of hosts (the lecture's algorithm)</h2>
 <div class="eq">1. Identify the class and the default mask.
@@ -179,56 +195,53 @@ Broadcast ID: 192.168.1.255</div>
    and its octet position.
 4. Write the new mask.
 5. Use SG to generate the networks in that octet.</div>
-<p class="ar">الخطوات: (1) الـ Class والـ mask. (2) الـ mask بالـ binary. (3) نحسب كام bit محتاجين للـ hosts، ونطلع الـ SG (أول 1 من اليمين في الـ mask الجديد) ومكان الـ octet بتاعه. (4) نكتب الـ mask الجديد. (5) نولّد الـ networks بالـ SG في الـ octet ده.</p>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">الخطوات: (1) الـ<bdi class="bil-en bil-nw" dir="ltr"> Class </bdi>والـ<bdi class="bil-en" dir="ltr"> mask. (2) </bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> mask </bdi>بالـ<bdi class="bil-en" dir="ltr"> binary. (3) </bdi>نحسب كام<bdi class="bil-en bil-nw" dir="ltr"> bit </bdi>محتاجين للـ<bdi class="bil-en bil-nw" dir="ltr"> hosts</bdi>، ونطلع الـ<bdi class="bil-en" dir="ltr"> SG (</bdi>أول 1 من اليمين في الـ<bdi class="bil-en bil-nw" dir="ltr"> mask </bdi>الجديد) ومكان الـ<bdi class="bil-en bil-nw" dir="ltr"> octet </bdi>بتاعه. (4) نكتب الـ<bdi class="bil-en bil-nw" dir="ltr"> mask </bdi>الجديد. (5) نولّد الـ<bdi class="bil-en bil-nw" dir="ltr"> networks </bdi>بالـ<bdi class="bil-en bil-nw" dir="ltr"> SG </bdi>في الـ<bdi class="bil-en bil-nw" dir="ltr"> octet </bdi>ده.</p>
 <h3>Shortcut to find host bits h</h3>
-<p class="en">Find the smallest h such that <b>2<sup>h</sup> − 2 ≥ hosts</b>. Then the new mask has <b>h zeros</b> at the right, and everything else is 1.</p>
-<p class="ar">نلاقي أصغر h بحيث 2<sup>h</sup> − 2 ≥ عدد الـ hosts. الـ mask الجديد فيه h أصفار من اليمين والباقي واحدات.</p>
+<p class="en" data-bil="en" data-bil-lab="1">Find the smallest h such that <b>2<sup>h</sup> − 2 ≥ hosts</b>. Then the new mask has <b>h zeros</b> at the right, and everything else is 1.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">نلاقي أصغر<bdi class="bil-en bil-nw" dir="ltr"> h </bdi>بحيث 2<sup><bdi class="bil-en bil-nw" dir="ltr">h</bdi></sup> − 2 ≥ عدد الـ<bdi class="bil-en bil-nw" dir="ltr"> hosts. </bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> mask </bdi>الجديد فيه<bdi class="bil-en bil-nw" dir="ltr"> h </bdi>أصفار من اليمين والباقي واحدات.</p>
 <h3>Example 1: 216.21.5.0 with 30 hosts per subnet</h3>
 <div class="eq">Class C, default /24.
 30 = 11110 → 5 bits    (2^5 − 2 = 30 ✓)
 New mask: 11111111.11111111.11111111.11100000 = 255.255.255.224 = /27
 SG = 32, octet 4</div>
-<div class='tw'><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>216.21.5.0</td><td>216.21.5.1</td><td>216.21.5.30</td><td>216.21.5.31</td></tr><tr><td>2</td><td>216.21.5.32</td><td>216.21.5.33</td><td>216.21.5.62</td><td>216.21.5.63</td></tr><tr><td>3</td><td>216.21.5.64</td><td>216.21.5.65</td><td>216.21.5.94</td><td>216.21.5.95</td></tr><tr><td>4</td><td>216.21.5.96</td><td>216.21.5.97</td><td>216.21.5.126</td><td>216.21.5.127</td></tr><tr><td>5</td><td>216.21.5.128</td><td>216.21.5.129</td><td>216.21.5.158</td><td>216.21.5.159</td></tr></table></div>
-<p class="en">(first rows only: "and so on…" up to 216.21.5.224)</p>
-<div class="card warn"><p class="en"><b>Slide mistake:</b> the slide shows the first host of the 2nd subnet as .32. The network ID is .32, so the first host is <b>.33</b>.</p><p class="ar">غلطة في السلايد: أول host في الـ subnet التانية مكتوب .32 والصح .33 لأن .32 هو الـ Network ID.</p></div>
+<div class="tw"><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>216.21.5.0</td><td>216.21.5.1</td><td>216.21.5.30</td><td>216.21.5.31</td></tr><tr><td>2</td><td>216.21.5.32</td><td>216.21.5.33</td><td>216.21.5.62</td><td>216.21.5.63</td></tr><tr><td>3</td><td>216.21.5.64</td><td>216.21.5.65</td><td>216.21.5.94</td><td>216.21.5.95</td></tr><tr><td>4</td><td>216.21.5.96</td><td>216.21.5.97</td><td>216.21.5.126</td><td>216.21.5.127</td></tr><tr><td>5</td><td>216.21.5.128</td><td>216.21.5.129</td><td>216.21.5.158</td><td>216.21.5.159</td></tr></table></div>
+<p class="en" data-bil="en">(first rows only: "and so on…" up to 216.21.5.224)</p>
+<div class="card warn"><p class="en" data-bil="en" data-bil-lab="1"><b>Slide mistake:</b> the slide shows the first host of the 2nd subnet as .32. The network ID is .32, so the first host is <b>.33</b>.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">غلطة في السلايد: أول<bdi class="bil-en bil-nw" dir="ltr"> host </bdi>في الـ<bdi class="bil-en bil-nw" dir="ltr"> subnet </bdi>التانية مكتوب .32 والصح .33 لأن .32 هو الـ<bdi class="bil-en" dir="ltr"> Network ID.</bdi></p></div>
 <h3>Example 2: 196.10.20.0 with 52 hosts</h3>
 <div class="eq">52 = 110100 → 6 bits    (2^6 − 2 = 62 ≥ 52 ✓)
 Mask: 255.255.255.192 = /26     SG = 64, octet 4</div>
-<div class='tw'><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>196.10.20.0</td><td>196.10.20.1</td><td>196.10.20.62</td><td>196.10.20.63</td></tr><tr><td>2</td><td>196.10.20.64</td><td>196.10.20.65</td><td>196.10.20.126</td><td>196.10.20.127</td></tr><tr><td>3</td><td>196.10.20.128</td><td>196.10.20.129</td><td>196.10.20.190</td><td>196.10.20.191</td></tr><tr><td>4</td><td>196.10.20.192</td><td>196.10.20.193</td><td>196.10.20.254</td><td>196.10.20.255</td></tr></table></div>
+<div class="tw"><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>196.10.20.0</td><td>196.10.20.1</td><td>196.10.20.62</td><td>196.10.20.63</td></tr><tr><td>2</td><td>196.10.20.64</td><td>196.10.20.65</td><td>196.10.20.126</td><td>196.10.20.127</td></tr><tr><td>3</td><td>196.10.20.128</td><td>196.10.20.129</td><td>196.10.20.190</td><td>196.10.20.191</td></tr><tr><td>4</td><td>196.10.20.192</td><td>196.10.20.193</td><td>196.10.20.254</td><td>196.10.20.255</td></tr></table></div>
 <h3>Example 3: 150.15.0.0 (Class B) with 500 hosts</h3>
 <div class="eq">Class B, default 255.255.0.0 = /16
 500 = 111110100 → 9 bits   (2^9 − 2 = 510 ≥ 500 ✓)
 9 host bits means all 8 bits of octet 4 AND 1 bit of octet 3
 Mask: 11111111.11111111.11111110.00000000 = 255.255.254.0 = /23
 SG = 2, octet 3  → the jump happens in the THIRD octet</div>
-<div class='tw'><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>150.15.0.0</td><td>150.15.0.1</td><td>150.15.1.254</td><td>150.15.1.255</td></tr><tr><td>2</td><td>150.15.2.0</td><td>150.15.2.1</td><td>150.15.3.254</td><td>150.15.3.255</td></tr><tr><td>3</td><td>150.15.4.0</td><td>150.15.4.1</td><td>150.15.5.254</td><td>150.15.5.255</td></tr><tr><td>4</td><td>150.15.6.0</td><td>150.15.6.1</td><td>150.15.7.254</td><td>150.15.7.255</td></tr></table></div>
-<p class="en">Check from the lecture: 2<sup>9</sup> = 512 addresses per subnet (number of 0s), and 2<sup>7</sup> = 128 subnets (the 7 borrowed 1s between /16 and /23).</p>
-<p class="ar">لاحظ: لما الـ host bits أكتر من 8، الـ jump بيحصل في الـ octet التالت مش الرابع. وعدد الـ subnets = 2<sup>7</sup> = 128 لأن استلفنا 7 bits من /16 لـ /23.</p>
-<div class="card warn"><p class="en"><b>Slide mistake:</b> the slide says "Class C" for 150.15.0.0. It is Class B (first octet 150 is in 128–191).</p><p class="ar">غلطة في السلايد: مكتوب Class C لـ 150.15.0.0 والصح Class B.</p></div>
+<div class="tw"><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>150.15.0.0</td><td>150.15.0.1</td><td>150.15.1.254</td><td>150.15.1.255</td></tr><tr><td>2</td><td>150.15.2.0</td><td>150.15.2.1</td><td>150.15.3.254</td><td>150.15.3.255</td></tr><tr><td>3</td><td>150.15.4.0</td><td>150.15.4.1</td><td>150.15.5.254</td><td>150.15.5.255</td></tr><tr><td>4</td><td>150.15.6.0</td><td>150.15.6.1</td><td>150.15.7.254</td><td>150.15.7.255</td></tr></table></div>
+<p class="en" data-bil="en" data-bil-lab="1">Check from the lecture: 2<sup>9</sup> = 512 addresses per subnet (number of 0s), and 2<sup>7</sup> = 128 subnets (the 7 borrowed 1s between /16 and /23).</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لاحظ: لما الـ<bdi class="bil-en" dir="ltr"> host bits </bdi>أكتر من 8، الـ<bdi class="bil-en bil-nw" dir="ltr"> jump </bdi>بيحصل في الـ<bdi class="bil-en bil-nw" dir="ltr"> octet </bdi>التالت مش الرابع. وعدد الـ<bdi class="bil-en" dir="ltr"> subnets = 2</bdi><sup>7</sup> = 128 لأن استلفنا<bdi class="bil-en" dir="ltr"> 7 bits </bdi>من /16 لـ /23.</p>
+<div class="card warn"><p class="en" data-bil="en" data-bil-lab="1"><b>Slide mistake:</b> the slide says "Class C" for 150.15.0.0. It is Class B (first octet 150 is in 128–191).</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">غلطة في السلايد: مكتوب<bdi class="bil-en" dir="ltr"> Class C </bdi>لـ 150.15.0.0 والصح<bdi class="bil-en" dir="ltr"> Class B.</bdi></p></div>
 <h3>Example 4: 10.0.0.0 (Class A) with 100 hosts</h3>
 <div class="eq">Class A, default 255.0.0.0 = /8
 100 = 1100100 → 7 bits    (2^7 − 2 = 126 ≥ 100 ✓)
 Mask: 11111111.11111111.11111111.10000000 = 255.255.255.128 = /25
 SG = 128, octet 4</div>
-<div class='tw'><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>10.0.0.0</td><td>10.0.0.1</td><td>10.0.0.126</td><td>10.0.0.127</td></tr><tr><td>2</td><td>10.0.0.128</td><td>10.0.0.129</td><td>10.0.0.254</td><td>10.0.0.255</td></tr><tr><td>3</td><td>10.0.1.0</td><td>10.0.1.1</td><td>10.0.1.126</td><td>10.0.1.127</td></tr><tr><td>4</td><td>10.0.1.128</td><td>10.0.1.129</td><td>10.0.1.254</td><td>10.0.1.255</td></tr></table></div>
-<div class="card warn"><p class="en"><b>Slide mistake:</b> one slide writes <code>255.255.128.0 or /25</code>. /25 is <b>255.255.255.128</b>.</p><p class="ar">غلطة في السلايد: مكتوب 255.255.128.0 مع /25. الـ /25 هو 255.255.255.128.</p></div>
+<div class="tw"><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>10.0.0.0</td><td>10.0.0.1</td><td>10.0.0.126</td><td>10.0.0.127</td></tr><tr><td>2</td><td>10.0.0.128</td><td>10.0.0.129</td><td>10.0.0.254</td><td>10.0.0.255</td></tr><tr><td>3</td><td>10.0.1.0</td><td>10.0.1.1</td><td>10.0.1.126</td><td>10.0.1.127</td></tr><tr><td>4</td><td>10.0.1.128</td><td>10.0.1.129</td><td>10.0.1.254</td><td>10.0.1.255</td></tr></table></div>
+<div class="card warn"><p class="en" data-bil="en" data-bil-lab="1"><b>Slide mistake:</b> one slide writes <code>255.255.128.0 or /25</code>. /25 is <b>255.255.255.128</b>.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">غلطة في السلايد: مكتوب 255.255.128.0 مع /25. الـ /25 هو 255.255.255.128.</p></div>
 </div>
 </section>
-
 <section id="s4">
 <div class="card story">
-<p class="en"><b class="t">Chapter 5 · Your turn.</b> The three "Solve" questions at the end of Lec 6, then a quick quiz. Try on paper first, then press Show solution.</p>
-<p class="ar">دورك: التلات أسئلة "Solve" اللي في آخر Lec 6، وبعدهم كويز سريع. جرّب على ورقة الأول وبعدين دوس Show solution.</p>
+<p class="en" data-bil="en" data-bil-lab="1"><b class="t">Chapter 5 · Your turn.</b> The three "Solve" questions at the end of Lec 6, then a quick quiz. Try on paper first, then press Show solution.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">دورك: التلات أسئلة<bdi class="bil-en bil-nw" dir="ltr"> "Solve" </bdi>اللي في آخر<bdi class="bil-en" dir="ltr"> Lec 6</bdi>، وبعدهم كويز سريع. جرّب على ورقة الأول وبعدين دوس<bdi class="bil-en" dir="ltr"> Show solution.</bdi></p>
 </div>
-
 <div class="card"><h2>Lecture exercise 1: 201.1.1.0 into 40 hosts per subnet</h2>
 <button class="sol" onclick="tg(this)">Show the solution</button>
 <div class="hid">
 <div class="eq">Class C, /24.  40 = 101000 → need h with 2^h − 2 ≥ 40 → h = 6 (62)
 Mask: 255.255.255.192 = /26     SG = 64, octet 4   → 4 subnets</div>
-<div class='tw'><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>201.1.1.0</td><td>201.1.1.1</td><td>201.1.1.62</td><td>201.1.1.63</td></tr><tr><td>2</td><td>201.1.1.64</td><td>201.1.1.65</td><td>201.1.1.126</td><td>201.1.1.127</td></tr><tr><td>3</td><td>201.1.1.128</td><td>201.1.1.129</td><td>201.1.1.190</td><td>201.1.1.191</td></tr><tr><td>4</td><td>201.1.1.192</td><td>201.1.1.193</td><td>201.1.1.254</td><td>201.1.1.255</td></tr></table></div>
-<p class="ar">محتاجين 6 host bits (2<sup>6</sup>−2 = 62 ≥ 40). الـ mask /26 والـ jump 64 في الـ octet الرابع.</p></div></div>
-
+<div class="tw"><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>201.1.1.0</td><td>201.1.1.1</td><td>201.1.1.62</td><td>201.1.1.63</td></tr><tr><td>2</td><td>201.1.1.64</td><td>201.1.1.65</td><td>201.1.1.126</td><td>201.1.1.127</td></tr><tr><td>3</td><td>201.1.1.128</td><td>201.1.1.129</td><td>201.1.1.190</td><td>201.1.1.191</td></tr><tr><td>4</td><td>201.1.1.192</td><td>201.1.1.193</td><td>201.1.1.254</td><td>201.1.1.255</td></tr></table></div>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">محتاجين<bdi class="bil-en" dir="ltr"> 6 host bits (2</bdi><sup>6</sup>−2 = 62 ≥ 40). الـ<bdi class="bil-en" dir="ltr"> mask /26 </bdi>والـ<bdi class="bil-en" dir="ltr"> jump 64 </bdi>في الـ<bdi class="bil-en bil-nw" dir="ltr"> octet </bdi>الرابع.</p></div></div>
 <div class="card"><h2>Lecture exercise 2: 170.15.0.0 into 1000 hosts per subnet</h2>
 <button class="sol" onclick="tg(this)">Show the solution</button>
 <div class="hid">
@@ -237,9 +250,8 @@ Mask: 255.255.255.192 = /26     SG = 64, octet 4   → 4 subnets</div>
 10 host bits = 8 bits of octet 4 + 2 bits of octet 3
 Mask: 11111111.11111111.11111100.00000000 = 255.255.252.0 = /22
 SG = 4, octet 3   → networks jump by 4 in the third octet</div>
-<div class='tw'><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>170.15.0.0</td><td>170.15.0.1</td><td>170.15.3.254</td><td>170.15.3.255</td></tr><tr><td>2</td><td>170.15.4.0</td><td>170.15.4.1</td><td>170.15.7.254</td><td>170.15.7.255</td></tr><tr><td>3</td><td>170.15.8.0</td><td>170.15.8.1</td><td>170.15.11.254</td><td>170.15.11.255</td></tr><tr><td>4</td><td>170.15.12.0</td><td>170.15.12.1</td><td>170.15.15.254</td><td>170.15.15.255</td></tr></table></div>
-<p class="ar">محتاجين 10 host bits (1022 ≥ 1000). يعني octet 4 كله + 2 bit من octet 3. الـ mask /22 يعني 255.255.252.0 والـ jump = 4 في الـ octet التالت. عدد الـ subnets = 2<sup>6</sup> = 64.</p></div></div>
-
+<div class="tw"><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>170.15.0.0</td><td>170.15.0.1</td><td>170.15.3.254</td><td>170.15.3.255</td></tr><tr><td>2</td><td>170.15.4.0</td><td>170.15.4.1</td><td>170.15.7.254</td><td>170.15.7.255</td></tr><tr><td>3</td><td>170.15.8.0</td><td>170.15.8.1</td><td>170.15.11.254</td><td>170.15.11.255</td></tr><tr><td>4</td><td>170.15.12.0</td><td>170.15.12.1</td><td>170.15.15.254</td><td>170.15.15.255</td></tr></table></div>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">محتاجين<bdi class="bil-en" dir="ltr"> 10 host bits (1022 ≥ 1000). </bdi>يعني<bdi class="bil-en" dir="ltr"> octet 4 </bdi>كله<bdi class="bil-en" dir="ltr"> + 2 bit </bdi>من<bdi class="bil-en" dir="ltr"> octet 3. </bdi>الـ<bdi class="bil-en" dir="ltr"> mask /22 </bdi>يعني 255.255.252.0 والـ<bdi class="bil-en" dir="ltr"> jump = 4 </bdi>في الـ<bdi class="bil-en bil-nw" dir="ltr"> octet </bdi>التالت. عدد الـ<bdi class="bil-en" dir="ltr"> subnets = 2</bdi><sup>6</sup> = 64.</p></div></div>
 <div class="card"><h2>Lecture exercise 3: 15.0.0.0 into 100 hosts per subnet</h2>
 <button class="sol" onclick="tg(this)">Show the solution</button>
 <div class="hid">
@@ -247,18 +259,15 @@ SG = 4, octet 3   → networks jump by 4 in the third octet</div>
 100 hosts → h = 7  (2^7 − 2 = 126 ≥ 100)
 Mask: 11111111.11111111.11111111.10000000 = 255.255.255.128 = /25
 SG = 128, octet 4</div>
-<div class='tw'><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>15.0.0.0</td><td>15.0.0.1</td><td>15.0.0.126</td><td>15.0.0.127</td></tr><tr><td>2</td><td>15.0.0.128</td><td>15.0.0.129</td><td>15.0.0.254</td><td>15.0.0.255</td></tr><tr><td>3</td><td>15.0.1.0</td><td>15.0.1.1</td><td>15.0.1.126</td><td>15.0.1.127</td></tr><tr><td>4</td><td>15.0.1.128</td><td>15.0.1.129</td><td>15.0.1.254</td><td>15.0.1.255</td></tr></table></div>
-<p class="ar">نفس مثال 10.0.0.0 بالظبط لأن الاتنين Class A وعايزين 100 host. الـ mask /25 والـ jump 128.</p></div></div>
-
+<div class="tw"><table><tr><th>#</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr><tr><td>1</td><td>15.0.0.0</td><td>15.0.0.1</td><td>15.0.0.126</td><td>15.0.0.127</td></tr><tr><td>2</td><td>15.0.0.128</td><td>15.0.0.129</td><td>15.0.0.254</td><td>15.0.0.255</td></tr><tr><td>3</td><td>15.0.1.0</td><td>15.0.1.1</td><td>15.0.1.126</td><td>15.0.1.127</td></tr><tr><td>4</td><td>15.0.1.128</td><td>15.0.1.129</td><td>15.0.1.254</td><td>15.0.1.255</td></tr></table></div>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">نفس مثال 10.0.0.0 بالظبط لأن الاتنين<bdi class="bil-en" dir="ltr"> Class A </bdi>وعايزين<bdi class="bil-en" dir="ltr"> 100 host. </bdi>الـ<bdi class="bil-en" dir="ltr"> mask /25 </bdi>والـ<bdi class="bil-en" dir="ltr"> jump 128.</bdi></p></div></div>
 <div class="card calc"><h2>Practice tool: check your own answers</h2>
-<p class="en">Enter a base network (its class gives the default mask) and the hosts you need per subnet.</p>
-<input id="cip" value="192.168.1.0" size="14"> hosts: <input id="chs" type="number" value="50" style="width:90px"> <button class="sol" onclick="calc()">Calculate</button>
+<p class="en" data-bil="en">Enter a base network (its class gives the default mask) and the hosts you need per subnet.</p>
+<input id="cip" size="14" value="192.168.1.0"/> hosts: <input id="chs" style="width:90px" type="number" value="50"/> <button class="sol" onclick="calc()">Calculate</button>
 <div class="out" id="cout"></div></div>
-
 <h2 style="margin-top:24px">Quick quiz</h2>
 <div id="quiz"></div>
 </section>
-
 <section id="s5">
 <div class="card"><h2>One-page cheat sheet</h2>
 <div class="eq">IP = Network part + Host part         Mask: 1 = network bit, 0 = host bit
@@ -269,10 +278,10 @@ Jump (SG)  = 2^g  where g = host bits inside the jump octet (g ≤ 8)
              (h = ALL host bits = zeros in the mask; g ≤ h)
 Broadcast  = next Network ID − 1</div>
 <h3>If the question gives SUBNETS</h3>
-<p class="en">find n (2<sup>n</sup> ≥ subnets) → add n ones to the mask → jump = 2<sup>g</sup>, where g = the host bits left in the octet where the borrowing happens (in these Class C examples g = 8 − n, e.g. n = 2 → g = 6 → jump 64).</p>
+<p class="en" data-bil="en">find n (2<sup>n</sup> ≥ subnets) → add n ones to the mask → jump = 2<sup>g</sup>, where g = the host bits left in the octet where the borrowing happens (in these Class C examples g = 8 − n, e.g. n = 2 → g = 6 → jump 64).</p>
 <h3>If the question gives HOSTS</h3>
-<p class="en">find h (2<sup>h</sup> − 2 ≥ hosts) → mask has h zeros → jump = 2<sup>g</sup>, where g = the part of the h host bits that sits in the jump octet (g ≤ 8, so the jump is not always 2<sup>h</sup>). If h ≤ 8 the jump is in octet 4 (h = 6 → 64). If h is 9 to 16 it is in octet 3 (h = 9 → 2, h = 10 → 4). If h is 17 to 24 it is in octet 2.</p>
-<p class="ar">لو السؤال بيدّي subnets: نجيب n ونزوّد n واحد على الـ mask. لو بيدّي hosts: نجيب h ونخلّي h أصفار في الـ mask. بعد كده نولّد الـ networks بالـ jump.</p>
+<p class="en" data-bil="en" data-bil-lab="1">find h (2<sup>h</sup> − 2 ≥ hosts) → mask has h zeros → jump = 2<sup>g</sup>, where g = the part of the h host bits that sits in the jump octet (g ≤ 8, so the jump is not always 2<sup>h</sup>). If h ≤ 8 the jump is in octet 4 (h = 6 → 64). If h is 9 to 16 it is in octet 3 (h = 9 → 2, h = 10 → 4). If h is 17 to 24 it is in octet 2.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">لو السؤال بيدّي<bdi class="bil-en bil-nw" dir="ltr"> subnets: </bdi>نجيب<bdi class="bil-en bil-nw" dir="ltr"> n </bdi>ونزوّد<bdi class="bil-en bil-nw" dir="ltr"> n </bdi>واحد على الـ<bdi class="bil-en bil-nw" dir="ltr"> mask. </bdi>لو بيدّي<bdi class="bil-en bil-nw" dir="ltr"> hosts: </bdi>نجيب<bdi class="bil-en bil-nw" dir="ltr"> h </bdi>ونخلّي<bdi class="bil-en bil-nw" dir="ltr"> h </bdi>أصفار في الـ<bdi class="bil-en bil-nw" dir="ltr"> mask. </bdi>بعد كده نولّد الـ<bdi class="bil-en bil-nw" dir="ltr"> networks </bdi>بالـ<bdi class="bil-en bil-nw" dir="ltr"> jump.</bdi></p>
 <h3>Common slips in the slides</h3>
 <div class="eq">255.255.255.244  → should be 255.255.255.224
 192.168.1.256    → does not exist (max 255)

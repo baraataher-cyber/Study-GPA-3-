@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a0f1e">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
 <title>Lecture 6: Subnetting (Part 1) · Study Hub</title>
 <style>
 :root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
@@ -41,27 +42,49 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;b
 footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
 footer a.hub{background:#1d2b57;color:var(--txt)}
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
 <div class="wrap">
 <a class="back" href="../../index.html">← Study Hub</a>
-<p class="sub">Computer Network · شبكات الحاسب</p>
-<h1>Lecture 6: Subnetting (Part 1)<small>المحاضرة 6: التقسيم الفرعي (1)</small></h1>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Computer Network · </bdi>شبكات الحاسب</p>
+<h1>Lecture 6<span class="bil-h-ar" dir="rtl" lang="ar">Subnetting (Part 1) المحاضرة 6 · التقسيم الفرعي (1)</span></h1>
 <section class="star">
 <span class="tag">أهم حاجة في المحاضرة · the one thing</span>
-<p class="en">Subnetting is arithmetic with two numbers: subnets = 2^n and usable hosts = 2^h − 2, where the hop count (the step between subnets) is 256 − the mask value in that octet.</p>
-<p class="ar">الـ subnetting حساب بسيط برقمين: عدد الـ subnets = 2^n، وعدد الهوستس = 2^h − 2، والـ hop count = 256 − قيمة الأوكتت في الـ mask.</p>
+<p class="en" data-bil="en" data-bil-lab="1">Subnetting is arithmetic with two numbers: subnets = 2^n and usable hosts = 2^h − 2, where the hop count (the step between subnets) is 256 − the mask value in that octet.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> subnetting </bdi>حساب بسيط برقمين: عدد الـ<bdi class="bil-en" dir="ltr"> subnets = 2^n</bdi>، وعدد الهوستس<bdi class="bil-en" dir="ltr"> = 2^h − 2</bdi>، والـ<bdi class="bil-en" dir="ltr"> hop count = 256 − </bdi>قيمة الأوكتت في الـ<bdi class="bil-en bil-nw" dir="ltr"> mask.</bdi></p>
 </section>
-<h2>أهم النقاط · key points</h2>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
 <ol class="pts">
-<li><b>Subnet mask and CIDR</b><p class="en">The mask is 32 bits: ones for the network part, zeros for the host part. CIDR writes it as a suffix: /24 = 255.255.255.0, /26 = 255.255.255.192, /27 = 255.255.255.224.</p><p class="ar">الـ mask وحدات للشبكة وأصفار للهوست. والـ CIDR اختصار: /24 يعني 24 واحد. و /26 = 255.255.255.192.</p></li>
-<li><b>Network, broadcast, hosts</b><p class="en">In every subnet the first address is the Network ID, the last is the Broadcast ID, and the usable hosts sit in between: 2^h − 2.</p><p class="ar">أول عنوان network، وآخر عنوان broadcast، واللي بينهم هوستس. عشان كده بنطرح 2.</p></li>
-<li><b>Why subnet</b><p class="en">To use bandwidth more intelligently and to stop wasting address ranges: one big network split into smaller ones that fit the real need.</p><p class="ar">عشان تستخدم الـ bandwidth بذكاء وتقلل هدر العناوين: شبكة كبيرة تتقسم على قد الاحتياج.</p></li>
-<li><b>Subnetting by requirement</b><p class="en">Find the smallest n where 2^n ≥ the number of subnets you need, borrow n bits from the host part, write the new mask, and the hop count is 256 − the new octet value.</p><p class="ar">دوّر على أصغر n بحيث 2^n ≥ عدد الـ subnets، وخد n بت من جزء الهوست، واكتب الـ mask الجديد، والـ hop = 256 − قيمة الأوكتت.</p></li>
-<li><b>Worked case /26</b><p class="en">192.168.1.0/24 into 4 subnets: 2^2 = 4, mask 255.255.255.192, hop 64, so the subnets start at .0, .64, .128, .192 and each holds 62 hosts.</p><p class="ar">/26 هوپ 64: الشبكات .0 و .64 و .128 و .192، وكل واحدة 62 هوست صالح.</p></li>
-<li><b>Watch the edge</b><p class="en">The last subnet&#x27;s broadcast is .255 and the next block would start at .256, which does not exist: that is how you check your count is right.</p><p class="ar">آخر broadcast .255، والبلوك اللي بعده .256 وده مش موجود. لو الحساب طلع 256 يبقى فيه غلط.</p></li>
+<li><b>Subnet mask and CIDR</b><p class="en" data-bil="en" data-bil-lab="1">The mask is 32 bits: ones for the network part, zeros for the host part. CIDR writes it as a suffix: /24 = 255.255.255.0, /26 = 255.255.255.192, /27 = 255.255.255.224.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> mask </bdi>وحدات للشبكة وأصفار للهوست. والـ<bdi class="bil-en bil-nw" dir="ltr"> CIDR </bdi>اختصار: /24 يعني 24 واحد. و /26 = 255.255.255.192.</p></li>
+<li><b>Network, broadcast, hosts</b><p class="en" data-bil="en" data-bil-lab="1">In every subnet the first address is the Network ID, the last is the Broadcast ID, and the usable hosts sit in between: 2^h − 2.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">أول عنوان<bdi class="bil-en bil-nw" dir="ltr"> network</bdi>، وآخر عنوان<bdi class="bil-en bil-nw" dir="ltr"> broadcast</bdi>، واللي بينهم هوستس. عشان كده بنطرح 2.</p></li>
+<li><b>Why subnet</b><p class="en" data-bil="en" data-bil-lab="1">To use bandwidth more intelligently and to stop wasting address ranges: one big network split into smaller ones that fit the real need.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">عشان تستخدم الـ<bdi class="bil-en bil-nw" dir="ltr"> bandwidth </bdi>بذكاء وتقلل هدر العناوين: شبكة كبيرة تتقسم على قد الاحتياج.</p></li>
+<li><b>Subnetting by requirement</b><p class="en" data-bil="en" data-bil-lab="1">Find the smallest n where 2^n ≥ the number of subnets you need, borrow n bits from the host part, write the new mask, and the hop count is 256 − the new octet value.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">دوّر على أصغر<bdi class="bil-en bil-nw" dir="ltr"> n </bdi>بحيث<bdi class="bil-en" dir="ltr"> 2^n ≥ </bdi>عدد الـ<bdi class="bil-en bil-nw" dir="ltr"> subnets</bdi>، وخد<bdi class="bil-en bil-nw" dir="ltr"> n </bdi>بت من جزء الهوست، واكتب الـ<bdi class="bil-en bil-nw" dir="ltr"> mask </bdi>الجديد، والـ<bdi class="bil-en" dir="ltr"> hop = 256 − </bdi>قيمة الأوكتت.</p></li>
+<li><b>Worked case /26</b><p class="en" data-bil="en" data-bil-lab="1">192.168.1.0/24 into 4 subnets: 2^2 = 4, mask 255.255.255.192, hop 64, so the subnets start at .0, .64, .128, .192 and each holds 62 hosts.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">/26 هوپ 64: الشبكات .0 و .64 و .128 و .192، وكل واحدة 62 هوست صالح.</p></li>
+<li><b>Watch the edge</b><p class="en" data-bil="en" data-bil-lab="1">The last subnet's broadcast is .255 and the next block would start at .256, which does not exist: that is how you check your count is right.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">آخر<bdi class="bil-en" dir="ltr"> broadcast .255</bdi>، والبلوك اللي بعده .256 وده مش موجود. لو الحساب طلع 256 يبقى فيه غلط.</p></li>
 </ol>
-<h2>مثال سريع · quick example</h2>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
 <div class="ex"><p class="q">Divide 192.168.1.0/24 into 4 subnets</p><p class="a">need 4 -&gt; 2^2 = 4 -&gt; borrow 2 bits -&gt; /26 = 255.255.255.192
 hop = 256 - 192 = 64
 
@@ -69,11 +92,11 @@ subnet 1: 192.168.1.0   - 192.168.1.63   hosts .1 - .62
 subnet 2: 192.168.1.64  - 192.168.1.127  hosts .65 - .126
 subnet 3: 192.168.1.128 - 192.168.1.191  hosts .129 - .190
 subnet 4: 192.168.1.192 - 192.168.1.255  hosts .193 - .254</p></div>
-<h2>قبل الامتحان · before the exam</h2>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
-<li>أحوّل mask لـ CIDR والعكس بسرعة</li>
-<li>أقسم شبكة /24 لعدد subnets وأطلع كل الرينجات</li>
-<li>أحسب عدد الهوستس الصالحين لأي /nn</li>
+<li data-bil="ar" dir="rtl" lang="ar">أحوّل<bdi class="bil-en bil-nw" dir="ltr"> mask </bdi>لـ<bdi class="bil-en bil-nw" dir="ltr"> CIDR </bdi>والعكس بسرعة</li>
+<li data-bil="ar" dir="rtl" lang="ar">أقسم شبكة /24 لعدد<bdi class="bil-en bil-nw" dir="ltr"> subnets </bdi>وأطلع كل الرينجات</li>
+<li data-bil="ar" dir="rtl" lang="ar">أحسب عدد الهوستس الصالحين لأي<bdi class="bil-en bil-nw" dir="ltr"> /nn</bdi></li>
 </ul>
 <footer>
 <a class="pdf" href="../../files/network/lec6.pdf">محاضرة PDF</a>

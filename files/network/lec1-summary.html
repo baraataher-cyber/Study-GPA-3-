@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a0f1e">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
 <title>Lecture 1: Networks, Types and Topologies · Study Hub</title>
 <style>
 :root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
@@ -41,37 +42,59 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;b
 footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
 footer a.hub{background:#1d2b57;color:var(--txt)}
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
 <div class="wrap">
 <a class="back" href="../../index.html">← Study Hub</a>
-<p class="sub">Computer Network · شبكات الحاسب</p>
-<h1>Lecture 1: Networks, Types and Topologies<small>المحاضرة 1: الشبكات وأنواعها وطوبولوجياتها</small></h1>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Computer Network · </bdi>شبكات الحاسب</p>
+<h1>Lecture 1<span class="bil-h-ar" dir="rtl" lang="ar">Networks, Types and Topologies المحاضرة 1 · الشبكات وأنواعها وطوبولوجياتها</span></h1>
 <section class="star">
 <span class="tag">أهم حاجة في المحاضرة · the one thing</span>
-<p class="en">A network is two or more devices connected so they can exchange data, and the topology is the shape of that connection: every shape trades cost against reliability, and star is the one with a single point of failure.</p>
-<p class="ar">الشبكة = جهازين أو أكتر متوصلين عشان يتبادلوا بيانات. والـ topology هي شكل التوصيل، وكل شكل ليه مقايضة بين التكلفة والاعتمادية: star أسهل وأأمن بس لو الهَب وقع كله وقع.</p>
+<p class="en" data-bil="en" data-bil-lab="1">A network is two or more devices connected so they can exchange data, and the topology is the shape of that connection: every shape trades cost against reliability, and star is the one with a single point of failure.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الشبكة = جهازين أو أكتر متوصلين عشان يتبادلوا بيانات. والـ<bdi class="bil-en bil-nw" dir="ltr"> topology </bdi>هي شكل التوصيل، وكل شكل ليه مقايضة بين التكلفة والاعتمادية<bdi class="bil-en" dir="ltr">: star </bdi>أسهل وأأمن بس لو الهَب وقع كله وقع.</p>
 </section>
-<h2>أهم النقاط · key points</h2>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
 <ol class="pts">
-<li><b>What a network is for</b><p class="en">Sharing resources (data, printers, CPUs), high reliability through alternative sources, distributing processing across nodes, and central control of a distributed system.</p><p class="ar">مشاركة الموارد، واعتمادية عالية (لو حاجة وقعت فيه بديل)، وتوزيع المعالجة، وتحكم مركزي.</p></li>
-<li><b>LAN, MAN, WAN</b><p class="en">LAN up to about 1 km (room, building, campus) and usually owned by one organisation. MAN 5-50 km, a city, owned by a provider or an association. WAN a state, a country, the Internet, with distributed ownership.</p><p class="ar">LAN لكيلومتر أو حواليه ومملوكة لجهة واحدة، MAN للمدينة، WAN لدولة أو القارة. الحجم هو اللي بيحدد النوع.</p></li>
-<li><b>Bus and ring</b><p class="en">Bus: everything on one backbone cable, cheap and easy to install, but one device transmits at a time, collisions rise with more devices, and a broken bus kills the network. Ring: data travels one direction so no collisions, but slower and one failed node can break the ring.</p><p class="ar">bus كابل واحد مشترك: رخيص بس تصادمات وسقوط الكابل بيوقف الكل. ring بيلف في اتجاه واحد: مفيش تصادم بس أبطأ ولو عقدة وقعت الحلقة تتقطع.</p></li>
-<li><b>Star and mesh</b><p class="en">Star: each device has its own cable to a central hub or switch, so one bad cable only kills that device and faults are easy to isolate, but the centre is a single point of failure. Mesh: full mesh connects every node to every other (no traffic problems, secure, but expensive and hard to install). Real networks mix them into a hybrid.</p><p class="ar">star أسهل في التشخيص والتوسيع بس المركز نقطة فشل واحدة. mesh كل عقدة متوصلة بكل العقد: أسرع وأأمن وأغلى وأصعب في التركيب.</p></li>
-<li><b>Casting</b><p class="en">Unicast one-to-one, multicast one-to-many (a subscribed group), broadcast one-to-all. A limited broadcast stays inside the same network; a directed broadcast reaches all hosts in another network.</p><p class="ar">unicast لواحد، multicast لمجموعة مشتركة، broadcast للكل. والـ broadcast إما limited جوه نفس الشبكة أو directed لشبكة تانية.</p></li>
-<li><b>Transmission modes</b><p class="en">Simplex is one way only (radio, TV), half-duplex is both ways but one at a time (walkie-talkie), full-duplex is both ways at the same time (a phone call).</p><p class="ar">simplex اتجاه واحد، half-duplex الاتنين بس واحد في المرة، full-duplex الاتنين في نفس الوقت.</p></li>
+<li><b>What a network is for</b><p class="en" data-bil="en" data-bil-lab="1">Sharing resources (data, printers, CPUs), high reliability through alternative sources, distributing processing across nodes, and central control of a distributed system.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">مشاركة الموارد، واعتمادية عالية (لو حاجة وقعت فيه بديل)، وتوزيع المعالجة، وتحكم مركزي.</p></li>
+<li><b>LAN, MAN, WAN</b><p class="en" data-bil="en" data-bil-lab="1">LAN up to about 1 km (room, building, campus) and usually owned by one organisation. MAN 5-50 km, a city, owned by a provider or an association. WAN a state, a country, the Internet, with distributed ownership.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">LAN </bdi>لكيلومتر أو حواليه ومملوكة لجهة واحدة،<bdi class="bil-en bil-nw" dir="ltr"> MAN </bdi>للمدينة،<bdi class="bil-en bil-nw" dir="ltr"> WAN </bdi>لدولة أو القارة. الحجم هو اللي بيحدد النوع.</p></li>
+<li><b>Bus and ring</b><p class="en" data-bil="en" data-bil-lab="1">Bus: everything on one backbone cable, cheap and easy to install, but one device transmits at a time, collisions rise with more devices, and a broken bus kills the network. Ring: data travels one direction so no collisions, but slower and one failed node can break the ring.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">bus </bdi>كابل واحد مشترك: رخيص بس تصادمات وسقوط الكابل بيوقف الكل<bdi class="bil-en" dir="ltr">. ring </bdi>بيلف في اتجاه واحد: مفيش تصادم بس أبطأ ولو عقدة وقعت الحلقة تتقطع.</p></li>
+<li><b>Star and mesh</b><p class="en" data-bil="en" data-bil-lab="1">Star: each device has its own cable to a central hub or switch, so one bad cable only kills that device and faults are easy to isolate, but the centre is a single point of failure. Mesh: full mesh connects every node to every other (no traffic problems, secure, but expensive and hard to install). Real networks mix them into a hybrid.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">star </bdi>أسهل في التشخيص والتوسيع بس المركز نقطة فشل واحدة<bdi class="bil-en" dir="ltr">. mesh </bdi>كل عقدة متوصلة بكل العقد: أسرع وأأمن وأغلى وأصعب في التركيب.</p></li>
+<li><b>Casting</b><p class="en" data-bil="en" data-bil-lab="1">Unicast one-to-one, multicast one-to-many (a subscribed group), broadcast one-to-all. A limited broadcast stays inside the same network; a directed broadcast reaches all hosts in another network.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">unicast </bdi>لواحد،<bdi class="bil-en bil-nw" dir="ltr"> multicast </bdi>لمجموعة مشتركة،<bdi class="bil-en bil-nw" dir="ltr"> broadcast </bdi>للكل. والـ<bdi class="bil-en bil-nw" dir="ltr"> broadcast </bdi>إما<bdi class="bil-en bil-nw" dir="ltr"> limited </bdi>جوه نفس الشبكة أو<bdi class="bil-en bil-nw" dir="ltr"> directed </bdi>لشبكة تانية.</p></li>
+<li><b>Transmission modes</b><p class="en" data-bil="en" data-bil-lab="1">Simplex is one way only (radio, TV), half-duplex is both ways but one at a time (walkie-talkie), full-duplex is both ways at the same time (a phone call).</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">simplex </bdi>اتجاه واحد،<bdi class="bil-en bil-nw" dir="ltr"> half-duplex </bdi>الاتنين بس واحد في المرة،<bdi class="bil-en bil-nw" dir="ltr"> full-duplex </bdi>الاتنين في نفس الوقت.</p></li>
 </ol>
-<h2>مثال سريع · quick example</h2>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
 <div class="ex"><p class="q">Which topology, and why?</p><p class="a">Home / lab, cheap and easy:      star (one switch in the middle)
 Critical link, must survive:     mesh (alternative paths)
 Old classroom, one cable:        bus (cheap, fragile)
 
 Real networks = hybrid (e.g. tree = bus + mesh)</p></div>
-<h2>قبل الامتحان · before the exam</h2>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
-<li>أفرّق LAN / MAN / WAN بالمسافة والملكية</li>
-<li>أقول ميزة وعيب لكل topology في سطر</li>
-<li>أفرّق unicast / multicast / broadcast و simplex / half / full duplex</li>
+<li data-bil="ar" dir="rtl" lang="ar">أفرّق<bdi class="bil-en" dir="ltr"> LAN / MAN / WAN </bdi>بالمسافة والملكية</li>
+<li data-bil="ar" dir="rtl" lang="ar">أقول ميزة وعيب لكل<bdi class="bil-en bil-nw" dir="ltr"> topology </bdi>في سطر</li>
+<li data-bil="ar" dir="rtl" lang="ar">أفرّق<bdi class="bil-en" dir="ltr"> unicast / multicast / broadcast </bdi>و<bdi class="bil-en" dir="ltr"> simplex / half / full duplex</bdi></li>
 </ul>
 <footer>
 <a class="pdf" href="../../files/network/lec1.pdf">محاضرة PDF</a>
