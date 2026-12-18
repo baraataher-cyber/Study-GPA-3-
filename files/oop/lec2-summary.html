@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a0f1e">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
 <title>Lecture 2: Objects, Classes and Encapsulation · Study Hub</title>
 <style>
 :root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
@@ -41,43 +42,65 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;b
 footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
 footer a.hub{background:#1d2b57;color:var(--txt)}
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
 <div class="wrap">
 <a class="back" href="../../index.html">← Study Hub</a>
-<p class="sub">OOP (C++) · البرمجة الكائنية</p>
-<h1>Lecture 2: Objects, Classes and Encapsulation<small>المحاضرة 2: الكائنات والكلاسات والـ encapsulation</small></h1>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">OOP (C++) · </bdi>البرمجة الكائنية</p>
+<h1>Lecture 2<span class="bil-h-ar" dir="rtl" lang="ar">Objects, Classes and Encapsulation المحاضرة 2 · الكائنات والكلاسات والـ encapsulation</span></h1>
 <section class="star">
 <span class="tag">أهم حاجة في المحاضرة · the one thing</span>
-<p class="en">A class is the blueprint and an object is one instance of it; the data is private and the functions are public, and that pairing is encapsulation.</p>
-<p class="ar">الكلاس هو القالب والـ object هو نسخة منه. البيانات private والدوال public، والربط ده هو الـ encapsulation.</p>
+<p class="en" data-bil="en" data-bil-lab="1">A class is the blueprint and an object is one instance of it; the data is private and the functions are public, and that pairing is encapsulation.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الكلاس هو القالب والـ<bdi class="bil-en bil-nw" dir="ltr"> object </bdi>هو نسخة منه. البيانات<bdi class="bil-en bil-nw" dir="ltr"> private </bdi>والدوال<bdi class="bil-en bil-nw" dir="ltr"> public</bdi>، والربط ده هو الـ<bdi class="bil-en bil-nw" dir="ltr"> encapsulation.</bdi></p>
 </section>
-<h2>أهم النقاط · key points</h2>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
 <ol class="pts">
-<li><b>The problem with the procedural way</b><p class="en">Data and functions are separate entities, all data is shared with no protection, it is hard to modify and hard to model real objects that have both attributes and behaviour.</p><p class="ar">في الطريقة القديمة البيانات والدوال منفصلين، والبيانات مكشوفة، والتعديل صعب، ومش بتعرف تمثّل حاجة ليها صفات وسلوك.</p></li>
-<li><b>Encapsulation and data hiding</b><p class="en">Encapsulation puts data and the functions that work on it into one object. Data hiding means the data can only be reached through those functions.</p><p class="ar">encapsulation = البيانات ودوالها في كائن واحد. data hiding = البيانات مش بتتوصل غير من خلال الدوال.</p></li>
-<li><b>Class vs. object</b><p class="en">A class captures the common properties and behaviour; an object is an instance of it. An object relates to a class like a variable relates to a data type.</p><p class="ar">الكلاس بيوصف الصفات والسلوك المشترك، والـ object نسخة. علاقة الـ object بالكلاس زي علاقة المتغير بنوع البيانات.</p></li>
-<li><b>Writing a class</b><p class="en">class name { private: data; public: functions; }; — the semicolon is required, and the default access is private, so write private and public explicitly.</p><p class="ar">الكلاس بيبدأ بـ class وينتهي بفاصلة منقوطة. الافتراضي private، فاكتب private و public بوضوح.</p></li>
-<li><b>Abstraction</b><p class="en">Show the essential features and hide the details: a named collection of the attributes and behaviour that matter for one purpose.</p><p class="ar">الـ abstraction إنك توري المهم وتخفي التفاصيل: الصفات والسلوك اللي ليها معنى للغرض ده بس.</p></li>
-<li><b>Why OOP</b><p class="en">Reuse of existing classes, easier maintenance, data hiding that keeps data safe, and code that maps onto real-world objects.</p><p class="ar">إعادة استخدام، صيانة أسهل، حماية للبيانات، وكود بيشبه الواقع.</p></li>
+<li><b>The problem with the procedural way</b><p class="en" data-bil="en" data-bil-lab="1">Data and functions are separate entities, all data is shared with no protection, it is hard to modify and hard to model real objects that have both attributes and behaviour.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">في الطريقة القديمة البيانات والدوال منفصلين، والبيانات مكشوفة، والتعديل صعب، ومش بتعرف تمثّل حاجة ليها صفات وسلوك.</p></li>
+<li><b>Encapsulation and data hiding</b><p class="en" data-bil="en" data-bil-lab="1">Encapsulation puts data and the functions that work on it into one object. Data hiding means the data can only be reached through those functions.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">encapsulation = </bdi>البيانات ودوالها في كائن واحد<bdi class="bil-en" dir="ltr">. data hiding = </bdi>البيانات مش بتتوصل غير من خلال الدوال.</p></li>
+<li><b>Class vs. object</b><p class="en" data-bil="en" data-bil-lab="1">A class captures the common properties and behaviour; an object is an instance of it. An object relates to a class like a variable relates to a data type.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الكلاس بيوصف الصفات والسلوك المشترك، والـ<bdi class="bil-en bil-nw" dir="ltr"> object </bdi>نسخة. علاقة الـ<bdi class="bil-en bil-nw" dir="ltr"> object </bdi>بالكلاس زي علاقة المتغير بنوع البيانات.</p></li>
+<li><b>Writing a class</b><p class="en" data-bil="en" data-bil-lab="1">class name { private: data; public: functions; }; — the semicolon is required, and the default access is private, so write private and public explicitly.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الكلاس بيبدأ بـ<bdi class="bil-en bil-nw" dir="ltr"> class </bdi>وينتهي بفاصلة منقوطة. الافتراضي<bdi class="bil-en bil-nw" dir="ltr"> private</bdi>، فاكتب<bdi class="bil-en bil-nw" dir="ltr"> private </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> public </bdi>بوضوح.</p></li>
+<li><b>Abstraction</b><p class="en" data-bil="en" data-bil-lab="1">Show the essential features and hide the details: a named collection of the attributes and behaviour that matter for one purpose.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> abstraction </bdi>إنك توري المهم وتخفي التفاصيل: الصفات والسلوك اللي ليها معنى للغرض ده بس.</p></li>
+<li><b>Why OOP</b><p class="en" data-bil="en" data-bil-lab="1">Reuse of existing classes, easier maintenance, data hiding that keeps data safe, and code that maps onto real-world objects.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">إعادة استخدام، صيانة أسهل، حماية للبيانات، وكود بيشبه الواقع.</p></li>
 </ol>
-<h2>مثال سريع · quick example</h2>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
 <div class="ex"><p class="q">The smallest complete class</p><p class="a">class smallobj {
 private:
   int somedata;            // data member
 public:
   void setdata(int d) { somedata = d; }
-  void showdata() { cout &lt;&lt; &quot;Data is : &quot; &lt;&lt; somedata &lt;&lt; endl; }
+  void showdata() { cout &lt;&lt; "Data is : " &lt;&lt; somedata &lt;&lt; endl; }
 };
 
 smallobj s1, s2;
 s1.setdata(1106);  s2.setdata(1425);
 s1.showdata();     s2.showdata();</p></div>
-<h2>قبل الامتحان · before the exam</h2>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
-<li>أشرح encapsulation و data hiding بفرق واضح</li>
-<li>أفرّق class من object بمثال</li>
-<li>أكتب كلاس بالـ private والـ public صح</li>
+<li data-bil="ar" dir="rtl" lang="ar">أشرح<bdi class="bil-en bil-nw" dir="ltr"> encapsulation </bdi>و<bdi class="bil-en" dir="ltr"> data hiding </bdi>بفرق واضح</li>
+<li data-bil="ar" dir="rtl" lang="ar">أفرّق<bdi class="bil-en bil-nw" dir="ltr"> class </bdi>من<bdi class="bil-en bil-nw" dir="ltr"> object </bdi>بمثال</li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب كلاس بالـ<bdi class="bil-en bil-nw" dir="ltr"> private </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> public </bdi>صح</li>
 </ul>
 <footer>
 <a class="pdf" href="../../files/oop/lec2.pdf">محاضرة PDF</a>

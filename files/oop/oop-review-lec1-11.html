@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+
+<html dir="rtl" lang="ar">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>مراجعة OOP في C++: من الـ Structs للـ Polymorphism</title>
 <style>
 :root{
@@ -110,82 +111,95 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px 12px 4
   table{font-size:.86rem}
 }
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
-<div style="padding:10px 18px 0"><a href="../../" style="display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)"><span dir="ltr">&#8592; Study Hub</span></a></div>
+<div style="padding:10px 18px 0"><a href="../../" style="display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)"><span dir="ltr">← Study Hub</span></a></div>
 <header class="top"><div class="wrap">
-  <div class="topline">
-    <div>
-      <h1><span class="ltr">OOP</span> في <span class="ltr">C++</span>: من الـ <span class="ltr">Structs</span> لحد الـ <span class="ltr">Polymorphism</span></h1>
-      <p class="sub">مراجعة واحدة مبنية على محاضراتك من 1 لـ 11 وبرامج السكشن من 1 لـ 22. الشرح بالمصري، والكود إنجليزي، وكل كود هنا متجمّع وشغّال فعلاً والناتج اللي تحته هو ناتج التشغيل الحقيقي.</p>
-    </div>
-    <button class="themeBtn" id="themeBtn" type="button">الوضع الليلي</button>
-  </div>
+<div class="topline">
+<div>
+<h1><span class="ltr">OOP</span> في <span class="ltr">C++</span>: من الـ <span class="ltr">Structs</span> لحد الـ <span class="ltr">Polymorphism</span></h1>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar">مراجعة واحدة مبنية على محاضراتك من 1 لـ 11 وبرامج السكشن من 1 لـ 22. الشرح بالمصري، والكود إنجليزي، وكل كود هنا متجمّع وشغّال فعلاً والناتج اللي تحته هو ناتج التشغيل الحقيقي.</p>
+</div>
+<button class="themeBtn" id="themeBtn" type="button">الوضع الليلي</button>
+</div>
 </div></header>
 <nav class="tabs" id="nav">
-  <button class="on" data-t="p1" type="button">1. الخريطة</button>
-  <button data-t="p2" type="button">2. <span class="ltr">struct</span> و <span class="ltr">class</span></button>
-  <button data-t="p3" type="button">3. <span class="ltr">Constructor</span> و <span class="ltr">Destructor</span></button>
-  <button data-t="p4" type="button">4. الـ <span class="ltr">Arrays</span></button>
-  <button data-t="p5" type="button">5. الـ <span class="ltr">Pointers</span></button>
-  <button data-t="p6" type="button">6. الوراثة</button>
-  <button data-t="p7" type="button">7. <span class="ltr">Overriding</span></button>
-  <button data-t="p8" type="button">8. <span class="ltr">Polymorphism</span></button>
-  <button data-t="p9" type="button">9. توقّع الناتج</button>
-  <button data-t="p10" type="button">10. امتحن نفسك</button>
-  <button data-t="p11" type="button">11. أخطاء شائعة</button>
+<button class="on" data-t="p1" type="button">1. الخريطة</button>
+<button data-t="p2" type="button">2. <span class="ltr">struct</span> و <span class="ltr">class</span></button>
+<button data-t="p3" type="button">3. <span class="ltr">Constructor</span> و <span class="ltr">Destructor</span></button>
+<button data-t="p4" type="button">4. الـ <span class="ltr">Arrays</span></button>
+<button data-t="p5" type="button">5. الـ <span class="ltr">Pointers</span></button>
+<button data-t="p6" type="button">6. الوراثة</button>
+<button data-t="p7" type="button">7. <span class="ltr">Overriding</span></button>
+<button data-t="p8" type="button">8. <span class="ltr">Polymorphism</span></button>
+<button data-t="p9" type="button">9. توقّع الناتج</button>
+<button data-t="p10" type="button">10. امتحن نفسك</button>
+<button data-t="p11" type="button">11. أخطاء شائعة</button>
 </nav>
 <main class="wrap">
 <section class="pane on" id="p1">
 <h2>الخريطة: إنت واقف فين وامتحانك في إيه</h2>
-
-<p>كلامك كان: «خلصنا polymorphism وقبله inheritance». ده معناه إن المطلوب منك دلوقتي المحاضرات من 1 لحد 11. الخريطة دي هي ترتيب الدكتور بالظبط، وكل سطر جنبه اللي المفروض تعرف تعمله في الامتحان.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">كلامك كان: «خلصنا<bdi class="bil-en bil-nw" dir="ltr"> polymorphism </bdi>وقبله<bdi class="bil-en bil-nw" dir="ltr"> inheritance». </bdi>ده معناه إن المطلوب منك دلوقتي المحاضرات من 1 لحد 11. الخريطة دي هي ترتيب الدكتور بالظبط، وكل سطر جنبه اللي المفروض تعرف تعمله في الامتحان.</p>
 <div class="scroll">
 <table>
-<tr><th>المحاضرة</th><th>الموضوع</th><th>اللي المفروض تعرفه</th></tr>
-<tr><td>Lec 1</td><td>Structures</td><td>تعريف struct، أعضاؤها، إنشاء متغير منها، والوصول بـ <span class="mono">.</span></td></tr>
-<tr><td>Lec 2</td><td>OOP Intro</td><td>مشاكل البرمجة الإجرائية، الكائن = data + behaviour، ومصطلحات class / object</td></tr>
-<tr><td>Lec 3–4</td><td>Classes &amp; Objects + <span class="mono">::</span></td><td>class، private/public، دوال جوه الكلاس وتعريفها بره بـ <span class="mono">::</span>، الوصول للأعضاء</td></tr>
-<tr><td>Lec 5</td><td>Constructors + Destructor</td><td>default / parameterized / copy، الـ overloading، والديسرتاكتور <span class="mono">~</span></td></tr>
-<tr><td>Lec 6</td><td>Array of Objects</td><td>مصفوفة كائنات، وتهيئتها بالكونستراكتور</td></tr>
-<tr><td>Lec 7–8</td><td>Inheritance (intro)</td><td>base / derived، public–protected–private، وأنواع الوراثة</td></tr>
-<tr><td>Lec 9</td><td>Multiple + Multilevel + Hybrid</td><td>الوراثة من أكتر من كلاس، وسلسلة الوراثة، وترتيب الكونستراكتور</td></tr>
-<tr><td>Lec 10</td><td>Function Overriding</td><td>إعادة تعريف دالة موجودة في الـ base، والوصول ليها بـ <span class="mono">::</span></td></tr>
-<tr><td>Lec 11</td><td>Constructors/Destructors in Inheritance · Files · Pointers · Polymorphism</td><td>ترتيب البناء والهدم، الـ pointers من الصفر، وتعريف البوليمورفيزم</td></tr>
+<tr><th data-bil="ar" dir="rtl" lang="ar">المحاضرة</th><th data-bil="ar" dir="rtl" lang="ar">الموضوع</th><th data-bil="ar" dir="rtl" lang="ar">اللي المفروض تعرفه</th></tr>
+<tr><td>Lec 1</td><td>Structures</td><td data-bil="ar" dir="rtl" lang="ar">تعريف<bdi class="bil-en" dir="ltr"> struct</bdi>، أعضاؤها، إنشاء متغير منها، والوصول بـ <span class="mono">.</span></td></tr>
+<tr><td>Lec 2</td><td>OOP Intro</td><td data-bil="ar" dir="rtl" lang="ar">مشاكل البرمجة الإجرائية، الكائن<bdi class="bil-en" dir="ltr"> = data + behaviour</bdi>، ومصطلحات<bdi class="bil-en" dir="ltr"> class / object</bdi></td></tr>
+<tr><td>Lec 3–4</td><td>Classes &amp; Objects + <span class="mono">::</span></td><td data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">class</bdi>،<bdi class="bil-en" dir="ltr"> private/public</bdi>، دوال جوه الكلاس وتعريفها بره بـ <span class="mono">::</span>، الوصول للأعضاء</td></tr>
+<tr><td>Lec 5</td><td>Constructors + Destructor</td><td data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">default / parameterized / copy</bdi>، الـ<bdi class="bil-en" dir="ltr"> overloading</bdi>، والديسرتاكتور <span class="mono">~</span></td></tr>
+<tr><td>Lec 6</td><td>Array of Objects</td><td data-bil="ar" dir="rtl" lang="ar">مصفوفة كائنات، وتهيئتها بالكونستراكتور</td></tr>
+<tr><td>Lec 7–8</td><td>Inheritance (intro)</td><td data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">base / derived</bdi>،<bdi class="bil-en" dir="ltr"> public–protected–private</bdi>، وأنواع الوراثة</td></tr>
+<tr><td>Lec 9</td><td>Multiple + Multilevel + Hybrid</td><td data-bil="ar" dir="rtl" lang="ar">الوراثة من أكتر من كلاس، وسلسلة الوراثة، وترتيب الكونستراكتور</td></tr>
+<tr><td>Lec 10</td><td>Function Overriding</td><td data-bil="ar" dir="rtl" lang="ar">إعادة تعريف دالة موجودة في الـ<bdi class="bil-en" dir="ltr"> base</bdi>، والوصول ليها بـ <span class="mono">::</span></td></tr>
+<tr><td>Lec 11</td><td>Constructors/Destructors in Inheritance · Files · Pointers · Polymorphism</td><td data-bil="ar" dir="rtl" lang="ar">ترتيب البناء والهدم، الـ<bdi class="bil-en" dir="ltr"> pointers </bdi>من الصفر، وتعريف البوليمورفيزم</td></tr>
 </table>
 </div>
-
-<p class="small">الترقيم ده على ترتيب فولدر المحاضرات اللي عندك على الـ Drive، ومجمّع المحاضرات اللي بتغطي نفس الموضوع في سطر واحد. لو الترقيم عندك مختلف، اسم الموضوع هو المرجع مش الرقم.</p>
-
-<div class="gold">
-<b>أهم حاجة في الملف كله:</b> إنت قلت إنك ضعيف في الـ arrays والـ pointers. دول مش موضوعين منفصلين عن الـ OOP، دول الأداة اللي كل حاجة بعديهم مبنية عليها: مصفوفة كائنات (Lec 6)، الـ <span class="mono">new / delete</span> في برامج السكشن، والمؤشر اللي بيشاور على base وهو شايل derived (وده بالظبط الـ polymorphism). عشان كده القسمين 4 و5 أطول قسمين هنا، وفيهم جداول تتبع خطوة بخطوة.
+<p class="small" data-bil="ar" dir="rtl" lang="ar">الترقيم ده على ترتيب فولدر المحاضرات اللي عندك على الـ<bdi class="bil-en bil-nw" dir="ltr"> Drive</bdi>، ومجمّع المحاضرات اللي بتغطي نفس الموضوع في سطر واحد. لو الترقيم عندك مختلف، اسم الموضوع هو المرجع مش الرقم.</p>
+<div class="gold" data-bil="ar" dir="rtl" lang="ar">
+<b>أهم حاجة في الملف كله:</b> إنت قلت إنك ضعيف في الـ<bdi class="bil-en bil-nw" dir="ltr"> arrays </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> pointers. </bdi>دول مش موضوعين منفصلين عن الـ<bdi class="bil-en bil-nw" dir="ltr"> OOP</bdi>، دول الأداة اللي كل حاجة بعديهم مبنية عليها: مصفوفة كائنات<bdi class="bil-en" dir="ltr"> (Lec 6)</bdi>، الـ <span class="mono"><bdi class="bil-en" dir="ltr">new / delete</bdi></span> في برامج السكشن، والمؤشر اللي بيشاور على<bdi class="bil-en bil-nw" dir="ltr"> base </bdi>وهو شايل<bdi class="bil-en" dir="ltr"> derived (</bdi>وده بالظبط الـ<bdi class="bil-en bil-nw" dir="ltr"> polymorphism). </bdi>عشان كده القسمين 4 و5 أطول قسمين هنا، وفيهم جداول تتبع خطوة بخطوة.
 </div>
-
 <h3>إزاي تستخدم الملف</h3>
 <ul>
-  <li>التابات فوق بالترتيب. لو مستعجل على الامتحان: اقرأ 4 و5 و8 بالترتيب ده.</li>
-  <li>كل مثال كود جنبه <span class="tag course">من مادتك</span> لو أصله من سلايدات الدكتور أو من <span class="mono">OOP Programs.pdf</span> بتاع السكشن، أو <span class="tag mine">إضافة مني</span> لو أنا كاتبه عشان أكمّل نقطة مش موجودة في سلايداتك.</li>
-  <li>الكود اللي في سلايداتك فيه أخطاء حقيقية (زي <span class="mono">Using namespace std</span> و<span class="mono">void main</span> و<span class="mono">iostream.h</span>). أنا سايب الكود شغّال ومصحّح، وبكتب تحت كل مثال إيه اللي كان غلط في السلايد، عشان متحفظش الغلط.</li>
-  <li>تاب <b>توقّع الناتج</b> هو أقرب حاجة لطريقة أسئلة الامتحان: كود صغير، إنت توقّع الناتج، وبعدين تكشف.</li>
-  <li>تاب <b>امتحن نفسك</b> بيحسبلك الدرجة، وبيحفظ إجاباتك لو قفلت الملف وفتحته تاني.</li>
+<li data-bil="ar" dir="rtl" lang="ar">التابات فوق بالترتيب. لو مستعجل على الامتحان: اقرأ 4 و5 و8 بالترتيب ده.</li>
+<li data-bil="ar" dir="rtl" lang="ar">كل مثال كود جنبه <span class="tag course">من مادتك</span> لو أصله من سلايدات الدكتور أو من <span class="mono"><bdi class="bil-en" dir="ltr">OOP Programs.pdf</bdi></span> بتاع السكشن، أو <span class="tag mine">إضافة مني</span> لو أنا كاتبه عشان أكمّل نقطة مش موجودة في سلايداتك.</li>
+<li data-bil="ar" dir="rtl" lang="ar">الكود اللي في سلايداتك فيه أخطاء حقيقية (زي <span class="mono"><bdi class="bil-en" dir="ltr">Using namespace std</bdi></span> و<span class="mono"><bdi class="bil-en" dir="ltr">void main</bdi></span> و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">iostream.h</bdi></span>). أنا سايب الكود شغّال ومصحّح، وبكتب تحت كل مثال إيه اللي كان غلط في السلايد، عشان متحفظش الغلط.</li>
+<li data-bil="ar" dir="rtl" lang="ar">تاب <b>توقّع الناتج</b> هو أقرب حاجة لطريقة أسئلة الامتحان: كود صغير، إنت توقّع الناتج، وبعدين تكشف.</li>
+<li data-bil="ar" dir="rtl" lang="ar">تاب <b>امتحن نفسك</b> بيحسبلك الدرجة، وبيحفظ إجاباتك لو قفلت الملف وفتحته تاني.</li>
 </ul>
-
-<div class="blue">
-<b>عن المصادر:</b> المحاضرات 1–5 كانت على الـ Study Hub، لكن 6 لحد 11 كانوا في فولدر <span class="mono">OOP / Lectures</span> على الـ Drive بس ومش مرفوعين على الهب. الملف ده مبني على المحاضرات 1–11 كلهم، وعلى ملف برامج السكشن وملف الإجابات بتاعكم.
+<div class="blue" data-bil="ar" dir="rtl" lang="ar">
+<b>عن المصادر:</b> المحاضرات 1–5 كانت على الـ<bdi class="bil-en" dir="ltr"> Study Hub</bdi>، لكن 6 لحد 11 كانوا في فولدر <span class="mono"><bdi class="bil-en" dir="ltr">OOP / Lectures</bdi></span> على الـ<bdi class="bil-en bil-nw" dir="ltr"> Drive </bdi>بس ومش مرفوعين على الهب. الملف ده مبني على المحاضرات 1–11 كلهم، وعلى ملف برامج السكشن وملف الإجابات بتاعكم.
 </div>
 </section>
 <section class="pane" id="p2">
 <h2>من الـ struct للـ class</h2>
-
-<p>سلايد الـ Structures بتبدأ بالـ <span class="mono">struct</span>: إنك تجمّع متغيرات من أنواع مختلفة تحت اسم واحد. المحاضرة 2 بتقول إن المشكلة في البرمجة الإجرائية إن الداتا والدوال حاجتين منفصلين، والحل إنك تحط الاتنين جوه كيان واحد = <b>class</b>. يعني الكلاس = struct + دوال بتشتغل على داتاها + تحكم في مين يقدر يوصل لإيه.</p>
-
-<div class="gold">
-<b>أهم فرق بين struct و class في C++:</b> الـ <span class="mono">struct</span> أعضاؤها <b>public</b> افتراضيًا، والـ <span class="mono">class</span> أعضاؤها <b>private</b> افتراضيًا. أي حاجة تانية زي ما هي. عشان كده أي struct بتعملها بـ class من غير <span class="mono">public:</span> مش هتوصل لأعضائها من <span class="mono">main</span>.
+<p data-bil="ar" dir="rtl" lang="ar">سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Structures </bdi>بتبدأ بالـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">struct</bdi></span>: إنك تجمّع متغيرات من أنواع مختلفة تحت اسم واحد. المحاضرة 2 بتقول إن المشكلة في البرمجة الإجرائية إن الداتا والدوال حاجتين منفصلين، والحل إنك تحط الاتنين جوه كيان واحد = <b><bdi class="bil-en bil-nw" dir="ltr">class</bdi></b>. يعني الكلاس<bdi class="bil-en" dir="ltr"> = struct + </bdi>دوال بتشتغل على داتاها + تحكم في مين يقدر يوصل لإيه.</p>
+<div class="gold" data-bil="ar" dir="rtl" lang="ar">
+<b>أهم فرق بين<bdi class="bil-en bil-nw" dir="ltr"> struct </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> class </bdi>في<bdi class="bil-en bil-nw" dir="ltr"> C++:</bdi></b> الـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">struct</bdi></span> أعضاؤها <b><bdi class="bil-en bil-nw" dir="ltr">public</bdi></b> افتراضيًا، والـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">class</bdi></span> أعضاؤها <b><bdi class="bil-en bil-nw" dir="ltr">private</bdi></b> افتراضيًا. أي حاجة تانية زي ما هي. عشان كده أي<bdi class="bil-en bil-nw" dir="ltr"> struct </bdi>بتعملها بـ<bdi class="bil-en bil-nw" dir="ltr"> class </bdi>من غير <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">public:</bdi></span> مش هتوصل لأعضائها من <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">main</bdi></span>.
 </div>
-
-<h3>1) struct: تجميع بيانات</h3>
-<p class="codeLabel">مثال من سلايد الـ Structures (متصلّح وشغّال) <span class="tag course">من مادتك</span></p>
+<h3>1) struct<span class="bil-h-ar" dir="rtl" lang="ar">تجميع بيانات</span></h3>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">مثال من سلايد الـ<bdi class="bil-en" dir="ltr"> Structures (</bdi>متصلّح وشغّال) <span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -209,10 +223,9 @@ int main()
 }</pre>
 <pre class="out">C++ How to Program | Deitel | 250.5
 MyBook price = 100</pre>
-<p class="small">في السلايد كان مكتوب <span class="mono">Using namespace std;</span> بحرف U كبير، و<span class="mono">Struct struct_Name</span>. C++ حساسة لحالة الحروف: <span class="mono">Using</span> مش <span class="mono">using</span>، و<span class="mono">Struct</span> مش <span class="mono">struct</span>. لو الكومبايلر قالك <span class="mono">'Using' does not name a type</span> اعرف إن السبب هو ده.</p>
-
-<h3>2) class: نفس الفكرة + حماية + دوال</h3>
-<p class="codeLabel">مثال سلايد الـ Classes <span class="tag course">من مادتك</span></p>
+<p class="small" data-bil="ar" dir="rtl" lang="ar">في السلايد كان مكتوب <span class="mono"><bdi class="bil-en" dir="ltr">Using namespace std;</bdi></span> بحرف<bdi class="bil-en bil-nw" dir="ltr"> U </bdi>كبير، و<span class="mono"><bdi class="bil-en" dir="ltr">Struct struct_Name</bdi></span><bdi class="bil-en" dir="ltr">. C++ </bdi>حساسة لحالة الحروف: <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">Using</bdi></span> مش <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">using</bdi></span>، و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">Struct</bdi></span> مش <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">struct</bdi></span>. لو الكومبايلر قالك <span class="mono"><bdi class="bil-en" dir="ltr">'Using' does not name a type</bdi></span> اعرف إن السبب هو ده.</p>
+<h3>2) class<span class="bil-h-ar" dir="rtl" lang="ar">نفس الفكرة + حماية + دوال</span></h3>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">مثال سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Classes </bdi><span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -247,47 +260,41 @@ int main()
 <pre class="out">Model: 6244
 Part: 329
 Cost: 55</pre>
-
-<p>خد بالك من تلات حاجات في المثال ده:</p>
+<p data-bil="ar" dir="rtl" lang="ar">خد بالك من تلات حاجات في المثال ده:</p>
 <ul>
-  <li>الداتا (<span class="mono">modelnumber, partnumber, cost</span>) في الـ <span class="mono">private</span>، والدوال في الـ <span class="mono">public</span>. المستخدم بتاع الكلاس بيشوف الدوال بس، مش قادر يكتب <span class="mono">part1.cost = -5</span> من بره.</li>
-  <li>الدوال معرّفة <b>جوه</b> الكلاس. لو عايز تعرّفها بره، بتكتب التصريح جوه والتنفيذ بره بـ <span class="mono">::</span> (زي <span class="mono">void Employee::getdata()</span> في مثال 10 في تاب الـ Arrays).</li>
-  <li>اسم الكلاس بيبدأ بحرف صغير هنا (<span class="mono">part</span>) زي السلايد. مش غلط، بس في باقي المحاضرات الدكتور بيستخدم حروف كبيرة.</li>
+<li data-bil="ar" dir="rtl" lang="ar">الداتا (<span class="mono"><bdi class="bil-en" dir="ltr">modelnumber, partnumber, cost</bdi></span>) في الـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">private</bdi></span>، والدوال في الـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">public</bdi></span>. المستخدم بتاع الكلاس بيشوف الدوال بس، مش قادر يكتب <span class="mono"><bdi class="bil-en" dir="ltr">part1.cost = -5</bdi></span> من بره.</li>
+<li data-bil="ar" dir="rtl" lang="ar">الدوال معرّفة <b>جوه</b> الكلاس. لو عايز تعرّفها بره، بتكتب التصريح جوه والتنفيذ بره بـ <span class="mono">::</span> (زي <span class="mono"><bdi class="bil-en" dir="ltr">void Employee::getdata()</bdi></span> في مثال 10 في تاب الـ<bdi class="bil-en bil-nw" dir="ltr"> Arrays).</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">اسم الكلاس بيبدأ بحرف صغير هنا (<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">part</bdi></span>) زي السلايد. مش غلط، بس في باقي المحاضرات الدكتور بيستخدم حروف كبيرة.</li>
 </ul>
-
 <h3>الـ access specifiers في سطر واحد</h3>
 <div class="scroll">
 <table>
-<tr><th>المكان</th><th>public</th><th>protected</th><th>private</th></tr>
-<tr><td>جوه الكلاس نفسه</td><td>✔</td><td>✔</td><td>✔</td></tr>
-<tr><td>كلاس وارث (derived)</td><td>✔</td><td>✔</td><td>✘</td></tr>
-<tr><td>من <span class="mono">main</span> أو أي كود بره</td><td>✔</td><td>✘</td><td>✘</td></tr>
+<tr><th data-bil="ar" dir="rtl" lang="ar">المكان</th><th>public</th><th>protected</th><th>private</th></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">جوه الكلاس نفسه</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">كلاس وارث<bdi class="bil-en" dir="ltr"> (derived)</bdi></td><td>✔</td><td>✔</td><td>✘</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">من <span class="mono"><bdi class="bil-en" dir="ltr">main</bdi></span> أو أي كود بره</td><td>✔</td><td>✘</td><td>✘</td></tr>
 </table>
 </div>
-<p>السطر اللي بيفرق معاك في الامتحان هو التاني: <b>الابن مش شايف الـ private بتاع الأب</b>، وشايف الـ protected. في تاب الوراثة هتشوف مثال بيفشل في الكومبايل بسبب النقطة دي بالظبط.</p>
-
-<div class="gold">
-<b>خلاصة القسم:</b> struct = داتا مجمّعة. class = داتا + دوال + صلاحيات. أي حاجة تعملها بـ struct تعملها بـ class، بس العكس مش صح من غير <span class="mono">public:</span>.
+<p data-bil="ar" dir="rtl" lang="ar">السطر اللي بيفرق معاك في الامتحان هو التاني: <b>الابن مش شايف الـ<bdi class="bil-en bil-nw" dir="ltr"> private </bdi>بتاع الأب</b>، وشايف الـ<bdi class="bil-en bil-nw" dir="ltr"> protected. </bdi>في تاب الوراثة هتشوف مثال بيفشل في الكومبايل بسبب النقطة دي بالظبط.</p>
+<div class="gold" data-bil="ar" dir="rtl" lang="ar">
+<b>خلاصة القسم:</b><bdi class="bil-en" dir="ltr"> struct = </bdi>داتا مجمّعة<bdi class="bil-en" dir="ltr">. class = </bdi>داتا + دوال + صلاحيات. أي حاجة تعملها بـ<bdi class="bil-en bil-nw" dir="ltr"> struct </bdi>تعملها بـ<bdi class="bil-en bil-nw" dir="ltr"> class</bdi>، بس العكس مش صح من غير <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">public:</bdi></span>.
 </div>
 </section>
 <section class="pane" id="p3">
 <h2>الـ Constructor والـ Destructor</h2>
-
-<p>من سلايدات الـ Constructors والـ Destructors. الفكرة ببساطة: الكائن لما بيتولد محتاج قيم ابتدائية، ولما بيموت محتاج ينضّف وراه. الدالتين دول بيتنادوا <b>لوحدهم</b>، إنت مش بتناديهم.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">من سلايدات الـ<bdi class="bil-en bil-nw" dir="ltr"> Constructors </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> Destructors. </bdi>الفكرة ببساطة: الكائن لما بيتولد محتاج قيم ابتدائية، ولما بيموت محتاج ينضّف وراه. الدالتين دول بيتنادوا <b>لوحدهم</b>، إنت مش بتناديهم.</p>
 <div class="scroll">
 <table>
 <tr><th></th><th>Constructor</th><th>Destructor</th></tr>
-<tr><td>الاسم</td><td>نفس اسم الكلاس</td><td>نفس الاسم بس قبله <span class="mono">~</span></td></tr>
-<tr><td>باراميترز</td><td>ممكن ياخد، وممكن يبقى فيه أكتر من واحد (overloading)</td><td>مفيش ولا باراميتر</td></tr>
-<tr><td>قيمة راجعة</td><td>مفيش (ولا حتى void)</td><td>مفيش</td></tr>
-<tr><td>بيتنادى إمتى</td><td>لحظة إنشاء الكائن</td><td>لحظة خروج الكائن من النطاق أو <span class="mono">delete</span></td></tr>
-<tr><td>الغرض</td><td>تهيئة</td><td>تحرير (خصوصًا <span class="mono">delete[]</span> للميموري الديناميك)</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">الاسم</td><td data-bil="ar" dir="rtl" lang="ar">نفس اسم الكلاس</td><td data-bil="ar" dir="rtl" lang="ar">نفس الاسم بس قبله <span class="mono">~</span></td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">باراميترز</td><td data-bil="ar" dir="rtl" lang="ar">ممكن ياخد، وممكن يبقى فيه أكتر من واحد<bdi class="bil-en" dir="ltr"> (overloading)</bdi></td><td data-bil="ar" dir="rtl" lang="ar">مفيش ولا باراميتر</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">قيمة راجعة</td><td data-bil="ar" dir="rtl" lang="ar">مفيش (ولا حتى<bdi class="bil-en" dir="ltr"> void)</bdi></td><td data-bil="ar" dir="rtl" lang="ar">مفيش</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">بيتنادى إمتى</td><td data-bil="ar" dir="rtl" lang="ar">لحظة إنشاء الكائن</td><td data-bil="ar" dir="rtl" lang="ar">لحظة خروج الكائن من النطاق أو <span class="mono"><bdi class="bil-en" dir="ltr">delete</bdi></span></td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">الغرض</td><td data-bil="ar" dir="rtl" lang="ar">تهيئة</td><td data-bil="ar" dir="rtl" lang="ar">تحرير (خصوصًا <span class="mono"><bdi class="bil-en" dir="ltr">delete[]</bdi></span> للميموري الديناميك)</td></tr>
 </table>
 </div>
-
 <h3>1) overloading الكونستراكتور: الكومبايلر بيختار على حسب الأرجومنتس</h3>
-<p class="codeLabel">مثال سلايد الـ Constructor (متصلّح) <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">مثال سلايد الـ<bdi class="bil-en" dir="ltr"> Constructor (</bdi>متصلّح) <span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -325,8 +332,7 @@ int main()
 <pre class="out">i=6
 d=7.4
 c=b</pre>
-<p>تلات كائنات، تلات كونستراكتورات مختلفة، والكومبايلر عرف يختار من نوع الأرجومنت: <span class="mono">5</span> int، <span class="mono">6.4</span> double، <span class="mono">'a'</span> char. و<span class="mono">++c</span> على char بتروح للحرف اللي بعده في جدول ASCII، فـ <span class="mono">'a'</span> بقت <span class="mono">'b'</span>. ده سؤال امتحان كلاسيكي.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">تلات كائنات، تلات كونستراكتورات مختلفة، والكومبايلر عرف يختار من نوع الأرجومنت: <span class="mono">5</span><bdi class="bil-en bil-nw" dir="ltr"> int</bdi>، <span class="mono">6.4</span><bdi class="bil-en bil-nw" dir="ltr"> double</bdi>، <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">'a'</bdi></span><bdi class="bil-en bil-nw" dir="ltr"> char. </bdi>و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">++c</bdi></span> على<bdi class="bil-en bil-nw" dir="ltr"> char </bdi>بتروح للحرف اللي بعده في جدول<bdi class="bil-en bil-nw" dir="ltr"> ASCII</bdi>، فـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">'a'</bdi></span> بقت <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">'b'</bdi></span>. ده سؤال امتحان كلاسيكي.</p>
 <h3>2) تلات كونستراكتورات في كلاس واحد: default / واحد / اتنين</h3>
 <pre>#include &lt;iostream&gt;
 using namespace std;
@@ -377,12 +383,11 @@ Two-parameter constructor called (rectangle).
 Area: 1
 Area: 25
 Area: 15</pre>
-<div class="red">
-<b>الفخ:</b> أول ما تكتب أي كونستراكتور بنفسك، الكومبايلر بيبطّل يولّد الـ default constructor. في المثال فوق الـ <span class="mono">Rectangle rect1;</span> اشتغل لأنك كاتب <span class="mono">Rectangle()</span> بنفسك. لو شيلتها، السطر ده هيفشل في الكومبايل.
+<div class="red" data-bil="ar" dir="rtl" lang="ar">
+<b>الفخ:</b> أول ما تكتب أي كونستراكتور بنفسك، الكومبايلر بيبطّل يولّد الـ<bdi class="bil-en" dir="ltr"> default constructor. </bdi>في المثال فوق الـ <span class="mono"><bdi class="bil-en" dir="ltr">Rectangle rect1;</bdi></span> اشتغل لأنك كاتب <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">Rectangle()</bdi></span> بنفسك. لو شيلتها، السطر ده هيفشل في الكومبايل.
 </div>
-
 <h3>3) كونستراكتور + ديسرتاكتور: تحويل سم لقدم/بوصة</h3>
-<p class="codeLabel">مسألة سلايد الـ Destructor <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">مسألة سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Destructor </bdi><span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -421,15 +426,14 @@ int main()
 }</pre>
 <pre class="out">feet=12	inch=6
 Destructor	inch=6	feet=12</pre>
-<p>المدخلات كانت <span class="mono">150</span>. السطر <span class="mono">feet=12 inch=6</span> معناه 150 سم = 12 قدم و6 بوصة. وبعدين الديسرتاكتور اتنادى لوحده عند خروج <span class="mono">ob1</span> من <span class="mono">main</span>.</p>
+<p data-bil="ar" dir="rtl" lang="ar">المدخلات كانت <span class="mono">150</span>. السطر <span class="mono"><bdi class="bil-en" dir="ltr">feet=12 inch=6</bdi></span> معناه 150 سم = 12 قدم و6 بوصة. وبعدين الديسرتاكتور اتنادى لوحده عند خروج <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">ob1</bdi></span> من <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">main</bdi></span>.</p>
 <div class="red">
 <b>خطأ حقيقي في السلايد:</b> سطر الطباعة كان مكتوب بشكل مش صالح في C++ (علامات تنصيص غلط و12 ملزوقة في النص)، والكلاس اسمه <span class="mono">distance</span> وده بيتخانق مع <span class="mono">std::distance</span> الموجودة جوه <span class="mono">iostream</span> لما تكتب <span class="mono">using namespace std</span>:
 <pre class="small">error: reference to 'distance' is ambiguous</pre>
 عشان كده سميته <span class="mono">Distance</span>. لو الدكتور بيسميه <span class="mono">distance</span> في الامتحان ده بيشتغل عنده لأنه مش بيعمل <span class="mono">using namespace std</span>. في Visual Studio عندك: سميه <span class="mono">Distance</span> وهتسلم.
 </div>
-
 <h3>4) مساحة المثلث: كونستراكتور بيحسب، وديسرتاكتور بيطبع</h3>
-<p class="codeLabel">مسألة سلايد الـ Destructor <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">مسألة سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Destructor </bdi><span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 #include &lt;cmath&gt;
 using namespace std;
@@ -466,36 +470,30 @@ int main()
 }</pre>
 <pre class="out">area=43.3013
 Destructor a=10	b=10	c=10</pre>
-<p class="small">المدخلات <span class="mono">10 10 10</span>. في السلايد كان <span class="mono">#include &lt;math&gt;</span> (الصح <span class="mono">#include &lt;cmath&gt;</span>) و<span class="mono">#include &lt;iostream.h&gt;</span> (الصح <span class="mono">#include &lt;iostream&gt;</span>).</p>
-
-<div class="gold">
+<p class="small" data-bil="ar" dir="rtl" lang="ar">المدخلات <span class="mono">10 10 10</span>. في السلايد كان <span class="mono"><bdi class="bil-en" dir="ltr">#include &lt;math&gt;</bdi></span> (الصح <span class="mono"><bdi class="bil-en" dir="ltr">#include &lt;cmath&gt;</bdi></span>) و<span class="mono"><bdi class="bil-en" dir="ltr">#include &lt;iostream.h&gt;</bdi></span> (الصح <span class="mono"><bdi class="bil-en" dir="ltr">#include &lt;iostream&gt;</bdi></span>).</p>
+<div class="gold" data-bil="ar" dir="rtl" lang="ar">
 <b>اللي بيتسأل في الامتحان:</b> «اكتب كلاس فيه كونستراكتور وديسرتاكتور» — أول حاجة تتأكد منها إن الكونستراكتور مالوش نوع رجوع، وإن الديسرتاكتور مالوش باراميترز. وتاني حاجة: ترتيب التنفيذ. الكائن بيتبنى من فوق لتحت، وبيتهد من تحت لفوق (هتشوفه بالتفصيل في تاب الوراثة).
 </div>
 </section>
 <section class="pane" id="p4">
 <h2>الـ Arrays: من أول وجديد لحد مصفوفة الكائنات</h2>
-
-<p>خلّينا نبدأ من الحقيقة الواحدة اللي لو فهمتها هيفهم معاك كل حاجة بعدها: <b>المصفوفة بلوك واحد متصل في الميموري، واسم المصفوفة هو عنوان أول عنصر فيها.</b> الفهرس بيبدأ من <span class="mono">0</span>، فمصفوفة فيها 5 عناصر آخرها <span class="mono">[4]</span>.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">خلّينا نبدأ من الحقيقة الواحدة اللي لو فهمتها هيفهم معاك كل حاجة بعدها: <b>المصفوفة بلوك واحد متصل في الميموري، واسم المصفوفة هو عنوان أول عنصر فيها.</b> الفهرس بيبدأ من <span class="mono">0</span>، فمصفوفة فيها 5 عناصر آخرها <span class="mono">[4]</span>.</p>
 <div class="scroll">
 <table>
-<tr><th>لو كتبت</th><th>معناها</th></tr>
-<tr><td class="mono">int a[5];</td><td>5 أرقام int متصلين، <span class="mono">a[0]</span> لحد <span class="mono">a[4]</span></td></tr>
-<tr><td class="mono">a[0]</td><td>أول عنصر (مش <span class="mono">a[1]</span> — ده أشهر خطأ)</td></tr>
-<tr><td class="mono">a[5]</td><td>خارج الحدود. الكومبايلر مش بيوقفك، والبرنامج بيعمل حاجات غريبة</td></tr>
-<tr><td class="mono">sizeof(a)</td><td>حجم المصفوفة كلها بالبايت، وفي حالتنا 20</td></tr>
+<tr><th data-bil="ar" dir="rtl" lang="ar">لو كتبت</th><th data-bil="ar" dir="rtl" lang="ar">معناها</th></tr>
+<tr><td class="mono">int a[5];</td><td data-bil="ar" dir="rtl" lang="ar">5 أرقام<bdi class="bil-en" dir="ltr"> int </bdi>متصلين، <span class="mono"><bdi class="bil-en" dir="ltr">a[0]</bdi></span> لحد <span class="mono"><bdi class="bil-en" dir="ltr">a[4]</bdi></span></td></tr>
+<tr><td class="mono">a[0]</td><td data-bil="ar" dir="rtl" lang="ar">أول عنصر (مش <span class="mono"><bdi class="bil-en" dir="ltr">a[1]</bdi></span> — ده أشهر خطأ)</td></tr>
+<tr><td class="mono">a[5]</td><td data-bil="ar" dir="rtl" lang="ar">خارج الحدود. الكومبايلر مش بيوقفك، والبرنامج بيعمل حاجات غريبة</td></tr>
+<tr><td class="mono">sizeof(a)</td><td data-bil="ar" dir="rtl" lang="ar">حجم المصفوفة كلها بالبايت، وفي حالتنا 20</td></tr>
 </table>
 </div>
-
 <div class="eq">sizeof(a) = 5 x 4 = 20 bytes</div>
-<p class="small">الرقم ده على الكومبايلر اللي شغّلنا عليه (g++ 64-bit): <span class="mono">int</span> = 4 بايت. المعيار مش بيضمن إن <span class="mono">int</span> دايمًا 4، فلو الكومبايلر مختلف الرقم ممكن يتغير، والحساب اللي بيفضل صح في كل الحالات هو <span class="mono">sizeof(a) / sizeof(a[0])</span>.</p>
-
-<div class="blue">
-<b>دقة لازم تعرفها:</b> اسم المصفوفة في <b>معظم</b> السياقات بيتحوّل تلقائيًا لمؤشر على أول عنصر (اسمها array-to-pointer decay)، وده اللي بيخلّي <span class="mono">a[i]</span> و<span class="mono">*(a+i)</span> نفس الحاجة، واللي بيخلّي المصفوفة تفقد حجمها لما تتبعت لدالة. بس مش في كل السياقات: جوه <span class="mono">sizeof</span>، وجنب <span class="mono">&amp;</span>، ووقت التهيئة بسلسلة نصية، اسم المصفوفة بيفضل بيمثل المصفوفة كلها مش عنوان أول عنصر. عشان كده <span class="mono">sizeof(a)</span> بيرجّع حجم المصفوفة، بينما جوه دالة بيرجّع حجم المؤشر.
+<p class="small" data-bil="ar" dir="rtl" lang="ar">الرقم ده على الكومبايلر اللي شغّلنا عليه<bdi class="bil-en" dir="ltr"> (g++ 64-bit): </bdi><span class="mono"><bdi class="bil-en bil-nw" dir="ltr">int</bdi></span> = 4 بايت. المعيار مش بيضمن إن <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">int</bdi></span> دايمًا 4، فلو الكومبايلر مختلف الرقم ممكن يتغير، والحساب اللي بيفضل صح في كل الحالات هو <span class="mono"><bdi class="bil-en" dir="ltr">sizeof(a) / sizeof(a[0])</bdi></span>.</p>
+<div class="blue" data-bil="ar" dir="rtl" lang="ar">
+<b>دقة لازم تعرفها:</b> اسم المصفوفة في <b>معظم</b> السياقات بيتحوّل تلقائيًا لمؤشر على أول عنصر (اسمها<bdi class="bil-en" dir="ltr"> array-to-pointer decay)</bdi>، وده اللي بيخلّي <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">a[i]</bdi></span> و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">*(a+i)</bdi></span> نفس الحاجة، واللي بيخلّي المصفوفة تفقد حجمها لما تتبعت لدالة. بس مش في كل السياقات: جوه <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">sizeof</bdi></span>، وجنب <span class="mono">&amp;</span>، ووقت التهيئة بسلسلة نصية، اسم المصفوفة بيفضل بيمثل المصفوفة كلها مش عنوان أول عنصر. عشان كده <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">sizeof(a)</bdi></span> بيرجّع حجم المصفوفة، بينما جوه دالة بيرجّع حجم المؤشر.
 </div>
-
 <h3>1) إزاي تتبع لوب على مصفوفة (الطريقة اللي تمنعك من الغلط)</h3>
-<p>ده الكود اللي هنجمّع ونطلع أكبر رقم، بس مع طباعة كل خطوة. الطباعة دي هي «جدول التتبع» بتاعك:</p>
+<p data-bil="ar" dir="rtl" lang="ar">ده الكود اللي هنجمّع ونطلع أكبر رقم، بس مع طباعة كل خطوة. الطباعة دي هي «جدول التتبع» بتاعك:</p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -523,24 +521,22 @@ i=2  a[i]=2  sum=15  max=9
 i=3  a[i]=7  sum=22  max=9
 i=4  a[i]=5  sum=27  max=9
 total=27  average=5.4</pre>
-
-<p>لو حولت الناتج لجدول، ده اللي بيحصل في دماغك وإنت بتحل في الامتحان:</p>
+<p data-bil="ar" dir="rtl" lang="ar">لو حولت الناتج لجدول، ده اللي بيحصل في دماغك وإنت بتحل في الامتحان:</p>
 <div class="scroll">
 <table>
-<tr><th>i</th><th>a[i]</th><th>sum قبل</th><th>sum بعد</th><th>max بعد</th></tr>
+<tr><th>i</th><th>a[i]</th><th data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">sum </bdi>قبل</th><th data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">sum </bdi>بعد</th><th data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">max </bdi>بعد</th></tr>
 <tr><td>0</td><td>4</td><td>0</td><td>4</td><td>4</td></tr>
-<tr><td>1</td><td>9</td><td>4</td><td>13</td><td>9 (لأن 9 &gt; 4)</td></tr>
-<tr><td>2</td><td>2</td><td>13</td><td>15</td><td>9 (2 مش أكبر)</td></tr>
+<tr><td>1</td><td>9</td><td>4</td><td>13</td><td data-bil="ar" dir="rtl" lang="ar">9 (لأن 9 &gt; 4)</td></tr>
+<tr><td>2</td><td>2</td><td>13</td><td>15</td><td data-bil="ar" dir="rtl" lang="ar">9 (2 مش أكبر)</td></tr>
 <tr><td>3</td><td>7</td><td>15</td><td>22</td><td>9</td></tr>
 <tr><td>4</td><td>5</td><td>22</td><td>27</td><td>9</td></tr>
 </table>
 </div>
-<div class="gold">
+<div class="gold" data-bil="ar" dir="rtl" lang="ar">
 <b>القاعدة:</b> أي سؤال «إيه الناتج» على مصفوفة، اعملك جدول فيه عمود للفهرس، وعمود للقيمة، وأعمدة للمتغيرات اللي بتتغير. متحاولش تحلها في دماغك — الجداول دي هي الفرق بين 8 و10.
 </div>
-
 <h3>2) مصفوفة كائنات: كل عنصر فيه داتا ودوال</h3>
-<p>من سلايد الـ Array of Objects. لو الكلاس فيه داتا، فمصفوفة منه معناها n كائنات كاملين، كل واحد ليه نسخته من الداتا. الوصول للدالة: <span class="mono">obs[i].setX(5)</span>.</p>
+<p data-bil="ar" dir="rtl" lang="ar">من سلايد الـ<bdi class="bil-en" dir="ltr"> Array of Objects. </bdi>لو الكلاس فيه داتا، فمصفوفة منه معناها<bdi class="bil-en bil-nw" dir="ltr"> n </bdi>كائنات كاملين، كل واحد ليه نسخته من الداتا. الوصول للدالة: <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">obs[i].setX(5)</bdi></span>.</p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -567,10 +563,9 @@ int main()
 obs[1].getX(): 1
 obs[2].getX(): 2
 obs[3].getX(): 3</pre>
-<p>هنا الكلاس مالوش كونستراكتور، فالعناصر اتولدت بقيم عشوائية، وبعدين الـ loop ظبطتها بـ <span class="mono">setX</span>.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">هنا الكلاس مالوش كونستراكتور، فالعناصر اتولدت بقيم عشوائية، وبعدين الـ<bdi class="bil-en bil-nw" dir="ltr"> loop </bdi>ظبطتها بـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">setX</bdi></span>.</p>
 <h3>3) تهيئة مصفوفة كائنات وقت التعريف</h3>
-<p>لو الكلاس عنده كونستراكتور بياخد باراميتر واحد، ينفع تكتب القيم في قوسين. الكومبايلر بيعمل تحويل ضمني: <span class="mono">-1</span> بقت <span class="mono">MyClass(-1)</span>.</p>
+<p data-bil="ar" dir="rtl" lang="ar">لو الكلاس عنده كونستراكتور بياخد باراميتر واحد، ينفع تكتب القيم في قوسين. الكومبايلر بيعمل تحويل ضمني: <span class="mono">-1</span> بقت <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">MyClass(-1)</bdi></span>.</p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -595,7 +590,7 @@ int main()
 obs[1].getX(): -2
 obs[2].getX(): -3
 obs[3].getX(): -4</pre>
-<p>ونفس الحاجة بشكل صريح، وده أوضح للقارئ:</p>
+<p data-bil="ar" dir="rtl" lang="ar">ونفس الحاجة بشكل صريح، وده أوضح للقارئ:</p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -619,12 +614,11 @@ int main()
 obs[1].getX(): -2
 obs[2].getX(): -3
 obs[3].getX(): -4</pre>
-<div class="red">
-<b>مهم:</b> التهيئة دي شغالة مع كونستراكتور <b>باراميتر واحد</b>. لو الكونستراكتور بياخد اتنين، لازم تكتب <span class="mono">MyClass(-1,-2)</span> لكل عنصر جوه الأقواس.
+<div class="red" data-bil="ar" dir="rtl" lang="ar">
+<b>مهم:</b> التهيئة دي شغالة مع كونستراكتور <b>باراميتر واحد</b>. لو الكونستراكتور بياخد اتنين، لازم تكتب <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">MyClass(-1,-2)</bdi></span> لكل عنصر جوه الأقواس.
 </div>
-
 <h3>4) المصفوفة كعضو جوه الكلاس + قراءة من المستخدم</h3>
-<p class="codeLabel">مثال سلايد الـ Array of Objects <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">مثال سلايد الـ<bdi class="bil-en" dir="ltr"> Array of Objects </bdi><span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -671,10 +665,9 @@ Enter Name : Sara
 Employee Data - 
 101 Ali
 102 Sara</pre>
-<p class="small">الجلسة دي بمُدخلات: العدد <span class="mono">2</span>، وبعدين <span class="mono">101 Ali</span> و<span class="mono">102 Sara</span>. لاحظ إن الدوال معرّفة بره الكلاس بـ <span class="mono">Employee::</span> — وده اللي كان مطلوب في تمرين السكشن.</p>
-
+<p class="small" data-bil="ar" dir="rtl" lang="ar">الجلسة دي بمُدخلات: العدد <span class="mono">2</span>، وبعدين <span class="mono"><bdi class="bil-en" dir="ltr">101 Ali</bdi></span> و<span class="mono"><bdi class="bil-en" dir="ltr">102 Sara</bdi></span>. لاحظ إن الدوال معرّفة بره الكلاس بـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">Employee::</bdi></span> — وده اللي كان مطلوب في تمرين السكشن.</p>
 <h3>5) مصفوفة جوه الكلاس: الدرجات</h3>
-<p class="codeLabel">برنامج السكشن 11 <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">برنامج السكشن 11 <span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -743,16 +736,15 @@ Grades: 0 0 70
 Student object destroyed!
 Student object destroyed!
 Student object destroyed!</pre>
-<p>تلات حاجات تستحق الوقوف:</p>
+<p data-bil="ar" dir="rtl" lang="ar">تلات حاجات تستحق الوقوف:</p>
 <ul>
-  <li>الكونستراكتور بيمسح المصفوفة كلها أصفار. لو مش عملت كده، الدرجات هتطلع قيم عشوائية — وده أشهر خطأ في البرامج دي.</li>
-  <li><span class="mono">setGrade</span> بتتحقق من الفهرس قبل ما تكتب. الحماية دي مش رفاهية: <span class="mono">grades[7]</span> في مصفوفة 3 عناصر بتكتب في ميموري مش بتاعتك.</li>
-  <li>الديسرتاكتور اتنادى <b>3 مرات</b> في الآخر، مرة لكل كائن، وبترتيب عكسي (Omar ثم Sara ثم Ali) — بس الطباعة متطابقة فمش باين.</li>
+<li data-bil="ar" dir="rtl" lang="ar">الكونستراكتور بيمسح المصفوفة كلها أصفار. لو مش عملت كده، الدرجات هتطلع قيم عشوائية — وده أشهر خطأ في البرامج دي.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en bil-nw" dir="ltr">setGrade</bdi></span> بتتحقق من الفهرس قبل ما تكتب. الحماية دي مش رفاهية: <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">grades[7]</bdi></span> في مصفوفة 3 عناصر بتكتب في ميموري مش بتاعتك.</li>
+<li data-bil="ar" dir="rtl" lang="ar">الديسرتاكتور اتنادى <b>3 مرات</b> في الآخر، مرة لكل كائن، وبترتيب عكسي<bdi class="bil-en bil-nw" dir="ltr"> (Omar </bdi>ثم<bdi class="bil-en bil-nw" dir="ltr"> Sara </bdi>ثم<bdi class="bil-en" dir="ltr"> Ali) — </bdi>بس الطباعة متطابقة فمش باين.</li>
 </ul>
-
 <h3>6) المصفوفة الديناميكية: <span class="mono">new</span> و <span class="mono">delete[]</span></h3>
-<p>لما الحجم ميتعرفش غير وقت التشغيل (المستخدم هو اللي بيقول كام عنصر)، بتستخدم <span class="mono">new</span>. وده معناه إنك <b>مسؤول</b> ترجّع الميموري بـ <span class="mono">delete[]</span>.</p>
-<p class="codeLabel">برنامج السكشن 12 <span class="tag course">من مادتك</span></p>
+<p data-bil="ar" dir="rtl" lang="ar">لما الحجم ميتعرفش غير وقت التشغيل (المستخدم هو اللي بيقول كام عنصر)، بتستخدم <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">new</bdi></span>. وده معناه إنك <b>مسؤول</b> ترجّع الميموري بـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">delete[]</bdi></span>.</p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">برنامج السكشن 12 <span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -822,12 +814,12 @@ Item Name: Pen, Quantity: 5
 Item Name: Book, Quantity: 3
 Item deleted!
 Item deleted!</pre>
-<p>نقطتين مهمين جدًا:</p>
+<p data-bil="ar" dir="rtl" lang="ar">نقطتين مهمين جدًا:</p>
 <ul>
-  <li><span class="mono">new Item[size]</span> بينادي الـ <b>default constructor</b> لكل عنصر. عشان كده لازم الكلاس يكون عنده default constructor.</li>
-  <li><span class="mono">delete[] inventory</span> بينادي الديسرتاكتور لكل عنصر وبعدين يرجّع البلوك. لاحظ <span class="mono">Item deleted!</span> مطبوعة مرتين للعنصرين.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en" dir="ltr">new Item[size]</bdi></span> بينادي الـ <b><bdi class="bil-en" dir="ltr">default constructor</bdi></b> لكل عنصر. عشان كده لازم الكلاس يكون عنده<bdi class="bil-en" dir="ltr"> default constructor.</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en" dir="ltr">delete[] inventory</bdi></span> بينادي الديسرتاكتور لكل عنصر وبعدين يرجّع البلوك. لاحظ <span class="mono"><bdi class="bil-en" dir="ltr">Item deleted!</bdi></span> مطبوعة مرتين للعنصرين.</li>
 </ul>
-<p class="codeLabel">برنامج السكشن 14 <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">برنامج السكشن 14 <span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -894,16 +886,14 @@ Player: Ali, Score: 90
 Player: Sara, Score: 80
 Player removed!
 Player removed!</pre>
-
 <div class="red">
 <b>تلات أخطاء بتخصم درجات:</b>
 <ul>
-  <li><span class="mono">delete inventory;</span> بدل <span class="mono">delete[] inventory;</span> — بتحرّر أول عنصر بس، والباقي بيفضل في الميموري (memory leak).</li>
-  <li>نسيان <span class="mono">delete[]</span> خالص.</li>
-  <li>استخدام المصفوفة بعد ما عملتلها <span class="mono">delete[]</span>.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en" dir="ltr">delete inventory;</bdi></span> بدل <span class="mono"><bdi class="bil-en" dir="ltr">delete[] inventory;</bdi></span> — بتحرّر أول عنصر بس، والباقي بيفضل في الميموري<bdi class="bil-en" dir="ltr"> (memory leak).</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">نسيان <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">delete[]</bdi></span> خالص.</li>
+<li data-bil="ar" dir="rtl" lang="ar">استخدام المصفوفة بعد ما عملتلها <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">delete[]</bdi></span>.</li>
 </ul>
 </div>
-
 <h3>7) فخ <span class="mono">sizeof</span> لما تبعت مصفوفة لدالة</h3>
 <pre>#include &lt;iostream&gt;
 using namespace std;
@@ -922,29 +912,25 @@ int main()
 }</pre>
 <pre class="out">sizeof in main = 20 bytes
 sizeof inside the function = 8 bytes</pre>
-<p>جوه <span class="mono">main</span> المصفوفة حجمها 20 بايت (5 × 4). جوه الدالة بقت 8 بايت — لأن المصفوفة بتتحول لمؤشر لأول عنصر، والـ <span class="mono">sizeof</span> بقى بيسأل عن حجم المؤشر مش المصفوفة. عشان كده أي دالة بتاخد مصفوفة لازم تاخد <b>حجمها كباراميتر تاني</b>:</p>
+<p data-bil="ar" dir="rtl" lang="ar">جوه <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">main</bdi></span> المصفوفة حجمها 20 بايت (5 × 4). جوه الدالة بقت 8 بايت — لأن المصفوفة بتتحول لمؤشر لأول عنصر، والـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">sizeof</bdi></span> بقى بيسأل عن حجم المؤشر مش المصفوفة. عشان كده أي دالة بتاخد مصفوفة لازم تاخد <b>حجمها كباراميتر تاني</b>:</p>
 <pre class="small">void show(int arr[], int n)   // الصح</pre>
-
-<div class="gold">
-<b>خلاصة الـ arrays:</b> الفهرس من 0 لـ n−1 · الجدول قبل الكود · كلاس جوه مصفوفة = كائنات مستقلة · <span class="mono">new[]</span> معاها <span class="mono">delete[]</span> · المصفوفة بتتحول لمؤشر لما تتبعت لدالة فالحجم بيضيع.
+<div class="gold" data-bil="ar" dir="rtl" lang="ar">
+<b>خلاصة الـ<bdi class="bil-en bil-nw" dir="ltr"> arrays:</bdi></b> الفهرس من 0 لـ<bdi class="bil-en" dir="ltr"> n−1 · </bdi>الجدول قبل الكود · كلاس جوه مصفوفة = كائنات مستقلة · <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">new[]</bdi></span> معاها <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">delete[]</bdi></span> · المصفوفة بتتحول لمؤشر لما تتبعت لدالة فالحجم بيضيع.
 </div>
 </section>
 <section class="pane" id="p5">
 <h2>الـ Pointers: من الصفر، وبالراحة</h2>
-
-<p>سلايد الـ Pointers فيها الـ pointers، وبعدها على طول البوليمورفيزم. ده مش ترتيب عشوائي: البوليمورفيزم كله مبني على مؤشر من نوع base بيشاور على كائن derived. فالجزء ده هو نص الطريق.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Pointers </bdi>فيها الـ<bdi class="bil-en bil-nw" dir="ltr"> pointers</bdi>، وبعدها على طول البوليمورفيزم. ده مش ترتيب عشوائي: البوليمورفيزم كله مبني على مؤشر من نوع<bdi class="bil-en bil-nw" dir="ltr"> base </bdi>بيشاور على كائن<bdi class="bil-en bil-nw" dir="ltr"> derived. </bdi>فالجزء ده هو نص الطريق.</p>
 <div class="gold">
 <b>الصورة اللي في دماغك:</b> كل متغير = <b>صندوق</b>. الصندوق ليه <b>مكان</b> في الميموري (عنوان) وليه <b>حاجة جواه</b> (قيمة). المتغير العادي بيشيل قيمة. المؤشر صندوق جواه <b>عنوان صندوق تاني</b>.
 <ul>
-  <li><span class="mono">&amp;x</span> = «فين مكان الصندوق x؟» → بترجع عنوان.</li>
-  <li><span class="mono">*p</span> = «روح للعنوان اللي جوه p وهات اللي فيه» → بترجع القيمة.</li>
-  <li><span class="mono">int *p;</span> = صندوق بيشيل عنوان متغير من نوع int.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en bil-nw" dir="ltr">&amp;x</bdi></span> = «فين مكان الصندوق<bdi class="bil-en bil-nw" dir="ltr"> x</bdi>؟» → بترجع عنوان.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en bil-nw" dir="ltr">*p</bdi></span> = «روح للعنوان اللي جوه<bdi class="bil-en bil-nw" dir="ltr"> p </bdi>وهات اللي فيه» → بترجع القيمة.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en" dir="ltr">int *p;</bdi></span> = صندوق بيشيل عنوان متغير من نوع<bdi class="bil-en bil-nw" dir="ltr"> int.</bdi></li>
 </ul>
 </div>
-
 <h3>1) عنوان المتغير وحجمه</h3>
-<p class="codeLabel">Program 1 — سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Program 1 — </bdi>سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Pointers </bdi><span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -959,10 +945,9 @@ int main()
 <pre class="out">The address of x is 0x7fff3800d044
 The size of x is 4 bytes
 The value in x is 25</pre>
-<p class="small">العنوان <span class="mono">0x7fff...</span> بيتغير كل مرة تشغّل، ومش مطلوب منك تحفظه. اللي يهمك: <span class="mono">&amp;</span> بترجع عنوان. و<span class="mono">sizeof(int)</span> طلع 4 بايت على الكومبايلر اللي شغّلنا عليه (g++ 64-bit)؛ الحجم ده مش مضمون في المعيار، فمتعتبرهوش رقم ثابت.</p>
-
+<p class="small" data-bil="ar" dir="rtl" lang="ar">العنوان <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">0x7fff...</bdi></span> بيتغير كل مرة تشغّل، ومش مطلوب منك تحفظه. اللي يهمك: <span class="mono">&amp;</span> بترجع عنوان. و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">sizeof(int)</bdi></span> طلع 4 بايت على الكومبايلر اللي شغّلنا عليه<bdi class="bil-en" dir="ltr"> (g++ 64-bit)</bdi>؛ الحجم ده مش مضمون في المعيار، فمتعتبرهوش رقم ثابت.</p>
 <h3>2) مؤشر بيشيل عنوان</h3>
-<p class="codeLabel">Program 2 — سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Program 2 — </bdi>سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Pointers </bdi><span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -980,10 +965,9 @@ int main()
 <pre class="out">The value in x is 25
 The address of x is 0x7ffee83255cc
 ptr itself lives at 0x7ffee83255d0</pre>
-<p>بص على آخر سطرين: <span class="mono">ptr</span> فيه عنوان <span class="mono">x</span>، و<span class="mono">&amp;ptr</span> عنوان <b>المؤشر نفسه</b> — مكان تاني خالص. المؤشر متغير زي أي متغير، ليه عنوان وقيمة، وقيمته عنوان غيره.</p>
-
-<h3>3) أهم سطر في الـ pointers: <span class="mono">*ptr = 100;</span></h3>
-<p class="codeLabel">Program 3 — سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<p data-bil="ar" dir="rtl" lang="ar">بص على آخر سطرين: <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">ptr</bdi></span> فيه عنوان <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">x</bdi></span>، و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">&amp;ptr</bdi></span> عنوان <b>المؤشر نفسه</b> — مكان تاني خالص. المؤشر متغير زي أي متغير، ليه عنوان وقيمة، وقيمته عنوان غيره.</p>
+<h3>*ptr = 100;<span class="bil-h-ar" dir="rtl" lang="ar">3) أهم سطر في الـ pointers</span></h3>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Program 3 — </bdi>سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Pointers </bdi><span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -1004,21 +988,20 @@ int main()
 25 25
 Once again, here is the value in x:
 100 100</pre>
-<p>الخطوة اللي بتحصل بالظبط:</p>
+<p data-bil="ar" dir="rtl" lang="ar">الخطوة اللي بتحصل بالظبط:</p>
 <div class="scroll">
 <table>
-<tr><th>السطر</th><th>x</th><th>ptr</th><th>*ptr</th><th>اللي حصل</th></tr>
-<tr><td class="mono">int x = 25;</td><td>25</td><td>—</td><td>—</td><td>x اتعمل</td></tr>
-<tr><td class="mono">ptr = &amp;x;</td><td>25</td><td>عنوان x</td><td>25</td><td>ptr بقى بيشاور على x</td></tr>
-<tr><td class="mono">*ptr = 100;</td><td>100</td><td>عنوان x</td><td>100</td><td>كتبنا في المكان اللي ptr بيشاور عليه = كتبنا في x</td></tr>
+<tr><th data-bil="ar" dir="rtl" lang="ar">السطر</th><th>x</th><th>ptr</th><th>*ptr</th><th data-bil="ar" dir="rtl" lang="ar">اللي حصل</th></tr>
+<tr><td class="mono">int x = 25;</td><td>25</td><td>—</td><td>—</td><td data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">x </bdi>اتعمل</td></tr>
+<tr><td class="mono">ptr = &amp;x;</td><td>25</td><td data-bil="ar" dir="rtl" lang="ar">عنوان<bdi class="bil-en" dir="ltr"> x</bdi></td><td>25</td><td data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">ptr </bdi>بقى بيشاور على<bdi class="bil-en" dir="ltr"> x</bdi></td></tr>
+<tr><td class="mono">*ptr = 100;</td><td>100</td><td data-bil="ar" dir="rtl" lang="ar">عنوان<bdi class="bil-en" dir="ltr"> x</bdi></td><td>100</td><td data-bil="ar" dir="rtl" lang="ar">كتبنا في المكان اللي<bdi class="bil-en" dir="ltr"> ptr </bdi>بيشاور عليه = كتبنا في<bdi class="bil-en" dir="ltr"> x</bdi></td></tr>
 </table>
 </div>
-<div class="red">
-<b>الفرق اللي بيتلخبط:</b> <span class="mono">ptr = 100;</span> معناها «خلي المؤشر يشاور على العنوان 100» (وغالبًا هيكراش). <span class="mono">*ptr = 100;</span> معناها «غيّر القيمة اللي في العنوان اللي ptr شايله». النجمة هي الفرق بين إنك تلعب في المؤشر نفسه أو في اللي هو بيشاور عليه.
+<div class="red" data-bil="ar" dir="rtl" lang="ar">
+<b>الفرق اللي بيتلخبط:</b> <span class="mono"><bdi class="bil-en" dir="ltr">ptr = 100;</bdi></span> معناها «خلي المؤشر يشاور على العنوان 100» (وغالبًا هيكراش). <span class="mono"><bdi class="bil-en" dir="ltr">*ptr = 100;</bdi></span> معناها «غيّر القيمة اللي في العنوان اللي<bdi class="bil-en bil-nw" dir="ltr"> ptr </bdi>شايله». النجمة هي الفرق بين إنك تلعب في المؤشر نفسه أو في اللي هو بيشاور عليه.
 </div>
-
 <h3>4) مؤشر واحد بيتنقل بين متغيرات</h3>
-<p class="codeLabel">Program 4 — سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Program 4 — </bdi>سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Pointers </bdi><span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -1042,17 +1025,16 @@ int main()
 25 50 75
 Once again, here are the values of x, y, and z:
 50 100 150</pre>
-<p>المؤشر نفسه واحد، بس كل مرة بيشاور على متغير مختلف. عشان كده القيم كلها اتضاعفت: 25→50، 50→100، 75→150.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">المؤشر نفسه واحد، بس كل مرة بيشاور على متغير مختلف. عشان كده القيم كلها اتضاعفت: 25→50، 50→100، 75→150.</p>
 <h3>5) المصفوفة والمؤشر: نفس الحاجة</h3>
-<p>اسم المصفوفة = عنوان أول عنصر. ومعناها إن <span class="mono">t</span> و<span class="mono">&amp;t[0]</span> حاجة واحدة، و<span class="mono">*(t+i)</span> هي <span class="mono">t[i]</span> بالظبط.</p>
+<p data-bil="ar" dir="rtl" lang="ar">اسم المصفوفة = عنوان أول عنصر. ومعناها إن <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">t</bdi></span> و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">&amp;t[0]</bdi></span> حاجة واحدة، و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">*(t+i)</bdi></span> هي <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">t[i]</bdi></span> بالظبط.</p>
 <div class="scroll">
 <table>
-<tr><th>الكتابة</th><th>معناها</th><th>مثال</th></tr>
-<tr><td class="mono">t</td><td>عنوان أول عنصر</td><td class="mono">&amp;t[0]</td></tr>
-<tr><td class="mono">t+i</td><td>عنوان العنصر رقم i</td><td class="mono">&amp;t[i]</td></tr>
-<tr><td class="mono">*(t+i)</td><td>قيمة العنصر رقم i</td><td class="mono">t[i]</td></tr>
-<tr><td class="mono">*t</td><td>قيمة أول عنصر</td><td class="mono">t[0]</td></tr>
+<tr><th data-bil="ar" dir="rtl" lang="ar">الكتابة</th><th data-bil="ar" dir="rtl" lang="ar">معناها</th><th data-bil="ar" dir="rtl" lang="ar">مثال</th></tr>
+<tr><td class="mono">t</td><td data-bil="ar" dir="rtl" lang="ar">عنوان أول عنصر</td><td class="mono">&amp;t[0]</td></tr>
+<tr><td class="mono">t+i</td><td data-bil="ar" dir="rtl" lang="ar">عنوان العنصر رقم<bdi class="bil-en" dir="ltr"> i</bdi></td><td class="mono">&amp;t[i]</td></tr>
+<tr><td class="mono">*(t+i)</td><td data-bil="ar" dir="rtl" lang="ar">قيمة العنصر رقم<bdi class="bil-en" dir="ltr"> i</bdi></td><td class="mono">t[i]</td></tr>
+<tr><td class="mono">*t</td><td data-bil="ar" dir="rtl" lang="ar">قيمة أول عنصر</td><td class="mono">t[0]</td></tr>
 </table>
 </div>
 <pre>#include &lt;iostream&gt;
@@ -1078,8 +1060,7 @@ int main()
 sizeof(t) = 20 bytes
 sizeof(t[0]) = 4 bytes
 number of elements = 5</pre>
-<p>لاحظ <span class="mono">sizeof(t)/sizeof(t[0])</span> = عدد العناصر. الحيلة دي تنفع جوه نفس النطاق بس.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">لاحظ <span class="mono"><bdi class="bil-en" dir="ltr">sizeof(t)/sizeof(t[0])</bdi></span> = عدد العناصر. الحيلة دي تنفع جوه نفس النطاق بس.</p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -1094,9 +1075,8 @@ int main()
 }</pre>
 <pre class="out">The first element of the array is 10
 The third element is 30</pre>
-
 <h3>6) المؤشر بيتحرك بحجم النوع، مش بخطوة واحدة</h3>
-<p>ده اللي بيلخبط الناس: <span class="mono">p++</span> مش بيزود 1 على العنوان، بيزود <span class="mono">sizeof(int)</span> = 4 بايت. لو كان <span class="mono">char*</span> كان زاد 1 بايت.</p>
+<p data-bil="ar" dir="rtl" lang="ar">ده اللي بيلخبط الناس: <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">p++</bdi></span> مش بيزود 1 على العنوان، بيزود <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">sizeof(int)</bdi></span> = 4 بايت. لو كان <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">char*</bdi></span> كان زاد 1 بايت.</p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -1118,10 +1098,9 @@ p = 0x7ffdb802ebe4   *p = 20
 p = 0x7ffdb802ebe8   *p = 30
 p = 0x7ffdb802ebec   *p = 40
 p - t = 4 elements</pre>
-<p>بص على الأربع عناوين: كل واحد بعد اللي قبله بـ <span class="mono">4</span> بالظبط. و<span class="mono">p - t</span> بترجع <b>عدد العناصر</b> (4) مش عدد البايتات، لأن الطرح بين مؤشرين من نفس النوع بيقسم على حجم النوع.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">بص على الأربع عناوين: كل واحد بعد اللي قبله بـ <span class="mono">4</span> بالظبط. و<span class="mono"><bdi class="bil-en" dir="ltr">p - t</bdi></span> بترجع <b>عدد العناصر</b> (4) مش عدد البايتات، لأن الطرح بين مؤشرين من نفس النوع بيقسم على حجم النوع.</p>
 <h3>7) قراءة مصفوفة بكتابة المؤشر</h3>
-<p class="codeLabel">Program 6 — سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Program 6 — </bdi>سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Pointers </bdi><span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -1142,10 +1121,9 @@ int main()
 <pre class="out">Enter five numbers: 5 10 15 20 25
 Here are the numbers you entered:
 5 10 15 20 25 </pre>
-<p class="small">المدخلات <span class="mono">5 10 15 20 25</span>. أول لوب بيقرأ بـ <span class="mono">numbers[count]</span>، وتاني لوب بيطبع بـ <span class="mono">*(numbers + count)</span> — والنتيجة واحدة. الاتنين صح، وده اللي بيوري إن <span class="mono">a[i]</span> و<span class="mono">*(a+i)</span> نفس الحاجة.</p>
-
+<p class="small" data-bil="ar" dir="rtl" lang="ar">المدخلات <span class="mono">5 10 15 20 25</span>. أول لوب بيقرأ بـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">numbers[count]</bdi></span>، وتاني لوب بيطبع بـ <span class="mono"><bdi class="bil-en" dir="ltr">*(numbers + count)</bdi></span> — والنتيجة واحدة. الاتنين صح، وده اللي بيوري إن <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">a[i]</bdi></span> و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">*(a+i)</bdi></span> نفس الحاجة.</p>
 <h3>8) أصغر عنصر ومكانه بالمؤشرات</h3>
-<p class="codeLabel">مسألة سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">مسألة سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Pointers </bdi><span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -1169,10 +1147,9 @@ int main()
 }</pre>
 <pre class="out">========
 The minimum value = 2	the position = 3</pre>
-<p>الفكرة: <span class="mono">min = *t</span> يعني «ابدأ بأول عنصر»، وبعدين قارن <span class="mono">*(t+i)</span> بيه. لو لقيت أصغر، خزّن القيمة وخزّن الفهرس <span class="mono">i</span> في <span class="mono">pos</span>. الناتج 2 في المكان 3 (الفهرس بيبدأ من 0، فده العنصر الرابع).</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">الفكرة: <span class="mono"><bdi class="bil-en" dir="ltr">min = *t</bdi></span> يعني «ابدأ بأول عنصر»، وبعدين قارن <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">*(t+i)</bdi></span> بيه. لو لقيت أصغر، خزّن القيمة وخزّن الفهرس <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">i</bdi></span> في <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">pos</bdi></span>. الناتج 2 في المكان 3 (الفهرس بيبدأ من 0، فده العنصر الرابع).</p>
 <h3>9) الترتيب التصاعدي بالمؤشرات</h3>
-<p class="codeLabel">مسألة سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">مسألة سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Pointers </bdi><span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -1202,8 +1179,7 @@ int main()
 5
 7
 9</pre>
-<p class="small">المدخلات <span class="mono">5 3 9 1 7</span>. ده نفس فكرة الـ selection sort اللي في برنامج Reorder بتاعك، بس بدل <span class="mono">t[i]</span> بنكتب <span class="mono">*(t+i)</span>. التبديل محتاج متغير مؤقت <span class="mono">temp</span> — من غيره هتضيّع قيمة.</p>
-
+<p class="small" data-bil="ar" dir="rtl" lang="ar">المدخلات <span class="mono">5 3 9 1 7</span>. ده نفس فكرة الـ<bdi class="bil-en" dir="ltr"> selection sort </bdi>اللي في برنامج<bdi class="bil-en bil-nw" dir="ltr"> Reorder </bdi>بتاعك، بس بدل <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">t[i]</bdi></span> بنكتب <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">*(t+i)</bdi></span>. التبديل محتاج متغير مؤقت <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">temp</bdi></span> — من غيره هتضيّع قيمة.</p>
 <h3>10) مؤشر على كائن، و<span class="mono">new</span>، و<span class="mono">-&gt;</span></h3>
 <pre>#include &lt;iostream&gt;
 using namespace std;
@@ -1243,17 +1219,16 @@ p-&gt;x + p-&gt;y = 7
 arr: 10 20 30</pre>
 <div class="scroll">
 <table>
-<tr><th>لو p مؤشر على كائن</th><th>الكتابة</th></tr>
-<tr><td>نداء دالة</td><td class="mono">p-&gt;show()</td></tr>
-<tr><td>نفس الحاجة بالطريقة الطويلة</td><td class="mono">(*p).show()</td></tr>
-<tr><td>عضو داتا</td><td class="mono">p-&gt;x</td></tr>
-<tr><td>تحرير كائن واحد</td><td class="mono">delete p;</td></tr>
-<tr><td>تحرير مصفوفة</td><td class="mono">delete[] arr;</td></tr>
+<tr><th data-bil="ar" dir="rtl" lang="ar">لو<bdi class="bil-en" dir="ltr"> p </bdi>مؤشر على كائن</th><th data-bil="ar" dir="rtl" lang="ar">الكتابة</th></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">نداء دالة</td><td class="mono">p-&gt;show()</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">نفس الحاجة بالطريقة الطويلة</td><td class="mono">(*p).show()</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">عضو داتا</td><td class="mono">p-&gt;x</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">تحرير كائن واحد</td><td class="mono">delete p;</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">تحرير مصفوفة</td><td class="mono">delete[] arr;</td></tr>
 </table>
 </div>
-
-<h3>11) <span class="mono">this</span>: مؤشر جاهز بيشاور على الكائن نفسه</h3>
-<p>لما تلاقي في إجابات السكشن <span class="mono">this-&gt;name = name;</span> — ده لأن اسم الباراميتر نفس اسم العضو. <span class="mono">this</span> مؤشر بيشاور على الكائن اللي الدالة اتنادت عليه.</p>
+<h3>11) this<span class="bil-h-ar" dir="rtl" lang="ar">مؤشر جاهز بيشاور على الكائن نفسه</span></h3>
+<p data-bil="ar" dir="rtl" lang="ar">لما تلاقي في إجابات السكشن <span class="mono"><bdi class="bil-en" dir="ltr">this-&gt;name = name;</bdi></span> — ده لأن اسم الباراميتر نفس اسم العضو. <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">this</bdi></span> مؤشر بيشاور على الكائن اللي الدالة اتنادت عليه.</p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -1281,45 +1256,39 @@ int main()
 }</pre>
 <pre class="out">w = 7
 address of this object = 0x7ffed5030d54</pre>
-
 <h3>12) مؤشر من نوع base على كائن derived (الجسر للبوليمورفيزم)</h3>
-<p>السلايد بتاعتك بتقول بالحرف: «a pointer declared to a base class could access the object of a derived class. However, a pointer to a derived class cannot access the object of a base class». يعني:</p>
+<p data-bil="ar" dir="rtl" lang="ar">السلايد بتاعتك بتقول بالحرف<bdi class="bil-en" dir="ltr">: «a pointer declared to a base class could access the object of a derived class. However, a pointer to a derived class cannot access the object of a base class». </bdi>يعني:</p>
 <pre class="small">Dog d;
 Animal *p = &amp;d;    // صح: base pointer على derived object
 Dog *q = &amp;a;       // غلط: derived pointer على base object</pre>
-<p>الكود ده متجمّع وشغّال في تاب الـ Polymorphism (مثال 39 و40)، وهتشوف بعينك إن <span class="mono">p-&gt;sound()</span> بتنادي مين.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">الكود ده متجمّع وشغّال في تاب الـ<bdi class="bil-en" dir="ltr"> Polymorphism (</bdi>مثال 39 و40)، وهتشوف بعينك إن <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">p-&gt;sound()</bdi></span> بتنادي مين.</p>
 <h3>13) أخطاء المؤشرات اللي بتضيّع درجات</h3>
 <div class="red">
 <ul>
-  <li><b>مؤشر مش مهيّأ:</b> <span class="mono">int *p; *p = 5;</span> — p مش بيشاور على حاجة، ده undefined behavior. لازم <span class="mono">p = &amp;x;</span> أو <span class="mono">p = new int;</span> الأول.</li>
-  <li><b>dangling pointer:</b> مؤشر على متغير local خرج من نطاقه، أو على ميموري عملتلها <span class="mono">delete</span>. بعد <span class="mono">delete p</span> خلّي <span class="mono">p = nullptr</span>.</li>
-  <li><b>delete مرتين</b> لنفس المؤشر = crash.</li>
-  <li><b>خلط:</b> <span class="mono">new[]</span> معاه <span class="mono">delete[]</span>، و<span class="mono">new</span> المفرد معاه <span class="mono">delete</span>.</li>
-  <li><b>الخروج عن الحدود:</b> <span class="mono">*(t+5)</span> في مصفوفة 5 عناصر. الكومبايلر مبيسوقش، والنتيجة رقم عشوائي.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>مؤشر مش مهيّأ:</b> <span class="mono"><bdi class="bil-en" dir="ltr">int *p; *p = 5;</bdi></span><bdi class="bil-en" dir="ltr"> — p </bdi>مش بيشاور على حاجة، ده<bdi class="bil-en" dir="ltr"> undefined behavior. </bdi>لازم <span class="mono"><bdi class="bil-en" dir="ltr">p = &amp;x;</bdi></span> أو <span class="mono"><bdi class="bil-en" dir="ltr">p = new int;</bdi></span> الأول.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b><bdi class="bil-en" dir="ltr">dangling pointer:</bdi></b> مؤشر على متغير<bdi class="bil-en bil-nw" dir="ltr"> local </bdi>خرج من نطاقه، أو على ميموري عملتلها <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">delete</bdi></span>. بعد <span class="mono"><bdi class="bil-en" dir="ltr">delete p</bdi></span> خلّي <span class="mono"><bdi class="bil-en" dir="ltr">p = nullptr</bdi></span>.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b><bdi class="bil-en bil-nw" dir="ltr">delete </bdi>مرتين</b> لنفس المؤشر<bdi class="bil-en" dir="ltr"> = crash.</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>خلط:</b> <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">new[]</bdi></span> معاه <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">delete[]</bdi></span>، و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">new</bdi></span> المفرد معاه <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">delete</bdi></span>.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>الخروج عن الحدود:</b> <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">*(t+5)</bdi></span> في مصفوفة 5 عناصر. الكومبايلر مبيسوقش، والنتيجة رقم عشوائي.</li>
 </ul>
 </div>
-
-<div class="gold">
-<b>خلاصة الـ pointers:</b> <span class="mono">&amp;</span> بتجيب العنوان، <span class="mono">*</span> بتفك العنوان · المؤشر متغير ليه عنوان وقيمة · <span class="mono">t[i]</span> = <span class="mono">*(t+i)</span> · <span class="mono">p++</span> بتتحرك بحجم النوع · <span class="mono">new</span> معاها <span class="mono">delete</span> و<span class="mono">new[]</span> معاها <span class="mono">delete[]</span> · و<span class="mono">this</span> مؤشر على الكائن الحالي.
+<div class="gold" data-bil="ar" dir="rtl" lang="ar">
+<b>خلاصة الـ<bdi class="bil-en bil-nw" dir="ltr"> pointers:</bdi></b> <span class="mono">&amp;</span> بتجيب العنوان، <span class="mono">*</span> بتفك العنوان · المؤشر متغير ليه عنوان وقيمة · <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">t[i]</bdi></span> = <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">*(t+i)</bdi></span> · <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">p++</bdi></span> بتتحرك بحجم النوع · <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">new</bdi></span> معاها <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">delete</bdi></span> و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">new[]</bdi></span> معاها <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">delete[]</bdi></span> · و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">this</bdi></span> مؤشر على الكائن الحالي.
 </div>
 </section>
 <section class="pane" id="p6">
 <h2>الوراثة: من سلايد الـ Inheritance لحد الـ Polymorphism</h2>
-
-<p>الوراثة = تعمل كلاس جديد (<b>derived</b>) بياخد داتا ودوال كلاس موجود (<b>base</b>)، ويزوّد عليه أو يعدّل. علاقة «<b>is-a</b>»: الطالب <b>هو</b> شخص، السيارة <b>هي</b> مركبة. لو العلاقة مش «هو»، الوراثة غلط.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">الوراثة = تعمل كلاس جديد (<b><bdi class="bil-en bil-nw" dir="ltr">derived</bdi></b>) بياخد داتا ودوال كلاس موجود (<b><bdi class="bil-en bil-nw" dir="ltr">base</bdi></b>)، ويزوّد عليه أو يعدّل. علاقة «<b><bdi class="bil-en bil-nw" dir="ltr">is-a</bdi></b>»: الطالب <b>هو</b> شخص، السيارة <b>هي</b> مركبة. لو العلاقة مش «هو»، الوراثة غلط.</p>
 <div class="scroll">
 <table>
-<tr><th>مصطلح</th><th>المعنى</th></tr>
-<tr><td>Base / Super / Parent</td><td>الكلاس الأصلي</td></tr>
-<tr><td>Derived / Sub / Child</td><td>الكلاس الوارث</td></tr>
-<tr><td class="mono">class Student : public Person</td><td>Student وارث Person وراثة عامة</td></tr>
+<tr><th data-bil="ar" dir="rtl" lang="ar">مصطلح</th><th data-bil="ar" dir="rtl" lang="ar">المعنى</th></tr>
+<tr><td>Base / Super / Parent</td><td data-bil="ar" dir="rtl" lang="ar">الكلاس الأصلي</td></tr>
+<tr><td>Derived / Sub / Child</td><td data-bil="ar" dir="rtl" lang="ar">الكلاس الوارث</td></tr>
+<tr><td class="mono">class Student : public Person</td><td data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">Student </bdi>وارث<bdi class="bil-en" dir="ltr"> Person </bdi>وراثة عامة</td></tr>
 </table>
 </div>
-
 <h3>1) الـ private مش بيتورّث للوصول</h3>
-<p>ده أهم سطر في المحاضرة: «Inheritance does not mean inheriting access to another class' private members». جرّب الكود ده:</p>
+<p data-bil="ar" dir="rtl" lang="ar">ده أهم سطر في المحاضرة<bdi class="bil-en" dir="ltr">: «Inheritance does not mean inheriting access to another class' private members». </bdi>جرّب الكود ده:</p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -1363,10 +1332,10 @@ int main()
     obj.show_k();
     return 0;
 }</pre>
-<p>الكود ده <b>مش بيتجمّع</b>، والكومبايلر بيقول بالحرف:</p>
+<p data-bil="ar" dir="rtl" lang="ar">الكود ده <b>مش بيتجمّع</b>، والكومبايلر بيقول بالحرف:</p>
 <pre class="out small">error: 'int base::i' is private within this context
 note: declared private here</pre>
-<p>الحل مش إنك تخلّي كل حاجة public. الحل هو <span class="mono">protected</span>: شغّال جوه الكلاس وجوه الوارث، ومقفول على الكود اللي بره.</p>
+<p data-bil="ar" dir="rtl" lang="ar">الحل مش إنك تخلّي كل حاجة<bdi class="bil-en bil-nw" dir="ltr"> public. </bdi>الحل هو <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">protected</bdi></span>: شغّال جوه الكلاس وجوه الوارث، ومقفول على الكود اللي بره.</p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -1414,9 +1383,8 @@ int main()
 }</pre>
 <pre class="out">5	10
 k=50</pre>
-
 <h3>2) مثال الوراثة الأول: دايرة ومحيطها</h3>
-<p class="codeLabel">سلايد الـ Inheritance <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Inheritance </bdi><span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -1453,10 +1421,8 @@ int main()
 }</pre>
 <pre class="out">area=78.5
 circum=31.4</pre>
-<p>الابن <span class="mono">circle1</span> استخدم <span class="mono">r</span> اللي في الأب من غير ما يعرّفه تاني، لأنها <span class="mono">protected</span>.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">الابن <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">circle1</bdi></span> استخدم <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">r</bdi></span> اللي في الأب من غير ما يعرّفه تاني، لأنها <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">protected</bdi></span>.</p>
 <h3>3) أنواع الوراثة — كل نوع بمثال شغّال</h3>
-
 <h4>أ) Hierarchical: أب واحد وكلاسين وارثين منه</h4>
 <pre>#include &lt;iostream&gt;
 using namespace std;
@@ -1498,8 +1464,7 @@ int main()
 This Vehicle is Car
 This is a Vehicle
 This Vehicle is Bus</pre>
-<p>لاحظ الترتيب: كونستراكتور الأب الأول، وبعده كونستراكتور الابن. وده بيحصل مع كل كائن لوحده.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">لاحظ الترتيب: كونستراكتور الأب الأول، وبعده كونستراكتور الابن. وده بيحصل مع كل كائن لوحده.</p>
 <h4>ب) Multiple: كلاس وارث من أبين</h4>
 <pre>#include &lt;iostream&gt;
 using namespace std;
@@ -1539,8 +1504,7 @@ int main()
 <pre class="out">Father's constructor called
 Mother's constructor called
 Child's constructor called</pre>
-<p>الترتيب = ترتيب كتابة الأب في سطر الوراثة: <span class="mono">public Father, public Mother</span>، يعني Father الأول. لو عكستهم، الترتيب بيتعكس.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">الترتيب = ترتيب كتابة الأب في سطر الوراثة: <span class="mono"><bdi class="bil-en" dir="ltr">public Father, public Mother</bdi></span>، يعني<bdi class="bil-en bil-nw" dir="ltr"> Father </bdi>الأول. لو عكستهم، الترتيب بيتعكس.</p>
 <h4>ج) Multilevel (Sequence): أب ← ابن ← حفيد</h4>
 <pre>#include &lt;iostream&gt;
 using namespace std;
@@ -1580,7 +1544,6 @@ int main()
 <pre class="out">This is a Vehicle
 4 Wheeler Vehicles
 This 4 Wheeler Vehicle is a Car</pre>
-
 <h4>د) Hybrid: خليط من أكتر من نوع</h4>
 <pre>#include &lt;iostream&gt;
 using namespace std;
@@ -1630,9 +1593,8 @@ int main()
 This is a Car
 This is a Sports category
 This is a SportsCar</pre>
-
 <h3>4) ترتيب الكونستراكتور والديسرتاكتور في الوراثة</h3>
-<p>سلايد الـ Constructors in Inheritance بتقول: البناء من فوق لتحت (base الأول)، والهدم من تحت لفوق (derived الأول). وده مش حفظ — ده منطقي: الابن بيستخدم داتا الأب، فالأب لازم يكون جاهز قبل الابن، والابن لازم يتهد قبل الأب.</p>
+<p data-bil="ar" dir="rtl" lang="ar">سلايد الـ<bdi class="bil-en" dir="ltr"> Constructors in Inheritance </bdi>بتقول: البناء من فوق لتحت<bdi class="bil-en bil-nw" dir="ltr"> (base </bdi>الأول)، والهدم من تحت لفوق<bdi class="bil-en bil-nw" dir="ltr"> (derived </bdi>الأول). وده مش حفظ — ده منطقي: الابن بيستخدم داتا الأب، فالأب لازم يكون جاهز قبل الابن، والابن لازم يتهد قبل الأب.</p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -1670,12 +1632,11 @@ derived constructor
 derived destructor
 base2 destructor
 base1 destructor</pre>
-<div class="gold">
-<b>قاعدة تحفظها للامتحان:</b> constructors → الأب الأول ثم الابن. destructors → الابن الأول ثم الأب. وفي الوراثة المتعددة: الأب الأول هو اللي مكتوب الأول في سطر الوراثة.
+<div class="gold" data-bil="ar" dir="rtl" lang="ar">
+<b>قاعدة تحفظها للامتحان:</b><bdi class="bil-en" dir="ltr"> constructors → </bdi>الأب الأول ثم الابن<bdi class="bil-en" dir="ltr">. destructors → </bdi>الابن الأول ثم الأب. وفي الوراثة المتعددة: الأب الأول هو اللي مكتوب الأول في سطر الوراثة.
 </div>
-
-<h3>5) برامج السكشن: Person / Employee / Engine</h3>
-<p class="codeLabel">برنامج السكشن 15 <span class="tag course">من مادتك</span></p>
+<h3>Person / Employee / Engine<span class="bil-h-ar" dir="rtl" lang="ar">5) برامج السكشن</span></h3>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">برنامج السكشن 15 <span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -1738,9 +1699,8 @@ int main()
 123
 2.9
 Student is studying ... </pre>
-<p>خد بالك من <span class="mono">Student(string nm, int ag, int studentID, double gpa) : Person(nm, ag)</span>. الجزء اللي بعد النقطتين ده هو اللي بيمرّر القيم لكونستراكتور الأب. من غيره، الأب مش هيتعمل صح.</p>
-
-<p class="codeLabel">برنامج السكشن 16 <span class="tag course">من مادتك</span></p>
+<p data-bil="ar" dir="rtl" lang="ar">خد بالك من <span class="mono"><bdi class="bil-en" dir="ltr">Student(string nm, int ag, int studentID, double gpa) : Person(nm, ag)</bdi></span>. الجزء اللي بعد النقطتين ده هو اللي بيمرّر القيم لكونستراكتور الأب. من غيره، الأب مش هيتعمل صح.</p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">برنامج السكشن 16 <span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -1824,9 +1784,8 @@ AI
 CS
 Manager is assigning tasks ...
 Director is making strategic decisions ...</pre>
-<p class="small">تلات مستويات: Employee ← Manager ← Director. كل واحد بيمرّر للأب اللي فوقه. و<span class="mono">showDirectorDetails</span> بتنادي <span class="mono">showManagerDetails</span> اللي بتنادي <span class="mono">showEmployeeDetails</span> — سلسلة.</p>
-
-<p class="codeLabel">برنامج السكشن 17 (وراثة متعددة) <span class="tag course">من مادتك</span></p>
+<p class="small" data-bil="ar" dir="rtl" lang="ar">تلات مستويات<bdi class="bil-en" dir="ltr">: Employee ← Manager ← Director. </bdi>كل واحد بيمرّر للأب اللي فوقه. و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">showDirectorDetails</bdi></span> بتنادي <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">showManagerDetails</bdi></span> اللي بتنادي <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">showEmployeeDetails</bdi></span> — سلسلة.</p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">برنامج السكشن 17 (وراثة متعددة) <span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -1908,28 +1867,24 @@ BMW
 Engine started with 1650 HP.
 Wheels rotating: 4 wheels.
 Car is driving ...</pre>
-
-<div class="gold">
-<b>سؤال امتحان متكرر:</b> «اكتب base class فيه كذا وderived class بيزوّد كذا، واستدعي الدوال». الهيكل اللي تكتبه: كونستراكتور الأب → كونستراكتور الابن بيمرّر بـ <span class="mono">: Base(...)</span> → دوال الابن بتنادي دوال الأب → في <span class="mono">main</span> كائن من الابن بينادي كل حاجة.
+<div class="gold" data-bil="ar" dir="rtl" lang="ar">
+<b>سؤال امتحان متكرر:</b> «اكتب<bdi class="bil-en" dir="ltr"> base class </bdi>فيه كذا و<bdi class="bil-en" dir="ltr">derived class </bdi>بيزوّد كذا، واستدعي الدوال». الهيكل اللي تكتبه: كونستراكتور الأب → كونستراكتور الابن بيمرّر بـ <span class="mono"><bdi class="bil-en" dir="ltr">: Base(...)</bdi></span> → دوال الابن بتنادي دوال الأب → في <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">main</bdi></span> كائن من الابن بينادي كل حاجة.
 </div>
 </section>
 <section class="pane" id="p7">
-<h2>Function Overriding: نفس الاسم، تنفيذ جديد</h2>
-
-<p>محاضرة الـ Overriding. الـ overriding إن الكلاس الوارث يعيد تعريف دالة <b>موجودة بنفس الاسم ونفس الباراميترز</b> في الأب. مش نسخة جديدة — نفس التوقيع، تنفيذ مختلف. وده اللي السلايد بتسميه «runtime polymorphism / dynamic binding».</p>
-
+<h2>Function Overriding<span class="bil-h-ar" dir="rtl" lang="ar">نفس الاسم، تنفيذ جديد</span></h2>
+<p data-bil="ar" dir="rtl" lang="ar">محاضرة الـ<bdi class="bil-en bil-nw" dir="ltr"> Overriding. </bdi>الـ<bdi class="bil-en bil-nw" dir="ltr"> overriding </bdi>إن الكلاس الوارث يعيد تعريف دالة <b>موجودة بنفس الاسم ونفس الباراميترز</b> في الأب. مش نسخة جديدة — نفس التوقيع، تنفيذ مختلف. وده اللي السلايد بتسميه<bdi class="bil-en" dir="ltr"> «runtime polymorphism / dynamic binding».</bdi></p>
 <div class="scroll">
 <table>
 <tr><th></th><th>Overloading</th><th>Overriding</th></tr>
-<tr><td>فين؟</td><td>نفس الكلاس (أو نفس النطاق)</td><td>كلاس وارث وكلاس أب</td></tr>
-<tr><td>الفرق بين الدالتين</td><td>عدد أو نوع الباراميترز</td><td>نفس التوقيع بالظبط</td></tr>
-<tr><td>مين يختار؟</td><td>الكومبايلر وقت الكومبايل</td><td>وقت التشغيل (لو الدالة virtual)</td></tr>
-<tr><td>محتاج وراثة؟</td><td>لأ</td><td>أيوه</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">فين؟</td><td data-bil="ar" dir="rtl" lang="ar">نفس الكلاس (أو نفس النطاق)</td><td data-bil="ar" dir="rtl" lang="ar">كلاس وارث وكلاس أب</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">الفرق بين الدالتين</td><td data-bil="ar" dir="rtl" lang="ar">عدد أو نوع الباراميترز</td><td data-bil="ar" dir="rtl" lang="ar">نفس التوقيع بالظبط</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">مين يختار؟</td><td data-bil="ar" dir="rtl" lang="ar">الكومبايلر وقت الكومبايل</td><td data-bil="ar" dir="rtl" lang="ar">وقت التشغيل (لو الدالة<bdi class="bil-en" dir="ltr"> virtual)</bdi></td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">محتاج وراثة؟</td><td data-bil="ar" dir="rtl" lang="ar">لأ</td><td data-bil="ar" dir="rtl" lang="ar">أيوه</td></tr>
 </table>
 </div>
-
 <h3>1) الابن بيغطّي دالة الأب، وإنت تقدر تنادي نسخة الأب بـ <span class="mono">::</span></h3>
-<p class="codeLabel">سلايد الـ Overriding <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Overriding </bdi><span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -1963,15 +1918,14 @@ int main()
 <pre class="out">I am the derived class function.
 I am the base class function.
 I am the base class function.</pre>
-<p>التلات سطور في الناتج بالترتيب:</p>
+<p data-bil="ar" dir="rtl" lang="ar">التلات سطور في الناتج بالترتيب:</p>
 <ol>
-  <li><span class="mono">obj1.display_message()</span> → نسخة الابن، وبعدها جوه الابن نادينا نسخة الأب بـ <span class="mono">parent_class::display_message()</span>.</li>
-  <li><span class="mono">obj2.parent_class::display_message()</span> → نسخة الأب على طول.</li>
-  <li>لو ناديت <span class="mono">obj2.display_message()</span> كانت هتطبع نسخة الابن.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en" dir="ltr">obj1.display_message()</bdi></span> → نسخة الابن، وبعدها جوه الابن نادينا نسخة الأب بـ <span class="mono"><bdi class="bil-en" dir="ltr">parent_class::display_message()</bdi></span>.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en" dir="ltr">obj2.parent_class::display_message()</bdi></span> → نسخة الأب على طول.</li>
+<li data-bil="ar" dir="rtl" lang="ar">لو ناديت <span class="mono"><bdi class="bil-en" dir="ltr">obj2.display_message()</bdi></span> كانت هتطبع نسخة الابن.</li>
 </ol>
-
 <h3>2) مثال الـ stack: overriding بيضيف حماية</h3>
-<p class="codeLabel">سلايد الـ Overriding <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Overriding </bdi><span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 #define max 100
@@ -2035,17 +1989,16 @@ int main()
 11
 error:stack is empty
 -1</pre>
-<p>الفكرة: <span class="mono">stack2</span> بياخد كل حاجة من <span class="mono">stack</span>، بس بيعيد تعريف <span class="mono">push</span> و<span class="mono">pop</span> عشان يمنع الامتلاء والفراغ، وبعدين بينادي النسخة الأصلية بـ <span class="mono">stack::push(a)</span>.</p>
+<p data-bil="ar" dir="rtl" lang="ar">الفكرة: <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">stack2</bdi></span> بياخد كل حاجة من <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">stack</bdi></span>، بس بيعيد تعريف <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">push</bdi></span> و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">pop</bdi></span> عشان يمنع الامتلاء والفراغ، وبعدين بينادي النسخة الأصلية بـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">stack::push(a)</bdi></span>.</p>
 <div class="red">
 <b>خطأين في كود السلايد:</b>
 <ul>
-  <li><span class="mono">st[++top] = a;</span> — بيزود top الأول، فبيبدأ من <span class="mono">st[1]</span> ويسيب <span class="mono">st[0]</span> فاضي، وفي الآخر بيخرج عن الحدود. الصح <span class="mono">st[top++] = a;</span>.</li>
-  <li><span class="mono">pop()</span> في حالة الفراغ مش بترجّع أي قيمة مع إن نوعها <span class="mono">int</span>. لازم <span class="mono">return</span> (رجّعت <span class="mono">-1</span> هنا كمثال).</li>
+<li data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en" dir="ltr">st[++top] = a;</bdi></span> — بيزود<bdi class="bil-en bil-nw" dir="ltr"> top </bdi>الأول، فبيبدأ من <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">st[1]</bdi></span> ويسيب <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">st[0]</bdi></span> فاضي، وفي الآخر بيخرج عن الحدود. الصح <span class="mono"><bdi class="bil-en" dir="ltr">st[top++] = a;</bdi></span>.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en bil-nw" dir="ltr">pop()</bdi></span> في حالة الفراغ مش بترجّع أي قيمة مع إن نوعها <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">int</bdi></span>. لازم <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">return</bdi></span> (رجّعت <span class="mono">-1</span> هنا كمثال).</li>
 </ul>
 </div>
-
 <h3>3) برنامج السكشن 18: Circle و Cylinder ووراثة private</h3>
-<p class="codeLabel">برنامج السكشن 18 <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">برنامج السكشن 18 <span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -2175,34 +2128,30 @@ R = 5
 H = 10
 
 The Area of Cylinder = 471</pre>
-<p>تلات حاجات في البرنامج ده:</p>
+<p data-bil="ar" dir="rtl" lang="ar">تلات حاجات في البرنامج ده:</p>
 <ul>
-  <li><span class="mono">class Cylinder : private Circle</span> — وراثة خاصة: كل أعضاء Circle بتبقى private جوه Cylinder. عشان كده الكود بره مش قادر ينادي <span class="mono">getAreaCircle</span> على كائن Cylinder.</li>
-  <li><span class="mono">Cylinder::showData()</span> بيعيد تعريف <span class="mono">showData</span> وينادي نسخة الأب بـ <span class="mono">Circle::showData()</span>.</li>
-  <li>الـ loop بتسأل المستخدم نوع الشكل وتعمل الكائن المناسب — نفس فكرة «الشكل» اللي البوليمورفيزم بيعملها أحسن في التاب الجاي.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en" dir="ltr">class Cylinder : private Circle</bdi></span> — وراثة خاصة: كل أعضاء<bdi class="bil-en bil-nw" dir="ltr"> Circle </bdi>بتبقى<bdi class="bil-en bil-nw" dir="ltr"> private </bdi>جوه<bdi class="bil-en bil-nw" dir="ltr"> Cylinder. </bdi>عشان كده الكود بره مش قادر ينادي <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">getAreaCircle</bdi></span> على كائن<bdi class="bil-en bil-nw" dir="ltr"> Cylinder.</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en bil-nw" dir="ltr">Cylinder::showData()</bdi></span> بيعيد تعريف <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">showData</bdi></span> وينادي نسخة الأب بـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">Circle::showData()</bdi></span>.</li>
+<li data-bil="ar" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> loop </bdi>بتسأل المستخدم نوع الشكل وتعمل الكائن المناسب — نفس فكرة «الشكل» اللي البوليمورفيزم بيعملها أحسن في التاب الجاي.</li>
 </ul>
-
-<div class="gold">
-<b>الفرق في جملة:</b> overloading = نفس الاسم وتوقيع مختلف في نفس الكلاس، الكومبايلر بيقرر. overriding = نفس الاسم ونفس التوقيع في كلاس وارث، والابن بيغطّي الأب — بس مين اللي بيتنفّذ فعلاً؟ ده اللي التاب الجاي بيجاوب عليه.
+<div class="gold" data-bil="ar" dir="rtl" lang="ar">
+<b>الفرق في جملة:</b><bdi class="bil-en" dir="ltr"> overloading = </bdi>نفس الاسم وتوقيع مختلف في نفس الكلاس، الكومبايلر بيقرر<bdi class="bil-en" dir="ltr">. overriding = </bdi>نفس الاسم ونفس التوقيع في كلاس وارث، والابن بيغطّي الأب — بس مين اللي بيتنفّذ فعلاً؟ ده اللي التاب الجاي بيجاوب عليه.
 </div>
 </section>
 <section class="pane" id="p8">
-<h2>Polymorphism: نفس النداء، سلوك مختلف</h2>
-
-<p>السلايد بتاعتك بتقول إن البوليمورفيزم معناه «أشكال كتير»، وإن اسم دالة واحد يقدر يشتغل بطرق مختلفة. النص الأصلي:</p>
+<h2>Polymorphism<span class="bil-h-ar" dir="rtl" lang="ar">نفس النداء، سلوك مختلف</span></h2>
+<p data-bil="ar" dir="rtl" lang="ar">السلايد بتاعتك بتقول إن البوليمورفيزم معناه «أشكال كتير»، وإن اسم دالة واحد يقدر يشتغل بطرق مختلفة. النص الأصلي:</p>
 <blockquote class="ltr" style="margin:8px 0;padding:10px 14px;border-inline-start:4px solid var(--blue);background:var(--blue-bg);border-radius:10px;text-align:left">polymorphism means having many forms. A single function name can work differently in different situations.</blockquote>
-<p>وده نوعين، والفرق بينهم هو أهم حاجة في التاب ده:</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">وده نوعين، والفرق بينهم هو أهم حاجة في التاب ده:</p>
 <div class="scroll">
 <table>
-<tr><th>النوع</th><th>إزاي</th><th>مين بيقرر</th><th>مثال من مادتك</th></tr>
-<tr><td>Compile-time (static binding)</td><td>overloading: نفس الاسم بتوقيع مختلف</td><td>الكومبايلر</td><td><span class="mono">add(int,int)</span> و <span class="mono">add(double,double)</span></td></tr>
-<tr><td>Runtime (dynamic binding)</td><td>overriding لدالة <b>virtual</b> عبر مؤشر/مرجع للأب</td><td>وقت التشغيل، على حسب الكائن الحقيقي</td><td>مثال 40 تحت</td></tr>
+<tr><th data-bil="ar" dir="rtl" lang="ar">النوع</th><th data-bil="ar" dir="rtl" lang="ar">إزاي</th><th data-bil="ar" dir="rtl" lang="ar">مين بيقرر</th><th data-bil="ar" dir="rtl" lang="ar">مثال من مادتك</th></tr>
+<tr><td>Compile-time (static binding)</td><td data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">overloading: </bdi>نفس الاسم بتوقيع مختلف</td><td data-bil="ar" dir="rtl" lang="ar">الكومبايلر</td><td data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en" dir="ltr">add(int,int)</bdi></span> و <span class="mono"><bdi class="bil-en" dir="ltr">add(double,double)</bdi></span></td></tr>
+<tr><td>Runtime (dynamic binding)</td><td data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">overriding </bdi>لدالة <b><bdi class="bil-en" dir="ltr">virtual</bdi></b> عبر مؤشر/مرجع للأب</td><td data-bil="ar" dir="rtl" lang="ar">وقت التشغيل، على حسب الكائن الحقيقي</td><td data-bil="ar" dir="rtl" lang="ar">مثال 40 تحت</td></tr>
 </table>
 </div>
-
 <h3>1) الـ <span class="ltr">overloading</span> (وقت الكومبايل)</h3>
-<p class="codeLabel">سلايد الـ Pointers <span class="tag course">من مادتك</span></p>
+<p class="codeLabel" data-bil="ar" dir="rtl" lang="ar">سلايد الـ<bdi class="bil-en bil-nw" dir="ltr"> Pointers </bdi><span class="tag course">من مادتك</span></p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -2228,8 +2177,7 @@ int main()
 }</pre>
 <pre class="out">Integer Sum = 12
 Float Sum = 11.5</pre>
-<p>دالتين بنفس الاسم، والكومبايلر اختار على حسب نوع الأرجومنتس. ده polymorphism بمعنى «الاسم الواحد بيشتغل بأكتر من طريقة»، بس القرار كله وقت الكومبايل.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">دالتين بنفس الاسم، والكومبايلر اختار على حسب نوع الأرجومنتس. ده<bdi class="bil-en bil-nw" dir="ltr"> polymorphism </bdi>بمعنى «الاسم الواحد بيشتغل بأكتر من طريقة»، بس القرار كله وقت الكومبايل.</p>
 <h3>2) المشكلة: مؤشر الأب بينادي دالة الأب</h3>
 <pre>#include &lt;iostream&gt;
 using namespace std;
@@ -2263,12 +2211,11 @@ int main()
 }</pre>
 <pre class="out">Dog barks
 Animal makes a sound</pre>
-<div class="red">
-<b>بص على الناتج:</b> <span class="mono">d.sound()</span> طبعت «Dog barks»، لكن <span class="mono">p-&gt;sound()</span> طبعت «Animal makes a sound» مع إن <span class="mono">p</span> شايل عنوان كائن Dog!
-<br>السبب: من غير <span class="mono">virtual</span>، الكومبايلر بيبص على <b>نوع المؤشر</b> (<span class="mono">Animal*</span>) مش على نوع الكائن اللي جواه. ده اسمه static binding، والنتيجة دي بتفاجئ أي حد أول مرة.
+<div class="red" data-bil="ar" dir="rtl" lang="ar">
+<b>بص على الناتج:</b> <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">d.sound()</bdi></span> طبعت<bdi class="bil-en" dir="ltr"> «Dog barks»</bdi>، لكن <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">p-&gt;sound()</bdi></span> طبعت<bdi class="bil-en" dir="ltr"> «Animal makes a sound» </bdi>مع إن <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">p</bdi></span> شايل عنوان كائن<bdi class="bil-en bil-nw" dir="ltr"> Dog!
+</bdi><br/>السبب: من غير <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">virtual</bdi></span>، الكومبايلر بيبص على <b>نوع المؤشر</b> (<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">Animal*</bdi></span>) مش على نوع الكائن اللي جواه. ده اسمه<bdi class="bil-en" dir="ltr"> static binding</bdi>، والنتيجة دي بتفاجئ أي حد أول مرة.
 </div>
-
-<h3>3) الحل: <span class="mono">virtual</span></h3>
+<h3>virtual<span class="bil-h-ar" dir="rtl" lang="ar">3) الحل</span></h3>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -2314,23 +2261,20 @@ int main()
 }</pre>
 <pre class="out">Dog barks
 Cat meows</pre>
-<p>دلوقتي <span class="mono">list[i]-&gt;sound()</span> نادت الدالة الصح لكل كائن. ده هو الـ runtime polymorphism: <b>نداء واحد</b> في الكود، و<b>سلوك مختلف</b> على حسب الكائن الحقيقي.</p>
-
-<div class="gold">
-<b>اللي بيحصل في سطر:</b> <span class="mono">virtual</span> في الأب معناها «شوف الكائن الحقيقي وقت التشغيل واختار دالته». الشرط الوحيد إنك تنادي من <b>مؤشر أو مرجع</b> من نوع الأب. لو كتبت <span class="mono">Animal a = d;</span> (نسخ بكائن مش بمؤشر) هتاخد نسخة Animal وكل اللي في Dog يضيع — ده اسمه <b>object slicing</b>.
+<p data-bil="ar" dir="rtl" lang="ar">دلوقتي <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">list[i]-&gt;sound()</bdi></span> نادت الدالة الصح لكل كائن. ده هو الـ<bdi class="bil-en" dir="ltr"> runtime polymorphism: </bdi><b>نداء واحد</b> في الكود، و<b>سلوك مختلف</b> على حسب الكائن الحقيقي.</p>
+<div class="gold" data-bil="ar" dir="rtl" lang="ar">
+<b>اللي بيحصل في سطر:</b> <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">virtual</bdi></span> في الأب معناها «شوف الكائن الحقيقي وقت التشغيل واختار دالته». الشرط الوحيد إنك تنادي من <b>مؤشر أو مرجع</b> من نوع الأب. لو كتبت <span class="mono"><bdi class="bil-en" dir="ltr">Animal a = d;</bdi></span> (نسخ بكائن مش بمؤشر) هتاخد نسخة<bdi class="bil-en bil-nw" dir="ltr"> Animal </bdi>وكل اللي في<bdi class="bil-en bil-nw" dir="ltr"> Dog </bdi>يضيع — ده اسمه <b><bdi class="bil-en" dir="ltr">object slicing</bdi></b>.
 </div>
-
 <h3>4) جدول المقارنة اللي بيتسأل في الامتحان</h3>
 <div class="scroll">
 <table>
-<tr><th></th><th>بدون virtual</th><th>مع virtual</th></tr>
-<tr><td>مين بيتنفّذ</td><td>دالة نوع المؤشر (الأب)</td><td>دالة نوع الكائن الحقيقي</td></tr>
-<tr><td>وقت القرار</td><td>كومبايل</td><td>تشغيل</td></tr>
-<tr><td>الاسم</td><td>static / early binding</td><td>dynamic / late binding</td></tr>
-<tr><td>الأداء</td><td>أسرع شوية</td><td>أبطأ شوية (جدول دوال)</td></tr>
+<tr><th></th><th data-bil="ar" dir="rtl" lang="ar">بدون<bdi class="bil-en" dir="ltr"> virtual</bdi></th><th data-bil="ar" dir="rtl" lang="ar">مع<bdi class="bil-en" dir="ltr"> virtual</bdi></th></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">مين بيتنفّذ</td><td data-bil="ar" dir="rtl" lang="ar">دالة نوع المؤشر (الأب)</td><td data-bil="ar" dir="rtl" lang="ar">دالة نوع الكائن الحقيقي</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">وقت القرار</td><td data-bil="ar" dir="rtl" lang="ar">كومبايل</td><td data-bil="ar" dir="rtl" lang="ar">تشغيل</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">الاسم</td><td>static / early binding</td><td>dynamic / late binding</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">الأداء</td><td data-bil="ar" dir="rtl" lang="ar">أسرع شوية</td><td data-bil="ar" dir="rtl" lang="ar">أبطأ شوية (جدول دوال)</td></tr>
 </table>
 </div>
-
 <h3>5) الديسرتاكتور لازم يكون virtual كمان</h3>
 <pre>#include &lt;iostream&gt;
 using namespace std;
@@ -2358,10 +2302,10 @@ int main()
 <pre class="out">Base constructor
 Derived constructor
 Base destructor</pre>
-<div class="red">
-<b>شوف الناقص:</b> الناتج فيه «Derived constructor» لكن <b>مفيش «Derived destructor»</b>. يعني <span class="mono">delete p</span> نادى ديسرتاكتور الأب بس، والابن مات من غير تنضيف. لو الابن شايل ميموري بـ <span class="mono">new</span>، دي memory leak.
-</div>
-<p>الحل سطر واحد:</p>
+<div class="red" data-bil="ar" dir="rtl" lang="ar">
+<b>شوف الناقص:</b> الناتج فيه<bdi class="bil-en" dir="ltr"> «Derived constructor» </bdi>لكن <b>مفيش<bdi class="bil-en" dir="ltr"> «Derived destructor»</bdi></b>. يعني <span class="mono"><bdi class="bil-en" dir="ltr">delete p</bdi></span> نادى ديسرتاكتور الأب بس، والابن مات من غير تنضيف. لو الابن شايل ميموري بـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">new</bdi></span>، دي<bdi class="bil-en" dir="ltr"> memory leak.
+</bdi></div>
+<p data-bil="ar" dir="rtl" lang="ar">الحل سطر واحد:</p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -2389,10 +2333,9 @@ int main()
 Derived constructor
 Derived destructor
 Base destructor</pre>
-<p>دلوقتي الترتيب كامل: بناء من فوق لتحت، وهدم من تحت لفوق.</p>
-
-<h3>6) Abstract class: كلاس مش بيتعمله كائن</h3>
-<p>لو الدالة في الأب مالهاش معنى إلا في الأبناء، بتكتب <span class="mono">= 0</span> بعدها (pure virtual)، والكلاس بيبقى abstract: مينفعش <span class="mono">Shape s;</span>، بس ينفع مؤشر عليه.</p>
+<p data-bil="ar" dir="rtl" lang="ar">دلوقتي الترتيب كامل: بناء من فوق لتحت، وهدم من تحت لفوق.</p>
+<h3>6) Abstract class<span class="bil-h-ar" dir="rtl" lang="ar">كلاس مش بيتعمله كائن</span></h3>
+<p data-bil="ar" dir="rtl" lang="ar">لو الدالة في الأب مالهاش معنى إلا في الأبناء، بتكتب <span class="mono">= 0</span> بعدها<bdi class="bil-en" dir="ltr"> (pure virtual)</bdi>، والكلاس بيبقى<bdi class="bil-en bil-nw" dir="ltr"> abstract: </bdi>مينفعش <span class="mono"><bdi class="bil-en" dir="ltr">Shape s;</bdi></span>، بس ينفع مؤشر عليه.</p>
 <pre>#include &lt;iostream&gt;
 using namespace std;
 
@@ -2445,31 +2388,26 @@ Circle r=3
 area = 28.26
 Rectangle 2x2
 area = 4</pre>
-<p>ده الشكل اللي بيجي في الامتحانات: مصفوفة مؤشرات من نوع الأب، وكل عنصر بيشاور على شكل مختلف، ولوب واحد بينادي نفس الدالة والنتيجة مختلفة لكل شكل.</p>
-
-<div class="blue">
-<b>أمانة في النقل:</b> سلايداتك (الـ Overriding والـ Polymorphism) بتعرّف الـ overriding والـ polymorphism بالكلام، وبتحط مثال الـ overloading، لكن <b>مفيش سلايد بتشرح <span class="mono">virtual</span> ولا abstract classes</b>. الجزء ده كله (أمثلة 40 و41 و43 و42) <span class="tag mine">إضافة مني</span> — كود C++ قياسي متجمّع وشغّال، وحطه عشان لو الدكتور سأل عن الـ runtime polymorphism يبقى عندك الجواب كامل. لو عندك محاضرة 12 أو سلايد في السكشن عن الـ virtual functions، ابعتها وأنا أظبط الجزء ده على كلامه.
+<p data-bil="ar" dir="rtl" lang="ar">ده الشكل اللي بيجي في الامتحانات: مصفوفة مؤشرات من نوع الأب، وكل عنصر بيشاور على شكل مختلف، ولوب واحد بينادي نفس الدالة والنتيجة مختلفة لكل شكل.</p>
+<div class="blue" data-bil="ar" dir="rtl" lang="ar">
+<b>أمانة في النقل:</b> سلايداتك (الـ<bdi class="bil-en bil-nw" dir="ltr"> Overriding </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> Polymorphism) </bdi>بتعرّف الـ<bdi class="bil-en bil-nw" dir="ltr"> overriding </bdi>والـ<bdi class="bil-en bil-nw" dir="ltr"> polymorphism </bdi>بالكلام، وبتحط مثال الـ<bdi class="bil-en bil-nw" dir="ltr"> overloading</bdi>، لكن <b>مفيش سلايد بتشرح <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">virtual</bdi></span> ولا<bdi class="bil-en" dir="ltr"> abstract classes</bdi></b>. الجزء ده كله (أمثلة 40 و41 و43 و42) <span class="tag mine">إضافة مني</span> — كود<bdi class="bil-en bil-nw" dir="ltr"> C++ </bdi>قياسي متجمّع وشغّال، وحطه عشان لو الدكتور سأل عن الـ<bdi class="bil-en" dir="ltr"> runtime polymorphism </bdi>يبقى عندك الجواب كامل. لو عندك محاضرة 12 أو سلايد في السكشن عن الـ<bdi class="bil-en" dir="ltr"> virtual functions</bdi>، ابعتها وأنا أظبط الجزء ده على كلامه.
 </div>
-
 <h3>7) أخطاء البوليمورفيزم</h3>
 <div class="red">
 <ul>
-  <li><b>نسيان virtual في الأب:</b> أخطر واحدة. كل حاجة بتشتغل، بس بتنادي دالة الأب، وإنت مش فاهم ليه.</li>
-  <li><b>virtual + delete على مؤشر أب:</b> لازم ديسرتاكتور virtual، وإلا الابن مش بيتهد.</li>
-  <li><b>object slicing:</b> <span class="mono">Animal a = d;</span> بتحوّل كائن Dog لكائن Animal وتضيّع الزيادة.</li>
-  <li><b>نداء virtual جوه الكونستراكتور:</b> وقتها لسه نوع الابن مش مكتمل، فبيتنفّذ نسخة الأب.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>نسيان<bdi class="bil-en bil-nw" dir="ltr"> virtual </bdi>في الأب:</b> أخطر واحدة. كل حاجة بتشتغل، بس بتنادي دالة الأب، وإنت مش فاهم ليه.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b><bdi class="bil-en" dir="ltr">virtual + delete </bdi>على مؤشر أب:</b> لازم ديسرتاكتور<bdi class="bil-en bil-nw" dir="ltr"> virtual</bdi>، وإلا الابن مش بيتهد.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b><bdi class="bil-en" dir="ltr">object slicing:</bdi></b> <span class="mono"><bdi class="bil-en" dir="ltr">Animal a = d;</bdi></span> بتحوّل كائن<bdi class="bil-en bil-nw" dir="ltr"> Dog </bdi>لكائن<bdi class="bil-en bil-nw" dir="ltr"> Animal </bdi>وتضيّع الزيادة.</li>
+<li data-bil="ar" dir="rtl" lang="ar"><b>نداء<bdi class="bil-en bil-nw" dir="ltr"> virtual </bdi>جوه الكونستراكتور:</b> وقتها لسه نوع الابن مش مكتمل، فبيتنفّذ نسخة الأب.</li>
 </ul>
 </div>
-
-<div class="gold">
-<b>خلاصة القسم:</b> overloading = قرار كومبايل (نفس الاسم، توقيع مختلف). overriding + virtual + مؤشر أب = قرار تشغيل. وكل ده مبني على اللي في تاب الـ pointers: مؤشر الأب اللي بيشاور على كائن الابن.
+<div class="gold" data-bil="ar" dir="rtl" lang="ar">
+<b>خلاصة القسم:</b><bdi class="bil-en" dir="ltr"> overloading = </bdi>قرار كومبايل (نفس الاسم، توقيع مختلف<bdi class="bil-en" dir="ltr">). overriding + virtual + </bdi>مؤشر أب = قرار تشغيل. وكل ده مبني على اللي في تاب الـ<bdi class="bil-en bil-nw" dir="ltr"> pointers: </bdi>مؤشر الأب اللي بيشاور على كائن الابن.
 </div>
 </section>
 <section class="pane" id="p9">
 <h2>توقّع الناتج: عشرة كودات صغيرة</h2>
-
-<p>التمرين ده هو أقرب حاجة لسؤال الامتحان. اقرأ الكود، اكتب الناتج على ورقة، وبعدين افتح الجواب. كل الأكواد دي متجمّعة وشغّالة، والناتج اللي في الجواب هو الناتج الحقيقي — مش تقديري.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">التمرين ده هو أقرب حاجة لسؤال الامتحان. اقرأ الكود، اكتب الناتج على ورقة، وبعدين افتح الجواب. كل الأكواد دي متجمّعة وشغّالة، والناتج اللي في الجواب هو الناتج الحقيقي — مش تقديري.</p>
 <div class="q">
 <h4>1) مؤشر بيتنقل</h4>
 <pre>int a = 5, b = 9;
@@ -2480,13 +2418,12 @@ p = &amp;b;
 cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;</pre>
 <details><summary>اكشف الناتج</summary>
 <pre class="out">6 18</pre>
-<div class="eq">*p = *p + 1   ->  a = 6
-p  = &amp;b       ->  *p = 9
-*p = *p * 2   ->  b = 18</div>
-<p>أول سطر زوّد <span class="mono">a</span> واحد. تاني سطر نقل المؤشر من <span class="mono">a</span> لـ <span class="mono">b</span>. تالت سطر ضاعف اللي المؤشر بيشاور عليه، يعني <span class="mono">b</span>. و<b>ملاحظة:</b> <span class="mono">a</span> فضل 6 لأن المؤشر سابه ومش بيشاور عليه خلاص.</p>
+<div class="eq">*p = *p + 1   -&gt;  a = 6
+p  = &amp;b       -&gt;  *p = 9
+*p = *p * 2   -&gt;  b = 18</div>
+<p data-bil="ar" dir="rtl" lang="ar">أول سطر زوّد <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">a</bdi></span> واحد. تاني سطر نقل المؤشر من <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">a</bdi></span> لـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">b</bdi></span>. تالت سطر ضاعف اللي المؤشر بيشاور عليه، يعني <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">b</bdi></span>. و<b>ملاحظة:</b> <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">a</bdi></span> فضل 6 لأن المؤشر سابه ومش بيشاور عليه خلاص.</p>
 </details>
 </div>
-
 <div class="q">
 <h4>2) حساب العناوين</h4>
 <pre>int t[4] = {2, 4, 6, 8};
@@ -2494,13 +2431,12 @@ int *p = t + 1;
 cout &lt;&lt; *p &lt;&lt; " " &lt;&lt; *(p + 2) &lt;&lt; " " &lt;&lt; (p - t) &lt;&lt; endl;</pre>
 <details><summary>اكشف الناتج</summary>
 <pre class="out">4 8 1</pre>
-<div class="eq">p      = t + 1   ->  *p = 4
-p + 2  = &amp;t[3]   ->  *(p+2) = 8
+<div class="eq">p      = t + 1   -&gt;  *p = 4
+p + 2  = &amp;t[3]   -&gt;  *(p+2) = 8
 p - t  = 1       (elements)</div>
-<p>أول سطر: المؤشر على العنصر التاني، فالنجمة بتجيب قيمته 4. تاني سطر: المؤشر زاد خطوتين فبقى على العنصر الرابع اللي قيمته 8. تالت سطر: الطرح بين مؤشرين من نفس النوع بيعدّ العناصر مش البايتات، فالناتج 1.</p>
+<p data-bil="ar" dir="rtl" lang="ar">أول سطر: المؤشر على العنصر التاني، فالنجمة بتجيب قيمته 4. تاني سطر: المؤشر زاد خطوتين فبقى على العنصر الرابع اللي قيمته 8. تالت سطر: الطرح بين مؤشرين من نفس النوع بيعدّ العناصر مش البايتات، فالناتج 1.</p>
 </details>
 </div>
-
 <div class="q">
 <h4>3) لوب مع شرط</h4>
 <pre>int a[5] = {1, 2, 3, 4, 5};
@@ -2512,10 +2448,9 @@ cout &lt;&lt; s &lt;&lt; endl;</pre>
 <details><summary>اكشف الناتج</summary>
 <pre class="out">9</pre>
 <div class="eq">1 + 3 + 5 = 9</div>
-<p>بيجمع الأرقام الفردية بس. اعمل جدول صغير ولو مرة واحدة، هتلاقي نفسك بتحلها في ثواني بعد كده.</p>
+<p data-bil="ar" dir="rtl" lang="ar">بيجمع الأرقام الفردية بس. اعمل جدول صغير ولو مرة واحدة، هتلاقي نفسك بتحلها في ثواني بعد كده.</p>
 </details>
 </div>
-
 <div class="q">
 <h4>4) مصفوفة كائنات بكونستراكتور</h4>
 <pre>class C
@@ -2534,12 +2469,11 @@ int main()
 }</pre>
 <details><summary>اكشف الناتج</summary>
 <pre class="out">0 7</pre>
-<div class="eq">C(int v = 0)   ->  arr[0].x = 0, arr[1].x = 0, arr[2].x = 0
-arr[2].x = 7   ->  arr[1].x = 0, arr[2].x = 7</div>
-<p>الـ default parameter خلّى الكومبايلر يعرف يعمل الكائنات التلاتة من غير أرجومنتس، فكلهم بدأوا من الصفر. وبعدين غيّرنا التالت بس.</p>
+<div class="eq">C(int v = 0)   -&gt;  arr[0].x = 0, arr[1].x = 0, arr[2].x = 0
+arr[2].x = 7   -&gt;  arr[1].x = 0, arr[2].x = 7</div>
+<p data-bil="ar" dir="rtl" lang="ar">الـ<bdi class="bil-en" dir="ltr"> default parameter </bdi>خلّى الكومبايلر يعرف يعمل الكائنات التلاتة من غير أرجومنتس، فكلهم بدأوا من الصفر. وبعدين غيّرنا التالت بس.</p>
 </details>
 </div>
-
 <div class="q">
 <h4>5) ترتيب البناء والهدم</h4>
 <pre>class A
@@ -2566,10 +2500,9 @@ int main()
 <pre class="out">A() B() | ~B() ~A() </pre>
 <div class="eq">constructors:  A()  then  B()
 destructors:   ~B() then  ~A()</div>
-<p>البناء من الأب للابن، والهدم بالعكس. والهدم كله بيحصل بعد ما <span class="mono">main</span> تخلص.</p>
+<p data-bil="ar" dir="rtl" lang="ar">البناء من الأب للابن، والهدم بالعكس. والهدم كله بيحصل بعد ما <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">main</bdi></span> تخلص.</p>
 </details>
 </div>
-
 <div class="q">
 <h4>6) مؤشر أب من غير virtual</h4>
 <pre>class A
@@ -2598,10 +2531,9 @@ int main()
 <div class="eq">A *p = &amp;b;   p-&gt;f()  prints  A
 b.f()        prints  B
 output: AB</div>
-<p>المؤشر نوعه <span class="mono">A*</span>، فبينادي دالة <span class="mono">A</span>. والكائن <span class="mono">b</span> نفسه بينادي دالة <span class="mono">B</span>. عشان كده الناتج مختلف في نفس السطرين.</p>
+<p data-bil="ar" dir="rtl" lang="ar">المؤشر نوعه <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">A*</bdi></span>، فبينادي دالة <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">A</bdi></span>. والكائن <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">b</bdi></span> نفسه بينادي دالة <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">B</bdi></span>. عشان كده الناتج مختلف في نفس السطرين.</p>
 </details>
 </div>
-
 <div class="q">
 <h4>7) نفس الكود بس <span class="mono">virtual</span></h4>
 <pre>class A
@@ -2630,10 +2562,9 @@ int main()
 <div class="eq">virtual void f();   p-&gt;f()  prints  B
 b.f()               prints  B
 output: BB</div>
-<p>الاتنين طبعوا <span class="mono">B</span>، لأن <span class="mono">virtual</span> خلّت النداء يتبع الكائن الحقيقي مش نوع المؤشر. قارن السؤال ده بـ 6 كويس، الفرق بينهم سؤال امتحان شبه مضمون.</p>
+<p data-bil="ar" dir="rtl" lang="ar">الاتنين طبعوا <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">B</bdi></span>، لأن <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">virtual</bdi></span> خلّت النداء يتبع الكائن الحقيقي مش نوع المؤشر. قارن السؤال ده بـ 6 كويس، الفرق بينهم سؤال امتحان شبه مضمون.</p>
 </details>
 </div>
-
 <div class="q">
 <h4>8) <span class="mono">delete</span> على مؤشر أب من غير virtual destructor</h4>
 <pre>class Base
@@ -2661,10 +2592,9 @@ int main()
 <pre class="out">Base() Derived() ~Base() </pre>
 <div class="eq">delete p;   prints:  Base()  Derived()  ~Base()
 missing:             ~Derived()</div>
-<p>الابن اتبني لكن ديسرتاكتوره مش اتنادى خالص. الحل سطر واحد في الأب: <span class="mono">virtual ~Base()</span>.</p>
+<p data-bil="ar" dir="rtl" lang="ar">الابن اتبني لكن ديسرتاكتوره مش اتنادى خالص. الحل سطر واحد في الأب: <span class="mono"><bdi class="bil-en" dir="ltr">virtual ~Base()</bdi></span>.</p>
 </details>
 </div>
-
 <div class="q">
 <h4>9) <span class="mono">sizeof</span> مصفوفة مقابل مؤشر</h4>
 <pre>int a[5];
@@ -2674,10 +2604,9 @@ cout &lt;&lt; sizeof(a) &lt;&lt; " " &lt;&lt; sizeof(p) &lt;&lt; endl;</pre>
 <pre class="out">20 8</pre>
 <div class="eq">sizeof(a) = 20 bytes   (5 ints x 4 bytes on this build)
 sizeof(p) = 8 bytes    (pointer on a 64-bit build)</div>
-<p><span class="mono">a</span> مصفوفة كاملة، فحجمها حجم العناصر كلها. و<span class="mono">p</span> مؤشر، فحجمه حجم العنوان نفسه ومش بيهمّه حجم اللي بيشاور عليه. الأرقام دي على الكومبايلر اللي شغّلنا عليه (g++ 64-bit)؛ على 32-bit المؤشر هيبقى 4، وحجم <span class="mono">int</span> نفسه مش مضمون 4 في كل كومبايلر.</p>
+<p data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en bil-nw" dir="ltr">a</bdi></span> مصفوفة كاملة، فحجمها حجم العناصر كلها. و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">p</bdi></span> مؤشر، فحجمه حجم العنوان نفسه ومش بيهمّه حجم اللي بيشاور عليه. الأرقام دي على الكومبايلر اللي شغّلنا عليه<bdi class="bil-en" dir="ltr"> (g++ 64-bit)</bdi>؛ على<bdi class="bil-en bil-nw" dir="ltr"> 32-bit </bdi>المؤشر هيبقى 4، وحجم <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">int</bdi></span> نفسه مش مضمون 4 في كل كومبايلر.</p>
 </details>
 </div>
-
 <div class="q">
 <h4>10) مؤشر بيعدّل عنصر جوه مصفوفة</h4>
 <pre>int t[3] = {10, 20, 30};
@@ -2687,80 +2616,75 @@ p++;
 cout &lt;&lt; t[0] &lt;&lt; " " &lt;&lt; t[1] &lt;&lt; " " &lt;&lt; *(t + 2) &lt;&lt; endl;</pre>
 <details><summary>اكشف الناتج</summary>
 <pre class="out">10 25 30</pre>
-<div class="eq">p++        ->  p points at t[1]
-*p += 5    ->  t[1] = 20 + 5 = 25
+<div class="eq">p++        -&gt;  p points at t[1]
+*p += 5    -&gt;  t[1] = 20 + 5 = 25
 result:    t[0]=10, t[1]=25, t[2]=30</div>
-<p>المؤشر اتحرك خطوة واحدة، والخطوة دي بحجم النوع (<span class="mono">int</span>)، فالكتابة وقعت على <span class="mono">t[1]</span> بس. الأول والتالت ما اتغيروش.</p>
+<p data-bil="ar" dir="rtl" lang="ar">المؤشر اتحرك خطوة واحدة، والخطوة دي بحجم النوع (<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">int</bdi></span>)، فالكتابة وقعت على <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">t[1]</bdi></span> بس. الأول والتالت ما اتغيروش.</p>
 </details>
 </div>
-
-<div class="gold">
-<b>لو غلطت في 6 أو 8:</b> ارجع لتاب الـ Polymorphism. لو غلطت في 1 أو 2 أو 10: ارجع لتاب الـ Pointers واعمل جداول التتبع. دول بالظبط النقطتين اللي إنت قلت إنك ضعيف فيهم.
+<div class="gold" data-bil="ar" dir="rtl" lang="ar">
+<b>لو غلطت في 6 أو 8:</b> ارجع لتاب الـ<bdi class="bil-en bil-nw" dir="ltr"> Polymorphism. </bdi>لو غلطت في 1 أو 2 أو 10: ارجع لتاب الـ<bdi class="bil-en bil-nw" dir="ltr"> Pointers </bdi>واعمل جداول التتبع. دول بالظبط النقطتين اللي إنت قلت إنك ضعيف فيهم.
 </div>
 </section>
 <section class="pane" id="p10">
 <h2>امتحن نفسك</h2>
-<p>15 سؤال على المنهج من الـ <span class="ltr">Structs</span> للـ <span class="ltr">Polymorphism</span>. اختار إجابة، وهتلاقي التصحيح والسبب على طول. الدرجة بتتحفظ، فلو قفلت الملف وفتحته تاني هتلاقي إجاباتك زي ما هي.</p>
+<p data-bil="ar" dir="rtl" lang="ar">15 سؤال على المنهج من الـ <span class="ltr"><bdi class="bil-en bil-nw" dir="ltr">Structs</bdi></span> للـ <span class="ltr"><bdi class="bil-en bil-nw" dir="ltr">Polymorphism</bdi></span>. اختار إجابة، وهتلاقي التصحيح والسبب على طول. الدرجة بتتحفظ، فلو قفلت الملف وفتحته تاني هتلاقي إجاباتك زي ما هي.</p>
 <div class="card" style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-  <div>النتيجة: <span class="score" id="scoreTxt">0 / 15</span></div>
-  <div>
-    <button class="btn" id="resetQuiz" type="button">امسح إجاباتي</button>
-    <button class="btn primary" id="checkQuiz" type="button">صحّح الكل</button>
-  </div>
+<div data-bil="ar" dir="rtl" lang="ar">النتيجة: <span class="score" id="scoreTxt">0 / 15</span></div>
+<div data-bil="ar" dir="rtl" lang="ar">
+<button class="btn" id="resetQuiz" type="button">امسح إجاباتي</button>
+<button class="btn primary" id="checkQuiz" type="button">صحّح الكل</button>
+</div>
 </div>
 <div id="quiz"></div>
 </section>
 <section class="pane" id="p11">
 <h2>أخطاء شائعة — بعضها من كودك إنت</h2>
-
-<p>الأخطاء دي كلها حصلت فعلاً في كود اتكتب قبل كده، سواء في سلايدات الدكتور أو في كود كتبته إنت في السكشن. لو حفظت أشكالها، هتوقف تكررها في الامتحان.</p>
-
+<p data-bil="ar" dir="rtl" lang="ar">الأخطاء دي كلها حصلت فعلاً في كود اتكتب قبل كده، سواء في سلايدات الدكتور أو في كود كتبته إنت في السكشن. لو حفظت أشكالها، هتوقف تكررها في الامتحان.</p>
 <div class="scroll">
 <table>
-<tr><th>الخطأ</th><th>اللي بيحصل</th><th>الصح</th></tr>
-<tr><td><span class="mono">Using namespace std;</span></td><td>الكومبايلر مش فاهم السطر</td><td><span class="mono">using namespace std;</span></td></tr>
-<tr><td><span class="mono">void main()</span></td><td>مقبول في Visual Studio القديم، مرفوض في المعايير</td><td><span class="mono">int main() { ... return 0; }</span></td></tr>
-<tr><td><span class="mono">#include &lt;iostream.h&gt;</span></td><td>الهيدر ده قديم ومش موجود في معظم الكومبايلرات</td><td><span class="mono">#include &lt;iostream&gt;</span></td></tr>
-<tr><td><span class="mono">}n1;</span></td><td>بقايا كتابة بعد قوس الكلاس، خطأ syntax</td><td><span class="mono">};</span></td></tr>
-<tr><td><span class="mono">int</span> للفاكتوريار</td><td>مش شايل <span class="ltr">13!</span> وهو <span class="ltr">6,227,020,800</span></td><td><span class="mono">long long</span></td></tr>
-<tr><td><span class="mono">st[++top] = a;</span></td><td>بيسيب أول خانة وبيخرج عن الحدود</td><td><span class="mono">st[top++] = a;</span></td></tr>
-<tr><td>دالة <span class="mono">int</span> من غير <span class="mono">return</span></td><td>قيمة عشوائية أو تحذير من الكومبايلر</td><td>رجّع قيمة في كل المسارات</td></tr>
-<tr><td><span class="mono">delete p;</span> لمصفوفة</td><td>لمصفوفة معمولة بـ <span class="mono">new[]</span> يعني leak</td><td><span class="mono">delete[] p;</span></td></tr>
-<tr><td><span class="mono">Animal *p = &amp;dog;</span></td><td>لو مفيش <span class="mono">virtual</span>، بتنادي دالة الأب</td><td><span class="mono">virtual</span> في الأب + <span class="mono">virtual ~</span></td></tr>
-<tr><td>نسيان <span class="mono">public:</span></td><td>كل الأعضاء private والوصول بيفشل</td><td>اكتب <span class="mono">public:</span> قبل الدوال</td></tr>
+<tr><th data-bil="ar" dir="rtl" lang="ar">الخطأ</th><th data-bil="ar" dir="rtl" lang="ar">اللي بيحصل</th><th data-bil="ar" dir="rtl" lang="ar">الصح</th></tr>
+<tr><td><span class="mono">Using namespace std;</span></td><td data-bil="ar" dir="rtl" lang="ar">الكومبايلر مش فاهم السطر</td><td><span class="mono">using namespace std;</span></td></tr>
+<tr><td><span class="mono">void main()</span></td><td data-bil="ar" dir="rtl" lang="ar">مقبول في<bdi class="bil-en" dir="ltr"> Visual Studio </bdi>القديم، مرفوض في المعايير</td><td><span class="mono">int main() { ... return 0; }</span></td></tr>
+<tr><td><span class="mono">#include &lt;iostream.h&gt;</span></td><td data-bil="ar" dir="rtl" lang="ar">الهيدر ده قديم ومش موجود في معظم الكومبايلرات</td><td><span class="mono">#include &lt;iostream&gt;</span></td></tr>
+<tr><td><span class="mono">}n1;</span></td><td data-bil="ar" dir="rtl" lang="ar">بقايا كتابة بعد قوس الكلاس، خطأ<bdi class="bil-en" dir="ltr"> syntax</bdi></td><td><span class="mono">};</span></td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en" dir="ltr">int</bdi></span> للفاكتوريار</td><td data-bil="ar" dir="rtl" lang="ar">مش شايل <span class="ltr">13!</span> وهو <span class="ltr">6,227,020,800</span></td><td><span class="mono">long long</span></td></tr>
+<tr><td><span class="mono">st[++top] = a;</span></td><td data-bil="ar" dir="rtl" lang="ar">بيسيب أول خانة وبيخرج عن الحدود</td><td><span class="mono">st[top++] = a;</span></td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">دالة <span class="mono"><bdi class="bil-en" dir="ltr">int</bdi></span> من غير <span class="mono"><bdi class="bil-en" dir="ltr">return</bdi></span></td><td data-bil="ar" dir="rtl" lang="ar">قيمة عشوائية أو تحذير من الكومبايلر</td><td data-bil="ar" dir="rtl" lang="ar">رجّع قيمة في كل المسارات</td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en" dir="ltr">delete p;</bdi></span> لمصفوفة</td><td data-bil="ar" dir="rtl" lang="ar">لمصفوفة معمولة بـ <span class="mono"><bdi class="bil-en" dir="ltr">new[]</bdi></span> يعني<bdi class="bil-en" dir="ltr"> leak</bdi></td><td><span class="mono">delete[] p;</span></td></tr>
+<tr><td><span class="mono">Animal *p = &amp;dog;</span></td><td data-bil="ar" dir="rtl" lang="ar">لو مفيش <span class="mono"><bdi class="bil-en" dir="ltr">virtual</bdi></span>، بتنادي دالة الأب</td><td data-bil="ar" dir="rtl" lang="ar"><span class="mono"><bdi class="bil-en" dir="ltr">virtual</bdi></span> في الأب + <span class="mono"><bdi class="bil-en" dir="ltr">virtual ~</bdi></span></td></tr>
+<tr><td data-bil="ar" dir="rtl" lang="ar">نسيان <span class="mono"><bdi class="bil-en" dir="ltr">public:</bdi></span></td><td data-bil="ar" dir="rtl" lang="ar">كل الأعضاء<bdi class="bil-en" dir="ltr"> private </bdi>والوصول بيفشل</td><td data-bil="ar" dir="rtl" lang="ar">اكتب <span class="mono"><bdi class="bil-en" dir="ltr">public:</bdi></span> قبل الدوال</td></tr>
 </table>
 </div>
-
 <h3>خلاصة قبل الامتحان في صفحة واحدة</h3>
 <div class="gold">
 <ol>
-  <li>الفرق بين <span class="mono">struct</span> و <span class="mono">class</span>: الافتراضي <span class="mono">public</span> في الأول و<span class="mono">private</span> في التاني.</li>
-  <li>الـ <span class="mono">Constructor</span>: نفس اسم الكلاس، مفيش نوع رجوع، بيتنادى لوحده، ينفع يتعمل له <span class="mono">overloading</span>.</li>
-  <li>الـ <span class="mono">Destructor</span>: <span class="mono">~</span>، مفيش باراميترز، واحد بس، بيتنادى عند الخروج أو <span class="mono">delete</span>.</li>
-  <li>الوراثة: <span class="mono">class D : public B</span> · الابن مش شايف <span class="mono">private</span> الأب · و<span class="mono">protected</span> شغالة للابن.</li>
-  <li>الترتيب: بناء من الأب للابن · وهدم من الابن للأب · وفي الوراثة المتعددة ترتيب الكتابة.</li>
-  <li>المصفوفة: من <span class="ltr">0</span> لـ <span class="ltr">n-1</span> · و<span class="mono">sizeof(a)/sizeof(a[0])</span> = عدد العناصر جوه نفس النطاق بس.</li>
-  <li>المؤشر: <span class="mono">&amp;</span> عنوان، <span class="mono">*</span> قيمة · <span class="mono">t[i] = *(t+i)</span> · <span class="mono">p++</span> بحجم النوع · <span class="mono">p-&gt;x = (*p).x</span>.</li>
-  <li>الميموري: <span class="mono">new</span> معاها <span class="mono">delete</span> · و<span class="mono">new[]</span> معاها <span class="mono">delete[]</span>.</li>
-  <li>الـ <span class="mono">Overriding</span>: نفس الاسم والتوقيع في كلاس وارث · و<span class="mono">Base::f()</span> بتنادي نسخة الأب.</li>
-  <li>الـ <span class="mono">Polymorphism</span>: <span class="mono">overloading</span> قراره كومبايل · <span class="mono">virtual</span> + مؤشر أب قراره تشغيل · والديسرتاكتور لازم يكون <span class="mono">virtual</span>.</li>
+<li data-bil="ar" dir="rtl" lang="ar">الفرق بين <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">struct</bdi></span> و <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">class</bdi></span>: الافتراضي <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">public</bdi></span> في الأول و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">private</bdi></span> في التاني.</li>
+<li data-bil="ar" dir="rtl" lang="ar">الـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">Constructor</bdi></span>: نفس اسم الكلاس، مفيش نوع رجوع، بيتنادى لوحده، ينفع يتعمل له <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">overloading</bdi></span>.</li>
+<li data-bil="ar" dir="rtl" lang="ar">الـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">Destructor</bdi></span>: <span class="mono">~</span>، مفيش باراميترز، واحد بس، بيتنادى عند الخروج أو <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">delete</bdi></span>.</li>
+<li data-bil="ar" dir="rtl" lang="ar">الوراثة: <span class="mono"><bdi class="bil-en" dir="ltr">class D : public B</bdi></span> · الابن مش شايف <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">private</bdi></span> الأب · و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">protected</bdi></span> شغالة للابن.</li>
+<li data-bil="ar" dir="rtl" lang="ar">الترتيب: بناء من الأب للابن · وهدم من الابن للأب · وفي الوراثة المتعددة ترتيب الكتابة.</li>
+<li data-bil="ar" dir="rtl" lang="ar">المصفوفة: من <span class="ltr">0</span> لـ <span class="ltr"><bdi class="bil-en bil-nw" dir="ltr">n-1</bdi></span> · و<span class="mono"><bdi class="bil-en" dir="ltr">sizeof(a)/sizeof(a[0])</bdi></span> = عدد العناصر جوه نفس النطاق بس.</li>
+<li data-bil="ar" dir="rtl" lang="ar">المؤشر: <span class="mono">&amp;</span> عنوان، <span class="mono">*</span> قيمة · <span class="mono"><bdi class="bil-en" dir="ltr">t[i] = *(t+i)</bdi></span> · <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">p++</bdi></span> بحجم النوع · <span class="mono"><bdi class="bil-en" dir="ltr">p-&gt;x = (*p).x</bdi></span>.</li>
+<li data-bil="ar" dir="rtl" lang="ar">الميموري: <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">new</bdi></span> معاها <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">delete</bdi></span> · و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">new[]</bdi></span> معاها <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">delete[]</bdi></span>.</li>
+<li data-bil="ar" dir="rtl" lang="ar">الـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">Overriding</bdi></span>: نفس الاسم والتوقيع في كلاس وارث · و<span class="mono"><bdi class="bil-en bil-nw" dir="ltr">Base::f()</bdi></span> بتنادي نسخة الأب.</li>
+<li data-bil="ar" dir="rtl" lang="ar">الـ <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">Polymorphism</bdi></span>: <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">overloading</bdi></span> قراره كومبايل · <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">virtual</bdi></span> + مؤشر أب قراره تشغيل · والديسرتاكتور لازم يكون <span class="mono"><bdi class="bil-en bil-nw" dir="ltr">virtual</bdi></span>.</li>
 </ol>
 </div>
-
 <h3>خطة مراجعة سريعة (علّم عليها وإنت بتخلص)</h3>
-<div class="card" id="plan">
-  <label class="chk"><input type="checkbox" data-k="p1"><span>أقرأ تاب الـ Arrays وأعمل جدول تتبع بيدي لكود 44</span></label>
-  <label class="chk"><input type="checkbox" data-k="p2"><span>أكتب برنامج صغير فيه مصفوفة كائنات بكونستراكتور (زي مثال 08)</span></label>
-  <label class="chk"><input type="checkbox" data-k="p3"><span>أحل الـ 10 كودات بتوع «توقّع الناتج» من غير ما أكشف الجواب</span></label>
-  <label class="chk"><input type="checkbox" data-k="p4"><span>أكتب كلاس Person وStudent من الصفر (برنامج السكشن 15)</span></label>
-  <label class="chk"><input type="checkbox" data-k="p5"><span>أكتب مثال virtual + مؤشر أب + delete من دماغي (مثال 40 و43)</span></label>
-  <label class="chk"><input type="checkbox" data-k="p6"><span>أعدّي على «خلاصة قبل الامتحان» وأنا مغطّي النص</span></label>
-  <label class="chk"><input type="checkbox" data-k="p7"><span>أجيب 12/15 على الأقل في «امتحن نفسك»</span></label>
+<div class="card" data-bil="ar" dir="rtl" id="plan" lang="ar">
+<label class="chk"><input data-k="p1" type="checkbox"/><span>أقرأ تاب الـ<bdi class="bil-en bil-nw" dir="ltr"> Arrays </bdi>وأعمل جدول تتبع بيدي لكود 44</span></label>
+<label class="chk"><input data-k="p2" type="checkbox"/><span>أكتب برنامج صغير فيه مصفوفة كائنات بكونستراكتور (زي مثال 08)</span></label>
+<label class="chk"><input data-k="p3" type="checkbox"/><span>أحل الـ 10 كودات بتوع «توقّع الناتج» من غير ما أكشف الجواب</span></label>
+<label class="chk"><input data-k="p4" type="checkbox"/><span>أكتب كلاس<bdi class="bil-en bil-nw" dir="ltr"> Person </bdi>و<bdi class="bil-en bil-nw" dir="ltr">Student </bdi>من الصفر (برنامج السكشن 15)</span></label>
+<label class="chk"><input data-k="p5" type="checkbox"/><span>أكتب مثال<bdi class="bil-en" dir="ltr"> virtual + </bdi>مؤشر أب<bdi class="bil-en" dir="ltr"> + delete </bdi>من دماغي (مثال 40 و43)</span></label>
+<label class="chk"><input data-k="p6" type="checkbox"/><span>أعدّي على «خلاصة قبل الامتحان» وأنا مغطّي النص</span></label>
+<label class="chk"><input data-k="p7" type="checkbox"/><span>أجيب 12/15 على الأقل في «امتحن نفسك»</span></label>
 </div>
 </section>
 </main>
 <footer>
-  اتبنى من محاضراتك (الـ <span class="ltr">Structures</span> لحد الـ <span class="ltr">Polymorphism</span>، د. عبد المجيد أمين) وبرامج السكشن 1–22. كل الأكواد متجمّعة بـ <span class="ltr">g++</span> والناتج حقيقي.<br>
+  اتبنى من محاضراتك (الـ <span class="ltr">Structures</span> لحد الـ <span class="ltr">Polymorphism</span>، د. عبد المجيد أمين) وبرامج السكشن 1–22. كل الأكواد متجمّعة بـ <span class="ltr">g++</span> والناتج حقيقي.<br/>
   لو عندك محاضرة بعد كده أو سلايد عن <span class="ltr">virtual functions</span>، ابعتها وأنا أضيفها.
 </footer>
 <script>

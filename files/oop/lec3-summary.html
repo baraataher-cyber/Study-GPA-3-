@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0a0f1e">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<meta content="noindex,nofollow" name="robots"/>
+<meta content="#0a0f1e" name="theme-color"/>
 <title>Lecture 3: Class and Object Examples · Study Hub</title>
 <style>
 :root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110}
@@ -41,40 +42,62 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;b
 footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
 footer a.hub{background:#1d2b57;color:var(--txt)}
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
 <div class="wrap">
 <a class="back" href="../../index.html">← Study Hub</a>
-<p class="sub">OOP (C++) · البرمجة الكائنية</p>
-<h1>Lecture 3: Class and Object Examples<small>المحاضرة 3: أمثلة على الكلاس والكائن</small></h1>
+<p class="sub" data-bil="ar" dir="rtl" lang="ar"><bdi class="bil-en" dir="ltr">OOP (C++) · </bdi>البرمجة الكائنية</p>
+<h1>Lecture 3<span class="bil-h-ar" dir="rtl" lang="ar">Class and Object Examples المحاضرة 3 · أمثلة على الكلاس والكائن</span></h1>
 <section class="star">
 <span class="tag">أهم حاجة في المحاضرة · the one thing</span>
-<p class="en">Every program in this lecture has the same skeleton: private data, a public set_data, a public show_data, and an object calling them — write that skeleton from memory and the rest is the maths.</p>
-<p class="ar">كل برنامج في المحاضرة بنفس الهيكل: بيانات private، ودالة set_data، ودالة show_data، وكائن بيناديهم. احفظ الهيكل ده، والباقي حساب.</p>
+<p class="en" data-bil="en" data-bil-lab="1">Every program in this lecture has the same skeleton: private data, a public set_data, a public show_data, and an object calling them — write that skeleton from memory and the rest is the maths.</p>
+<p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">كل برنامج في المحاضرة بنفس الهيكل: بيانات<bdi class="bil-en bil-nw" dir="ltr"> private</bdi>، ودالة<bdi class="bil-en bil-nw" dir="ltr"> set_data</bdi>، ودالة<bdi class="bil-en bil-nw" dir="ltr"> show_data</bdi>، وكائن بيناديهم. احفظ الهيكل ده، والباقي حساب.</p>
 </section>
-<h2>أهم النقاط · key points</h2>
+<h2>key points<span class="bil-h-ar" dir="rtl" lang="ar">أهم النقاط</span></h2>
 <ol class="pts">
-<li><b>The skeleton</b><p class="en">class X { private: data; public: void set_data(...) { assign; } void show_data() { cout &lt;&lt; ...; } }; then in main: X ob; ob.set_data(...); ob.show_data();</p><p class="ar">class فيه private data ودوال public، وبعدها object في main بينادي الدوال. نفس الشكل في كل الأمثلة.</p></li>
-<li><b>The part example</b><p class="en">part class with modelnumber, partnumber and cost, setpart(int, int, float) and showpart(). One object, three values, two calls.</p><p class="ar">كلاس part فيه تلات بيانات ودالة بتستقبل تلات قيم ودالة بتطبع. حاجة واحدة بتتبني من غير أي تعقيد.</p></li>
-<li><b>Two objects, one class</b><p class="en">smallobj ob1, ob2 with set_data(a,b) and show_data() shows each object keeps its own copy of the data: 5 10 and 3 4.</p><p class="ar">كل object ليه نسخته من البيانات. ob1 و ob2 مش بيتشاركوا نفس القيم.</p></li>
-<li><b>Doing the work inside</b><p class="en">The class can compute, not just store: sum and product (num), area and circumference of a circle, triangle area with Heron&#x27;s formula, factorial.</p><p class="ar">الدالة جوه الكلاس مش بس بتخزن، بتعمل الحساب كمان: جمع وضرب، مساحة دايرة، مساحة مثلث، مضروب.</p></li>
-<li><b>Maths needs the library</b><p class="en">sqrt() needs &lt;cmath&gt;, and 3.14 is used as the value of pi in the lecture&#x27;s examples.</p><p class="ar">الـ sqrt محتاجة &lt;cmath&gt;، والـ pi في الأمثلة 3.14.</p></li>
+<li><b>The skeleton</b><p class="en" data-bil="en" data-bil-lab="1">class X { private: data; public: void set_data(...) { assign; } void show_data() { cout &lt;&lt; ...; } }; then in main: X ob; ob.set_data(...); ob.show_data();</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">class </bdi>فيه<bdi class="bil-en" dir="ltr"> private data </bdi>ودوال<bdi class="bil-en bil-nw" dir="ltr"> public</bdi>، وبعدها<bdi class="bil-en bil-nw" dir="ltr"> object </bdi>في<bdi class="bil-en bil-nw" dir="ltr"> main </bdi>بينادي الدوال. نفس الشكل في كل الأمثلة.</p></li>
+<li><b>The part example</b><p class="en" data-bil="en" data-bil-lab="1">part class with modelnumber, partnumber and cost, setpart(int, int, float) and showpart(). One object, three values, two calls.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">كلاس<bdi class="bil-en bil-nw" dir="ltr"> part </bdi>فيه تلات بيانات ودالة بتستقبل تلات قيم ودالة بتطبع. حاجة واحدة بتتبني من غير أي تعقيد.</p></li>
+<li><b>Two objects, one class</b><p class="en" data-bil="en" data-bil-lab="1">smallobj ob1, ob2 with set_data(a,b) and show_data() shows each object keeps its own copy of the data: 5 10 and 3 4.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">كل<bdi class="bil-en bil-nw" dir="ltr"> object </bdi>ليه نسخته من البيانات<bdi class="bil-en" dir="ltr">. ob1 </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> ob2 </bdi>مش بيتشاركوا نفس القيم.</p></li>
+<li><b>Doing the work inside</b><p class="en" data-bil="en" data-bil-lab="1">The class can compute, not just store: sum and product (num), area and circumference of a circle, triangle area with Heron's formula, factorial.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الدالة جوه الكلاس مش بس بتخزن، بتعمل الحساب كمان: جمع وضرب، مساحة دايرة، مساحة مثلث، مضروب.</p></li>
+<li><b>Maths needs the library</b><p class="en" data-bil="en" data-bil-lab="1">sqrt() needs &lt;cmath&gt;, and 3.14 is used as the value of pi in the lecture's examples.</p><p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ<bdi class="bil-en bil-nw" dir="ltr"> sqrt </bdi>محتاجة<bdi class="bil-en bil-nw" dir="ltr"> &lt;cmath&gt;</bdi>، والـ<bdi class="bil-en bil-nw" dir="ltr"> pi </bdi>في الأمثلة 3.14.</p></li>
 </ol>
-<h2>مثال سريع · quick example</h2>
+<h2>quick example<span class="bil-h-ar" dir="rtl" lang="ar">مثال سريع</span></h2>
 <div class="ex"><p class="q">Circle: area and circumference</p><p class="a">class circle {
 private:
   float r; double area1, circum1;
 public:
-  void area(float r1) { r = r1; area1 = 3.14*r*r; cout &lt;&lt; &quot;the area = &quot; &lt;&lt; area1 &lt;&lt; endl; }
-  void circum()      { circum1 = 2*3.14*r;  cout &lt;&lt; &quot;circle circum = &quot; &lt;&lt; circum1 &lt;&lt; endl; }
+  void area(float r1) { r = r1; area1 = 3.14*r*r; cout &lt;&lt; "the area = " &lt;&lt; area1 &lt;&lt; endl; }
+  void circum()      { circum1 = 2*3.14*r;  cout &lt;&lt; "circle circum = " &lt;&lt; circum1 &lt;&lt; endl; }
 };
 
 circle ob1; ob1.area(10); ob1.circum();   // 314 then 62.8</p></div>
-<h2>قبل الامتحان · before the exam</h2>
+<h2>before the exam<span class="bil-h-ar" dir="rtl" lang="ar">قبل الامتحان</span></h2>
 <ul class="chk">
-<li>أكتب الهيكل كامل من الذاكرة في دقيقتين</li>
-<li>أعمل كلاس لمثلث بمعادلة Heron</li>
-<li>أعمل كلاس factorial ب loop جوه الدالة</li>
+<li data-bil="ar" dir="rtl" lang="ar">أكتب الهيكل كامل من الذاكرة في دقيقتين</li>
+<li data-bil="ar" dir="rtl" lang="ar">أعمل كلاس لمثلث بمعادلة<bdi class="bil-en bil-nw" dir="ltr"> Heron</bdi></li>
+<li data-bil="ar" dir="rtl" lang="ar">أعمل كلاس<bdi class="bil-en bil-nw" dir="ltr"> factorial </bdi>ب<bdi class="bil-en bil-nw" dir="ltr"> loop </bdi>جوه الدالة</li>
 </ul>
 <footer>
 <a class="pdf" href="../../files/oop/lec3.pdf">محاضرة PDF</a>
