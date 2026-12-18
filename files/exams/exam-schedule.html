@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+
+<html dir="rtl" lang="ar">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>جدول الامتحانات — العملي والفاينل</title>
-<meta name="robots" content="noindex">
+<meta content="noindex" name="robots"/>
 <style>
 
 :root{
@@ -139,192 +140,195 @@ body{padding-bottom:96px}
   .mchip{font-size:11.5px}
 }
 </style>
-</head>
+<style id="bil-style">
+/* ---- bilingual separation layer (EN / AR) ---- */
+[data-bil]{unicode-bidi:isolate}
+[data-bil="ar"]{direction:rtl;text-align:right;border-right:3px solid var(--bil-ar,#fbbf24);
+  background:color-mix(in srgb, var(--bil-ar,#fbbf24) 7%, transparent);
+  padding:9px 12px 9px 10px;border-radius:12px;margin:10px 0}
+[data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
+  background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
+  padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+[data-bil="en"][data-bil-lab]::before{content:"EN";display:block;font-size:.62rem;font-weight:700;
+  letter-spacing:.12em;color:var(--bil-en,#4f8cff);opacity:.85;margin:0 0 4px;line-height:1;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8cff) 16%, transparent);
+  border-radius:4px;padding:0 3px;font-style:normal}
+bdi.bil-nw{white-space:nowrap}
+h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
+  font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
+@media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
+</style></head>
 <body>
-<a class="hubback" href="https://baraataher-cyber.github.io/Study-GPA-3-/" aria-label="رجوع للـ Study Hub">&#127968; رجوع للـHub</a>
-
+<a aria-label="رجوع للـ Study Hub" class="hubback" href="https://baraataher-cyber.github.io/Study-GPA-3-/">🏠 رجوع للـHub</a>
 <div class="wrap">
 <header class="top">
-  <h1>جدول الامتحانات <span>— العملي والفاينل</span></h1>
-  <div class="sub">العملي في ديسمبر، والفاينل في يناير. والعدّاد بيتحسب لوحده كل يوم.</div>
-  <div class="badges">
-    <span class="badge ok">العملي: 19–27 ديسمبر</span>
-    <span class="badge ok">الفاينل: 2–16 يناير</span>
-    <span class="badge warn">قاعة ووقت اتأكدوا لاتنين بس</span>
-  </div>
-  <div class="nextline" id="nextline">
-    <span class="lbl">الأقرب</span>
-    <span>برمجة 2 (Programming 2 — HTML/CSS) · السبت 19 ديسمبر · <span class="hl">باقي 5 أيام</span></span>
-  </div>
+<h1>جدول الامتحانات <span>— العملي والفاينل</span></h1>
+<div class="sub" data-bil="ar" dir="rtl" lang="ar">العملي في ديسمبر، والفاينل في يناير. والعدّاد بيتحسب لوحده كل يوم.</div>
+<div class="badges" data-bil="ar" dir="rtl" lang="ar">
+<span class="badge ok">العملي: 19–27 ديسمبر</span>
+<span class="badge ok">الفاينل: 2–16 يناير</span>
+<span class="badge warn">قاعة ووقت اتأكدوا لاتنين بس</span>
+</div>
+<div class="nextline" data-bil="ar" dir="rtl" id="nextline" lang="ar">
+<span class="lbl">الأقرب</span>
+<span>برمجة<bdi class="bil-en" dir="ltr"> 2 (Programming 2 — HTML/CSS) · </bdi>السبت 19 ديسمبر · <span class="hl">باقي 5 أيام</span></span>
+</div>
 </header>
-
 <nav class="tabs" id="tabs">
-  <button class="tabbtn on" data-tab="prac">العملي</button>
-  <button class="tabbtn" data-tab="final">الفاينل</button>
+<button class="tabbtn on" data-tab="prac">العملي</button>
+<button class="tabbtn" data-tab="final">الفاينل</button>
 </nav>
-
 <!-- ================= العملي ================= -->
 <section class="tab on" id="prac">
-  <h2>العملي — ديسمبر 2026</h2>
-  <p class="lead">خمسة امتحانات عملي، من السبت 19 ديسمبر للأحد 27 ديسمبر. كلامه: 100 درجة في الأسبوع ده.</p>
-
-  <div class="exam next" data-date="2026-12-19">
-    <div class="when"><b>السبت</b><span>19 ديسمبر</span></div>
-    <div class="what">
-      <b>برمجة 2</b>
-      <span class="en">Programming Language (2) — HTML/CSS</span>
-      <div class="meta"><span class="mchip unk">القاعة والوقت لسه مش معلنين</span></div>
-    </div>
-    <div class="cd">باقي 5 أيام</div>
-  </div>
-
-  <div class="exam" data-date="2026-12-21">
-    <div class="when"><b>الاثنين</b><span>21 ديسمبر</span></div>
-    <div class="what">
-      <b>شبكات الحاسب</b>
-      <span class="en">Computer Network</span>
-      <div class="meta">
-        <span class="mchip time">09:00</span>
-        <span class="mchip">Lab 7</span>
-        <span class="mchip">رقمك في الكشف 63</span>
-      </div>
-    </div>
-    <div class="cd">باقي 7 أيام</div>
-  </div>
-
-  <div class="exam" data-date="2026-12-22">
-    <div class="when"><b>الثلاثاء</b><span>22 ديسمبر</span></div>
-    <div class="what">
-      <b>قواعد البيانات</b>
-      <span class="en">Database Management</span>
-      <div class="meta">
-        <span class="mchip time">09:00 – 10:00</span>
-        <span class="mchip">Lab 5</span>
-        <span class="mchip">رقمك في الكشف 14</span>
-        <span class="mchip">SQL بس</span>
-      </div>
-    </div>
-    <div class="cd">باقي 8 أيام</div>
-  </div>
-
-  <div class="exam" data-date="2026-12-23">
-    <div class="when"><b>الأربعاء</b><span>23 ديسمبر</span></div>
-    <div class="what">
-      <b>نظم التشغيل</b>
-      <span class="en">Operating System</span>
-      <div class="meta"><span class="mchip unk">القاعة والوقت لسه مش معلنين</span></div>
-    </div>
-    <div class="cd">باقي 9 أيام</div>
-  </div>
-
-  <div class="exam" data-date="2026-12-27">
-    <div class="when"><b>الأحد</b><span>27 ديسمبر</span></div>
-    <div class="what">
-      <b>البرمجة الكائنية</b>
-      <span class="en">Object Oriented Programming (C++)</span>
-      <div class="meta"><span class="mchip unk">القاعة والوقت لسه مش معلنين</span></div>
-    </div>
-    <div class="cd">باقي 13 يوم</div>
-  </div>
-
-  <div class="card warn">
-    <h4>قاعدة الحضور في العملي (من إشعار الداتابيز)</h4>
-    <p>الطالب اللي مبيحضرش <b>اللجنة واللاب المخصصين ليه</b> بيتلغي عمله العملي، و<b>مفيش إعادة في أي حالة</b>.</p>
-    <p>والموبايلات بتتساب <b>بره قاعة اللجنة</b>.</p>
-    <p>روح في اللجنة واللاب المكتوبين ليك بالظبط، وفي الميعاد. والورقة اللي فيها رقمك خدها معاك.</p>
-  </div>
+<h2>العملي — ديسمبر 2026</h2>
+<p class="lead" data-bil="ar" dir="rtl" lang="ar">خمسة امتحانات عملي، من السبت 19 ديسمبر للأحد 27 ديسمبر. كلامه: 100 درجة في الأسبوع ده.</p>
+<div class="exam next" data-date="2026-12-19">
+<div class="when" data-bil="ar" dir="rtl" lang="ar"><b>السبت</b><span>19 ديسمبر</span></div>
+<div class="what">
+<b>برمجة 2</b>
+<span class="en" data-bil="en" data-bil-lab="1">Programming Language (2) — HTML/CSS</span>
+<div class="meta" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><span class="mchip unk">القاعة والوقت لسه مش معلنين</span></div>
+</div>
+<div class="cd" data-bil="ar" dir="rtl" lang="ar">باقي 5 أيام</div>
+</div>
+<div class="exam" data-date="2026-12-21">
+<div class="when" data-bil="ar" dir="rtl" lang="ar"><b>الاثنين</b><span>21 ديسمبر</span></div>
+<div class="what">
+<b>شبكات الحاسب</b>
+<span class="en" data-bil="en" data-bil-lab="1">Computer Network</span>
+<div class="meta" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">
+<span class="mchip time">09:00</span>
+<span class="mchip"><bdi class="bil-en" dir="ltr">Lab 7</bdi></span>
+<span class="mchip">رقمك في الكشف 63</span>
+</div>
+</div>
+<div class="cd" data-bil="ar" dir="rtl" lang="ar">باقي 7 أيام</div>
+</div>
+<div class="exam" data-date="2026-12-22">
+<div class="when" data-bil="ar" dir="rtl" lang="ar"><b>الثلاثاء</b><span>22 ديسمبر</span></div>
+<div class="what">
+<b>قواعد البيانات</b>
+<span class="en" data-bil="en" data-bil-lab="1">Database Management</span>
+<div class="meta" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">
+<span class="mchip time">09:00 – 10:00</span>
+<span class="mchip"><bdi class="bil-en" dir="ltr">Lab 5</bdi></span>
+<span class="mchip">رقمك في الكشف 14</span>
+<span class="mchip"><bdi class="bil-en bil-nw" dir="ltr">SQL </bdi>بس</span>
+</div>
+</div>
+<div class="cd" data-bil="ar" dir="rtl" lang="ar">باقي 8 أيام</div>
+</div>
+<div class="exam" data-date="2026-12-23">
+<div class="when" data-bil="ar" dir="rtl" lang="ar"><b>الأربعاء</b><span>23 ديسمبر</span></div>
+<div class="what">
+<b>نظم التشغيل</b>
+<span class="en" data-bil="en" data-bil-lab="1">Operating System</span>
+<div class="meta" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><span class="mchip unk">القاعة والوقت لسه مش معلنين</span></div>
+</div>
+<div class="cd" data-bil="ar" dir="rtl" lang="ar">باقي 9 أيام</div>
+</div>
+<div class="exam" data-date="2026-12-27">
+<div class="when" data-bil="ar" dir="rtl" lang="ar"><b>الأحد</b><span>27 ديسمبر</span></div>
+<div class="what">
+<b>البرمجة الكائنية</b>
+<span class="en" data-bil="en" data-bil-lab="1">Object Oriented Programming (C++)</span>
+<div class="meta" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><span class="mchip unk">القاعة والوقت لسه مش معلنين</span></div>
+</div>
+<div class="cd" data-bil="ar" dir="rtl" lang="ar">باقي 13 يوم</div>
+</div>
+<div class="card warn">
+<h4>قاعدة الحضور في العملي (من إشعار الداتابيز)</h4>
+<p data-bil="ar" dir="rtl" lang="ar">الطالب اللي مبيحضرش <b>اللجنة واللاب المخصصين ليه</b> بيتلغي عمله العملي، و<b>مفيش إعادة في أي حالة</b>.</p>
+<p data-bil="ar" dir="rtl" lang="ar">والموبايلات بتتساب <b>بره قاعة اللجنة</b>.</p>
+<p data-bil="ar" dir="rtl" lang="ar">روح في اللجنة واللاب المكتوبين ليك بالظبط، وفي الميعاد. والورقة اللي فيها رقمك خدها معاك.</p>
+</div>
 </section>
-
 <!-- ================= الفاينل ================= -->
 <section class="tab" id="final">
-  <h2>الفاينل — يناير 2027</h2>
-  <p class="lead">ست مواد، كلها من 10:00 لـ12:00. وتحت كل مادة شكل الامتحان زي ما الدكتور قاله.</p>
-
-  <div class="exam" data-date="2027-01-02">
-    <div class="when"><b>السبت</b><span>2 يناير</span></div>
-    <div class="what">
-      <b>الرياضيات المنفصلة</b>
-      <span class="en">Discrete Structure</span>
-      <div class="meta"><span class="mchip time">10:00 – 12:00</span></div>
-    </div>
-    <div class="cd">باقي 19 يوم</div>
-  </div>
-
-  <div class="exam" data-date="2027-01-04">
-    <div class="when"><b>الاثنين</b><span>4 يناير</span></div>
-    <div class="what">
-      <b>قواعد البيانات</b>
-      <span class="en">Database Management</span>
-      <div class="meta"><span class="mchip time">10:00 – 12:00</span></div>
-      <div class="fmt">الشكل: <b>خمس أسئلة صح/غلط</b>.</div>
-    </div>
-    <div class="cd">باقي 21 يوم</div>
-  </div>
-
-  <div class="exam" data-date="2027-01-09">
-    <div class="when"><b>السبت</b><span>9 يناير</span></div>
-    <div class="what">
-      <b>برمجة 2</b>
-      <span class="en">Programming Language (2) — HTML/CSS</span>
-      <div class="meta"><span class="mchip time">10:00 – 12:00</span></div>
-      <div class="fmt">الشكل: <b>MCQ</b>، وعدد الأسئلة مش محدد.</div>
-    </div>
-    <div class="cd">باقي 26 يوم</div>
-  </div>
-
-  <div class="exam" data-date="2027-01-11">
-    <div class="when"><b>الاثنين</b><span>11 يناير</span></div>
-    <div class="what">
-      <b>البرمجة الكائنية</b>
-      <span class="en">Object Oriented Programming (C++)</span>
-      <div class="meta"><span class="mchip time">10:00 – 12:00</span></div>
-      <div class="fmt">الشكل: <b>مش متأكد</b> — ممكن MCQ أو كود ومخرج.</div>
-    </div>
-    <div class="cd">باقي 28 يوم</div>
-  </div>
-
-  <div class="exam" data-date="2027-01-13">
-    <div class="when"><b>الأربعاء</b><span>13 يناير</span></div>
-    <div class="what">
-      <b>شبكات الحاسب</b>
-      <span class="en">Computer Network</span>
-      <div class="meta"><span class="mchip time">10:00 – 12:00</span></div>
-      <div class="fmt">الشكل: الدكتور ما حددش — ممكن سؤال عملي <b>20 درجة</b> أو أسئلة شفوية.</div>
-    </div>
-    <div class="cd">باقي 30 يوم</div>
-  </div>
-
-  <div class="exam" data-date="2027-01-16">
-    <div class="when"><b>السبت</b><span>16 يناير</span></div>
-    <div class="what">
-      <b>نظم التشغيل</b>
-      <span class="en">Operating System</span>
-      <div class="meta"><span class="mchip time">10:00 – 12:00</span></div>
-      <div class="fmt">الشكل: <b>آخر 3 محاضرات بس</b> — غالباً مسألة، أو رسمة، أو MCQ.</div>
-    </div>
-    <div class="cd">باقي 33 يوم</div>
-  </div>
+<h2>الفاينل — يناير 2027</h2>
+<p class="lead" data-bil="ar" dir="rtl" lang="ar">ست مواد، كلها من 10:00 لـ12:00. وتحت كل مادة شكل الامتحان زي ما الدكتور قاله.</p>
+<div class="exam" data-date="2027-01-02">
+<div class="when" data-bil="ar" dir="rtl" lang="ar"><b>السبت</b><span>2 يناير</span></div>
+<div class="what">
+<b>الرياضيات المنفصلة</b>
+<span class="en" data-bil="en">Discrete Structure</span>
+<div class="meta"><span class="mchip time">10:00 – 12:00</span></div>
+</div>
+<div class="cd" data-bil="ar" dir="rtl" lang="ar">باقي 19 يوم</div>
+</div>
+<div class="exam" data-date="2027-01-04">
+<div class="when" data-bil="ar" dir="rtl" lang="ar"><b>الاثنين</b><span>4 يناير</span></div>
+<div class="what">
+<b>قواعد البيانات</b>
+<span class="en" data-bil="en">Database Management</span>
+<div class="meta"><span class="mchip time">10:00 – 12:00</span></div>
+<div class="fmt" data-bil="ar" dir="rtl" lang="ar">الشكل: <b>خمس أسئلة صح/غلط</b>.</div>
+</div>
+<div class="cd" data-bil="ar" dir="rtl" lang="ar">باقي 21 يوم</div>
+</div>
+<div class="exam" data-date="2027-01-09">
+<div class="when" data-bil="ar" dir="rtl" lang="ar"><b>السبت</b><span>9 يناير</span></div>
+<div class="what">
+<b>برمجة 2</b>
+<span class="en" data-bil="en">Programming Language (2) — HTML/CSS</span>
+<div class="meta"><span class="mchip time">10:00 – 12:00</span></div>
+<div class="fmt" data-bil="ar" dir="rtl" lang="ar">الشكل: <b><bdi class="bil-en bil-nw" dir="ltr">MCQ</bdi></b>، وعدد الأسئلة مش محدد.</div>
+</div>
+<div class="cd" data-bil="ar" dir="rtl" lang="ar">باقي 26 يوم</div>
+</div>
+<div class="exam" data-date="2027-01-11">
+<div class="when" data-bil="ar" dir="rtl" lang="ar"><b>الاثنين</b><span>11 يناير</span></div>
+<div class="what">
+<b>البرمجة الكائنية</b>
+<span class="en" data-bil="en">Object Oriented Programming (C++)</span>
+<div class="meta"><span class="mchip time">10:00 – 12:00</span></div>
+<div class="fmt" data-bil="ar" dir="rtl" lang="ar">الشكل: <b>مش متأكد</b> — ممكن<bdi class="bil-en bil-nw" dir="ltr"> MCQ </bdi>أو كود ومخرج.</div>
+</div>
+<div class="cd" data-bil="ar" dir="rtl" lang="ar">باقي 28 يوم</div>
+</div>
+<div class="exam" data-date="2027-01-13">
+<div class="when" data-bil="ar" dir="rtl" lang="ar"><b>الأربعاء</b><span>13 يناير</span></div>
+<div class="what">
+<b>شبكات الحاسب</b>
+<span class="en" data-bil="en">Computer Network</span>
+<div class="meta"><span class="mchip time">10:00 – 12:00</span></div>
+<div class="fmt" data-bil="ar" dir="rtl" lang="ar">الشكل: الدكتور ما حددش — ممكن سؤال عملي <b>20 درجة</b> أو أسئلة شفوية.</div>
+</div>
+<div class="cd" data-bil="ar" dir="rtl" lang="ar">باقي 30 يوم</div>
+</div>
+<div class="exam" data-date="2027-01-16">
+<div class="when" data-bil="ar" dir="rtl" lang="ar"><b>السبت</b><span>16 يناير</span></div>
+<div class="what">
+<b>نظم التشغيل</b>
+<span class="en" data-bil="en">Operating System</span>
+<div class="meta"><span class="mchip time">10:00 – 12:00</span></div>
+<div class="fmt" data-bil="ar" dir="rtl" lang="ar">الشكل: <b>آخر 3 محاضرات بس</b> — غالباً مسألة، أو رسمة، أو<bdi class="bil-en bil-nw" dir="ltr"> MCQ.</bdi></div>
+</div>
+<div class="cd" data-bil="ar" dir="rtl" lang="ar">باقي 33 يوم</div>
+</div>
 </section>
-
 <!-- ================= ملاحظات ================= -->
 <div class="card flat notes">
-  <h3>قبل ما تعتمد على الجدول ده</h3>
-  <ul>
-    <li>جدول <b>العملي</b> جاي من ملف الكلية المكتوب عليه <b>«مقترح»</b>. جدول <b>الفاينل</b> من جدول امتحانات الفصل الدراسي 2026/2027.</li>
-    <li>الجدول الرسمي فيه <b>جلستين في اليوم</b> على مستوى البرنامج كله. اللي هنا <b>موادك الستة بس</b>.</li>
-    <li>مواعيد الفاينل كلها <span class="nchip">10:00 – 12:00</span>. قاعات الفاينل مش مذكورة في الجدول اللي معانا، فاتأكد من إعلان الكلية.</li>
-    <li>العملي: <b>الشبكات</b> <span class="nchip">09:00</span> في <span class="nchip">Lab 7</span>، و<b>الداتابيز</b> <span class="nchip">09:00 – 10:00</span> في <span class="nchip">Lab 5</span>، والاتنين من كشف اللاب مع أرقام الكشوف. <b>البرمجة ونظم التشغيل والـOOP</b> لسه من غير قاعة ووقت معلن.</li>
-    <li>مادة <b>الرياضيات المنفصلة</b> ملهاش امتحان عملي. الشفوي كان الأربعاء 9 ديسمبر، والفاينل السبت 2 يناير.</li>
-    <li>عملي <b>الداتابيز SQL بس</b>. شيت التدريب اللي بعته (Students / Courses / Enrollments: SELECT و DML و INNER JOIN) ده تدريب منك، مش محتوى الامتحان.</li>
-  </ul>
+<h3>قبل ما تعتمد على الجدول ده</h3>
+<ul>
+<li data-bil="ar" dir="rtl" lang="ar">جدول <b>العملي</b> جاي من ملف الكلية المكتوب عليه <b>«مقترح»</b>. جدول <b>الفاينل</b> من جدول امتحانات الفصل الدراسي 2026/2027.</li>
+<li data-bil="ar" dir="rtl" lang="ar">الجدول الرسمي فيه <b>جلستين في اليوم</b> على مستوى البرنامج كله. اللي هنا <b>موادك الستة بس</b>.</li>
+<li data-bil="ar" dir="rtl" lang="ar">مواعيد الفاينل كلها <span class="nchip">10:00 – 12:00</span>. قاعات الفاينل مش مذكورة في الجدول اللي معانا، فاتأكد من إعلان الكلية.</li>
+<li data-bil="ar" dir="rtl" lang="ar">العملي: <b>الشبكات</b> <span class="nchip">09:00</span> في <span class="nchip"><bdi class="bil-en" dir="ltr">Lab 7</bdi></span>، و<b>الداتابيز</b> <span class="nchip">09:00 – 10:00</span> في <span class="nchip"><bdi class="bil-en" dir="ltr">Lab 5</bdi></span>، والاتنين من كشف اللاب مع أرقام الكشوف. <b>البرمجة ونظم التشغيل والـ<bdi class="bil-en bil-nw" dir="ltr">OOP</bdi></b> لسه من غير قاعة ووقت معلن.</li>
+<li data-bil="ar" dir="rtl" lang="ar">مادة <b>الرياضيات المنفصلة</b> ملهاش امتحان عملي. الشفوي كان الأربعاء 9 ديسمبر، والفاينل السبت 2 يناير.</li>
+<li data-bil="ar" dir="rtl" lang="ar">عملي <b>الداتابيز<bdi class="bil-en bil-nw" dir="ltr"> SQL </bdi>بس</b>. شيت التدريب اللي بعته<bdi class="bil-en" dir="ltr"> (Students / Courses / Enrollments: SELECT </bdi>و<bdi class="bil-en bil-nw" dir="ltr"> DML </bdi>و<bdi class="bil-en" dir="ltr"> INNER JOIN) </bdi>ده تدريب منك، مش محتوى الامتحان.</li>
+</ul>
 </div>
-
 <footer>
-  جدول الامتحانات · اتعمل ليك يا براء · شغال أوفلاين<br>
+  جدول الامتحانات · اتعمل ليك يا براء · شغال أوفلاين<br/>
   لو الجدول الرسمي نزل، ابعتلي وأنا أحدّث الصفحة
 </footer>
 </div>
-
 <script>
 (function () {
   var DAY = 86400000;
