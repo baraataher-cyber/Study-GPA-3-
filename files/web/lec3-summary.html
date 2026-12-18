@@ -80,6 +80,7 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 [data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
   background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
   padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="rtl"]{direction:rtl;text-align:right;unicode-bidi:isolate}
 [data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
   letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
   font-family:"Segoe UI",Tahoma,Arial,sans-serif}
@@ -91,6 +92,7 @@ bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8c
 bdi.bil-nw{white-space:nowrap}
 h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
   font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+.cgt .bil-h-ar{font-size:1em;letter-spacing:0;text-transform:none;margin-top:2px}
 td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 @media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
 </style></head>
@@ -123,7 +125,7 @@ Add a third cell to row 2 and the table goes ragged.</p></div>
 <p class="cheat-intro">Tables and forms: every tag here, what it is for, and the pair you must not mix up.</p>
 <p class="cheat-intro ca" data-bil="ar" dir="rtl" lang="ar">الجداول والفورمات: كل تاج هنا، بيعمل إيه، والأزواج اللي لازم متتلخبطش بينها.</p><p class="cheat-intro" data-bil="ar" dir="rtl" lang="ar" style="margin-top:6px"><b style="color:#fbbf24"><bdi class="bil-en bil-nw" dir="ltr">Preview</bdi></b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
-<p class="cgt" data-bil="ar" dir="rtl" lang="ar">الجداول<bdi class="bil-en" dir="ltr"> · tables</bdi></p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">tables<span class="bil-h-ar" dir="rtl" lang="ar">الجداول</span></p>
 <div class="crow">
 <code>&lt;table&gt;</code>
 <div>
@@ -174,7 +176,7 @@ Add a third cell to row 2 and the table goes ragged.</p></div>
 </div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="7" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt" data-bil="ar" dir="rtl" lang="ar">الفورم<bdi class="bil-en" dir="ltr"> · the form</bdi></p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">the form<span class="bil-h-ar" dir="rtl" lang="ar">الفورم</span></p>
 <div class="crow">
 <code>&lt;form&gt;</code>
 <div>
@@ -237,7 +239,7 @@ Add a third cell to row 2 and the table goes ragged.</p></div>
 </div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="17" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="pick">
-<p class="cgt" data-bil="ar" dir="rtl" lang="ar">متى تختار إيه؟<bdi class="bil-en" dir="ltr"> · which one</bdi></p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">which one<span class="bil-h-ar" dir="rtl" lang="ar">متى تختار إيه؟</span></p>
 <p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><code>&lt;th&gt;</code> ولا <code>&lt;td&gt;</code>؟</p>
 <p class="cw" data-bil="en" data-bil-lab="1">A cell that labels the column: th. A cell that holds a value: td. Bold is the side effect, not the reason.</p>
 <p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">خلية بتسمّي العمود<bdi class="bil-en" dir="ltr"> → th. </bdi>خلية فيها قيمة<bdi class="bil-en" dir="ltr"> → td. </bdi>العريض نتيجة مش سبب.</p>

@@ -103,6 +103,7 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 [data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
   background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
   padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="rtl"]{direction:rtl;text-align:right;unicode-bidi:isolate}
 [data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
   letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
   font-family:"Segoe UI",Tahoma,Arial,sans-serif}
@@ -114,6 +115,7 @@ bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8c
 bdi.bil-nw{white-space:nowrap}
 h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
   font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+.cgt .bil-h-ar{font-size:1em;letter-spacing:0;text-transform:none;margin-top:2px}
 td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 @media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
 </style></head>
@@ -222,7 +224,7 @@ btn.addEventListener("click", function () {
 <p class="cheat-intro">The JavaScript you need for the practical: where the code goes, how to grab an element, and the three steps every interaction follows.</p>
 <p class="cheat-intro ca" data-bil="ar" dir="rtl" lang="ar">الجافاسكريبت اللي محتاجه للعملي: الكود بيتحط فين، إزاي تمسك عنصر، والتلات خطوات اللي كل تفاعل بيمشي عليها.</p><p class="cheat-intro" data-bil="ar" dir="rtl" lang="ar" style="margin-top:6px"><b style="color:#fbbf24"><bdi class="bil-en bil-nw" dir="ltr">Preview</bdi></b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
-<p class="cgt" data-bil="ar" dir="rtl" lang="ar">مكان الكود<bdi class="bil-en" dir="ltr"> · where the code goes</bdi></p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">where the code goes<span class="bil-h-ar" dir="rtl" lang="ar">مكان الكود</span></p>
 <div class="crow">
 <code>&lt;script src="app.js"&gt;&lt;/script&gt;</code>
 <div>
@@ -243,7 +245,7 @@ btn.addEventListener("click", function () {
 </div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="2" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt" data-bil="ar" dir="rtl" lang="ar">القيم والدوال<bdi class="bil-en" dir="ltr"> · values and functions</bdi></p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">values and functions<span class="bil-h-ar" dir="rtl" lang="ar">القيم والدوال</span></p>
 <div class="crow">
 <code>const name = "Ada";</code>
 <div>
@@ -288,7 +290,7 @@ btn.addEventListener("click", function () {
 </div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="9" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt" data-bil="ar" dir="rtl" lang="ar">الـ<bdi class="bil-en" dir="ltr"> DOM · find, listen, change</bdi></p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">find, listen, change<span class="bil-h-ar" dir="rtl" lang="ar">الـ DOM</span></p>
 <div class="crow">
 <code>document.querySelector("#btn")</code>
 <div>
@@ -327,7 +329,7 @@ btn.addEventListener("click", function () {
 </div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="15" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="pick">
-<p class="cgt" data-bil="ar" dir="rtl" lang="ar">متى تختار إيه؟<bdi class="bil-en" dir="ltr"> · which one</bdi></p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">which one<span class="bil-h-ar" dir="rtl" lang="ar">متى تختار إيه؟</span></p>
 <p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">const </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> let</bdi>؟</p>
 <p class="cw" data-bil="en" data-bil-lab="1">Ask one question: will this value be reassigned? No: const. Yes: let. When unsure, const, and the error will tell you.</p>
 <p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">اسأل سؤال واحد: القيمة دي هتتعاد كتابتها؟ لأ<bdi class="bil-en" dir="ltr"> → const. </bdi>أيوه<bdi class="bil-en" dir="ltr"> → let. </bdi>ولو مش متأكد،<bdi class="bil-en bil-nw" dir="ltr"> const</bdi>، والخطأ هيقولك.</p>

@@ -104,6 +104,7 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 [data-bil="en"]{direction:ltr;text-align:left;border-left:3px solid var(--bil-en,#4f8cff);
   background:color-mix(in srgb, var(--bil-en,#4f8cff) 7%, transparent);
   padding:9px 10px 9px 12px;border-radius:12px;margin:10px 0}
+[data-bil="rtl"]{direction:rtl;text-align:right;unicode-bidi:isolate}
 [data-bil="ar"][data-bil-lab]::before{content:"عربي";display:block;font-size:.62rem;font-weight:700;
   letter-spacing:.08em;color:var(--bil-ar,#fbbf24);opacity:.85;margin:0 0 4px;line-height:1;
   font-family:"Segoe UI",Tahoma,Arial,sans-serif}
@@ -115,6 +116,7 @@ bdi.bil-en{unicode-bidi:isolate;background:color-mix(in srgb, var(--bil-en,#4f8c
 bdi.bil-nw{white-space:nowrap}
 h1 .bil-h-ar,h2 .bil-h-ar,h3 .bil-h-ar,h4 .bil-h-ar{display:block;direction:rtl;text-align:right;
   font-size:.92em;font-weight:500;color:var(--dim,#9fb0d8);margin-top:3px;letter-spacing:0}
+.cgt .bil-h-ar{font-size:1em;letter-spacing:0;text-transform:none;margin-top:2px}
 td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 @media print{[data-bil="ar"],[data-bil="en"]{background:transparent}}
 </style></head>
@@ -189,7 +191,7 @@ footer { grid-area: footer; }
 <p class="cheat-intro">Grid in one screen: tracks and units, the two ways to place an item, and the line that makes a gallery responsive with no media queries.</p>
 <p class="cheat-intro ca" data-bil="ar" dir="rtl" lang="ar">الجريد في شاشة واحدة: التراكات والوحدات، والطريقتين لتحط عنصر، والسطر اللي بيخلي الجاليري متجاوب من غير<bdi class="bil-en" dir="ltr"> media queries.</bdi></p><p class="cheat-intro" data-bil="ar" dir="rtl" lang="ar" style="margin-top:6px"><b style="color:#fbbf24"><bdi class="bil-en bil-nw" dir="ltr">Preview</bdi></b> تحت أي سطر يفتح الشكل الحقيقي ليه: كود صغير + النتيجة مرسومة. وفي المحاضرات ٧ و ٨ و ٩ فيه أمثلة بتتغيّر قدامك.</p>
 <div class="cg">
-<p class="cgt" data-bil="ar" dir="rtl" lang="ar">الكونتينر والتراكات<bdi class="bil-en" dir="ltr"> · container and tracks</bdi></p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">container and tracks<span class="bil-h-ar" dir="rtl" lang="ar">الكونتينر والتراكات</span></p>
 <div class="crow">
 <code>display: grid</code>
 <div>
@@ -228,7 +230,7 @@ footer { grid-area: footer; }
 </div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="5" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt" data-bil="ar" dir="rtl" lang="ar">تحط العنصر فين<bdi class="bil-en" dir="ltr"> · placing an item</bdi></p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">placing an item<span class="bil-h-ar" dir="rtl" lang="ar">تحط العنصر فين</span></p>
 <div class="crow">
 <code>grid-column: 1 / 3</code>
 <div>
@@ -261,7 +263,7 @@ footer { grid-area: footer; }
 </div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="10" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="cg">
-<p class="cgt" data-bil="ar" dir="rtl" lang="ar">المحاذاة<bdi class="bil-en" dir="ltr"> · alignment</bdi></p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">alignment<span class="bil-h-ar" dir="rtl" lang="ar">المحاذاة</span></p>
 <div class="crow">
 <code>justify-items · align-items</code>
 <div>
@@ -276,7 +278,7 @@ footer { grid-area: footer; }
 </div><div class="pv"><button aria-expanded="false" class="pv-btn" data-pv="12" type="button">▶ Preview</button><div class="pv-slot" hidden=""></div></div></div>
 </div>
 <div class="pick">
-<p class="cgt" data-bil="ar" dir="rtl" lang="ar">متى تختار إيه؟<bdi class="bil-en" dir="ltr"> · which one</bdi></p>
+<p class="cgt" data-bil="ar" dir="rtl" lang="ar">which one<span class="bil-h-ar" dir="rtl" lang="ar">متى تختار إيه؟</span></p>
 <p class="pl" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi class="bil-en bil-nw" dir="ltr">grid </bdi>ولا<bdi class="bil-en bil-nw" dir="ltr"> flex</bdi>؟</p>
 <p class="cw" data-bil="en" data-bil-lab="1">A row or a column of things: flex. Rows AND columns at the same time, or a whole page skeleton: grid. They combine: a grid page with a flex navbar.</p>
 <p class="ca" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">صف أو عمود حاجات<bdi class="bil-en" dir="ltr"> → flex. </bdi>صفوف وأعمدة مع بعض، أو هيكل صفحة كامل<bdi class="bil-en" dir="ltr"> → grid. </bdi>والاتنين بيتجمعوا: صفحة<bdi class="bil-en bil-nw" dir="ltr"> grid </bdi>وجواها نافبار<bdi class="bil-en bil-nw" dir="ltr"> flex.</bdi></p>
