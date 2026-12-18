@@ -91,7 +91,7 @@ footer a.hub{background:#1d2b57;color:var(--txt)}
 .pv-hint{margin:0 0 8px;font-size:.92rem;color:#dbe6ff;font-weight:600;line-height:1.5}
 .pv-code{margin:0 0 9px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;line-height:1.5;background:#0e1730;border:1px solid #2b3b6b;border-radius:8px;padding:8px 10px;color:#c5d8ff;white-space:pre-wrap;overflow-wrap:anywhere;direction:ltr;text-align:left}
 .pv-fw{border-radius:10px;overflow:hidden;background:#fff}
-.pv-frame{display:block;width:100%;border:0;height:210px;background:#fff}
+.pv-frame{display:block;width:100%;border:0;height:210px;background:#fff;overflow:auto}
 @media(max-width:560px){.pv-btn{min-height:38px}.pv-hint{font-size:.9rem}}
 </style>
 </head>
@@ -359,7 +359,7 @@ footer { grid-area: footer; }
     f.setAttribute('data-pv',i);
     var minh=(D[i].p||210);
     f.style.height=minh+'px';
-    function fit(){try{var h=Math.ceil(f.contentDocument.body.getBoundingClientRect().height);if(h){f.style.height=Math.max(90,Math.min(1200,h+4))+'px';}}catch(e){}}
+    function fit(){try{var h=Math.ceil(f.contentDocument.body.getBoundingClientRect().height);if(h){f.style.height=Math.max(90,Math.min(1200,h+12))+'px';}}catch(e){}}
     f.addEventListener('load',function(){fit();setTimeout(fit,250);setTimeout(fit,900);});
     f.srcdoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>'+BASE+'</style></head><body>'+D[i].b+
       '<scr'+'ipt>function pvh(){try{parent.postMessage({pv:'+i+',h:Math.ceil(document.body.getBoundingClientRect().height)},'*')}catch(e){}}'+
