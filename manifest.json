@@ -929,7 +929,13 @@
        "url": "files/network/practical-sec1.html"
       }
      ],
-     "category": "practice"
+     "category": "practice",
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/Section%201%20Computer%20Network.pdf"
+      }
+     ]
     },
     {
      "title": "العملي ٢: إعداد السويتش من سطر الأوامر",
@@ -939,7 +945,13 @@
        "url": "files/network/practical-sec2.html"
       }
      ],
-     "category": "practice"
+     "category": "practice",
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/Section%202%20Computer%20Network.pdf"
+      }
+     ]
     },
     {
      "title": "العملي ٣: الشبكات الافتراضية وتوزيع البورتات",
@@ -949,7 +961,13 @@
        "url": "files/network/practical-sec3.html"
       }
      ],
-     "category": "practice"
+     "category": "practice",
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/Section%203%20Computer%20Network%20.pdf"
+      }
+     ]
     },
     {
      "title": "العملي ٤: تأمين البورتات",
@@ -959,7 +977,13 @@
        "url": "files/network/practical-sec4.html"
       }
      ],
-     "category": "practice"
+     "category": "practice",
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/Section%204%20Computer%20Network.pdf"
+      }
+     ]
     },
     {
      "title": "مهام العملي: تاسك ١ وتاسك ٢ محلولين",
