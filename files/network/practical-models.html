@@ -19,7 +19,7 @@ h3{font-size:15px;margin:18px 0 6px;color:#cfe0ff;direction:ltr;text-align:left}
 p{margin:8px 0;direction:ltr;text-align:left}
 .ar p{direction:rtl;text-align:right}
 .star{background:var(--goldbg);border:1px solid #5b4712;border-right:4px solid var(--gold);border-radius:12px;padding:13px 15px;margin:16px 0}
-.star .lbl{display:block;font-size:11px;letter-spacing:.08em;color:var(--gold);margin-bottom:5px}
+.star .lbl{display:block;font-size:11px;letter-spacing:.08em;color:var(--gold);margin-bottom:5px;direction:ltr;text-align:left}
 .star p{margin:0;font-size:15px}
 ul.pts{margin:10px 0;padding:0 0 0 20px;direction:ltr;text-align:left}
 ul.pts li{margin:7px 0}
@@ -202,6 +202,38 @@ Router1 on <span class="chip">150.50.0.0/17</span>; the routers joined by <span 
 <span class="cm">!      PC2 202.10.40.2 and PC3 202.10.40.3, gw 202.10.40.1</span>
 <span class="c">PC0&gt; ping 202.10.40.3</span>
 <span class="g">Reply from 202.10.40.3: bytes=32 time=1ms TTL=126</span></pre></div>
+
+<h2>Key commands with preview</h2>
+<p>The same four groups of lines, each with the output you should expect on the switch or router.</p>
+
+<div class="crow"><div class="chip">switch identity</div><div class="cw">Switch identity and both passwords. Console password protects the cable, the mode password protects privileged EXEC.</div><div class="ca ar">اسم السويتش والباشوردين: واحد للكونسول وواحد للوضع المتقدم.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">Switch(config)# hostname SW-A</span>
+<span class="c">SW-A(config)# enable secret 2222</span>
+<span class="c">SW-A(config)# line console 0</span>
+<span class="c">SW-A(config-line)# password 1111</span>
+<span class="c">SW-A(config-line)# login</span></pre></div></details></div>
+<div class="crow"><div class="chip">vlan + ports</div><div class="cw">VLAN plus its ports in one range command. Without the access vlan line the VLAN exists but the ports stay on VLAN 1.</div><div class="ca ar">الـVLAN وبورتاته في أمر واحد. من غير سطر access vlan البورتات تفضل على VLAN 1.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">SW-A(config)# vlan 10</span>
+<span class="c">SW-A(config-vlan)# name Sales</span>
+<span class="c">SW-A(config)# interface range fa0/1, fa0/3, fa0/5, fa0/7</span>
+<span class="c">SW-A(config-if-range)# switchport mode access</span>
+<span class="c">SW-A(config-if-range)# switchport access vlan 10</span></pre></div></details></div>
+<div class="crow"><div class="chip">port security</div><div class="cw">Port security on the one port, then the unused ports shut. The show command proves the violation mode and the sticky MAC.</div><div class="ca ar">تأمين البورت، وبعدها قفل البورتات الفاضية. وأمر show بيثبت الـviolation والـsticky.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">SW-A(config)# interface fa0/10</span>
+<span class="c">SW-A(config-if)# switchport mode access</span>
+<span class="c">SW-A(config-if)# switchport port-security</span>
+<span class="c">SW-A(config-if)# switchport port-security maximum 1</span>
+<span class="c">SW-A(config-if)# switchport port-security mac-address sticky</span>
+<span class="c">SW-A(config-if)# switchport port-security violation shutdown</span>
+<span class="c">SW-A(config)# interface range fa0/20-24</span>
+<span class="c">SW-A(config-if-range)# shutdown</span>
+<span class="o">SW-A# show port-security interface fa0/10</span>
+<span class="o">Violation Mode             : Shutdown</span>
+<span class="o">Sticky MAC Addresses       : 1</span></pre></div></details></div>
+<div class="crow"><div class="chip">routing</div><div class="cw">The routing that makes the final ping work: interface IPs, no shutdown, and one route each way.</div><div class="ca ar">الراوتنج اللي بيخلي الـping الأخير يشتغل: عناوين الواجهات، والفتح، وسطر route في كل اتجاه.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">R0(config)# interface fa0/0</span>
+<span class="c">R0(config-if)# ip address 192.168.20.1 255.255.255.224</span>
+<span class="c">R0(config-if)# no shutdown</span>
+<span class="c">R0(config)# ip route 202.10.40.0 255.255.255.0 10.5.5.2</span>
+<span class="o">HQ(config)# ip route 192.168.20.0 255.255.255.224 10.5.5.1</span>
+<span class="o">PC0&gt; ping 202.10.40.3</span>
+<span class="g">Reply from 202.10.40.3: bytes=32 time=1ms TTL=126</span></pre></div></details></div>
 
 <h2>Order of work and your clock</h2>
 <ol class="pts">

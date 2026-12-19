@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>العملي: كل السكاشن · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110;--ok:#34d399;--warn:#fb7185}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.65;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 72px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;font-size:13px;color:var(--dim);border:1px solid var(--line);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+h1{font-size:23px;line-height:1.35;margin:6px 0 4px;direction:rtl;text-align:right}
+.sub{color:var(--dim);font-size:13px;margin:0 0 18px;direction:ltr;text-align:left}
+h2{font-size:17px;margin:30px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+h3{font-size:15px;margin:18px 0 6px;color:#cfe0ff;direction:ltr;text-align:left}
+p{margin:8px 0;direction:ltr;text-align:left}
+.ar p{direction:rtl;text-align:right}
+.star{background:var(--goldbg);border:1px solid #5b4712;border-right:4px solid var(--gold);border-radius:12px;padding:13px 15px;margin:16px 0}
+.star .lbl{display:block;font-size:11px;letter-spacing:.08em;color:var(--gold);margin-bottom:5px;direction:ltr;text-align:left}
+.star p{margin:0;font-size:15px}
+ul.pts{margin:10px 0;padding:0 0 0 20px;direction:ltr;text-align:left}
+ul.pts li{margin:7px 0}
+.ar{direction:rtl;text-align:right;font-size:14px;color:#cfd9f0;background:#101a33;border:1px solid #1e2a4d;border-radius:9px;padding:8px 11px;margin:6px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.8px;direction:ltr;unicode-bidi:isolate;background:#0d1730;border:1px solid #22345f;border-radius:5px;padding:1px 5px;color:#9fd0ff}
+.chip{display:inline-block;unicode-bidi:isolate;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#0d1730;border:1px solid #2a3c6b;border-radius:7px;padding:2px 8px;color:#9fd0ff;direction:ltr}
+.crow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.crow .cw{font-size:14px;direction:ltr;text-align:left;margin-top:7px}
+.crow .chip{margin-bottom:2px}
+.crow .ca{margin-top:7px}
+details.pv{margin-top:9px}
+details.pv summary{list-style:none;cursor:pointer;display:inline-block;font-size:12.5px;color:#0a0f1e;background:var(--accent);padding:5px 12px;border-radius:999px;font-weight:600}
+details.pv summary::-webkit-details-marker{display:none}
+details.pv[open] summary{background:#2b4f9e;color:#dbe7ff}
+.pane{margin-top:9px;background:#070c18;border:1px solid #1c2848;border-radius:10px;padding:11px 12px;direction:ltr;text-align:left;overflow-x:auto}
+.pane pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;color:#cfe6ff;white-space:pre-wrap;overflow-wrap:anywhere}
+.pane .c{color:#8fd3ff}
+.pane .o{color:#9fb0d8}
+.pane .g{color:var(--ok)}
+.pane .r{color:var(--warn)}
+.pane .cm{color:#6b7a99}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.2px;display:block;overflow-x:auto;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;word-break:normal}
+table.wrap{white-space:normal}
+table.wrap td,table.wrap th{word-break:break-word;white-space:normal}
+th{background:#16203c;color:#cfe0ff;font-size:12.5px;word-break:keep-all}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:14px 0}
+.box h3{margin-top:0;direction:ltr;text-align:left}
+.chk{list-style:none;padding:0;margin:10px 0;direction:ltr;text-align:left}
+.chk li{margin:9px 0;padding-left:26px;position:relative;font-size:14px}
+.chk li:before{content:"\2610";position:absolute;left:0;color:var(--accent);font-size:15px}
+.q{background:#0e1730;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.q p{margin:0 0 8px;direction:ltr;text-align:left}
+.q .ans{font-size:13.5px;color:#bfe9d6;direction:ltr;text-align:left}
+.foot{margin-top:34px;text-align:center}
+.foot a{display:inline-block;text-decoration:none;background:var(--accent);color:#06101f;font-weight:700;padding:11px 22px;border-radius:999px;font-size:14px}
+.note{font-size:12.5px;color:var(--dim);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html#network">&rarr; Study Hub</a>
+<h1>عملي الشبكات: كل السكاشن في صفحة واحدة</h1>
+<p class="sub">Six sections &middot; two practice models &middot; task sheets &middot; the commands and the questions</p>
+
+<div class="star"><span class="lbl">30 MINUTES BEFORE THE LAB</span>
+<p>Six sections, two solved models, two task sheets. Read a section, open its commands, answer its three questions,
+then move on. The last ten minutes are the models, not new reading.</p>
+</div>
+<div class="ar">الصفحة دي مدخل العملي كله: كل سكشن في صفحة، وجوّه كل صفحة الفكرة الأساسية والأوامر اللي بتتكتب في المعمل والأسئلة. امشي بالترتيب، والآخر خليك في النموذجين.</div>
+
+<h2>01 &middot; Quick revision, one section at a time</h2>
+<a class="crow" style="display:block;text-decoration:none;color:inherit" href="practical-sec1.html"><div class="chip">01</div><div class="cw" dir="rtl" style="font-weight:600;margin-top:6px;text-align:right">العملي ١: الشبكة الأولى وPacket Tracer</div><div style="font-size:13px;color:#9fb0d8;direction:ltr;text-align:left;margin-top:3px">Cables, IP + mask, ping, the switch, simulation mode</div></a>
+<a class="crow" style="display:block;text-decoration:none;color:inherit" href="practical-sec2.html"><div class="chip">02</div><div class="cw" dir="rtl" style="font-weight:600;margin-top:6px;text-align:right">العملي ٢: إعداد السويتش من الـCLI</div><div style="font-size:13px;color:#9fb0d8;direction:ltr;text-align:left;margin-top:3px">CLI modes, hostname, enable secret, console password, login</div></a>
+<a class="crow" style="display:block;text-decoration:none;color:inherit" href="practical-sec3.html"><div class="chip">03</div><div class="cw" dir="rtl" style="font-weight:600;margin-top:6px;text-align:right">العملي ٣: الـVLAN وتوزيع البورتات</div><div style="font-size:13px;color:#9fb0d8;direction:ltr;text-align:left;margin-top:3px">Create the VLAN, name it, put ports on it, show vlan brief</div></a>
+<a class="crow" style="display:block;text-decoration:none;color:inherit" href="practical-sec4.html"><div class="chip">04</div><div class="cw" dir="rtl" style="font-weight:600;margin-top:6px;text-align:right">العملي ٤: تأمين البورتات</div><div style="font-size:13px;color:#9fb0d8;direction:ltr;text-align:left;margin-top:3px">Access mode, maximum, sticky, violation, shut unused ports</div></a>
+<a class="crow" style="display:block;text-decoration:none;color:inherit" href="practical-sec5.html"><div class="chip">05</div><div class="cw" dir="rtl" style="font-weight:600;margin-top:6px;text-align:right">العملي ٥: الراوتر والـStatic Routing</div><div style="font-size:13px;color:#9fb0d8;direction:ltr;text-align:left;margin-top:3px">Gateway, no shutdown, clock rate, ip route both ways, show ip route</div></a>
+<a class="crow" style="display:block;text-decoration:none;color:inherit" href="practical-sec6.html"><div class="chip">06</div><div class="cw" dir="rtl" style="font-weight:600;margin-top:6px;text-align:right">العملي ٦: الباكيت بيمشي إزاي</div><div style="font-size:13px;color:#9fb0d8;direction:ltr;text-align:left;margin-top:3px">ARP request and reply, MAC table, broadcast vs unicast, gateway</div></a>
+
+<div class="ar">كل صفحة فيها: الفكرة الواحدة اللي لو نسيتها يقع الامتحان، والنقاط المهمة، وجدول أوامر تحت كل أمر زرار Preview بيوريك الأمر والنتيجة المتوقعة، ومثال محلول، و٣ أسئلة تقيس بيها نفسك.</div>
+
+<h2>02 &middot; Test yourself on the models</h2>
+<a class="crow" style="display:block;text-decoration:none;color:inherit" href="practical-models.html"><div class="chip">A</div><div class="cw" dir="rtl" style="font-weight:600;margin-top:6px;text-align:right">نموذجين تدريب محلولين</div><div style="font-size:13px;color:#9fb0d8;direction:ltr;text-align:left;margin-top:3px">Two practice models, eight graded steps each, full commands</div></a>
+
+<div class="ar">دي نماذج تدريب من ملفاتك مش شكل الامتحان المؤكد. حلّها بإيدك في البرنامج الأول، وبعدها بص على الحل.</div>
+
+<h2>03 &middot; The task sheets</h2>
+<a class="crow" style="display:block;text-decoration:none;color:inherit" href="practical-tasks.html"><div class="chip">T</div><div class="cw" dir="rtl" style="font-weight:600;margin-top:6px;text-align:right">مهام العملي: تاسك ١ وتاسك ٢ محلولين</div><div style="font-size:13px;color:#9fb0d8;direction:ltr;text-align:left;margin-top:3px">Build the topology, VLAN 10 Students / VLAN 20 Staff, port security</div></a>
+<h2>The commands you will actually type</h2>
+<p>If you only have five minutes, these are the lines that earn the marks. Open a preview to see the output.</p>
+<div class="crow"><div class="chip">switch</div><div class="cw">Switch identity: name, mode password, console password and login.</div><div class="ca ar">اسم السويتش والباشوردين، وسطر login اللي بيفعّل باشورد الكونسول.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">hostname SW-A</span>
+<span class="c">enable secret 2222</span>
+<span class="c">line console 0</span>
+<span class="c">password 1111</span>
+<span class="c">login</span></pre></div></details></div>
+<div class="crow"><div class="chip">vlan</div><div class="cw">VLAN and its ports in one range command.</div><div class="ca ar">الـVLAN وبورتاته في أمر واحد.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">vlan 10</span>
+<span class="c">name Sales</span>
+<span class="c">interface range fa0/1, fa0/3, fa0/5, fa0/7</span>
+<span class="c">switchport mode access</span>
+<span class="c">switchport access vlan 10</span></pre></div></details></div>
+<div class="crow"><div class="chip">port security</div><div class="cw">Port security on the port, then shut the unused ones.</div><div class="ca ar">تأمين البورت، وبعدها قفل البورتات الفاضية.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">interface fa0/12</span>
+<span class="c">switchport mode access</span>
+<span class="c">switchport port-security</span>
+<span class="c">switchport port-security maximum 2</span>
+<span class="c">switchport port-security mac-address sticky</span>
+<span class="c">switchport port-security violation restrict</span>
+<span class="c">interface range fa0/19-22</span>
+<span class="c">shutdown</span></pre></div></details></div>
+<div class="crow"><div class="chip">routing</div><div class="cw">Router: gateway IP, serial link, then a route to the far network and the ping that proves it.</div><div class="ca ar">الراوتر: عنوان البوابة، واللينك التسلسلي، وسطر route للشبكة البعيدة، وبعدها الـping اللي بيثبت كله.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">interface fa0/0</span>
+<span class="c">ip address 200.1.1.1 255.255.255.0</span>
+<span class="c">no shutdown</span>
+<span class="c">interface se0/0</span>
+<span class="c">ip address 10.0.0.1 255.255.255.252</span>
+<span class="c">clock rate 64000</span>
+<span class="c">no shutdown</span>
+<span class="c">ip route 150.50.0.0 255.255.128.0 10.0.0.2</span>
+<span class="o">PC0&gt; ping 150.50.0.11</span>
+<span class="g">Reply from 150.50.0.11: bytes=32 time=2ms TTL=126</span></pre></div></details></div>
+
+<h2>Ten questions, one per idea</h2>
+<p>Answer out loud before you open the answer. If you miss one, open the section it came from.</p>
+<div class="q"><p>1. What are the three CLI modes and their prompts?</p>
+<p class="ans">Switch&gt; user EXEC, Switch# privileged EXEC, Switch(config)# global config. <a href="practical-sec2.html">section 2</a></p></div>
+<div class="q"><p>2. Which command shows the VLANs and which ports are in each?</p>
+<p class="ans"><code>show vlan brief</code>. <a href="practical-sec3.html">section 3</a></p></div>
+<div class="q"><p>3. Why does <code>switchport port-security</code> fail on a port?</p>
+<p class="ans">The port is not in access mode yet. Run <code>switchport mode access</code> first. <a href="practical-sec4.html">section 4</a></p></div>
+<div class="q"><p>4. Difference between violation restrict and shutdown?</p>
+<p class="ans">Restrict drops the offending traffic and logs it; shutdown puts the port in err-disabled and it stops passing traffic until you shut and no shut it. <a href="practical-sec4.html">section 4</a></p></div>
+<div class="q"><p>5. A router interface has an IP but shows down/down. What is missing?</p>
+<p class="ans"><code>no shutdown</code>. <a href="practical-sec5.html">section 5</a></p></div>
+<div class="q"><p>6. Where does the next hop in <code>ip route</code> point?</p>
+<p class="ans">At the neighbour router's IP on the shared link, not the far PC. <a href="practical-sec5.html">section 5</a></p></div>
+<div class="q"><p>7. Ping works one way and fails the other. Why?</p>
+<p class="ans">The return route is missing on the far router. <a href="practical-sec5.html">section 5</a></p></div>
+<div class="q"><p>8. First ping times out, second works. Why?</p>
+<p class="ans">The first packet was spent resolving ARP. <a href="practical-sec6.html">section 6</a></p></div>
+<div class="q"><p>9. Whose MAC does a PC ask for when the destination is on another network?</p>
+<p class="ans">The default gateway's. <a href="practical-sec6.html">section 6</a></p></div>
+<div class="q"><p>10. Which command proves a MAC was learned as sticky?</p>
+<p class="ans"><code>show mac address-table</code>, the port shows STATIC. <a href="practical-sec4.html">section 4</a></p></div>
+
+
+<h2>Before you close the laptop</h2>
+<ul class="chk">
+<li>I can type the switch script without looking.</li>
+<li>I can create a VLAN and put ports on it in one range command.</li>
+<li>I know the five port security lines in order.</li>
+<li>I can set router IPs, no shutdown, and ip route both ways.</li>
+<li>I know where to look when the ping fails.</li>
+<li>I solved one model end to end against the clock.</li>
+</ul>
+
+<div class="foot"><a href="../../index.html#network">رجوع لـ Study Hub</a></div>
+<p class="note">المصدر: ملفات السكشن اللي بعتها. الشرح إنجليزي والعربي تحته، والكتابة بالعربي للتوضيح بس.</p>
+</div>
+</body>
+</html>
