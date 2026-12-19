@@ -970,6 +970,33 @@
        "url": "files/network/practical-tasks.html"
       }
      ]
+    },
+    {
+     "title": "العملي ٥: الراوتر والـStatic Routing",
+     "html": [
+      {
+       "label": "الشرح",
+       "url": "files/network/practical-sec5.html"
+      }
+     ]
+    },
+    {
+     "title": "العملي ٦: الباكيت بيمشي إزاي (ARP وMAC)",
+     "html": [
+      {
+       "label": "الشرح",
+       "url": "files/network/practical-sec6.html"
+      }
+     ]
+    },
+    {
+     "title": "نموذجين تدريب محلولين (Packet Tracer)",
+     "html": [
+      {
+       "label": "الشرح",
+       "url": "files/network/practical-models.html"
+      }
+     ]
     }
    ]
   }
