@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>العملي ٥: الراوتر والـStatic Routing · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110;--ok:#34d399;--warn:#fb7185}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.65;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 72px}
+a{color:var(--accent)}
+.back{display:inline-block;text-decoration:none;font-size:13px;color:var(--dim);border:1px solid var(--line);padding:6px 12px;border-radius:999px;margin-bottom:14px}
+h1{font-size:23px;line-height:1.35;margin:6px 0 4px;direction:rtl;text-align:right}
+.sub{color:var(--dim);font-size:13px;margin:0 0 18px;direction:ltr;text-align:left}
+h2{font-size:17px;margin:30px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line);direction:ltr;text-align:left}
+h3{font-size:15px;margin:18px 0 6px;color:#cfe0ff;direction:ltr;text-align:left}
+p{margin:8px 0;direction:ltr;text-align:left}
+.ar p{direction:rtl;text-align:right}
+.star{background:var(--goldbg);border:1px solid #5b4712;border-right:4px solid var(--gold);border-radius:12px;padding:13px 15px;margin:16px 0}
+.star .lbl{display:block;font-size:11px;letter-spacing:.08em;color:var(--gold);margin-bottom:5px}
+.star p{margin:0;font-size:15px}
+ul.pts{margin:10px 0;padding:0 0 0 20px;direction:ltr;text-align:left}
+ul.pts li{margin:7px 0}
+.ar{direction:rtl;text-align:right;font-size:14px;color:#cfd9f0;background:#101a33;border:1px solid #1e2a4d;border-radius:9px;padding:8px 11px;margin:6px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.8px;direction:ltr;unicode-bidi:isolate;background:#0d1730;border:1px solid #22345f;border-radius:5px;padding:1px 5px;color:#9fd0ff}
+.chip{display:inline-block;unicode-bidi:isolate;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#0d1730;border:1px solid #2a3c6b;border-radius:7px;padding:2px 8px;color:#9fd0ff;direction:ltr}
+.crow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.crow .cw{font-size:14px;direction:ltr;text-align:left;margin-top:7px}
+.crow .chip{margin-bottom:2px}
+.crow .ca{margin-top:7px}
+details.pv{margin-top:9px}
+details.pv summary{list-style:none;cursor:pointer;display:inline-block;font-size:12.5px;color:#0a0f1e;background:var(--accent);padding:5px 12px;border-radius:999px;font-weight:600}
+details.pv summary::-webkit-details-marker{display:none}
+details.pv[open] summary{background:#2b4f9e;color:#dbe7ff}
+.pane{margin-top:9px;background:#070c18;border:1px solid #1c2848;border-radius:10px;padding:11px 12px;direction:ltr;text-align:left;overflow-x:auto}
+.pane pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;color:#cfe6ff;white-space:pre-wrap;overflow-wrap:anywhere}
+.pane .c{color:#8fd3ff}
+.pane .o{color:#9fb0d8}
+.pane .g{color:var(--ok)}
+.pane .r{color:var(--warn)}
+.pane .cm{color:#6b7a99}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.2px;display:block;overflow-x:auto;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;word-break:normal}
+table.wrap{white-space:normal}
+table.wrap td,table.wrap th{word-break:break-word;white-space:normal}
+th{background:#16203c;color:#cfe0ff;font-size:12.5px;word-break:keep-all}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:14px 0}
+.box h3{margin-top:0;direction:ltr;text-align:left}
+.chk{list-style:none;padding:0;margin:10px 0;direction:ltr;text-align:left}
+.chk li{margin:9px 0;padding-left:26px;position:relative;font-size:14px}
+.chk li:before{content:"\2610";position:absolute;left:0;color:var(--accent);font-size:15px}
+.q{background:#0e1730;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.q p{margin:0 0 8px;direction:ltr;text-align:left}
+.q .ans{font-size:13.5px;color:#bfe9d6;direction:ltr;text-align:left}
+.foot{margin-top:34px;text-align:center}
+.foot a{display:inline-block;text-decoration:none;background:var(--accent);color:#06101f;font-weight:700;padding:11px 22px;border-radius:999px;font-size:14px}
+.note{font-size:12.5px;color:var(--dim);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../../index.html#network">&rarr; Study Hub</a>
+<h1>العملي ٥: إعداد الراوتر والـStatic Routing</h1>
+<p class="sub">Router interfaces &middot; gateway &middot; serial + PPP &middot; ip route &middot; show ip route</p>
+
+<div class="star"><span class="lbl">THE ONE THING</span>
+<p>A router does not connect two networks by itself. Each router needs a static route to the far network,
+in both directions, and every router interface needs <code>no shutdown</code> before it comes up.</p>
+</div>
+<div class="ar">الراوتر مش بيوصّل شبكتين لوحده. كل راوتر لازم يكون عنده سطر route ناحية الشبكة التانية، والاتنين في الاتجاهين. وكل interface على الراوتر لازم يتفتح، وإلا يفضل واقف مهما عملت.</div>
+
+
+<h2>Key points</h2>
+<ul class="pts">
+<li><b>Interface IP = the gateway.</b> The IP you put on the router interface is what every PC on that side uses as its default gateway.</li>
+<li><b>Router ports start shut down.</b> After the IP, the next line is always <code>no shutdown</code>.</li>
+<li><b>Serial link has two ends.</b> The side with the clock icon (DCE) takes <code>clock rate 64000</code>.</li>
+<li><b>PPP goes on both sides</b> when the lab asks for it, or the line protocol stays down.</li>
+<li><b>A static route is three things:</b> the destination network, its mask, and the next hop. The next hop is the neighbour router's IP, never the far PC's IP.</li>
+<li><b>Both directions.</b> One router knowing the way out is not enough; the reply needs a route too.</li>
+<li><b>Reading <code>show ip route</code>:</b> C is a connected network, L is the interface IP itself, S is a static route you typed.</li>
+</ul>
+<div class="ar">الفكرة كلها: كل شبكة ليها بوابة، وكل راوتر عنده سطر بيقول للشبكة التانية تروح فين. أكتر أمرين بيتنسوا في الامتحان: فتح الواجهة، والـroute في الاتجاه التاني.</div>
+
+
+<h2>Read the network before you type anything</h2>
+<p>The exam gives you the networks (<span class="chip">192.168.20.0/27</span>, <span class="chip">10.5.5.0/30</span>).
+From the prefix you need the mask, the first host, the last host and the gateway.</p>
+<ul class="pts">
+<li><b>Class A</b> first octet 1–126, default mask <code>/8</code> (255.0.0.0)</li>
+<li><b>Class B</b> first octet 128–191, default mask <code>/16</code> (255.255.0.0)</li>
+<li><b>Class C</b> first octet 192–223, default mask <code>/24</code> (255.255.255.0)</li>
+<li>The network is <b>subnetted</b> when the prefix is bigger than its class default.</li>
+<li><b>Block size</b> = <code>256 - mask value in the changed octet</code></li>
+</ul>
+<table dir="ltr">
+<tr><th>Network</th><th>Mask</th><th>First host</th><th>Last host</th></tr>
+<tr><td>192.168.20.0/27</td><td>255.255.255.224</td><td>.1</td><td>.30</td></tr>
+<tr><td>10.5.5.0/30</td><td>255.255.255.252</td><td>.1</td><td>.2</td></tr>
+<tr><td>150.50.0.0/17</td><td>255.255.128.0</td><td>150.50.0.1</td><td>150.50.127.254</td></tr>
+</table>
+<div class="ar">الـ/30 دي بتاعت اللينك بين الراوترين: بتديك عنوانين للأجهزة بس، واحد لكل طرف. والـ/27 بتبدأ من 0 وتنتهي عند 31، فالـhosts من 1 لـ30 والـbroadcast هو 31. والـ/17 في الـClass B بتحرّك الـoctet التالت بنص، فالبلوك 128.</div>
+
+<h2>The commands, in order</h2>
+<div class="crow"><div class="chip">hostname</div><div class="cw">Router hostname. Do it first, so every later line shows the name you can quote in the answer.</div><div class="ca ar">غيّر اسم الراوتر الأول عشان الأوامر اللي بعده تظهر بالاسم الجديد، والمصحح يشوفه في الـprompt.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">Router&gt; enable</span>
+<span class="c">Router# configure terminal</span>
+<span class="c">Router(config)# hostname Branch</span>
+<span class="o">Branch(config)#</span></pre></div></details></div>
+<div class="crow"><div class="chip">ip address + no shutdown</div><div class="cw">Router LAN interface. The IP here becomes the default gateway for the PCs on that side. Router ports start shut down, so no shutdown is part of the step.</div><div class="ca ar">واجهة الشبكة المحلية: الـIP ده هو الـgateway للأجهزة. البورت مقفول في الأصل، فالفتح جزء من الخطوة مش زيادة.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">Branch(config)# interface fa0/0</span>
+<span class="c">Branch(config-if)# ip address 192.168.20.1 255.255.255.224</span>
+<span class="c">Branch(config-if)# no shutdown</span>
+<span class="o">%LINK-5-CHANGED: Interface FastEthernet0/0, changed state to up</span>
+<span class="c">Branch(config-if)# exit</span></pre></div></details></div>
+<div class="crow"><div class="chip">clock rate + ppp</div><div class="cw">Serial link to the other router. Clock rate only on the DCE side; encapsulation ppp on both sides when the lab asks for PPP.</div><div class="ca ar">اللينك التسلسلي: الـclock rate على الطرف اللي عليه علامة الساعة بس، والـPPP على الطرفين لو مطلوب.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">Branch(config)# interface se0/0</span>
+<span class="c">Branch(config-if)# ip address 10.5.5.1 255.255.255.252</span>
+<span class="c">Branch(config-if)# clock rate 64000</span>
+<span class="c">Branch(config-if)# encapsulation ppp</span>
+<span class="c">Branch(config-if)# no shutdown</span>
+<span class="o">%LINEPROTO-5-UPDOWN: Line protocol on Interface Serial0/0, changed state to up</span></pre></div></details></div>
+<div class="crow"><div class="chip">ip route</div><div class="cw">The static route. Destination network, its mask, then the next hop: the neighbour router's IP on the shared link.</div><div class="ca ar">الـstatic route: شبكة الهدف، والـmask بتاعها، وبعدها الـnext hop وهو IP الراوتر المجاور على اللينك المشترك.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">Branch(config)# ip route 192.168.20.0 255.255.255.224 10.5.5.1</span>
+<span class="cm">! to reach 192.168.20.0/27, hand the packet to 10.5.5.1</span></pre></div></details></div>
+<div class="crow"><div class="chip">show ip route</div><div class="cw">Verify the routing table. S lines are yours, C is a network the router sits on, L is the interface IP. The address after via is the next hop.</div><div class="ca ar">راجع جدول الراوتنج: S اللي أنت كتبته، C شبكة موصولة، L عنوان الواجهة نفسه، واللي بعد via هو الـnext hop.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">Branch# show ip route</span>
+<span class="o">Codes: C - connected, S - static, L - local</span>
+<span class="o">C       192.168.20.0/27 is directly connected, FastEthernet0/0</span>
+<span class="o">L       192.168.20.1/32 is directly connected, FastEthernet0/0</span>
+<span class="o">C       10.5.5.0/30 is directly connected, Serial0/0</span>
+<span class="o">S    202.10.40.0/24 [1/0] via 10.5.5.2</span></pre></div></details></div>
+<div class="crow"><div class="chip">show ip interface brief</div><div class="cw">Quick health check of every interface. up/up means IP, no shutdown and cable are all fine; down/down means the interface is still shut or the cable is wrong.</div><div class="ca ar">فحص سريع للواجهات: up/up معناها الـIP والفتح والكابل تمام، وdown/down معناها الواجهة لسه مقفولة أو الكابل غلط.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">Branch# show ip interface brief</span>
+<span class="o">Interface        IP-Address      OK? Method Status   Protocol</span>
+<span class="o">FastEthernet0/0  192.168.20.1    YES manual up       up</span>
+<span class="o">Serial0/0        10.5.5.1        YES manual up       up</span></pre></div></details></div>
+<div class="crow"><div class="chip">ping / tracert</div><div class="cw">Prove it end to end. The first ping often times out because ARP is still resolving, so ping twice before you decide something is broken. tracert shows the hop where it dies.</div><div class="ca ar">إثبات إن كله شغال: أول ping ممكن يفشل بسبب الـARP، فجرّب مرتين قبل ما تحكم إن فيه مشكلة. وtracert بيوريك الباكيت بيموت عند أي راوتر.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">PC&gt; ping 202.10.40.2</span>
+<span class="r">Request timed out.        &lt;- first packet, ARP still resolving</span>
+<span class="c">PC&gt; ping 202.10.40.2</span>
+<span class="g">Reply from 202.10.40.2: bytes=32 time=2ms TTL=126</span>
+<span class="c">PC&gt; tracert 202.10.40.2</span>
+<span class="o">  1   10.5.5.2   1 ms</span></pre></div></details></div>
+<div class="crow"><div class="chip">write memory</div><div class="cw">Save the configuration. Without it, a reload wipes every line you typed.</div><div class="ca ar">احفظ الإعدادات: من غير الحفظ أي reload بيمسح كل حاجة كتبتها.</div><details class="pv"><summary>&#9654; Preview</summary><div class="pane"><pre><span class="c">Branch# write memory</span>
+<span class="o">Building configuration... [OK]</span></pre></div></details></div>
+
+<h2>Full worked example (the shape of the model you sent)</h2>
+<p>PC0 and PC1 on a switch to Router0 on <span class="chip">200.1.1.0/24</span>; PC3 and PC4 on a switch to
+Router1 on <span class="chip">150.50.0.0/17</span>; the two routers joined by a serial link on
+<span class="chip">10.0.0.0/30</span>.</p>
+
+<div class="pane"><pre><span class="cm">! ---- Router0, the 200.1.1.0 side ----</span>
+<span class="c">Router&gt; enable</span>
+<span class="c">Router# configure terminal</span>
+<span class="c">Router(config)# hostname R0</span>
+<span class="c">R0(config)# interface fa0/0</span>
+<span class="c">R0(config-if)# ip address 200.1.1.1 255.255.255.0</span>
+<span class="c">R0(config-if)# no shutdown</span>
+<span class="c">R0(config-if)# exit</span>
+<span class="c">R0(config)# interface se0/0</span>
+<span class="c">R0(config-if)# ip address 10.0.0.1 255.255.255.252</span>
+<span class="c">R0(config-if)# clock rate 64000</span>
+<span class="c">R0(config-if)# no shutdown</span>
+<span class="c">R0(config-if)# exit</span>
+<span class="c">R0(config)# ip route 150.50.0.0 255.255.128.0 10.0.0.2</span>
+<span class="c">R0(config)# end</span>
+<span class="c">R0# write memory</span>
+<span class="o"></span>
+<span class="cm">! ---- Router1, the 150.50.0.0 side ----</span>
+<span class="c">Router(config)# hostname R1</span>
+<span class="c">R1(config)# interface fa0/0</span>
+<span class="c">R1(config-if)# ip address 150.50.0.1 255.255.128.0</span>
+<span class="c">R1(config-if)# no shutdown</span>
+<span class="c">R1(config-if)# exit</span>
+<span class="c">R1(config)# interface se0/0</span>
+<span class="c">R1(config-if)# ip address 10.0.0.2 255.255.255.252</span>
+<span class="c">R1(config-if)# no shutdown</span>
+<span class="c">R1(config-if)# exit</span>
+<span class="c">R1(config)# ip route 200.1.1.0 255.255.255.0 10.0.0.1</span>
+<span class="c">R1(config)# end</span>
+<span class="c">R1# write memory</span>
+<span class="o"></span>
+<span class="cm">! ---- the PCs: Desktop &gt; IP Configuration &gt; Static ----</span>
+<span class="o">PC0  200.1.1.10   255.255.255.0    gw 200.1.1.1</span>
+<span class="o">PC1  200.1.1.11   255.255.255.0    gw 200.1.1.1</span>
+<span class="o">PC3  150.50.0.10  255.255.128.0    gw 150.50.0.1</span>
+<span class="o">PC4  150.50.0.11  255.255.128.0    gw 150.50.0.1</span></pre></div>
+
+<div class="ar">اللينك بين الراوترين عنوانين بس: واحد لكل طرف. الـclock rate على الطرف اللي عليه الساعة. وكل راوتر واخد route ناحية شبكة التاني، والـnext hop هو IP الطرف التاني. لو سطر واحد منهم ناقص، الـping هيمشي ويرجع فاضي.</div>
+
+
+<h2>Connected vs static, the question they ask</h2>
+<table class="wrap" dir="ltr">
+<tr><th></th><th>Connected (C)</th><th>Static (S)</th></tr>
+<tr><td>Who creates it</td><td>The router, once an interface has an IP and is up</td><td>You, with ip route</td></tr>
+<tr><td>What it reaches</td><td>The network the router sits on</td><td>A network behind another router</td></tr>
+<tr><td>Next hop</td><td>None, it is the interface itself</td><td>The neighbour router's IP</td></tr>
+</table>
+<div class="ar">لو السؤال «ليه الراوتر شايف شبكة ومش شايف التانية»، الإجابة إن التانية محتاجة سطر route. ولو السؤال «ليه الـping راجع بـRequest timed out»، الإجابة إن الاتجاه الراجع ناقص فيه route.</div>
+
+
+<h2>Before the lab</h2>
+<ul class="chk">
+<li>Get the mask from the prefix fast: /27 is 224, /30 is 252, /17 is 128 in the third octet.</li>
+<li>Get the first and last host from the block size in your head.</li>
+<li>Never forget <code>no shutdown</code>, and <code>clock rate</code> on the DCE side.</li>
+<li>Write <code>ip route</code> in both directions, next hop = the neighbour router.</li>
+<li>Read <code>show ip route</code> without hesitating: S, C, L.</li>
+<li>Ping twice before calling it a failure.</li>
+<li><code>write memory</code> at the end.</li>
+</ul>
+
+
+<h2>Check yourself</h2>
+<div class="q"><p>1. A router shows <code>C 192.168.20.0/27</code> and no S lines. Why does a PC on that network fail to ping 202.10.40.2?</p>
+<p class="ans">The far network is neither connected nor routed, so the router drops the packet. Fix: <code>ip route 202.10.40.0 255.255.255.0 &lt;next hop&gt;</code>.</p></div>
+<div class="q"><p>2. Serial0/0 shows down/down after you set the IP. What do you check first?</p>
+<p class="ans"><code>no shutdown</code> first, then the clock rate if you are the DCE end, then that the other side is up with the same encapsulation.</p></div>
+<div class="q"><p>3. For <code>10.5.5.0/30</code>, which addresses can hosts use?</p>
+<p class="ans">10.5.5.1 and 10.5.5.2 only. .0 is the network and .3 is the broadcast.</p></div>
+
+<div class="foot"><a href="../../index.html#network">رجوع لـ Study Hub</a></div>
+<p class="note">المصدر: ملفات السكشن اللي بعتها. الشرح إنجليزي والعربي تحته، والكتابة بالعربي للتوضيح بس.</p>
+</div>
+</body>
+</html>
