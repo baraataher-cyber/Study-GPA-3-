@@ -912,21 +912,6 @@
    ],
    "extras": [
     {
-     "title": "Story of lectures 5 and 6 (subnetting, quiz, calculator)",
-     "html": [
-      {
-       "label": "HTML",
-       "url": "files/network/story-l5-l6.html"
-      }
-     ],
-     "pdf": [
-      {
-       "label": "PDF",
-       "url": "files/network/story-l5-l6.pdf"
-      }
-     ]
-    },
-    {
      "title": "العملي: كل السكاشن والتلخيصات والأسئلة",
      "category": "practice",
      "html": [
@@ -937,7 +922,7 @@
      ]
     },
     {
-     "title": "العملي ١: الشبكة الأولى وPacket Tracer",
+     "title": "العملي ١: الشبكة الأولى ومحاكي الشبكات",
      "html": [
       {
        "label": "الشرح",
@@ -947,7 +932,7 @@
      "category": "practice"
     },
     {
-     "title": "العملي ٢: إعداد السويتش من الـCLI",
+     "title": "العملي ٢: إعداد السويتش من سطر الأوامر",
      "html": [
       {
        "label": "الشرح",
@@ -957,7 +942,7 @@
      "category": "practice"
     },
     {
-     "title": "العملي ٣: الـVLAN وتوزيع البورتات",
+     "title": "العملي ٣: الشبكات الافتراضية وتوزيع البورتات",
      "html": [
       {
        "label": "الشرح",
@@ -967,7 +952,7 @@
      "category": "practice"
     },
     {
-     "title": "العملي ٤: تأمين البورتات (port security)",
+     "title": "العملي ٤: تأمين البورتات",
      "html": [
       {
        "label": "الشرح",
@@ -987,7 +972,7 @@
      "category": "practice"
     },
     {
-     "title": "العملي ٥: الراوتر والـStatic Routing",
+     "title": "ملحق العملي: إعداد الراوتر والتوجيه الثابت",
      "html": [
       {
        "label": "الشرح",
@@ -997,7 +982,7 @@
      "category": "practice"
     },
     {
-     "title": "العملي ٦: الباكيت بيمشي إزاي (ARP وMAC)",
+     "title": "ملحق العملي: الباكيت بيمشي إزاي",
      "html": [
       {
        "label": "الشرح",
@@ -1007,7 +992,7 @@
      "category": "practice"
     },
     {
-     "title": "العملي: نموذجين تدريب محلولين (Packet Tracer)",
+     "title": "ملحق العملي: نموذجين تدريب محلولين",
      "html": [
       {
        "label": "الشرح",

@@ -67,7 +67,7 @@ const byId=id=>document.getElementById(id);
 const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const enc=u=>u.split('/').map(encodeURIComponent).join('/');
 const style={oop:['C++','#f2ce91'],web:['WEB','#9fe5d2'],discrete:['∴','#d9bcfb'],os:['OS','#a8caff'],db:['SQL','#ffbaad'],network:['NET','#b8de9f']};
-const labels={lecture:'Lectures & summaries',review:'Review guides',practice:'Practice & labs',exam:'Exam prep',other:'Other study files'};
+const labels={lecture:'Lectures & summaries',review:'Review guides',practice:'Sections',exam:'Exam prep',other:'Other study files'};
 const filed={
  'oop-review-lec1-11.html':'review', 'checklist-30-programs.html':'practice','six-questions.html':'practice','oop-programs.pdf':'practice',
  'Web-Practical-Exam-Model-8-Team-Flexbox.pdf':'exam','Web-Practical-Exam-Model-9-Services-Grid.pdf':'exam','interactive-summary.html':'review','revision-solutions-with-previews.html':'practice','practical-checklist.html':'practice','2-pl2-practical-review-l1-8.html':'exam','web-revision-quiz-explained.html':'exam',
