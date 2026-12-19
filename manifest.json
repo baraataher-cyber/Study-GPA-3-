@@ -1034,6 +1034,36 @@
       }
      ],
      "category": "practice"
+    },
+    {
+     "title": "الاتصال بين الأجهزة: ARP وجداول MAC والسويتش والبث — PC1 to PC2",
+     "category": "practice",
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/network-pc1-pc2-arp.pdf"
+      }
+     ]
+    },
+    {
+     "title": "VLAN وأمان البورتات — السكشن ٣ و٤",
+     "category": "practice",
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/network-vlan-port-security.pdf"
+      }
+     ]
+    },
+    {
+     "title": "ملخص الراوتينج في باكت تريسر — ربط شبكتين براوترين",
+     "category": "practice",
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/network-routing-pt-cheatsheet.pdf"
+      }
+     ]
     }
    ]
   }
