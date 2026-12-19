@@ -927,13 +927,24 @@
      ]
     },
     {
+     "title": "العملي: كل السكاشن والتلخيصات والأسئلة",
+     "category": "practice",
+     "html": [
+      {
+       "label": "ابدأ هنا",
+       "url": "files/network/practical-index.html"
+      }
+     ]
+    },
+    {
      "title": "العملي ١: الشبكة الأولى وPacket Tracer",
      "html": [
       {
        "label": "الشرح",
        "url": "files/network/practical-sec1.html"
       }
-     ]
+     ],
+     "category": "practice"
     },
     {
      "title": "العملي ٢: إعداد السويتش من الـCLI",
@@ -942,7 +953,8 @@
        "label": "الشرح",
        "url": "files/network/practical-sec2.html"
       }
-     ]
+     ],
+     "category": "practice"
     },
     {
      "title": "العملي ٣: الـVLAN وتوزيع البورتات",
@@ -951,7 +963,8 @@
        "label": "الشرح",
        "url": "files/network/practical-sec3.html"
       }
-     ]
+     ],
+     "category": "practice"
     },
     {
      "title": "العملي ٤: تأمين البورتات (port security)",
@@ -960,7 +973,8 @@
        "label": "الشرح",
        "url": "files/network/practical-sec4.html"
       }
-     ]
+     ],
+     "category": "practice"
     },
     {
      "title": "مهام العملي: تاسك ١ وتاسك ٢ محلولين",
@@ -969,7 +983,8 @@
        "label": "الشرح",
        "url": "files/network/practical-tasks.html"
       }
-     ]
+     ],
+     "category": "practice"
     },
     {
      "title": "العملي ٥: الراوتر والـStatic Routing",
@@ -978,7 +993,8 @@
        "label": "الشرح",
        "url": "files/network/practical-sec5.html"
       }
-     ]
+     ],
+     "category": "practice"
     },
     {
      "title": "العملي ٦: الباكيت بيمشي إزاي (ARP وMAC)",
@@ -987,7 +1003,8 @@
        "label": "الشرح",
        "url": "files/network/practical-sec6.html"
       }
-     ]
+     ],
+     "category": "practice"
     },
     {
      "title": "العملي: نموذجين تدريب محلولين (Packet Tracer)",
@@ -996,7 +1013,8 @@
        "label": "الشرح",
        "url": "files/network/practical-models.html"
       }
-     ]
+     ],
+     "category": "practice"
     }
    ]
   }
