@@ -1064,6 +1064,81 @@
        "url": "files/network/network-routing-pt-cheatsheet.pdf"
       }
      ]
+    },
+    {
+     "title": "دليل العنونة وتقسيم الشبكات — الشرح الكامل (IP Addressing & Subnetting)",
+     "category": "practice",
+     "html": [],
+     "pdf": [
+      {
+       "label": "الدليل",
+       "url": "files/network/IP Addressing & Subnetting Guide.pdf"
+      }
+     ]
+    },
+    {
+     "title": "تقسيم الشبكات: الجزء ٢ و ٣ — مسائل محلولة بخط اليد",
+     "category": "practice",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/part 2 , 3 IP Subnetting.pdf"
+      }
+     ]
+    },
+    {
+     "title": "إعداد الراوتر والتوجيه الثابت — ملحق العملي (ملف الشرح)",
+     "category": "practice",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/network/router_static_routing.pdf"
+      }
+     ]
+    },
+    {
+     "title": "ملفات الباكيت تريسر للعملي — افتحها في Cisco Packet Tracer",
+     "category": "practice",
+     "html": [],
+     "pdf": [
+      {
+       "label": "سكشن ١ و ٢",
+       "url": "files/network/sec1 and sec2.pkz"
+      },
+      {
+       "label": "VLANs",
+       "url": "files/network/section vlans.pkz"
+      },
+      {
+       "label": "أمان البورتات",
+       "url": "files/network/port.pkz"
+      },
+      {
+       "label": "IP الراوتر",
+       "url": "files/network/Router Ip.pkt"
+      },
+      {
+       "label": "مراجعة",
+       "url": "files/network/revision.pkt"
+      }
+     ]
+    },
+    {
+     "title": "صور سبورة أمان البورتات — أوامر السكشن ٤",
+     "category": "practice",
+     "html": [],
+     "pdf": [
+      {
+       "label": "صورة ١",
+       "url": "files/network/port-security-1.jpg"
+      },
+      {
+       "label": "صورة ٢",
+       "url": "files/network/port-security-2.jpg"
+      }
+     ]
     }
    ]
   }
