@@ -925,6 +925,51 @@
        "url": "files/network/story-l5-l6.pdf"
       }
      ]
+    },
+    {
+     "title": "العملي ١: الشبكة الأولى وPacket Tracer",
+     "html": [
+      {
+       "label": "الشرح",
+       "url": "files/network/practical-sec1.html"
+      }
+     ]
+    },
+    {
+     "title": "العملي ٢: إعداد السويتش من الـCLI",
+     "html": [
+      {
+       "label": "الشرح",
+       "url": "files/network/practical-sec2.html"
+      }
+     ]
+    },
+    {
+     "title": "العملي ٣: الـVLAN وتوزيع البورتات",
+     "html": [
+      {
+       "label": "الشرح",
+       "url": "files/network/practical-sec3.html"
+      }
+     ]
+    },
+    {
+     "title": "العملي ٤: تأمين البورتات (port security)",
+     "html": [
+      {
+       "label": "الشرح",
+       "url": "files/network/practical-sec4.html"
+      }
+     ]
+    },
+    {
+     "title": "المهام: تاسك ١ وتاسك ٢ محلولين",
+     "html": [
+      {
+       "label": "الشرح",
+       "url": "files/network/practical-tasks.html"
+      }
+     ]
     }
    ]
   }
