@@ -1,7 +1,7 @@
 {
  "title": "Study Hub",
  "owner": "Baraa",
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "subjects": [
   {
    "id": "oop",
@@ -918,6 +918,16 @@
       {
        "label": "ابدأ هنا",
        "url": "files/network/practical-index.html"
+      }
+     ]
+    },
+    {
+     "title": "تدريب ٩٢ سؤال: صح/غلط واختيار من متعدد — تصحيح فوري وسبب لكل سؤال",
+     "category": "practice",
+     "html": [
+      {
+       "label": "ابدأ التدريب",
+       "url": "files/network/network-practice-92.html"
       }
      ]
     },
