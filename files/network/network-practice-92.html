@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0f1e">
+<title>شبكات الحاسب — تدريب ٩٢ سؤال · Study Hub</title>
+<style>
+:root{--bg:#0a0f1e;--card:#131c38;--line:#24335f;--txt:#e8eefc;--dim:#9fb0d8;--accent:#4f8cff;--gold:#fbbf24;--goldbg:#2a2110;--ok:#34d399;--okbg:#0f2a24;--warn:#fb7185;--warnbg:#2a1218}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:760px;margin:0 auto;padding:16px 15px 90px}
+a{color:var(--accent)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.back{display:inline-block;text-decoration:none;font-size:13px;color:var(--dim);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.back:hover{color:var(--txt);border-color:#3a4f86}
+.lang{font:inherit;font-size:12.5px;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+h1{font-size:22px;line-height:1.35;margin:8px 0 4px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 16px}
+.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin:14px 0}
+.part h2{font-size:16px;margin:0 0 2px}
+.part .meta{color:var(--dim);font-size:12.5px;margin:0 0 12px}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+.setbtn{font:inherit;text-align:start;background:#0d1730;border:1px solid #22345f;border-radius:11px;padding:10px 12px;color:var(--txt);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.setbtn:hover{border-color:#3a5f9f}
+.setbtn .t{font-size:14px;font-weight:600}
+.setbtn .s{font-size:11.5px;color:var(--dim)}
+.setbtn.done{border-color:#2a6b57;background:#0f2a24}
+.setbtn.done .s{color:#7fe0bf}
+.bar{height:6px;border-radius:999px;background:#0d1730;border:1px solid #22345f;overflow:hidden;margin:2px 0 14px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px;color:var(--dim);font-size:12.5px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px}
+.qno{display:inline-block;font-size:12px;color:var(--gold);background:var(--goldbg);border:1px solid #5b4712;border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.qtext{direction:ltr;text-align:left;font-size:16px;line-height:1.55;margin:0 0 14px;unicode-bidi:isolate}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;direction:ltr;background:#0d1730;border:1px solid #22345f;border-radius:11px;padding:11px 13px;color:var(--txt);cursor:pointer;display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.opt:hover:not(:disabled){border-color:#3a5f9f}
+.opt .k{flex:0 0 auto;font-weight:700;color:var(--accent);min-width:18px}
+.opt:disabled{cursor:default;opacity:1}
+.opt.right{border-color:#2a7a5f;background:var(--okbg)}
+.opt.right .k{color:var(--ok)}
+.opt.wrong{border-color:#7a2a3a;background:var(--warnbg)}
+.opt.wrong .k{color:var(--warn)}
+.fb{margin-top:14px;border-radius:12px;padding:12px 13px;font-size:14px;display:none}
+.fb.on{display:block}
+.fb.ok{background:var(--okbg);border:1px solid #2a7a5f}
+.fb.no{background:var(--warnbg);border:1px solid #7a2a3a}
+.fb b{display:block;margin-bottom:4px}
+.fb .why{color:#dfe8ff;font-size:13.5px}
+.fb .why .en{display:block;direction:ltr;text-align:left}
+html[data-lang="ar"] .fb .why .en{display:none}
+html[data-lang="en"] .fb .why .ar{display:none}
+html[data-lang="en"] .fb .why .en{display:block}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.btn{font:inherit;font-size:14px;border-radius:11px;padding:10px 16px;border:1px solid #22345f;background:#0d1730;color:var(--txt);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#04122e;font-weight:700}
+.btn.ghost{background:transparent}
+.btn:hover{filter:brightness(1.1)}
+.result{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.result .big{font-size:30px;font-weight:800;margin:2px 0 6px;direction:ltr;text-align:right}
+.result .big span{font-size:15px;color:var(--dim);font-weight:500}
+.wronglist{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.wronglist li{background:#0d1730;border:1px solid #22345f;border-radius:10px;padding:10px 12px;font-size:13.5px}
+.wronglist .qt{direction:ltr;text-align:left;color:#dfe8ff}
+.wronglist .ans{color:var(--ok);font-size:12.5px;margin-top:4px;direction:ltr;text-align:left}
+.wronglist .rs{color:var(--dim);font-size:12.5px;margin-top:4px}
+html[data-lang="ar"] .wronglist .rs .en{display:none}
+html[data-lang="en"] .wronglist .rs .ar{display:none}
+html[data-lang="en"] .wronglist .rs .en{display:block}
+.hide{display:none!important}
+.foot{margin-top:22px;color:var(--dim);font-size:12px;text-align:center}
+.foot button{font:inherit;font-size:12px;color:var(--dim);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;margin-top:8px}
+.tip{background:#101a33;border:1px solid #1e2a4d;border-radius:11px;padding:10px 12px;font-size:12.5px;color:#cfd9f0;margin:12px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../../index.html#network" id="back">← الرجوع للهب</a>
+    <button class="lang" id="lang" type="button">English</button>
+  </div>
+  <h1 id="title">شبكات الحاسب — تدريب ٩٢ سؤال</h1>
+  <p class="sub" id="subtitle">صح / غلط واختيار من متعدد: تجاوب وتشوف على طول صح ولا غلط، ومعاه السبب.</p>
+
+  <div id="home"></div>
+  <div id="play" class="hide"></div>
+  <div class="foot"><button id="reset" type="button">مسح التقدم</button></div>
+</div>
+<script>
+const DATA = {"tf":[{"n":1,"q":"A computer network consists of two or more devices linked to share data, hardware, and services.","opts":["True","False"],"a":0,"en":"That is the definition: two or more devices sharing data, hardware and services.","ar":"ده تعريف الشبكة: جهازين أو أكتر متوصلين يتشاركوا بيانات وأجهزة وخدمات."},{"n":2,"q":"A computer network is used only for sharing files; it cannot provide communication or shared hardware.","opts":["True","False"],"a":1,"en":"Networks also carry communication and shared hardware; file sharing is only one use.","ar":"الشبكة بتنقل كلام واتصال وتشارك أجهزة كمان، مش ملفات بس."},{"n":3,"q":"A major disadvantage of networks is security risks and vulnerabilities.","opts":["True","False"],"a":0,"en":"Security is a real drawback: more entry points and data travelling between devices.","ar":"الأمان عيب حقيقي: نقط دخول أكتر وبيانات ماشية بين الأجهزة."},{"n":4,"q":"A PAN usually covers a few meters around an individual user.","opts":["True","False"],"a":0,"en":"PAN = personal area network, a few meters, like Bluetooth earbuds.","ar":"PAN = شبكة شخصية، كام متر حوالين المستخدم زي سماعة بلوتوث."},{"n":5,"q":"A LAN connects devices across the whole world.","opts":["True","False"],"a":1,"en":"A LAN is one room, lab or building. The worldwide one is a WAN.","ar":"الـ LAN لغرفة أو معمل أو مبنى. اللي بتمس الدنيا كلها هي الـ WAN."},{"n":6,"q":"A MAN may cover an entire city or a large university campus.","opts":["True","False"],"a":0,"en":"MAN = metropolitan area network: a city or a big campus.","ar":"MAN = شبكة مدينة أو حرم جامعي كبير."},{"n":7,"q":"The Internet is an example of a WAN.","opts":["True","False"],"a":0,"en":"The Internet is the largest WAN.","ar":"الإنترنت أكبر مثال على الـ WAN."},{"n":8,"q":"A router, switch, and hub are examples of end devices.","opts":["True","False"],"a":1,"en":"They are intermediary devices. End devices are PCs, printers, phones.","ar":"دي أجهزة وسيطة (intermediary). الأجهزة الطرفية هي الكمبيوتر والطابعة والموبايل."},{"n":9,"q":"Copper UTP, fiber optic cable, and Wi-Fi can be used as network media.","opts":["True","False"],"a":0,"en":"All three carry data: copper, fiber and wireless.","ar":"التلاتة بتنقل بيانات: نحاس وفايبر ولاسلكي."},{"n":10,"q":"In Packet Tracer, a straight-through cable is shown for connecting a PC to a switch.","opts":["True","False"],"a":0,"en":"PC to switch: different devices, so straight-through.","ar":"كمبيوتر لسويتش = أجهزة مختلفة، يبقى straight-through."},{"n":11,"q":"A crossover cable is used in the section's example to connect PC to PC.","opts":["True","False"],"a":0,"en":"Same device type on both ends needs a crossover cable.","ar":"نفس نوع الجهاز في الطرفين محتاج crossover."},{"n":12,"q":"Fiber optic links are used for long-distance, high-speed connections.","opts":["True","False"],"a":0,"en":"Fiber carries light with low loss, so it suits long, fast links.","ar":"الفايبر بينقل ضوء بفقد قليل، فبيصلح للمسافات الطويلة والسرعة العالية."},{"n":13,"q":"Simulation Mode allows packets to be watched as they travel through the network.","opts":["True","False"],"a":0,"en":"Simulation mode steps through events and shows the packet path.","ar":"وضع المحاكاة بيمشي خطوة خطوة وبيوريك الباكت رايح فين."},{"n":14,"q":"User EXEC mode uses the prompt Switch#.","opts":["True","False"],"a":1,"en":"Switch> is User EXEC. Switch# is Privileged EXEC.","ar":"Switch> هي User EXEC، و Switch# هي Privileged EXEC."},{"n":15,"q":"The enable command moves from User EXEC to Privileged EXEC.","opts":["True","False"],"a":0,"en":"enable raises you to Switch#.","ar":"أمر enable بينقلك لـ Switch#."},{"n":16,"q":"The configure terminal command enters Global Configuration mode.","opts":["True","False"],"a":0,"en":"From Switch# to Switch(config)#.","ar":"من Switch# لـ Switch(config)#."},{"n":17,"q":"The end command can return from a configuration mode directly to Privileged EXEC.","opts":["True","False"],"a":0,"en":"end jumps straight back to Switch# from any config mode.","ar":"أمر end بيرجعك على طول لـ Switch# من أي وضع إعداد."},{"n":18,"q":"The hostname command changes the switch's displayed device name.","opts":["True","False"],"a":0,"en":"hostname SW1 changes the name shown in the prompt.","ar":"hostname SW1 بيغيّر الاسم اللي ظاهر في الـ prompt."},{"n":19,"q":"Switch names may contain spaces.","opts":["True","False"],"a":1,"en":"The name must be one word; a space breaks the prompt.","ar":"الاسم لازم يكون كلمة واحدة، المسافة بتكسر الـ prompt."},{"n":20,"q":"If enable secret and enable password are both configured, enable secret takes precedence.","opts":["True","False"],"a":0,"en":"enable secret is hashed and overrides enable password.","ar":"enable secret مشفّر وقوي، وبيغلب enable password."},{"n":21,"q":"The login command makes the configured console password required for access.","opts":["True","False"],"a":0,"en":"Without login the password is not asked for.","ar":"من غير login مفيش باسورد بيتطلب."},{"n":22,"q":"service password-encryption uses strong encryption that cannot be reversed.","opts":["True","False"],"a":1,"en":"It is weak type 7 and can be reversed. It only hides the password from a quick look.","ar":"تشفيره ضعيف (type 7) وينفع يترجع. بيخفي الباسورد من نظرة سريعة بس."},{"n":23,"q":"A VLAN divides one physical network into separate logical networks.","opts":["True","False"],"a":0,"en":"VLANs are logical separation inside one switch.","ar":"الـ VLAN فصل منطقي جوه سويتش واحد."},{"n":24,"q":"Devices in different VLANs can communicate with each other by default on the same switch.","opts":["True","False"],"a":1,"en":"Different VLANs are isolated; they need a router or Layer 3 device.","ar":"الـ VLANs المختلفة معزولة، ومحتاجة راوتر أو جهاز Layer 3."},{"n":25,"q":"The normal VLAN range is 1-1005.","opts":["True","False"],"a":0,"en":"Normal 1-1005, extended 1006-4094.","ar":"العادي 1-1005، والممتد 1006-4094."},{"n":26,"q":"Extended VLAN IDs range from 1006 to 4094.","opts":["True","False"],"a":0,"en":"That is the extended range.","ar":"ده المدى الممتد."},{"n":27,"q":"show vlan brief is used to verify VLAN information.","opts":["True","False"],"a":0,"en":"It lists the VLANs and the ports in each.","ar":"بيعرض الـ VLANs والبورتات اللي جواها."},{"n":28,"q":"Port Security is a Layer 2 security feature based on connected-device MAC addresses.","opts":["True","False"],"a":0,"en":"It filters access by MAC address on the switch port.","ar":"بيفلتر الدخول بالـ MAC على بورت السويتش."},{"n":29,"q":"Port Security requires an explicit static Access mode; dynamic ports are rejected.","opts":["True","False"],"a":0,"en":"The port must be set to access mode first (switchport mode access).","ar":"البورت لازم يكون access mode الأول (switchport mode access)."},{"n":30,"q":"Sticky MAC automatically binds the first connected MAC address into running-config.","opts":["True","False"],"a":0,"en":"sticky learns the first MAC and writes it into the running config.","ar":"sticky بيتعلم أول MAC وبيحفظه في الـ running-config."},{"n":31,"q":"The default Port Security violation mode is Shutdown.","opts":["True","False"],"a":0,"en":"Shutdown is the default violation mode.","ar":"Shutdown هو الافتراضي عند المخالفة."},{"n":32,"q":"Restrict silently drops unauthorized traffic without a violation counter or Syslog alert.","opts":["True","False"],"a":1,"en":"Restrict drops and also counts and logs. Protect is the silent one.","ar":"Restrict بيعدّ وبيسجّل. اللي بيسكت خالص هو Protect."},{"n":33,"q":"Protect keeps the port active and silently drops unauthorized traffic without a violation counter or Syslog alert.","opts":["True","False"],"a":0,"en":"That is exactly Protect.","ar":"ده بالظبط Protect."},{"n":34,"q":"PPP encapsulation must match on both ends of a serial WAN link.","opts":["True","False"],"a":0,"en":"Mismatched encapsulation keeps the serial link down.","ar":"لو الاتنين مش نفس الـ encapsulation الخط يفضل down."},{"n":35,"q":"A serial link becomes UP when only one side is active.","opts":["True","False"],"a":1,"en":"Both ends must be up; one side keeps the link down.","ar":"الطرفين لازم يكونوا up، طرف واحد بس يخلي الخط down."},{"n":36,"q":"A static route is manually configured by the network administrator.","opts":["True","False"],"a":0,"en":"Static routes are typed in by hand, not learned.","ar":"الراوت الثابت بيتكتب بالإيد، مش بيتعلم لوحده."},{"n":37,"q":"In show ip route, S indicates a static route and C/L indicate connected networks and local IPs.","opts":["True","False"],"a":0,"en":"S static, C connected, L local.","ar":"S ثابت، C متصل، L محلي."},{"n":38,"q":"The IP address after the word via is the local router's own interface address.","opts":["True","False"],"a":1,"en":"via is the next hop: the neighbouring router's address, not yours.","ar":"اللي بعد via هو الـ next hop: عنوان الراوتر المجاور، مش بتاعك."},{"n":39,"q":"For end-to-end ping between the two remote LANs, routes are required in both directions.","opts":["True","False"],"a":0,"en":"Traffic must be routable there and back.","ar":"الترافيك لازم يلاقي طريق رايح وجاي."},{"n":40,"q":"An IPv4 address contains 32 bits divided into four octets.","opts":["True","False"],"a":0,"en":"4 octets x 8 bits = 32 bits.","ar":"٤ خانات × ٨ بت = ٣٢ بت."},{"n":41,"q":"Each IPv4 octet has a decimal range from 0 to 255.","opts":["True","False"],"a":0,"en":"8 bits gives 0 to 255.","ar":"٨ بت بتدي من ٠ لـ ٢٥٥."},{"n":42,"q":"A /24 prefix has 24 network bits and 8 host bits.","opts":["True","False"],"a":0,"en":"32 - 24 = 8 host bits.","ar":"٣٢ - ٢٤ = ٨ بت للأجهزة."},{"n":43,"q":"The broadcast address can be assigned to an ordinary end device as a usable host address.","opts":["True","False"],"a":1,"en":"The broadcast address is reserved and cannot be given to a host.","ar":"عنوان البث محجوز ومينفعش ياخده جهاز."},{"n":44,"q":"The 127.0.0.0/8 range is reserved for local host diagnostics.","opts":["True","False"],"a":0,"en":"Loopback range, used to test the local machine.","ar":"مدى الـ loopback لاختبار الجهاز نفسه."},{"n":45,"q":"Class D addresses are used for multicast.","opts":["True","False"],"a":0,"en":"224-239 is Class D, multicast.","ar":"٢٢٤-٢٣٩ كلاس D، بتستخدم للـ multicast."},{"n":46,"q":"Class E is reserved for experimental purposes.","opts":["True","False"],"a":0,"en":"240-255 is Class E, experimental.","ar":"٢٤٠-٢٥٥ كلاس E، للتجارب."},{"n":47,"q":"A /24 network divided into four equal subnets uses a /26 prefix.","opts":["True","False"],"a":0,"en":"Two borrowed bits give four subnets, so /26.","ar":"بتاخد بتين = ٤ شبكات، يبقى /26."},{"n":48,"q":"A /26 subnet has 64 total addresses and 62 usable host addresses.","opts":["True","False"],"a":0,"en":"64 addresses minus network and broadcast = 62 usable.","ar":"٦٤ عنوان ناقص عنوان الشبكة والبث = ٦٢ قابل للاستخدام."},{"n":49,"q":"To create at least seven equal subnets from a /24 network, three bits must be borrowed.","opts":["True","False"],"a":0,"en":"2^3 = 8, which covers seven subnets. Two bits only give four.","ar":"٢ أس ٣ = ٨ شبكات، تكفي السبعة. بتين بس بيدّوا ٤."}],"mcq":[{"n":1,"q":"Which item is a reason for using a computer network?","opts":["Sharing data and resources","Preventing all communication","Removing hardware","Disabling services"],"a":0,"en":"Sharing data and resources is the reason networks exist.","ar":"تشارك البيانات والموارد هو سبب وجود الشبكة."},{"n":2,"q":"Which network type covers a few meters around one user?","opts":["WAN","MAN","PAN","LAN"],"a":2,"en":"PAN = personal area network, a few meters.","ar":"PAN = شبكة شخصية، كام متر."},{"n":3,"q":"Which network type commonly connects devices in one lab or building?","opts":["PAN","LAN","WAN","MAN"],"a":1,"en":"One lab or building is a LAN.","ar":"معمل أو مبنى واحد = LAN."},{"n":4,"q":"Which is an intermediate network device?","opts":["Laptop","Printer","Router","Desktop PC"],"a":2,"en":"A router is an intermediate device; the others are end devices.","ar":"الراوتر جهاز وسيط، والباقي أجهزة طرفية."},{"n":5,"q":"Which cable does the Section 1 lab use to connect two PCs directly?","opts":["Straight-through","Crossover","Fiber optic","Console only"],"a":1,"en":"PC to PC = same device type, so crossover.","ar":"كمبيوتر لكمبيوتر = نفس النوع، يبقى crossover."},{"n":6,"q":"Which cable is indicated for PC to Switch in Section 1?","opts":["Crossover","Fiber optic","Straight-through","Serial"],"a":2,"en":"PC to switch = different devices, so straight-through.","ar":"كمبيوتر لسويتش = أجهزة مختلفة، يبقى straight-through."},{"n":7,"q":"Which command changes from User EXEC to Privileged EXEC?","opts":["disable","enable","exit","hostname"],"a":1,"en":"enable moves from Switch> to Switch#.","ar":"enable بينقلك من Switch> لـ Switch#."},{"n":8,"q":"Which prompt indicates Global Configuration mode?","opts":["Switch>","Switch#","Switch(config)#","Switch(config-if)#"],"a":2,"en":"Switch(config)# is global configuration.","ar":"Switch(config)# هي وضع الإعداد العام."},{"n":9,"q":"Which command enters Global Configuration mode from Privileged EXEC?","opts":["configure terminal","show vlan","ping","disable"],"a":0,"en":"configure terminal enters global config.","ar":"configure terminal بيدخل وضع الإعداد العام."},{"n":10,"q":"Which command returns from Privileged EXEC to User EXEC?","opts":["enable","end","disable","login"],"a":2,"en":"disable goes back to Switch>.","ar":"disable بيرجعك لـ Switch>."},{"n":11,"q":"Which command sets the device name to SW1?","opts":["name SW1","hostname SW1","device SW1","switch SW1"],"a":1,"en":"hostname SW1 sets the name.","ar":"hostname SW1 بيحدد الاسم."},{"n":12,"q":"Which command sets the privileged password using the preferred secret method?","opts":["enable secret","line console 0","login","service password"],"a":0,"en":"enable secret is the preferred, hashed method.","ar":"enable secret هو الطريقة المفضلة والمشفّرة."},{"n":13,"q":"Which sequence secures the console line?","opts":["line console 0 then password then login","enable then ping then exit","vlan then name then show","interface then no shutdown then ping"],"a":0,"en":"line console 0, set the password, then login makes it required.","ar":"line console 0، تحط الباسورد، وبعدين login يخليه مطلوب."},{"n":14,"q":"What does service password-encryption do according to Section 2?","opts":["Deletes all passwords","Scrambles plain-text passwords in the configuration","Creates a VLAN","Turns off console access"],"a":1,"en":"It scrambles plain-text passwords, weakly (type 7).","ar":"بيشفّر الباسوردات الظاهرة بشكل ضعيف (type 7)."},{"n":15,"q":"Where are normal-range VLANs stored according to Section 3?","opts":["vlan.dat","startup.bin","hosts.txt","ip route"],"a":0,"en":"Normal-range VLANs live in vlan.dat.","ar":"الـ VLANs العادية متخزنة في vlan.dat."},{"n":16,"q":"Which command assigns a switch access port to a VLAN?","opts":["switchport access vlan","ip route","enable secret","show ip route"],"a":0,"en":"switchport access vlan X puts the port in that VLAN.","ar":"switchport access vlan X بيحط البورت في الـ VLAN دي."},{"n":17,"q":"Which command verifies VLAN membership in a brief format?","opts":["show running-config","show vlan brief","show ip route","show version"],"a":1,"en":"show vlan brief lists VLANs and their ports.","ar":"show vlan brief بيعرض الـ VLANs وبورتاتها."},{"n":18,"q":"What is the main purpose of Port Security?","opts":["Assign IP addresses","Restrict port access based on MAC address","Create WAN routes","Change a hostname"],"a":1,"en":"It restricts the port by MAC address.","ar":"بيمنع أو يسمح بالـ MAC على البورت."},{"n":19,"q":"What does the Maximum Limit setting define in Port Security?","opts":["Number of VLANs","Allowed number of MAC addresses","Number of routers","Cable length"],"a":1,"en":"Maximum = how many MAC addresses the port may learn.","ar":"الحد الأقصى = كام MAC البورت يقدر يتعلمهم."},{"n":20,"q":"Which violation mode disables the port and places it in Err-Disabled state?","opts":["Protect","Restrict","Shutdown","Access"],"a":2,"en":"Shutdown puts the port in err-disabled.","ar":"Shutdown بيوقف البورت ويخليه err-disabled."},{"n":21,"q":"Which violation mode keeps the port active, increments the violation counter, and sends a Syslog alert?","opts":["Restrict","Protect","Shutdown","Sticky"],"a":0,"en":"Restrict keeps it up, counts and logs.","ar":"Restrict بيسيبه شغال، بيعدّ ويسجّل."},{"n":22,"q":"Which violation mode silently drops unauthorized traffic, with no counter increment and no Syslog alert?","opts":["Shutdown","Protect","Restrict","Dynamic"],"a":1,"en":"Protect drops silently with no counter and no log.","ar":"Protect بيرمي من غير عدّاد ومن غير تسجيل."},{"n":23,"q":"What is the IPv4 address length?","opts":["8 bits","16 bits","32 bits","64 bits"],"a":2,"en":"IPv4 is 32 bits.","ar":"IPv4 طوله ٣٢ بت."},{"n":24,"q":"How many bits are in each IPv4 octet?","opts":["4","8","16","32"],"a":1,"en":"Each octet is 8 bits.","ar":"كل خانة ٨ بت."},{"n":25,"q":"What is the default subnet mask for Class C in the classful table?","opts":["255.0.0.0","255.255.0.0","255.255.255.0","255.255.255.252"],"a":2,"en":"Class C default mask is 255.255.255.0 (/24).","ar":"ماسك كلاس C الافتراضي 255.255.255.0 يعني /24."},{"n":26,"q":"Which first-octet range identifies Class B?","opts":["1-126","128-191","192-223","224-239"],"a":1,"en":"Class B starts at 128 and ends at 191.","ar":"كلاس B من ١٢٨ لـ ١٩١."},{"n":27,"q":"Which class is associated with multicast?","opts":["Class A","Class B","Class D","Class E"],"a":2,"en":"Class D (224-239) is multicast.","ar":"كلاس D (٢٢٤-٢٣٩) للـ multicast."},{"n":28,"q":"What is the network address of 192.168.1.0/24?","opts":["192.168.1.1","192.168.1.0","192.168.1.254","192.168.1.255"],"a":1,"en":"The network address is the .0 address itself.","ar":"عنوان الشبكة هو نفسه .0."},{"n":29,"q":"What is the broadcast address of 192.168.1.0/24?","opts":["192.168.1.0","192.168.1.1","192.168.1.254","192.168.1.255"],"a":3,"en":"The last address, .255, is the broadcast.","ar":"آخر عنوان .255 هو البث."},{"n":30,"q":"How many usable hosts are available in a /24 network?","opts":["62","126","254","510"],"a":2,"en":"256 - 2 = 254 usable hosts.","ar":"٢٥٦ - ٢ = ٢٥٤ جهاز."},{"n":31,"q":"What is the network address of 45.110.24.10/8?","opts":["45.110.0.0","45.0.0.0","45.255.255.255","45.110.24.0"],"a":1,"en":"/8 keeps only the first octet, so 45.0.0.0.","ar":"/8 بياخد أول خانة بس، يبقى 45.0.0.0."},{"n":32,"q":"What is the broadcast address of 162.210.65.9/16?","opts":["162.210.0.0","162.210.255.255","162.210.65.255","162.255.255.255"],"a":1,"en":"/16 keeps two octets and fills the rest with 255.","ar":"/16 بيثبت خانتين والباقي ٢٥٥."},{"n":33,"q":"Which prefix corresponds to subnet mask 255.255.255.192?","opts":["/24","/25","/26","/27"],"a":2,"en":"192 = 11000000, two extra bits, so /26.","ar":"١٩٢ = 11000000، بتين زيادة، يبقى /26."},{"n":34,"q":"How many usable host addresses are in each /26 subnet?","opts":["30","62","126","254"],"a":1,"en":"64 addresses - 2 = 62 usable.","ar":"٦٤ عنوان - ٢ = ٦٢ قابل للاستخدام."},{"n":35,"q":"When a /24 network is divided into four equal subnets, what is the new prefix?","opts":["/25","/26","/27","/28"],"a":1,"en":"Four subnets need two bits, so /26.","ar":"٤ شبكات محتاجة بتين، يبقى /26."},{"n":36,"q":"A /24 network is divided into at least seven equal subnets. What prefix provides enough subnets?","opts":["/25","/26","/27","/28"],"a":2,"en":"Three bits give 8 subnets, so /27. Two bits only give 4.","ar":"تلات بتات بتدي ٨ شبكات، يبقى /27. بتين بيدّوا ٤ بس."},{"n":37,"q":"What is the broadcast address of the first /26 subnet in 192.168.1.0/24?","opts":["192.168.1.31","192.168.1.63","192.168.1.64","192.168.1.127"],"a":1,"en":"The first /26 runs .0 to .63, so the broadcast is .63.","ar":"أول /26 من .0 لـ .63، فالبث .63."},{"n":38,"q":"What is the first usable host in the second /26 subnet of 192.168.1.0/24?","opts":["192.168.1.64","192.168.1.65","192.168.1.66","192.168.1.127"],"a":1,"en":"The second subnet starts at .64, so its first host is .65.","ar":"تاني شبكة بتبدأ .64، فأول جهاز فيها .65."},{"n":39,"q":"Which command activates a router interface?","opts":["shutdown","no shutdown","disable","login"],"a":1,"en":"no shutdown brings the interface up.","ar":"no shutdown بيشغّل الواجهة."},{"n":40,"q":"Which command configures PPP encapsulation on a serial interface?","opts":["encapsulation ppp","switchport access vlan","service password-encryption","hostname"],"a":0,"en":"encapsulation ppp sets PPP on the serial interface.","ar":"encapsulation ppp بيحط PPP على واجهة السيريال."},{"n":41,"q":"What is the next-hop address in the left-router static route example?","opts":["192.168.1.1","192.168.1.2","10.1.1.2","10.1.1.1"],"a":2,"en":"The next hop is the other router's serial address, 10.1.1.2.","ar":"الـ next hop هو عنوان السيريال للراوتر التاني، 10.1.1.2."},{"n":42,"q":"Which command displays the routing table?","opts":["show vlan brief","show ip route","show version","show running-config"],"a":1,"en":"show ip route prints the routing table.","ar":"show ip route بيعرض جدول الراوتنج."},{"n":43,"q":"What is the default gateway configured on PC4 in the router lab?","opts":["192.168.1.1","192.168.1.2","10.1.1.1","192.168.2.1"],"a":0,"en":"PC4's gateway is the router LAN interface, 192.168.1.1.","ar":"بوابة PC4 هي واجهة الراوتر على الشبكة المحلية، 192.168.1.1."}]};
+const SET = 10;
+const KEY = 'net.practice.92.v1';
+const LKEY = 'net.practice.lang';
+
+const T = {
+  ar: {
+    back: '← الرجوع للهب', title: 'شبكات الحاسب — تدريب ٩٢ سؤال',
+    subtitle: 'صح / غلط واختيار من متعدد: تجاوب وتشوف على طول صح ولا غلط، ومعاه السبب.',
+    part1: 'الجزء الأول — صح / غلط', part2: 'الجزء الثاني — اختيار من متعدد',
+    nQ: 'سؤال', nDone: 'خلصت', set: 'المجموعة',
+    qOf: 'السؤال', of: 'من', pick: 'اختر إجابة', pickTF: 'اختر صح أو غلط',
+    correct: 'صح عليك', wrong: 'مش صح', why: 'السبب', right: 'الإجابة الصح',
+    next: 'التالي', finish: 'خلص المجموعة', score: 'نتيجتك', outOf: 'من',
+    review: 'راجع اللي غلطت فيه', redo: 'أعد المجموعة', nextSet: 'المجموعة اللي بعدها',
+    backHome: 'كل المجموعات', reset: 'مسح التقدم', resetDone: 'اتمسح',
+    tip: 'السؤال والاختيارات بالإنجليزي زي الامتحان، والسبب بالعربي. الاختيار بيتقفل بعد أول إجابة.',
+    allSets: 'المجموعات', done: 'خلصت', empty: 'لسه ما بدأتش',
+    langBtn: 'English', nothingWrong: 'مفيش ولا غلطة، تمام كده.',
+    progress: 'خلصت', rightSoFar: 'صح'
+  },
+  en: {
+    back: '← Back to hub', title: 'Computer Networks — 92-question practice',
+    subtitle: 'True/False and multiple choice: answer and see straight away whether it is right, with the reason.',
+    part1: 'Part 1 — True / False', part2: 'Part 2 — Multiple choice',
+    nQ: 'questions', nDone: 'done', set: 'Set',
+    qOf: 'Question', of: 'of', pick: 'Pick one', pickTF: 'Pick True or False',
+    correct: 'Correct', wrong: 'Not right', why: 'Why', right: 'Correct answer',
+    next: 'Next', finish: 'Finish set', score: 'Your score', outOf: 'out of',
+    review: 'What you missed', redo: 'Redo this set', nextSet: 'Next set',
+    backHome: 'All sets', reset: 'Reset progress', resetDone: 'Cleared',
+    tip: 'Questions and options stay in English like the exam; the reason follows the language you pick. An answer locks after the first tap.',
+    allSets: 'Sets', done: 'done', empty: 'not started',
+    langBtn: 'عربي', nothingWrong: 'Nothing wrong in this set.',
+    progress: 'Answered', rightSoFar: 'Correct'
+  }
+};
+let LANG = localStorage.getItem(LKEY) || 'ar';
+if (LANG !== 'ar' && LANG !== 'en') LANG = 'ar';
+
+function t(k) { return (T[LANG] && T[LANG][k]) || T.en[k]; }
+function num(n) { n = String(n); return LANG === 'ar' ? n.replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : n; }
+function el(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+function setsOf(part) {
+  const items = DATA[part], out = [];
+  for (let i = 0; i < items.length; i += SET) {
+    out.push({ id: part + (out.length + 1), part, from: i, items: items.slice(i, i + SET) });
+  }
+  return out;
+}
+const SETS = setsOf('tf').concat(setsOf('mcq'));
+
+function scoreOf(s) {
+  const rec = store[s.id] || {}; let done = 0, right = 0;
+  s.items.forEach((q, i) => { if (rec[i] != null) { done++; if (rec[i] === q.a) right++; } });
+  return { done, right, total: s.items.length };
+}
+
+function renderHome() {
+  el('play').classList.add('hide'); el('home').classList.remove('hide');
+  el('title').textContent = t('title'); el('subtitle').textContent = t('subtitle');
+  el('back').textContent = t('back'); el('reset').textContent = t('reset');
+  let doneAll = 0, rightAll = 0;
+  SETS.forEach(s => { const sc = scoreOf(s); doneAll += sc.done; rightAll += sc.right; });
+  let h = '<div class="part" style="margin-top:4px;padding:11px 14px"><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--dim)">' +
+    '<span>' + esc(t('progress')) + ': <strong style="color:var(--txt)">' + num(doneAll) + ' / ' + num(92) + '</strong></span>' +
+    '<span>' + esc(t('rightSoFar')) + ': <strong style="color:var(--ok)">' + num(rightAll) + '</strong></span></div></div>' +
+    '<p class="tip">' + esc(t('tip')) + '</p>';
+  [['tf', t('part1')], ['mcq', t('part2')]].forEach(([p, label]) => {
+    const list = SETS.filter(s => s.part === p);
+    h += '<div class="part"><h2>' + esc(label) + ' <span style="color:var(--dim);font-weight:400">(' + num(DATA[p].length) + ')</span></h2>' +
+      '<p class="meta">' + num(list.length) + ' ' + esc(t('allSets')) + '</p><div class="sets">';
+    list.forEach(s => {
+      const sc = scoreOf(s);
+      const done = sc.done === sc.total;
+      h += '<button class="setbtn' + (done ? ' done' : '') + '" data-set="' + s.id + '">' +
+        '<span class="t">' + esc(t('set')) + ' ' + num(SETS.indexOf(s) % 5 + 1) + '</span>' +
+        '<span class="s">' + num(sc.total) + ' ' + esc(t('nQ')) + ' · ' +
+        (sc.done ? num(sc.right) + '/' + num(sc.total) : esc(t('empty'))) + '</span></button>';
+    });
+    h += '</div></div>';
+  });
+  el('home').innerHTML = h;
+  el('home').querySelectorAll('.setbtn').forEach(b => b.addEventListener('click', () => openSet(b.dataset.set)));
+}
+
+let cur = null;
+function openSet(id) {
+  const s = SETS.find(x => x.id === id); if (!s) return;
+  cur = { set: s, i: 0 };
+  el('home').classList.add('hide'); el('play').classList.remove('hide');
+  drawQ();
+}
+
+function drawQ() {
+  const s = cur.set, q = s.items[cur.i], rec = store[s.id] || {};
+  const chosen = rec[cur.i];
+  const answered = chosen != null;
+  const idxInPart = SETS.filter(x => x.part === s.part).indexOf(s) + 1;
+  let h = '<div class="qhead"><span>' + esc(t('set')) + ' ' + num(idxInPart) + ' · ' + esc(t('qOf')) + ' ' +
+    num(cur.i + 1) + ' ' + esc(t('of')) + ' ' + num(s.items.length) + '</span>' +
+    '<button class="btn ghost" id="tohome" type="button" style="padding:4px 10px;font-size:12px">' + esc(t('backHome')) + '</button></div>';
+  h += '<div class="bar"><i style="width:' + Math.round((cur.i) / s.items.length * 100) + '%"></i></div>';
+  h += '<div class="qcard"><span class="qno">' + num(q.n) + '</span>' +
+    '<p class="qtext">' + esc(q.q) + '</p><div class="opts">';
+  q.opts.forEach((o, k) => {
+    let cls = 'opt';
+    if (answered) {
+      if (k === q.a) cls += ' right';
+      else if (k === chosen) cls += ' wrong';
+    }
+    const key = s.part === 'tf' ? (k === 0 ? 'T' : 'F') : 'ABCD'[k];
+    h += '<button class="' + cls + '" data-k="' + k + '"' + (answered ? ' disabled' : '') + '>' +
+      '<span class="k">' + key + '</span><span>' + esc(o) + '</span></button>';
+  });
+  h += '</div>';
+  if (answered) {
+    const ok = chosen === q.a;
+    const rightText = s.part === 'tf' ? q.opts[q.a] : 'ABCD'[q.a] + ') ' + q.opts[q.a];
+    h += '<div class="fb on ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '✓ ' + esc(t('correct')) : '✗ ' + esc(t('wrong'))) + '</b>' +
+      (ok ? '' : '<div style="font-size:13px;margin-bottom:6px">' + esc(t('right')) + ': <strong>' + esc(rightText) + '</strong></div>') +
+      '<div class="why"><span style="color:var(--dim);font-size:12px">' + esc(t('why')) + '</span>' +
+      '<span class="en">' + esc(q.en) + '</span><span class="ar">' + esc(q.ar) + '</span></div></div>';
+  }
+  h += '<div class="actions">';
+  if (answered && cur.i < s.items.length - 1) h += '<button class="btn primary" id="next" type="button">' + esc(t('next')) + ' →</button>';
+  if (answered && cur.i === s.items.length - 1) h += '<button class="btn primary" id="finish" type="button">' + esc(t('finish')) + '</button>';
+  h += '</div></div>';
+  el('play').innerHTML = h;
+
+  el('tohome').addEventListener('click', renderHome);
+  el('play').querySelectorAll('.opt').forEach(b => {
+    if (!b.disabled) b.addEventListener('click', () => answer(+b.dataset.k));
+  });
+  const nx = el('next'); if (nx) nx.addEventListener('click', () => { cur.i++; drawQ(); });
+  const fn = el('finish'); if (fn) fn.addEventListener('click', showResult);
+}
+
+function answer(k) {
+  const s = cur.set;
+  store[s.id] = store[s.id] || {};
+  if (store[s.id][cur.i] != null) return;
+  store[s.id][cur.i] = k; save(); drawQ();
+}
+
+function showResult() {
+  const s = cur.set, sc = scoreOf(s);
+  const idxInPartR = SETS.filter(x => x.part === s.part).indexOf(s) + 1;
+  let h = '<div class="qhead"><span>' + esc(t('set')) + ' ' + num(idxInPartR) + '</span><button class="btn ghost" id="tohome" type="button" style="padding:4px 10px;font-size:12px">' + esc(t('backHome')) + '</button></div>';
+  h += '<div class="result"><div style="color:var(--dim);font-size:13px">' + esc(t('score')) + '</div>' +
+    '<div class="big">' + num(sc.right) + ' <span>/ ' + num(sc.total) + '</span></div>';
+  const rec = store[s.id] || {};
+  const wrong = s.items.map((q, i) => ({ q, i, c: rec[i] })).filter(x => x.c != null && x.c !== x.q.a);
+  h += '<p style="color:var(--dim);font-size:13px;margin:6px 0 0">' + esc(t('review')) + ' (' + num(wrong.length) + ')</p>';
+  if (!wrong.length) h += '<p style="color:var(--ok);font-size:14px">' + esc(t('nothingWrong')) + '</p>';
+  else {
+    h += '<ul class="wronglist">';
+    wrong.forEach(w => {
+      const rightText = s.part === 'tf' ? w.q.opts[w.q.a] : 'ABCD'[w.q.a] + ') ' + w.q.opts[w.q.a];
+      h += '<li><div class="qt">' + num(w.q.n) + '. ' + esc(w.q.q) + '</div>' +
+        '<div class="ans">' + esc(t('right')) + ': ' + esc(rightText) + '</div>' +
+        '<div class="rs"><span class="en">' + esc(w.q.en) + '</span><span class="ar">' + esc(w.q.ar) + '</span></div></li>';
+    });
+    h += '</ul>';
+  }
+  const idx = SETS.indexOf(s), nextSet = SETS[idx + 1];
+  h += '<div class="actions"><button class="btn primary" id="redo" type="button">' + esc(t('redo')) + '</button>';
+  if (nextSet) h += '<button class="btn" id="nextset" type="button">' + esc(t('nextSet')) + '</button>';
+  h += '<button class="btn ghost" id="tohome2" type="button">' + esc(t('backHome')) + '</button></div></div>';
+  el('play').innerHTML = h;
+  el('tohome').addEventListener('click', renderHome);
+  el('tohome2').addEventListener('click', renderHome);
+  el('redo').addEventListener('click', () => { delete store[s.id]; save(); cur.i = 0; drawQ(); });
+  if (nextSet) el('nextset').addEventListener('click', () => openSet(nextSet.id));
+}
+
+function applyLang() {
+  document.documentElement.setAttribute('data-lang', LANG);
+  document.documentElement.setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('lang', LANG);
+  el('lang').textContent = t('langBtn');
+  if (cur && !el('play').classList.contains('hide')) drawQ(); else renderHome();
+}
+
+el('lang').addEventListener('click', () => {
+  LANG = LANG === 'ar' ? 'en' : 'ar';
+  localStorage.setItem(LKEY, LANG);
+  applyLang();
+});
+el('reset').addEventListener('click', () => {
+  store = {}; save(); renderHome();
+});
+document.documentElement.setAttribute('data-lang', LANG);
+applyLang();
+</script>
+</body>
+</html>
