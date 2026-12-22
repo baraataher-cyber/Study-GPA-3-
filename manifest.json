@@ -1,7 +1,7 @@
 {
  "title": "Study Hub",
  "owner": "Baraa",
- "updated": "2026-12-20",
+ "updated": "2026-12-22",
  "subjects": [
   {
    "id": "oop",
@@ -586,9 +586,13 @@
     },
     {
      "n": 7,
-     "title": "Process Synchronization",
+     "title": "Lecture 7: Process Synchronization",
      "html": [],
      "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/os/Lecture06_Process_Synchronization.pdf"
+      },
       {
        "label": "Lab 06",
        "url": "files/os/Lab06_OS_Semaphore.pdf"
@@ -598,9 +602,41 @@
        "url": "files/os/sec_semaphore_١٠١٠٣٣.pdf"
       }
      ]
+    },
+    {
+     "n": 8,
+     "title": "Lecture 8: Deadlocks (cover slide wrongly says Memory Management)",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/os/Lecture07_Deadlocks.pdf"
+      }
+     ]
+    },
+    {
+     "n": 9,
+     "title": "Lecture 9: Memory Management",
+     "html": [],
+     "pdf": [
+      {
+       "label": "PDF",
+       "url": "files/os/Lecture08_Main_Memory.pdf"
+      }
+     ]
     }
    ],
    "extras": [
+    {
+     "title": "Which topic is this question? (wording → skeleton)",
+     "html": [
+      {
+       "label": "HTML",
+       "url": "files/os/os-practical-which-topic.html"
+      }
+     ],
+     "pdf": []
+    },
     {
      "title": "Practical exam guide (C#, all labs)",
      "html": [
