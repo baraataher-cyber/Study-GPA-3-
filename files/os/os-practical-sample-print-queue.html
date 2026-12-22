@@ -66,6 +66,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;b
 footer a.pdf{background:var(--accent);border-color:var(--accent);color:#fff}
 footer a.hub{background:#1d2b57;color:var(--txt)}
 @media print{#sol{display:block!important}.btn{display:none}}
+ul.rules{padding:0;margin:8px 0 0;list-style:none}
+ul.rules li{padding:9px 0 9px 26px;position:relative;border-bottom:1px solid #1b2850;font-size:.95rem}
+ul.rules li:last-child{border-bottom:0}
+ul.rules li::before{content:"✓";position:absolute;left:2px;top:8px;color:var(--green);font-weight:700}
 </style>
 <style id="bil-style">
 /* ---- bilingual separation layer (EN / AR) ---- */
@@ -101,6 +105,17 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
 <p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar">الـ <bdi>FCFS</bdi> بيمشي بترتيب الوصول، فالفخ الحقيقي الوحيد هو وقت الفراغ: لو المعالج فضل فاضي بين مستندين، اللي بعده بيبدأ من وقت وصوله مش من وقت ما اللي قبله خلص.</p>
 <p class="ar" data-bil="ar" data-bil-lab="1" dir="rtl" lang="ar"><bdi>Doc3</bdi> بيوصل عند 9 واللي قبله خلص عند 8، فالمعالج فاضي دقيقة كاملة. لو ما حسبتهاش، هتطلع <bdi>WT</bdi> بالسالب — وده غلط واضح.</p>
 </section>
+<h2>The doctor's rule<span class="a">كلام الدكتور للدفعة مع النموذج</span></h2>
+<div class="card">
+<p class="q">Class message that came with this model, 22 Dec</p>
+<ul class="rules">
+<li>No <b>PowerShell</b> commands in the exam. The answer is C# in the console app.</li>
+<li>Understand each topic and <b>when to use it</b>. He said not to memorise.</li>
+<li>The <b>wording of the question</b> tells you the topic: “save the results to a file” is <b>file operations</b>, “run a program” is <b>process management</b>.</li>
+</ul>
+<p class="ar" data-bil="ar" dir="rtl" lang="ar">مفيش <bdi>PowerShell</bdi> في الامتحان، كله <bdi>C#.</bdi> المطلوب تفهم الموضوع وامتى تستخدمه مش تحفظ، وصياغة السؤال هي اللي بتقولك الموضوع: «احفظ النتائج في ملف» = <bdi>file operations</bdi>، «شغّل برنامج» = <bdi>process management</bdi>.</p>
+</div>
+<div class="note"><b>This model in one line:</b> it is four topics stacked in order — process management (start Notepad), FCFS (the table), file operations (write then read the report), then process management again (close only that Notepad). <a href="os-practical-which-topic.html">The which-topic sheet</a> has the cue words and the skeleton for each one.</div>
 <h2>The question<span class="bil-h-ar" dir="rtl" lang="ar">السؤال زي ما جالك في النموذج بالحرف</span></h2>
 <div class="card">
 <p class="q">Operating Systems – Practical Exam · Sample Model (for practice) · Time: 45 minutes</p>
@@ -239,6 +254,7 @@ class Program
 </ul>
 <footer>
 <a class="pdf" href="../../files/os/os-practical-sample-print-queue.pdf"><span>نموذج العملي <bdi>PDF</bdi></span></a>
+<a class="pdf" style="background:#1d2b57;border-color:#24335f" href="os-practical-which-topic.html">الموضوع من صياغة السؤال</a>
 <a class="hub" href="../../index.html">كل المواد</a>
 </footer>
 </div>
