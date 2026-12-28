@@ -47,6 +47,7 @@ header.top{
 }
 .btn:hover{border-color:var(--green)}
 .btn.ghost{background:transparent}
+.btn.ib{width:34px; height:34px; min-width:34px; padding:0; border-radius:10px; display:grid; place-items:center; font-size:15px; line-height:1}
 h1{font-size:clamp(24px,4.4vw,34px); line-height:1.35; margin:calc(var(--sp)*5) 0 calc(var(--sp)*2); font-weight:700; letter-spacing:-.2px}
 .lead{color:var(--ink-soft); margin:0 0 calc(var(--sp)*3); font-size:15px; max-width:62ch}
 .papers{display:flex; flex-wrap:wrap; gap:var(--sp); margin:0 0 calc(var(--sp)*4); padding:0}
@@ -107,9 +108,8 @@ html[data-theme="dark"] .opt .shade{background:#4A421C; color:#F3E6A8}
 .step .eq{direction:ltr; text-align:left; unicode-bidi:isolate; font-size:15px; overflow-x:auto; scrollbar-width:none}
 .step .why{font-size:12.5px; color:var(--ink-soft); unicode-bidi:plaintext; text-align:start}
 .step .why b{color:var(--ink); font-weight:600}
-.verdict{font-size:14px; padding:10px 12px; border-radius:12px; margin:0 0 calc(var(--sp)*2); border:1px solid var(--line)}
-.verdict.ok{border-color:color-mix(in srgb, var(--ok) 45%, var(--line)); background:color-mix(in srgb, var(--ok) 8%, transparent)}
-.verdict.no{border-color:color-mix(in srgb, var(--bad) 40%, var(--line)); background:color-mix(in srgb, var(--bad) 7%, transparent)}
+.verdict{font-size:14px; margin:0 0 calc(var(--sp)*2); color:var(--ink-soft)}
+.verdict b{color:var(--ink)}
 .ar{font-size:14.5px; margin:0 0 calc(var(--sp)*2)}
 .ar b{font-weight:600}
 .lec{font-size:13.5px; background:color-mix(in srgb, var(--green) 7%, transparent); border:1px solid color-mix(in srgb, var(--green) 22%, var(--line)); border-radius:12px; padding:10px 12px; margin:0 0 calc(var(--sp)*1.5)}
@@ -149,7 +149,7 @@ footer a{color:inherit}
     </div>
     <div class="top-actions">
       <button class="btn ghost" id="allBtn" type="button">افتح كل الحلول</button>
-      <button class="btn" id="themeBtn" type="button">🌙</button>
+      <button class="btn ib" id="themeBtn" type="button" aria-label="فاتح / غامق" title="فاتح / غامق">◐</button>
     </div>
   </div>
 </header>
@@ -950,13 +950,10 @@ footer a{color:inherit}
     if(t) return t==='dark';
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
-  function paint(){tb.textContent=isDark()?'☀️':'🌙';}
-  paint();
   tb.addEventListener('click',function(){
     var next=isDark()?'light':'dark';
     root.setAttribute('data-theme',next);
     try{localStorage.setItem('ds-theme',next);}catch(e){}
-    paint();
   });
   // solution toggles
   document.querySelectorAll('.q').forEach(function(q){
