@@ -47,7 +47,10 @@ header.top{
 }
 .btn:hover{border-color:var(--green)}
 .btn.ghost{background:transparent}
-.btn.ib{width:34px; height:34px; min-width:34px; padding:0; border-radius:10px; display:grid; place-items:center; font-size:15px; line-height:1}
+.btn.ib{width:44px; height:44px; min-width:44px; padding:0; border-radius:50%; display:grid; place-items:center; line-height:0}
+.btn.ib svg{width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round}
+html[data-theme="dark"] .i-moon{display:none}
+html[data-theme="light"] .i-sun{display:none}
 h1{font-size:clamp(24px,4.4vw,34px); line-height:1.35; margin:calc(var(--sp)*5) 0 calc(var(--sp)*2); font-weight:700; letter-spacing:-.2px}
 .lead{color:var(--ink-soft); margin:0 0 calc(var(--sp)*3); font-size:15px; max-width:62ch}
 .papers{display:flex; flex-wrap:wrap; gap:var(--sp); margin:0 0 calc(var(--sp)*4); padding:0}
@@ -87,9 +90,7 @@ td .qref{white-space:nowrap}
 }
 .opt:hover{border-color:var(--green)}
 .opt .k{font-weight:700; color:var(--ink-soft); flex:0 0 auto}
-.opt .shade{font-size:11px; padding:1px 8px; border-radius:999px; background:#F5E9A8; color:#5A4A00; direction:rtl}
-html[data-theme="dark"] .opt .shade{background:#4A421C; color:#F3E6A8}
-.opt.right{border-color:var(--ok); background:color-mix(in srgb, var(--ok) 10%, transparent)}
+html[data-theme="dark"] .opt.right{border-color:var(--ok); background:color-mix(in srgb, var(--ok) 10%, transparent)}
 .opt.wrong{border-color:var(--bad); background:color-mix(in srgb, var(--bad) 10%, transparent)}
 .fb{font-size:13.5px; border-radius:12px; padding:10px 12px; margin:0 0 calc(var(--sp)*2); display:none}
 .fb.show{display:block}
@@ -149,7 +150,7 @@ footer a{color:inherit}
     </div>
     <div class="top-actions">
       <button class="btn ghost" id="allBtn" type="button">افتح كل الحلول</button>
-      <button class="btn ib" id="themeBtn" type="button" aria-label="فاتح / غامق" title="فاتح / غامق">◐</button>
+      <button class="btn ib" id="themeBtn" type="button" aria-label="فاتح / غامق" title="فاتح / غامق"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
     </div>
   </div>
 </header>
@@ -194,7 +195,6 @@ footer a{color:inherit}
   <div class="card map">
     <ul style="margin:0;padding-inline-start:20px;font-size:14.5px">
       <li>في موديل A كل سؤال اختيار من متعدد: دوس على الاختيار اللي تختاره، هيقولك صح ولا غلط وليه على طول. الحل الكامل ورا زر <b>اعرض الحل</b>.</li>
-      <li>الاختيار المتظلل في ورقتك الأصلي عليه شارة <span class="chip" style="background:#F5E9A8;color:#5A4A00">متظلل</span> — والحل بيقولك المتظلل صح ولا غلط، وليه باقي الاختيارات غلط.</li>
       <li>كل سؤال فيه سطر <b>المحاضرة</b>: هو من أي جزء في شابتر ١ أو ٢، وتركز على إيه بالظبط.</li>
       <li>في آخر كل ورقة فيه <b>خلاصة</b>: الورقة جاية من أنهي محاضرات والتركيز فيها إيه.</li>
       <li>الروابط في <b>مرتبط بـ</b> بتنقلك للسؤال اللي بيشبهه في الورقة التانية.</li>
@@ -204,13 +204,13 @@ footer a{color:inherit}
 
 <section id="modelA">
   <h2>موديل A — ٢٠٢٤/٢٠٢٥ <span class="tag">اختيار من متعدد · ٢٠ سؤال</span></h2>
-  <p class="meta">Practical/Oral Exam · Course: Discrete Structure · Code ACS201 · Second Year · 24 December 2024 · Total 20 marks · Time 1 hour · Dr. Rehab E. Mohamed. الإجابات المتظللة في ورقتك بتتقيّم هنا: الصح منها والغلط.</p>
+  <p class="meta">Practical/Oral Exam · Course: Discrete Structure · Code ACS201 · Second Year · 24 December 2024 · Total 20 marks · Time 1 hour · Dr. Rehab E. Mohamed. حل كل سؤال بالخطوات، والقانون مكتوب جنب كل خطوة.</p>
 
   <article class="q" id="a1">
     <div class="q-head"><span class="num">١</span><h3>If \(A\) and \(B\) are sets, then \(A\) and \(B\) are equal if and only if ____. <span class="chip">ش٢ · مجموعات</span></h3></div>
     <div class="qtext">
       <div class="opts">
-        <button class="opt" data-ok="1" data-why="ده بالظبط تعريف تساوي المجموعتين: كل عنصر في A موجود في B والعكس."><span class="k">A</span> \(\forall x\,(x \in A \leftrightarrow x \in B)\) <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="ده بالظبط تعريف تساوي المجموعتين: كل عنصر في A موجود في B والعكس."><span class="k">A</span> \(\forall x\,(x \in A \leftrightarrow x \in B)\)</button>
         <button class="opt" data-ok="0" data-why="ده معناه A ⊆ B بس، اتجاه واحد. مش كفاية للتساوي."><span class="k">B</span> \(\forall x\,(x \in A \rightarrow x \in B)\)</button>
         <button class="opt" data-ok="0" data-why="ده معناه كل عنصر في الكون كله ينتمي لـ A، يعني A = الكون."><span class="k">C</span> \(\forall x\,(x \in A)\)</button>
         <button class="opt" data-ok="0" data-why="ده معناه إن A مش فاضية وبس، مفيش أي علاقة بالتساوي."><span class="k">D</span> \(\exists x\,(x \in A)\)</button>
@@ -224,7 +224,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(A \subseteq B \;\iff\; \forall x\,(x \in A \rightarrow x \in B)\)</span><span class="why"><b>تعريف الاحتواء</b> — اتجاه واحد بس، وده اللي في الاختيار B.</span></div>
         <div class="step"><span class="eq">\(A = B \;\iff\; (A \subseteq B) \land (B \subseteq A)\)</span><span class="why">نفس التعريف بصيغة تانية: الاتجاهين مع بعض = الـ \(\leftrightarrow\).</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>A</b> — والمتظلل في الورقة صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>A</b></div>
       <div class="ar"><b>بالمصري:</b> المجموعتين متساويتين لما كل عنصر في واحدة يكون موجود في التانية والعكس. الـ \(\leftrightarrow\) هو اللي بيجمع الاتجاهين. أي اختيار فيه \(\rightarrow\) لوحده بيوصف احتواء مش تساوي، والـ \(\forall x(x\in A)\) معناه إن كل حاجة في الدنيا جوه A.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ٢ — قسم ١ المجموعات (Sets)، سلايد التعريف. <b>ركز على:</b> التفريق بين \(x \in A\) (عنصر) و\(A \subseteq B\) (احتواء) و\(A = B\) — الورقة بتحب تلعب على الفرق ده.</div>
       <div class="rel">مرتبط بـ: <a href="#m2b">ميدتيرم س٢-ب</a> <a href="#a10">موديل A س١٠</a></div>
@@ -235,7 +235,7 @@ footer a{color:inherit}
     <div class="q-head"><span class="num">٢</span><h3>If \(p\) is false and \(q\) is true, then \((p \lor \neg q) \rightarrow (p \land q)\) is ____. <span class="chip">ش١ · قسم ٢</span></h3></div>
     <div class="qtext">
       <div class="opts">
-        <button class="opt" data-ok="0" data-why="غلط: الطرفين اللي حوالين الشرطية طلعوا False، و F → F = True."><span class="k">A</span> False <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="0" data-why="غلط: الطرفين اللي حوالين الشرطية طلعوا False، و F → F = True."><span class="k">A</span> False</button>
         <button class="opt" data-ok="1" data-why="صح: (p ∨ ¬q) = F و (p ∧ q) = F، والشرطية من False لـ False ناتجها True."><span class="k">B</span> True</button>
         <button class="opt" data-ok="0" data-why="العبارة المركبة دايمًا ليها قيمة صدق واحدة، مفيش 'ولا صح ولا غلط'."><span class="k">C</span> Neither true nor false</button>
         <button class="opt" data-ok="0" data-why="مستحيل تكون صح وغلط في نفس الوقت — دي حاجة مالهاش معنى في المنطق."><span class="k">D</span> Both true and false</button>
@@ -250,8 +250,8 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(p \land q \;=\; F \land T \;=\; F\)</span><span class="why">الـ AND محتاج الاتنين T.</span></div>
         <div class="step"><span class="eq">\(F \rightarrow F \;=\; T\)</span><span class="why"><b>جدول الشرطية:</b> \(p \rightarrow q\) غلط في حالة واحدة بس: \(T \rightarrow F\).</span></div>
       </div>
-      <div class="verdict no">الإجابة الصحيحة: <b>B (True)</b> — المتظلل في الورقة <b>غلط</b> ❌</div>
-      <div class="ar"><b>بالمصري:</b> الشرطية كدّابة في حالة واحدة بس: تبدأ صح وتنتهي غلط. هنا الطرفين طلعوا F، فالناتج T. متظلل A غالبًا لأن اللي حلّها شاف F في الأول وخلاص — لازم تكمل للآخر.</div>
+      <div class="verdict no">الإجابة الصحيحة: <b>B (True)</b></div>
+      <div class="ar"><b>بالمصري:</b> الشرطية كدّابة في حالة واحدة بس: تبدأ صح وتنتهي غلط. هنا الطرفين طلعوا F، فالناتج T. لو وقفت عند F في الطرف الأول تبقى هتختار A — لازم تكمل للآخر.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ١ — قسم ٢ العبارات المركبة (Compound Propositions)، جدول الصدق للشرطية. <b>ركز على:</b> \(p \rightarrow q\) غلط بس عند \(T \rightarrow F\)؛ و\(\lor\) و\(\land\) بيتحسبوا الأول قبل الشرطية.</div>
       <div class="rel">مرتبط بـ: <a href="#a5">موديل A س٥</a> <a href="#a14">موديل A س١٤</a> <a href="#m1c">ميدتيرم س١-ج</a></div>
     </div>
@@ -261,7 +261,7 @@ footer a{color:inherit}
     <div class="q-head"><span class="num">٣</span><h3>Let \(p\) be a proposition, then \(p \lor \neg p\) is logically equivalent to ____. <span class="chip">ش١ · قسم ٤</span></h3></div>
     <div class="qtext">
       <div class="opts">
-        <button class="opt" data-ok="1" data-why="صح: p ∨ ¬p دايمًا True — قانون التكميل (الثالث المرفوع)."><span class="k">A</span> True <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: p ∨ ¬p دايمًا True — قانون التكميل (الثالث المرفوع)."><span class="k">A</span> True</button>
         <button class="opt" data-ok="0" data-why="مستحيل: لو p غلط تبقى ¬p صح، فالمجموع مش هيبقى False أبدًا."><span class="k">B</span> False</button>
         <button class="opt" data-ok="0" data-why="قيمة الصدق محددة دايمًا، مفيش حالة ثالثة."><span class="k">C</span> Neither true nor false</button>
         <button class="opt" data-ok="0" data-why="نفس السبب — مفيش عبارة صح وغلط مع بعض."><span class="k">D</span> Both true and false</button>
@@ -274,7 +274,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(p \lor \neg p \;\equiv\; T\)</span><span class="why"><b>Complement law</b> (في الكتاب: negation law / law of excluded middle).</span></div>
         <div class="step"><span class="eq">\(p = T \Rightarrow T \lor F = T,\qquad p = F \Rightarrow F \lor T = T\)</span><span class="why">جدول صدق صغير: الحالتين بيطلعوا T، فالعبارة tautology.</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>A</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>A</b></div>
       <div class="ar"><b>بالمصري:</b> أي قضية إما هي صح أو نفيها صح، مفيش حالة تالتة (ده اسمه الثالث المرفوع). فـ \(p \lor \neg p\) دايمًا T. خد بالك: التكافؤ مع T معناه إنها tautology، ومش معناها إن p نفسها T.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ١ — قسم ٤ التكافؤات المنطقية (Logical Equivalences)، جدول القوانين. <b>ركز على:</b> Complement \(p \lor \neg p \equiv T\) و\(p \land \neg p \equiv F\)، وجنبهم Identity وDomination — الورقة بتسأل عليهم بشكل مباشر كتير.</div>
       <div class="rel">مرتبط بـ: <a href="#a8">موديل A س٨</a> <a href="#a17">موديل A س١٧</a> <a href="#a4">موديل A س٤</a> <a href="#m1c">ميدتيرم س١-ج</a></div>
@@ -285,7 +285,7 @@ footer a{color:inherit}
     <div class="q-head"><span class="num">٤</span><h3>A compound proposition \((p \land q) \rightarrow p\) is ____. <span class="chip">ش١ · قسم ٤</span></h3></div>
     <div class="qtext">
       <div class="opts">
-        <button class="opt" data-ok="1" data-why="صح: بتبسّط لـ T في كل الحالات، يعني tautology."><span class="k">A</span> Tautology <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: بتبسّط لـ T في كل الحالات، يعني tautology."><span class="k">A</span> Tautology</button>
         <button class="opt" data-ok="0" data-why="مش contradiction: مفيش حالة بتطلع F أصلًا."><span class="k">B</span> Contradiction</button>
         <button class="opt" data-ok="0" data-why="Contingency معناها فيها T وF — دي هنا T في كل الحالات."><span class="k">C</span> Contingency</button>
         <button class="opt" data-ok="0" data-why="'Equivalent' بتتقال بين عبارتين، مش وصف لعبارة واحدة."><span class="k">D</span> Equivalent</button>
@@ -301,7 +301,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(\equiv\; T \lor \neg q\)</span><span class="why"><b>Complement law:</b> \(p \lor \neg p \equiv T\).</span></div>
         <div class="step"><span class="eq">\(\equiv\; T\)</span><span class="why"><b>Domination law:</b> \(T \lor x \equiv T\).</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>A (Tautology)</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>A (Tautology)</b></div>
       <div class="ar"><b>بالمصري:</b> لو \(p \land q\) صح يبقى p صح بالضرورة، فالشرطية مستحيل تبقى غلط. وده نفس فكرة قاعدة الاستنتاج Simplification (من \(p \land q\) تستنتج p) اللي في الميدتيرم. لو مش فاضي تحسب، جرّب حالة واحدة تكسرها: عايز \(p \land q = T\) و\(p = F\) — مستحيل.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ١ — قسم ٤ التكافؤات المنطقية (السلاسل اللي زي Example 4 في السلايدات). <b>ركز على:</b> ترتيب القوانين: Implication ← De Morgan ← Commutative/Associative ← Complement ← Domination. ده نفس ترتيب سؤال س١-ج في الميدتيرم.</div>
       <div class="rel">مرتبط بـ: <a href="#a18">موديل A س١٨</a> <a href="#m1c">ميدتيرم س١-ج</a> <a href="#m2a">ميدتيرم س٢-أ</a></div>
@@ -312,7 +312,7 @@ footer a{color:inherit}
     <div class="q-head"><span class="num">٥</span><h3>If \(p\) is true and \(q\) is false, then \(p \rightarrow q\) is ____. <span class="chip">ش١ · قسم ٢</span></h3></div>
     <div class="qtext">
       <div class="opts">
-        <button class="opt" data-ok="1" data-why="صح: T → F هي الحالة الوحيدة اللي الشرطية فيها غلط."><span class="k">A</span> False <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: T → F هي الحالة الوحيدة اللي الشرطية فيها غلط."><span class="k">A</span> False</button>
         <button class="opt" data-ok="0" data-why="True بيحصل لما q تبقى True أو لما p تبقى False."><span class="k">B</span> True</button>
         <button class="opt" data-ok="0" data-why="قيمة الصدق محددة، مفيش 'ولا صح ولا غلط'."><span class="k">C</span> Neither true nor false</button>
         <button class="opt" data-ok="0" data-why="مستحيل الاتنين مع بعض."><span class="k">D</span> Both true and false</button>
@@ -325,7 +325,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(T \rightarrow F \;=\; F\)</span><span class="why"><b>جدول الشرطية:</b> غلط في \(T \rightarrow F\) بس.</span></div>
         <div class="step"><span class="eq">\(p \rightarrow q \;\equiv\; \neg p \lor q \;=\; F \lor F \;=\; F\)</span><span class="why">نفس النتيجة بقانون الـ Implication — طريقة تانية للتأكيد.</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>A</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>A</b></div>
       <div class="ar"><b>بالمصري:</b> "لو p يبقى q" بتتكسر لما p تتحقق وq متحصلش. دي أهم حالة في الورقة كلها، لأن س٢ مبني عليها بالعكس.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ١ — قسم ٢ العبارات المركبة. <b>ركز على:</b> احفظ صف الشرطية: T→T = T، T→F = F، F→T = T، F→F = T.</div>
       <div class="rel">مرتبط بـ: <a href="#a2">موديل A س٢</a> <a href="#a9">موديل A س٩</a> <a href="#m1c">ميدتيرم س١-ج</a></div>
@@ -336,7 +336,7 @@ footer a{color:inherit}
     <div class="q-head"><span class="num">٦</span><h3>Express "Every student in your class has taken a course in computer", where \(P(x)\) is "\(x\) has taken a course in computer" and the domain of \(x\) is the set of students in your class. <span class="chip">ش١ · قسم ٥</span></h3></div>
     <div class="qtext">
       <div class="opts">
-        <button class="opt" data-ok="1" data-why="صح: الكون نفسه طلبة الكلاس، فـ 'كل' = ∀ مباشرة على P(x)."><span class="k">A</span> \(\forall x\,P(x)\) <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: الكون نفسه طلبة الكلاس، فـ 'كل' = ∀ مباشرة على P(x)."><span class="k">A</span> \(\forall x\,P(x)\)</button>
         <button class="opt" data-ok="0" data-why="∃ معناها 'بعض' الطلبة، مش كلهم."><span class="k">B</span> \(\exists x\,P(x)\)</button>
         <button class="opt" data-ok="0" data-why="∀x¬P(x) معناها مفيش ولا طالب أخد المادة — عكس المطلوب."><span class="k">C</span> \(\forall x\,\neg P(x)\)</button>
         <button class="opt" data-ok="0" data-why="P(x) لوحدها مش قضية، دي دالة قضايا فيها متغير حر ملهاش قيمة صدق."><span class="k">D</span> \(P(x)\)</button>
@@ -349,7 +349,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(\text{Domain} = \{\text{students in your class}\} \;\Rightarrow\; \forall x\,P(x)\)</span><span class="why">لما الكون محدد بالطلبة بس، مفيش داعي لشرط إضافي.</span></div>
         <div class="step"><span class="eq">\(\text{Domain} = \{\text{all people}\} \;\Rightarrow\; \forall x\,\big(S(x) \rightarrow P(x)\big)\)</span><span class="why">لو الكون أوسع، لازم تحدد الطلبة الأول — وده اللي بيحصل في ميدتيرم س١-أ.</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>A</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>A</b></div>
       <div class="ar"><b>بالمصري:</b> أشهر غلطة: تكتب \(\forall x(S(x) \land P(x))\) — دي معناها "كل الناس طلبة الكلاس وأخدوا المادة". قاعدة عامة: مع \(\forall\) استخدم \(\rightarrow\)، ومع \(\exists\) استخدم \(\land\).</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ١ — قسم ٥ Predicates and Quantifiers، سلايد "Translating from English into Logical Expressions" (نفس مثال "Every student in this class has taken Java"). <b>ركز على:</b> الفرق بين ترجمة الكون المحدد والكون العام، وقاعدة \(\forall\) مع \(\rightarrow\) و\(\exists\) مع \(\land\).</div>
       <div class="rel">مرتبط بـ: <a href="#m1a">ميدتيرم س١-أ</a> <a href="#a1">موديل A س١</a></div>
@@ -376,7 +376,7 @@ footer a{color:inherit}
         </svg>
       </div>
       <div class="opts">
-        <button class="opt" data-ok="1" data-why="صح: ¬p ∨ ¬q، وبدي مورجان = ¬(p ∧ q)."><span class="k">A</span> \(\neg(p \land q)\) <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: ¬p ∨ ¬q، وبدي مورجان = ¬(p ∧ q)."><span class="k">A</span> \(\neg(p \land q)\)</button>
         <button class="opt" data-ok="0" data-why="دي ناتج AND بعد العكس، لكن البوابة الأخيرة OR مش AND."><span class="k">B</span> \(\neg p \land \neg q\)</button>
         <button class="opt" data-ok="0" data-why="دي ناتج NOR على p و q من غير عكس، شكلها مختلف."><span class="k">C</span> \(\neg(p \lor q)\)</button>
         <button class="opt" data-ok="0" data-why="دي AND على p و q من غير أي عكس."><span class="k">D</span> \(p \land q\)</button>
@@ -391,7 +391,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(\neg p \;\boxed{\text{OR}}\; \neg q \;=\; \neg p \lor \neg q\)</span><span class="why">البوابة الأخيرة ضهرها مقوّس = OR.</span></div>
         <div class="step"><span class="eq">\(\neg p \lor \neg q \;\equiv\; \neg(p \land q)\)</span><span class="why"><b>De Morgan's law</b>.</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>A</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>A</b></div>
       <div class="ar"><b>بالمصري:</b> عشان متتلخبطش في الرسم: <b>AND</b> ضهرها مستقيم وقدامها مدوّر، و<b>OR</b> ضهرها مقوّس وقدامها مدبّب، والدايرة الصغيرة على المخرج = NOT. هنا: عكس، عكس، وبعدين OR. لو كانت البوابة الأخيرة AND كان الناتج B، ولو كانت NOR كان الناتج D.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ١ — قسم ٣ Applications of Propositional Logic (Logic Circuits). <b>ركز على:</b> شكل البوابات الثلاثة (AND / OR / NOT)، وإن دي مورجان هي اللي بتحوّل بين الشكلين — والسؤال ده هو نفسه س١-ج بشكل رسم.</div>
       <div class="rel">مرتبط بـ: <a href="#a18">موديل A س١٨</a> <a href="#m1c">ميدتيرم س١-ج</a></div>
@@ -402,7 +402,7 @@ footer a{color:inherit}
     <div class="q-head"><span class="num">٨</span><h3>Let \(p\) be a proposition and \(T\) stands for True, then \(p \lor T\) is logically equivalent to ____. <span class="chip">ش١ · قسم ٤</span></h3></div>
     <div class="qtext">
       <div class="opts">
-        <button class="opt" data-ok="1" data-why="صح: قانون السيطرة — أي حاجة OR مع True تبقى True."><span class="k">A</span> True <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: قانون السيطرة — أي حاجة OR مع True تبقى True."><span class="k">A</span> True</button>
         <button class="opt" data-ok="0" data-why="False مش ممكن، لأن T نفسها موجودة في الـ OR."><span class="k">B</span> False</button>
         <button class="opt" data-ok="0" data-why="p دي حالة p ∨ F (Identity)، مش p ∨ T."><span class="k">C</span> \(p\)</button>
         <button class="opt" data-ok="0" data-why="q مالها علاقة أصلًا، مفيش q في السؤال."><span class="k">D</span> \(q\)</button>
@@ -415,7 +415,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(p \lor T \;\equiv\; T\)</span><span class="why"><b>Domination law.</b></span></div>
         <div class="step"><span class="eq">\(p = F \Rightarrow F \lor T = T;\quad p = T \Rightarrow T \lor T = T\)</span><span class="why">الحالتين T — فالنتيجة T مهما كانت p.</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>A</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>A</b></div>
       <div class="ar"><b>بالمصري:</b> خد بالك من الفرق بين الاتنين دول، الورقة بتخلط بينهم: \(p \lor T \equiv T\) (Domination) لكن \(p \lor F \equiv p\) (Identity) — وسؤال ١٧ هو التاني.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ١ — قسم ٤ التكافؤات المنطقية. <b>ركز على:</b> جدول القوانين: Identity (\(p \lor F \equiv p\)) وDomination (\(p \lor T \equiv T\)) وComplement (\(p \lor \neg p \equiv T\)).</div>
       <div class="rel">مرتبط بـ: <a href="#a17">موديل A س١٧</a> <a href="#a3">موديل A س٣</a> <a href="#m1c">ميدتيرم س١-ج</a></div>
@@ -426,7 +426,7 @@ footer a{color:inherit}
     <div class="q-head"><span class="num">٩</span><h3>The statement "\(x + 2 = 7\), for \(x = 3\)" is ____. <span class="chip">ش١ · قسم ١</span></h3></div>
     <div class="qtext">
       <div class="opts">
-        <button class="opt" data-ok="1" data-why="صح: المتغير متعيّن، فالعبارة ليها قيمة صدق واحدة، و3+2=5 مش 7، يعني False."><span class="k">A</span> Proposition False <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: المتغير متعيّن، فالعبارة ليها قيمة صدق واحدة، و3+2=5 مش 7، يعني False."><span class="k">A</span> Proposition False</button>
         <button class="opt" data-ok="0" data-why="القيمة غلط: 3 + 2 = 5، مش 7."><span class="k">B</span> Proposition True</button>
         <button class="opt" data-ok="0" data-why="لأ، لأن x متعيّن بـ 3، فمفيش متغير حر — دي قضية."><span class="k">C</span> Not a Proposition</button>
         <button class="opt" data-ok="0" data-why="مستحيل تكون صح وغلط مع بعض."><span class="k">D</span> Proposition both True and False</button>
@@ -440,7 +440,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(5 = 7 \;\text{?}\;\; \text{No} \;\Rightarrow\; \text{False}\)</span><span class="why">العبارة بقت جملة محددة ليها قيمة صدق واحدة.</span></div>
         <div class="step"><span class="eq">\(x + 2 = 7 \;\;(\text{بدون تعويض})\)</span><span class="why">لو x حر، دي <b>propositional function</b> \(P(x)\) مش proposition.</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>A</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>A</b></div>
       <div class="ar"><b>بالمصري:</b> الفرق بين proposition وpropositional function هو وجود متغير حر. هنا المتغير متعيّن بـ 3 فبقت قضية، وقيمتها False. نفس الفكرة في س٦ لما الاختيار D كان \(P(x)\) لوحدها.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ١ — قسم ١ مقدمة المنطق الافتراضي + قسم ٢ العبارات المركبة. <b>ركز على:</b> تعريف الـ proposition (جملة خبرية ليها قيمة صدق واحدة، صح أو غلط، مش الاتنين).</div>
       <div class="rel">مرتبط بـ: <a href="#a6">موديل A س٦</a> <a href="#a5">موديل A س٥</a></div>
@@ -451,7 +451,7 @@ footer a{color:inherit}
     <div class="q-head"><span class="num">١٠</span><h3>The power set of the set \(S = \{a, \{b,c\}\}\) is ____. <span class="chip">ش٢ · مجموعات</span></h3></div>
     <div class="qtext">
       <div class="opts">
-        <button class="opt" data-ok="1" data-why="صح: عنصرين بس (a و {b,c})، فمجموعة القوى 2² = 4 عناصر."><span class="k">A</span> \(\{\varnothing,\ \{a\},\ \{\{b,c\}\},\ \{a,\{b,c\}\}\}\) <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: عنصرين بس (a و {b,c})، فمجموعة القوى 2² = 4 عناصر."><span class="k">A</span> \(\{\varnothing,\ \{a\},\ \{\{b,c\}\},\ \{a,\{b,c\}\}\}\)</button>
         <button class="opt" data-ok="0" data-why="دي P({a,b,c}) — بتعامل b و c كعناصر منفصلة، وهما هنا عنصر واحد {b,c}."><span class="k">B</span> \(\{\varnothing,\{a\},\{b\},\{c\},\{a,b\},\{a,c\},\{b,c\},\{a,b,c\}\}\)</button>
         <button class="opt" data-ok="0" data-why="غلط: a و{b,c} عناصر في S، مش مجموعات جزئية — المجموعة الجزئية لازم تكون مجموعة."><span class="k">C</span> \(\{\varnothing,\ a,\ \{b,c\},\ \{a,\{b,c\}\}\}\)</button>
         <button class="opt" data-ok="0" data-why="ده مجموعة جزئية واحدة بس، مش مجموعة القوى كلها."><span class="k">D</span> \(\varnothing\)</button>
@@ -465,7 +465,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(|\mathcal{P}(S)| = 2^{|S|} = 2^{2} = 4\)</span><span class="why"><b>قانون عدد عناصر مجموعة القوى</b> (سلايد Power Set).</span></div>
         <div class="step"><span class="eq">\(\mathcal{P}(S) = \{\varnothing,\ \{a\},\ \{\{b,c\}\},\ \{a,\{b,c\}\}\}\)</span><span class="why">كل المجموعات الجزئية: بدون عناصر، كل عنصر لوحده، والاتنين مع بعض.</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>A</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>A</b></div>
       <div class="ar"><b>بالمصري:</b> أهم خطوة: عدّ العناصر. \(\{b,c\}\) عنصر واحد جوه S، مش عنصرين. فـ |S| = 2 ومجموعة القوى 4. الاختيار B هو الفخ الكلاسيكي (بيعدّ b و c لوحدهم)، والاختيار C بيحط العناصر نفسها كأنها مجموعات جزئية.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ٢ — قسم ١ المجموعات، سلايد Power Set (\(|\mathcal{P}(S)| = 2^{|S|}\)). <b>ركز على:</b> إن كل عنصر في P(S) لازم يكون مجموعة، وإن عددهم 2 مرفوعة لعدد عناصر S.</div>
       <div class="rel">مرتبط بـ: <a href="#a19">موديل A س١٩</a> <a href="#m3b">ميدتيرم س٣-ب</a></div>
@@ -476,7 +476,7 @@ footer a{color:inherit}
     <div class="q-head"><span class="num">١١</span><h3>The union of the sets \(A\) and \(B\), \(A \cup B\), is equal to ____. <span class="chip">ش٢ · مجموعات</span></h3></div>
     <div class="qtext">
       <div class="opts">
-        <button class="opt" data-ok="1" data-why="صح: الاتحاد = العناصر اللي في A أو في B، والـ ∨ هو 'أو'."><span class="k">A</span> \(\{x \mid x \in A \lor x \in B\}\) <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: الاتحاد = العناصر اللي في A أو في B، والـ ∨ هو 'أو'."><span class="k">A</span> \(\{x \mid x \in A \lor x \in B\}\)</button>
         <button class="opt" data-ok="0" data-why="الـ ∧ هو التقاطع A ∩ B، مش الاتحاد."><span class="k">B</span> \(\{x \mid x \in A \land x \in B\}\)</button>
         <button class="opt" data-ok="0" data-why="ده مزيج غلط: 'في A أو مش في B' — مش تعريف أي عملية قياسية."><span class="k">C</span> \(\{x \mid x \in A \lor x \notin B\}\)</button>
         <button class="opt" data-ok="0" data-why="{x} دي مجموعة فيها عنصر واحد، مش صيغة بناء مجموعة."><span class="k">D</span> \(\{x\}\)</button>
@@ -489,7 +489,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(A \cup B = \{x \mid x \in A \lor x \in B\}\)</span><span class="why"><b>تعريف الاتحاد</b> — سلايد Set Operations.</span></div>
         <div class="step"><span class="eq">\(A \cap B = \{x \mid x \in A \land x \in B\}\)</span><span class="why">للمقارنة: التقاطع بيستخدم \(\land\).</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>A</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>A</b></div>
       <div class="ar"><b>بالمصري:</b> افتكرها كده: <b>اتحاد = أو = ∨</b>، <b>تقاطع = و = ∧</b>. ونفس النمط في س١٥ للفرق.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ٢ — قسم ١ Sets / Set Operations. <b>ركز على:</b> تعريفات \(\cup\) و\(\cap\) و\(-\) و\(\overline{A}\) بصيغة set-builder — الورقة بتسأل عليها حرفيًا.</div>
       <div class="rel">مرتبط بـ: <a href="#a15">موديل A س١٥</a> <a href="#m2b">ميدتيرم س٢-ب</a></div>
@@ -500,7 +500,7 @@ footer a{color:inherit}
     <div class="q-head"><span class="num">١٢</span><h3>Let \(f\) be the function from \(\{a,b,c\}\) to \(\{1,2,3\}\) such that \(f(a)=2,\ f(b)=3,\ f(c)=1\). The function \(f\) is ____. <span class="chip">ش٢ · دوال</span></h3></div>
     <div class="qtext">
       <div class="opts">
-        <button class="opt" data-ok="1" data-why="صح: كل عنصر في المجال بيروح لعنصر مختلف، وكل عنصر في المدى متغطي — فهي تباين."><span class="k">A</span> One-to-one correspondence <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: كل عنصر في المجال بيروح لعنصر مختلف، وكل عنصر في المدى متغطي — فهي تباين."><span class="k">A</span> One-to-one correspondence</button>
         <button class="opt" data-ok="0" data-why="هي واحد-لواحد فعلًا، لكن 'ONLY' بتنفي الشمول، وهي شاملة كمان."><span class="k">B</span> One-to-one ONLY</button>
         <button class="opt" data-ok="0" data-why="هي شاملة فعلًا، لكن 'ONLY' بتنفي الواحد-لواحد، وهي واحد-لواحد كمان."><span class="k">C</span> Onto ONLY</button>
         <button class="opt" data-ok="0" data-why="لأ، دي الحالة الوحيدة اللي مش صحيحة هنا."><span class="k">D</span> Not bijection</button>
@@ -515,7 +515,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(\text{Range}(f) = \{1,2,3\} = \text{Codomain} \;\;(\text{onto})\)</span><span class="why">كل عنصر في \(\{1,2,3\}\) له سابق ✅</span></div>
         <div class="step"><span class="eq">\(\text{one-to-one} \land \text{onto} \;\Rightarrow\; \text{bijection}\)</span><span class="why"><b>One-to-one correspondence</b> = الاسمين مع بعض.</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>A</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>A</b></div>
       <div class="ar"><b>بالمصري:</b> في مجموعة منتهية بنفس عدد العناصر في المجال والمجال المقابل، لو واحد-لواحد يبقى شاملة تلقائيًا (والعكس). عشان كده B وC مستحيلين مع بعض هنا: أي واحدة منهم لوحدها بتنفي التانية، وإحنا عندنا الاتنين.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ٢ — قسم ٢ Functions (One-to-One and Onto Functions، سلايد "One-to-one correspondence (bijection)"). <b>ركز على:</b> تعريف injective وsurjective وbijection، وإن في مجموعة منتهية متساوية الحجم: واحد-لواحد ⟺ شاملة.</div>
       <div class="rel">مرتبط بـ: <a href="#m3a">ميدتيرم س٣-أ</a> <a href="#a20">موديل A س٢٠</a></div>
@@ -526,7 +526,7 @@ footer a{color:inherit}
     <div class="q-head"><span class="num">١٣</span><h3>\(\lfloor -5.2 \rfloor =\) ____. <span class="chip">ش٢ · دوال</span></h3></div>
     <div class="qtext">
       <div class="opts">
-        <button class="opt" data-ok="0" data-why="غلط: −5 هي الـ ceiling (أصغر عدد صحيح ≥ −5.2)، مش الـ floor."><span class="k">A</span> \(-5\) <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="0" data-why="غلط: −5 هي الـ ceiling (أصغر عدد صحيح ≥ −5.2)، مش الـ floor."><span class="k">A</span> \(-5\)</button>
         <button class="opt" data-ok="0" data-why="الإشارة نفسها غلط — الـ floor مابيغيّرش إشارة العدد لموجب."><span class="k">B</span> \(5\)</button>
         <button class="opt" data-ok="0" data-why="6 أكبر من −5.2، والـ floor لازم يكون أصغر منها أو يساويها."><span class="k">C</span> \(6\)</button>
         <button class="opt" data-ok="1" data-why="صح: −6 هو أكبر عدد صحيح أصغر من أو يساوي −5.2."><span class="k">D</span> \(-6\)</button>
@@ -540,7 +540,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(-6 \le -5.2 < -5\)</span><span class="why">العدد −5.2 محصور بين −6 و−5.</span></div>
         <div class="step"><span class="eq">\(\lfloor -5.2 \rfloor = -6,\qquad \lceil -5.2 \rceil = -5\)</span><span class="why">الـ floor بينزل لتحت، والـ ceiling بيطلع لفوق.</span></div>
       </div>
-      <div class="verdict no">الإجابة الصحيحة: <b>D (−6)</b> — المتظلل في الورقة <b>غلط</b> ❌ (ده الـ ceiling)</div>
+      <div class="verdict no">الإجابة الصحيحة: <b>D (−6)</b></div>
       <div class="ar"><b>بالمصري:</b> على خط الأعداد، −5.2 أقرب لجانب −6 (تحت). الـ floor دايمًا بينزل لتحت ناحية السالب، مش بيقرّب لأقرب عدد. الغلطة اللي في الورقة إنهم خدوا الجزء الصحيح من غير ما ينزلوا.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ٢ — قسم ٢ Functions (دوال الأرضية والسقف). <b>ركز على:</b> على الأعداد السالبة الـ floor بيبعد عن الصفر والـ ceiling بيقرّب — دي أكتر حتة بتتغلط فيها.</div>
       <div class="rel">مرتبط بـ: <a href="#m3a">ميدتيرم س٣-أ</a> (نفس فكرة إن الدالة بتتصرف على السالب)</div>
@@ -552,7 +552,7 @@ footer a{color:inherit}
     <div class="qtext">
       <div class="opts">
         <button class="opt" data-ok="0" data-why="الـ XOR بيطلع False بس لما القيمتين متساويتين، وهنا مختلفتين."><span class="k">A</span> False</button>
-        <button class="opt" data-ok="1" data-why="صح: XOR = 'واحد بس منهم'، وp وq مختلفين فالناتج True."><span class="k">B</span> True <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: XOR = 'واحد بس منهم'، وp وq مختلفين فالناتج True."><span class="k">B</span> True</button>
         <button class="opt" data-ok="0" data-why="قيمة الصدق محددة."><span class="k">C</span> Neither true nor false</button>
         <button class="opt" data-ok="0" data-why="مستحيل الاتنين مع بعض."><span class="k">D</span> Both true and false</button>
       </div>
@@ -565,7 +565,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\((T \lor F) \land \neg(T \land F) = T \land \neg F = T \land T = T\)</span><span class="why">حساب مباشر.</span></div>
         <div class="step"><span class="eq">\(p \oplus q = T \iff p \ne q\)</span><span class="why">قاعدة سريعة: الـ XOR بيطلع T لما القيمتين مختلفتين.</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>B</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>B</b></div>
       <div class="ar"><b>بالمصري:</b> \(\oplus\) مختلف عن \(\lor\) في حالة واحدة: لما الاتنين T، الـ OR بيطلع T والـ XOR بيطلع F. هنا T وF فالاتنين هيطلعوا T — عشان كده سهلة، بس خد بالك من الفرق.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ١ — قسم ٢ العبارات المركبة. <b>ركز على:</b> جدول \(\oplus\) ومقارنته بـ \(\lor\)؛ وفرق \(\oplus\) عن \(\lor\) بييجي في أسئلة الاختيار كتير.</div>
       <div class="rel">مرتبط بـ: <a href="#a2">موديل A س٢</a> <a href="#a5">موديل A س٥</a></div>
@@ -577,7 +577,7 @@ footer a{color:inherit}
     <div class="qtext">
       <div class="opts">
         <button class="opt" data-ok="0" data-why="ده الاتحاد A ∪ B."><span class="k">A</span> \(\{x \mid x \in A \lor x \in B\}\)</button>
-        <button class="opt" data-ok="1" data-why="صح: في A وفي نفس الوقت مش في B — ده تعريف الفرق."><span class="k">B</span> \(\{x \mid x \in A \land x \notin B\}\) <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: في A وفي نفس الوقت مش في B — ده تعريف الفرق."><span class="k">B</span> \(\{x \mid x \in A \land x \notin B\}\)</button>
         <button class="opt" data-ok="0" data-why="ده مش الفرق: 'في A أو مش في B' بتشمل عناصر بره الاتنين."><span class="k">C</span> \(\{x \mid x \in A \lor x \notin B\}\)</button>
         <button class="opt" data-ok="0" data-why="{x} مجموعة فيها عنصر واحد، مالهاش علاقة."><span class="k">D</span> \(\{x\}\)</button>
       </div>
@@ -590,7 +590,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(A - B = A \cap \overline{B}\)</span><span class="why">صيغة مكافئة: تقاطع A مع مكمّل B.</span></div>
         <div class="step"><span class="eq">\(A=\{1,3,5\},\ B=\{1,2,3\} \Rightarrow A-B=\{5\}\)</span><span class="why">مثال من السلايد للتأكيد.</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>B</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>B</b></div>
       <div class="ar"><b>بالمصري:</b> الفرق = "اللي في A بس، ومش في B". الـ \(\land\) هي اللي بتخليه شرط واحد مش اختيار. لو شيلت \(\notin\) وخليتها \(\lor\) تبقى حاجة تانية خالص (الاختيار C).</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ٢ — قسم ١ Set Operations (Difference). <b>ركز على:</b> كل عملية بصيغة set-builder، وإن \(A-B \ne B-A\) (الفرق مش إبدالي).</div>
       <div class="rel">مرتبط بـ: <a href="#a11">موديل A س١١</a> <a href="#m2b">ميدتيرم س٢-ب</a></div>
@@ -602,7 +602,7 @@ footer a{color:inherit}
     <div class="qtext">
       <div class="opts">
         <button class="opt" data-ok="0" data-why="دي A نفسها من غير أي تبديل — الصفوف زي ما هي."><span class="k">A</span> \(\begin{bmatrix} 1&0&2\\ 2&0&5\\ 2&5&-1 \end{bmatrix}\)</button>
-        <button class="opt" data-ok="1" data-why="صح: الصف الأول بقى العمود الأول وهكذا — a(2,1)=2 طلعت مكان a(1,2)=0."><span class="k">B</span> \(\begin{bmatrix} 1&2&2\\ 0&0&5\\ 2&5&-1 \end{bmatrix}\) <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: الصف الأول بقى العمود الأول وهكذا — a(2,1)=2 طلعت مكان a(1,2)=0."><span class="k">B</span> \(\begin{bmatrix} 1&2&2\\ 0&0&5\\ 2&5&-1 \end{bmatrix}\)</button>
         <button class="opt" data-ok="0" data-why="تبديل ناقص: الصف الأول ما اتغيرش، والعمود الأول اتحرك في مكان غلط."><span class="k">C</span> \(\begin{bmatrix} 1&0&2\\ 0&0&5\\ 2&5&-1 \end{bmatrix}\)</button>
         <button class="opt" data-ok="0" data-why="مش تبديل خالص: العناصر اتغيرت مكانها بأرقام مش موجودة في الأصل."><span class="k">D</span> \(\begin{bmatrix} 1&0&2\\ 0&1&5\\ 2&0&-1 \end{bmatrix}\)</button>
       </div>
@@ -615,7 +615,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(a_{12}=0,\ a_{21}=2 \;\Rightarrow\; (A^t)_{12}=2,\ (A^t)_{21}=0\)</span><span class="why">أشهر مكان للغلط: العنصرين دول بيتبدلوا.</span></div>
         <div class="step"><span class="eq">\(A^{t} = \begin{bmatrix} 1&2&2\\ 0&0&5\\ 2&5&-1 \end{bmatrix}\)</span><span class="why">اقرا الأعمدة بالترتيب: العمود 1 = (1,2,2)، العمود 2 = (0,0,5)، العمود 3 = (2,5,−1).</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>B</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>B</b></div>
       <div class="ar"><b>بالمصري:</b> طريقة سريعة: اقلب المصفوفة على القُطر الرئيسي (1، 0، −1 ثابتين). أي عنصر بره القُطر بيتنقل لمكانه المناظر. شوف 0 اللي في الصف الأول عمود تاني — لازم تروح للصف التاني عمود أول.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ٢ — قسم ٤ Matrices (سلايد Transpose of A → A<sup>t</sup>). <b>ركز على:</b> \(a_{ij} \to a_{ji}\)، وإن القُطر الرئيسي مابيتحركش، وإن \((A^t)^t = A\).</div>
       <div class="rel">مرتبط بـ: مفيش سؤال مصفوفات في الميدتيرم — بس ده سؤال بييجي كل سنة تقريبًا في الـ practical.</div>
@@ -628,7 +628,7 @@ footer a{color:inherit}
       <div class="opts">
         <button class="opt" data-ok="0" data-why="True مالهاش علاقة — ده لو كانت p ∨ T (Domination)."><span class="k">A</span> True</button>
         <button class="opt" data-ok="0" data-why="False مش دايمًا: لو p صح تبقى العبارة صح."><span class="k">B</span> False</button>
-        <button class="opt" data-ok="1" data-why="صح: قانون الهوية — أي حاجة OR مع False تفضل زي ما هي."><span class="k">C</span> \(p\) <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: قانون الهوية — أي حاجة OR مع False تفضل زي ما هي."><span class="k">C</span> \(p\)</button>
         <button class="opt" data-ok="0" data-why="q مالها وجود في السؤال."><span class="k">D</span> \(q\)</button>
       </div>
       <div class="fb"></div>
@@ -639,7 +639,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(p \lor F \;\equiv\; p\)</span><span class="why"><b>Identity law.</b></span></div>
         <div class="step"><span class="eq">\(p = T \Rightarrow T \lor F = T;\quad p = F \Rightarrow F \lor F = F\)</span><span class="why">النتيجة بتتبع p نفسها في الحالتين.</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>C</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>C</b></div>
       <div class="ar"><b>بالمصري:</b> دي عكس س٨ بالظبط. \(F\) في الـ OR محايدة (Identity)، و\(T\) في الـ OR بتبلع كل حاجة (Domination). وفي الـ AND بالعكس: \(T\) محايدة و\(F\) بتبلع كل حاجة.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ١ — قسم ٤ التكافؤات المنطقية. <b>ركز على:</b> الجدول الرباعي: \(p\lor F \equiv p\)، \(p\lor T \equiv T\)، \(p\land T \equiv p\)، \(p\land F \equiv F\).</div>
       <div class="rel">مرتبط بـ: <a href="#a8">موديل A س٨</a> <a href="#a3">موديل A س٣</a> <a href="#m1c">ميدتيرم س١-ج</a></div>
@@ -652,7 +652,7 @@ footer a{color:inherit}
       <div class="opts">
         <button class="opt" data-ok="0" data-why="ده الـ OR العادي، وهو بيطلع T في حالات كتير الشرطية فيها F."><span class="k">A</span> \(p \lor q\)</button>
         <button class="opt" data-ok="0" data-why="ده الـ AND — الشرطية مش معناها الاتنين مع بعض."><span class="k">B</span> \(p \land q\)</button>
-        <button class="opt" data-ok="1" data-why="صح: قانون الشرطية — الشرطية = نفي المقدّم أو النتيجة."><span class="k">C</span> \(\neg p \lor q\) <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: قانون الشرطية — الشرطية = نفي المقدّم أو النتيجة."><span class="k">C</span> \(\neg p \lor q\)</button>
         <button class="opt" data-ok="0" data-why="ده العكس (converse)، وهو مش مكافئ للشرطية الأصلية."><span class="k">D</span> \(q \rightarrow p\)</button>
       </div>
       <div class="fb"></div>
@@ -664,7 +664,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(T \rightarrow F = F,\quad \neg T \lor F = F \lor F = F\)</span><span class="why">تحقّق على الحالة الحرجة: الاتنين بيدّوا نفس النتيجة.</span></div>
         <div class="step"><span class="eq">\(p \rightarrow q \;\not\equiv\; q \rightarrow p\)</span><span class="why">العكس مش مكافئ (ده الـ converse). المكافئ للعكس هو \(\neg p \rightarrow \neg q\) (contrapositive).</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>C</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>C</b></div>
       <div class="ar"><b>بالمصري:</b> القانون ده هو المحرك الأساسي في كل سؤال تكافؤ: أي \(\rightarrow\) بتشيلها وتحوّلها لـ \(\lor\) مع نفي المقدّم. عليه مبني س١-ج في الميدتيرم بالكامل، وقاعدة الاستنتاج في س٢-أ.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ١ — قسم ٤ التكافؤات المنطقية. <b>ركز على:</b> \(\rightarrow\) وcontrapositive (\(p\rightarrow q \equiv \neg q \rightarrow \neg p\)) — ده اللي بيستخدمه البرهان بالعكس في س١-ب.</div>
       <div class="rel">مرتبط بـ: <a href="#a4">موديل A س٤</a> <a href="#a7">موديل A س٧</a> <a href="#m1c">ميدتيرم س١-ج</a> <a href="#m1b">ميدتيرم س١-ب</a></div>
@@ -677,7 +677,7 @@ footer a{color:inherit}
       <div class="opts">
         <button class="opt" data-ok="0" data-why="دي مجموعة فيها عنصر واحد هو ∅، ومجموعة القوى بتاعتها 2 عناصر مش 1."><span class="k">A</span> \(\{\{\varnothing\}\}\)</button>
         <button class="opt" data-ok="0" data-why="نفس الغلط: P({∅}) = {∅, {∅}} — عنصرين."><span class="k">B</span> \(\{\varnothing\}\)</button>
-        <button class="opt" data-ok="1" data-why="صح: المجموعة الفاضية مجموعة القوى بتاعتها {∅} — عنصر واحد بس."><span class="k">C</span> \(\varnothing\) <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: المجموعة الفاضية مجموعة القوى بتاعتها {∅} — عنصر واحد بس."><span class="k">C</span> \(\varnothing\)</button>
         <button class="opt" data-ok="0" data-why="دي نفس B بالظبط (∅ = {}) — وبرضه غلط."><span class="k">D</span> \(\{\{\}\}\)</button>
       </div>
       <div class="fb"></div>
@@ -690,7 +690,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(2^{|S|} = 1 \Rightarrow |S| = 0\)</span><span class="why">الحل الوحيد: \(|S| = 0\)، يعني \(S = \varnothing\).</span></div>
         <div class="step"><span class="eq">\(S = \varnothing \Rightarrow \mathcal{P}(S) = \{\varnothing\} \;\;✓\)</span><span class="why">تحقّق: مجموعة القوى للفاضية = {∅}.</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>C</b> — والمتظلل صح ✅ (وB وD نفس المجموعة، والاتنين غلط)</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>C</b></div>
       <div class="ar"><b>بالمصري:</b> السؤال ده بيلعب على حاجة واحدة: \(\varnothing\) مش زي \(\{\varnothing\}\). الفاضية عدد عناصرها صفر، ومجموعة القوى بتاعتها فيها عنصر واحد (وهو ∅). لو S = {∅} كان عدد عناصرها 1 ومجموعة القوى 2 — يبقى مش هي.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ٢ — قسم ١ المجموعات (Power Set + عدد العناصر). <b>ركز على:</b> \(\varnothing\) مقابل \(\{\varnothing\}\)، وإن \(|\mathcal{P}(S)| = 2^{|S|}\) — السؤال ده وسؤال س١٠ وس٣-ب كلهم على نفس الفكرة.</div>
       <div class="rel">مرتبط بـ: <a href="#a10">موديل A س١٠</a> <a href="#m3b">ميدتيرم س٣-ب</a> <a href="#m2b">ميدتيرم س٢-ب</a></div>
@@ -703,7 +703,7 @@ footer a{color:inherit}
       <div class="opts">
         <button class="opt" data-ok="0" data-why="لو المدى subset من مجال g نفسها، ده مش شرط — ده بيخلي g مركبة على نفسها."><span class="k">A</span> Domain of \(g\)</button>
         <button class="opt" data-ok="0" data-why="المجال المقابل لـ f أوسع من اللازم؛ الشرط على المجال الفعلي (domain) مش المقابل."><span class="k">B</span> Co-Domain of \(f\)</button>
-        <button class="opt" data-ok="1" data-why="صح: مخرجات g لازم تكون قيم مسموحة كمدخلات لـ f، يعني جوه domain f."><span class="k">C</span> Domain of \(f\) <span class="shade">متظلل</span></button>
+        <button class="opt" data-ok="1" data-why="صح: مخرجات g لازم تكون قيم مسموحة كمدخلات لـ f، يعني جوه domain f."><span class="k">C</span> Domain of \(f\)</button>
         <button class="opt" data-ok="0" data-why="المجال المقابل لـ g مالوش علاقة بالشرط."><span class="k">D</span> Co-Domain of \(g\)</button>
       </div>
       <div class="fb"></div>
@@ -715,7 +715,7 @@ footer a{color:inherit}
         <div class="step"><span class="eq">\(g: A \to B,\quad f: C \to D\)</span><span class="why">لو \(g(x) \notin C\)، تبقى \(f(g(x))\) مش معرّفة.</span></div>
         <div class="step"><span class="eq">\(\text{Range}(g) \subseteq \text{Domain}(f)\)</span><span class="why">الشرط بالظبط كده — وبعدها \(f \circ g : A \to D\).</span></div>
       </div>
-      <div class="verdict ok">الإجابة الصحيحة: <b>C</b> — والمتظلل صح ✅</div>
+      <div class="verdict ok">الإجابة الصحيحة: <b>C</b></div>
       <div class="ar"><b>بالمصري:</b> فكرها كخط إنتاج: g بتطلع حاجة، وf بتاكل حاجة معينة. لو g طلعت حاجة f مش بتقبلها، التركيب بيقف. عشان كده مدى g لازم يكون جوه مجال f. لاحظ الترتيب: \(f \circ g\) معناها g الأول — عكس اللي الناس بتفتكره.</div>
       <div class="lec"><span class="lbl">المحاضرة:</span> شابتر ٢ — قسم ٢ Functions (Composition of Functions). <b>ركز على:</b> ترتيب التركيب \(f \circ g\)، وشرط التعريف، وإن التركيب مش إبدالي (\(f\circ g \ne g \circ f\) عادة).</div>
       <div class="rel">مرتبط بـ: <a href="#m3a">ميدتيرم س٣-أ</a> <a href="#a12">موديل A س١٢</a></div>
@@ -740,7 +740,6 @@ footer a{color:inherit}
     </table>
     <ul style="margin-top:16px">
       <li><b>أكتر حتة بتتسأل:</b> قوانين التكافؤ بأسمائها (٥ أسئلة) — احفظ الجدول مش بس تفهمه.</li>
-      <li><b>الغلطتين اللي في الورقة:</b> س٢ (المتظلل False والصح True) وس١٣ (المتظلل <span dir="ltr">−5</span> والصح <span dir="ltr">−6</span>). لو الدكتور صحّح على المتظلل، دول الاتنين اللي ممكن يضيّعوا درجات.</li>
       <li><b>الورقة دي ملهاش براهين خالص</b> — كلها اختيار من متعدد. الميدتيرم هو اللي بيحوّل نفس الأفكار لكتابة (س١-ب وس١-ج وس٢-أ).</li>
     </ul>
   </div>
@@ -945,6 +944,7 @@ footer a{color:inherit}
   var root=document.documentElement, tb=document.getElementById('themeBtn');
   var saved=null; try{saved=localStorage.getItem('ds-theme');}catch(e){}
   if(saved){root.setAttribute('data-theme',saved);}
+  if(!root.getAttribute('data-theme')){root.setAttribute('data-theme',window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}
   function isDark(){
     var t=root.getAttribute('data-theme');
     if(t) return t==='dark';
