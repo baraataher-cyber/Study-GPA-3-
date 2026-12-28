@@ -1,7 +1,7 @@
 {
  "title": "Study Hub",
  "owner": "Baraa",
- "updated": "2026-12-20",
+ "updated": "2026-12-28",
  "subjects": [
   {
    "id": "oop",
@@ -443,6 +443,16 @@
     }
    ],
    "extras": [
+    {
+     "title": "Model A + Midterm \u00b7 solved with steps, laws and lecture links",
+     "html": [
+      {
+       "label": "HTML",
+       "url": "files/discrete/discrete-modela-midterm-solved.html"
+      }
+     ],
+     "pdf": []
+    },
     {
      "title": "Oral exam: full review, Ch 1-2 (83 MCQ + mock)",
      "html": [
