@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- build: 2026-12-29a -->
 
 <html dir="rtl" lang="ar">
 <head>
@@ -421,6 +422,65 @@ td[data-bil="ar"],th[data-bil="ar"]{border-right:0;background:transparent}
       });
     }
   } catch (e) {}
+})();
+</script>
+
+<script>
+/* Every counter on this page is computed from today's date at load. Nothing here is
+   written into the file, so no number can go stale between generations. */
+(function () {
+  function midnight(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function daysUntil(iso) {
+    var p = String(iso).split('-');
+    if (p.length !== 3) return null;
+    var target = new Date(+p[0], +p[1] - 1, +p[2]);
+    return Math.round((target - midnight(new Date())) / 86400000);
+  }
+  function count(n) {
+    if (n === 0) return '\u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629';
+    if (n === 1) return '\u0628\u0627\u0642\u064a \u064a\u0648\u0645';
+    if (n === 2) return '\u0628\u0627\u0642\u064a \u064a\u0648\u0645\u064a\u0646';
+    if (n >= 3 && n <= 10) return '\u0628\u0627\u0642\u064a ' + n + ' \u0623\u064a\u0627\u0645';
+    return '\u0628\u0627\u0642\u064a ' + n + ' \u064a\u0648\u0645';
+  }
+  var cards = [].slice.call(document.querySelectorAll('.exam[data-date]'));
+  var best = null;
+  cards.forEach(function (card) {
+    var n = daysUntil(card.getAttribute('data-date'));
+    if (n === null) return;
+    var cd = card.querySelector('.cd');
+    if (cd) cd.textContent = n < 0 ? '\u062e\u0644\u0635' : count(n);
+    card.classList.toggle('past', n < 0);
+    if (n >= 0 && (!best || n < best.n)) best = { n: n, card: card };
+  });
+  var line = document.getElementById('nextline');
+  if (line) {
+    if (!best) { line.style.display = 'none'; }
+    else {
+      var what = best.card.querySelector('.what b');
+      var when = best.card.querySelector('.when');
+      var name = what ? what.textContent.trim() : '';
+      var day = '';
+      if (when) {
+        var parts = [].map.call(when.children, function (el) { return el.textContent.trim(); }).filter(Boolean);
+        day = parts.length ? parts.join(' ') : when.textContent.replace(/\s+/g, ' ').trim();
+      }
+      var text = line.querySelector('span:not(.lbl)');
+      if (text) {
+        var bdi = document.createElement('bdi');
+        bdi.className = 'bil-en'; bdi.dir = 'ltr';
+        bdi.textContent = ' ' + name + ' \u00b7 ';
+        var hl = document.createElement('span');
+        hl.className = 'hl';
+        hl.textContent = count(best.n);
+        text.textContent = '';
+
+        text.appendChild(bdi);
+        text.appendChild(document.createTextNode(day + ' \u00b7 '));
+        text.appendChild(hl);
+      }
+    }
+  }
 })();
 </script>
 </body>
